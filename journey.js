@@ -78,7 +78,7 @@
     if (page === 'form' && !st.any) {
       html += '<div class="jr-doors">'
         + '<a class="jr-door main" href="#dz-reg" data-door="reg"><b>등기부 올리고 시작</b><small>부동산·매도인 정보가 자동으로 채워집니다</small></a>'
-        + '<a class="jr-door" href="#ocr-card" data-door="noreg"><b>아직 등기부가 없어요</b><small>인터넷등기소에서 700원에 받는 법</small></a>'
+        + '<a class="jr-door" href="#ocr-card" data-door="noreg"><b>아직 등기부가 없어요</b><small>인터넷등기소에서 1,100원에 받는 법</small></a>'
         + '<a class="jr-door" href="guide.html#flow" data-door="guide"><b>전체 순서부터 볼게요</b><small>무엇을 언제 하는지 4단계로</small></a>'
         + '</div>';
     }
