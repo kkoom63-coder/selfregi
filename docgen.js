@@ -121,7 +121,8 @@
 
   /* 위임장 파일을 만든다(저장하지 않음). beforeSave(zip)로 이어서 하기 데이터를 심는다.
      반환: { files:[{blob,name}], filings, jointBoth, overflow:[이름…] } */
-  async function wimiFiles(d, beforeSave) {
+  /* plan(선택): applyFiles 가 돌려준 신청서별 { purpose, share } — 위임장의 등기의 목적 · 이전할 지분을 그 신청서와 같게(12/2 2:2 위임장이 「소유권이전 · 전부」로 찍히던 문제) */
+  async function wimiFiles(d, beforeSave, plan) {
     var _sN = (d.sellers || []).filter(function (p) { return p && p.name; }).length;
     var _bN = (d.buyers || []).filter(function (p) { return p && p.name; }).length;
     var jointBoth = (_sN > 1 && _bN > 1);
@@ -132,7 +133,15 @@
       var _wimi = wimiPlan(d, jointBoth ? k : undefined);
       if (!_wimi.tpl || _wimi.tpl === 'PLACEHOLDER') throw new Error('위임장 템플릿이 아직 등록되지 않았습니다');
       _wimi.overflow.forEach(function (p) { if (overflow.indexOf(p.name) < 0) overflow.push(p.name); });
-      var blob = await fill(_wimi.tpl, Object.assign(wimiReps(d), _wimi.tokens), beforeSave || null);
+      var pl = plan && plan[jointBoth ? k : 0];
+      if (pl) _wimi.tokens.TRANSFER_SHARE = pl.share || '';
+      var wimiHook = pl ? function (zip) {
+        return zip.file('word/document.xml').async('string').then(function (xml) {
+          zip.file('word/document.xml', xml.replace('<w:t>소유권이전</w:t>', '<w:t>' + xe(pl.purpose || '') + '</w:t>'));
+          return beforeSave ? beforeSave(zip) : null;
+        });
+      } : (beforeSave || null);
+      var blob = await fill(_wimi.tpl, Object.assign(wimiReps(d), _wimi.tokens), wimiHook);
       var name;
       if (jointBoth) {
         var bn = (d.buyers[k] && d.buyers[k].name) || ('매수인' + (k + 1));
@@ -293,7 +302,7 @@
     };
 
     var suffix = (f.dong ? f.dong + '동' : '') + (f.ho || '') + '호';
-    var files = [];
+    var files = [], plan = [];
     for (var k = 0; k < filings; k++) {
       var perFiling = jointBoth ? {
         // 2:2 — 이 신청서의 등기권리자는 1명뿐이다.
@@ -318,12 +327,13 @@
         BOND_NO: bondNoAll,
         FEE_NO: feeArr[0] || ''
       };
+      plan.push({ purpose: perFiling.REG_PURPOSE, share: perFiling.TRANSFER_SHARE });
       var blob = await fill(opt.gift ? GIFT_APPLY_B64 : SINCHUNGSEO_B64, Object.assign({}, common, perFiling));
       var nm = jointBoth ? (buyerArr[k].name || ('매수인' + (k + 1))) : (f.buyerName || '');
       var seq = jointBoth ? '_' + (k + 1) + 'of2' : '';
       files.push({ blob: blob, name: '소유권이전등기신청서' + (opt.gift ? '(증여)' : '') + seq + '_' + nm + '_' + suffix + '.docx' });
     }
-    return { files: files, jointBoth: jointBoth, purposeGap: purposeGap, coOwnerGap: !!co, partialGap: partialGap };
+    return { files: files, plan: plan, jointBoth: jointBoth, purposeGap: purposeGap, coOwnerGap: !!co, partialGap: partialGap };
   }
 
   /* =========================================================

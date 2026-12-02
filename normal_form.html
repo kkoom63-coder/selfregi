@@ -1931,6 +1931,18 @@ async function photoParse(imgs,pdfBuf){
   }
   return runOcr(srcs,null);
 }
+/* 12/2 PDF 여러 개를 한꺼번에 올리면(등기부 + 등기필증 · 신청서 등) 첫 PDF만 읽어 실패하던 문제 — 차례로 읽어 주소가 읽히는 등기부를 고른다 */
+async function regFromPdfs(pdfs){
+  var first=null;
+  for(var i=0;i<pdfs.length;i++){
+    if(pdfs.length>1)say('PDF를 확인하는 중… ('+(i+1)+'/'+pdfs.length+')');
+    var buf=await readBuf(pdfs[i]),r=await RegParse.parseRegistry(pdfjsLib,buf.slice(0));
+    if(r&&r.ok){try{if(has(summarize(r).addr))return r;}catch(e){}}
+    if(!first)first={r:r,buf:buf};
+  }
+  if(first.r&&!first.r.ok&&first.r.reason==='NO_TEXT_LAYER'){say('사진으로 만들어진 PDF입니다. 이미지 판독으로 넘어갑니다…');return photoParse(null,first.buf);}
+  return first.r;
+}
 function readReg(files,skipRcpt){
   var list=[].slice.call(files||[]);if(!list.length)return;
   var dx=list.filter(function(fl){return /\.docx$/i.test(fl.name||'')||/wordprocessingml/.test(fl.type||'');})[0];
@@ -1953,14 +1965,12 @@ function readReg(files,skipRcpt){
   if(!pdf&&!imgs.length){setOcr({err:'HEIC 형식은 아직 읽지 못합니다. 아이폰 [설정 > 카메라 > 포맷]을 「높은 호환성」으로 바꾸거나 JPG로 저장해 올려 주세요.',say:''});return;}
   if(imgs.length>MAX_SHOTS)imgs=imgs.slice(0,MAX_SHOTS);
   setOcr({busy:true,err:'',pct:.15,say:pdf?'발급 원본을 여는 중…':'사진을 읽을 준비를 하는 중…'});
-  var job=pdf?readBuf(pdf).then(function(buf){return RegParse.parseRegistry(pdfjsLib,buf.slice(0)).then(function(r){
-      if(r&&!r.ok&&r.reason==='NO_TEXT_LAYER'){say('사진으로 만들어진 PDF입니다. 이미지 판독으로 넘어갑니다…');return photoParse(null,buf);}return r;});})
-    :photoParse(imgs,null);
+  var job=pdf?regFromPdfs(list.filter(isPdf)):photoParse(imgs,null);
   job.then(function(res){
     /* 사진·스캔 신고필증 — 등기부 판독과 같은 글자로 판별 */
     if(res&&res._comb&&!GIFT&&window.SRReport){var rr=SRReport.fromTokens(res._comb);if(rr.kind==='report')return applyReport(rr,'photo');}
     if(!res||!res.ok){
-      throw new Error(res&&res.reason==='NOT_REGISTRY'?'등기사항전부증명서로 보이지 않습니다. 다른 파일을 올리셨는지 확인해 주세요.':((res&&res.warnings&&res.warnings[0])||'내용을 알아보지 못했습니다.'));
+      throw new Error(res&&res.reason==='NOT_REGISTRY'?'등기사항전부증명서(등기부)로 보이지 않습니다. 등기필증 · 계약서는 여기서 읽지 않습니다 — 인터넷등기소에서 받은 등기부 PDF를 올려 주세요.':((res&&res.warnings&&res.warnings[0])||'내용을 알아보지 못했습니다.'));
     }
     var g=summarize(res);
     /* 소재지번을 못 읽었으면 등기부가 아니거나 거의 읽지 못한 것 — 빈 미리보기를 「정확도 높음」으로 보여주지 않는다 */
@@ -1990,6 +2000,12 @@ function applyReceipt(r){
 function applyReport(r,type){
   setOcr({busy:false,pct:1,say:'',err:''});
   var P=party(),E=S.hub.edit=S.hub.edit||{},got=[];
+  /* 12/2 공동명의 신고필증 — 매도인 · 매수인을 2명씩(빈 칸만). 매수인 주소와 거래지분도 넣는다 */
+  var SS=r.sellers||[],BB=r.buyers||[];
+  if(SS.length>1||BB.length>1){
+    var fillP=function(arr,src,buyer){src.slice(0,2).forEach(function(x,i){if(!arr[i])arr[i]={name:'',addr:'',sd:'',sn:''};var q=arr[i];
+      if(x.name&&!has(q.name))q.name=x.name;if(buyer&&x.addr&&!has(q.addr))q.addr=x.addr;if(x.share&&!has(q.sd)&&!has(q.sn)){q.sd=x.share.d;q.sn=x.share.n;}});};
+    fillP(P.s,SS,0);fillP(P.b,BB,1);got.push('매도인 '+SS.length+'명 · 매수인 '+BB.length+'명');}
   if(r.seller&&P.s[0]&&!has(P.s[0].name)){P.s[0].name=r.seller;got.push('매도인');}
   if(r.buyer&&P.b[0]&&!has(P.b[0].name)){P.b[0].name=r.buyer;got.push('매수인');}
   /* 매수인 주소는 바로 채우고(빈 칸만), 매도인 주소는 초본과 대조한 뒤 「넣기」로 채운다(당사자 입력 칸 아래 제안 상자) */
@@ -2000,11 +2016,12 @@ function applyReport(r,type){
   if(r.no){E.report=r.no;got.push('신고관리번호');}
   if(r.cause){S.hub.cause=r.cause;got.push('계약일');}
   if(r.balance&&!S.hub.balance){S.hub.balance=r.balance;got.push('잔금일');}
-  track('report_ocr',{type:type,step:got.length});
+  track('report_ocr',{type:type,step:got.length,multi:r.multi?1:0,unsorted:r.unsorted?1:0});
   if(!got.length){render();toast('신고필증을 읽지 못했습니다. 계약 정보 칸에 직접 넣어 주세요.',1);scrollToEl(document.getElementById('p-deal'));return;}
   S.hub.party=P;saveHub();FILLED=Date.now();OPEN.ph=1;render();
   toast('신고필증에서 '+got.join('·')+'을 채웠습니다. 원본과 대조해 주세요.'+(r.price&&!r.priceOk?' 거래가액은 특히 확인해 주세요.':'')+(got.indexOf('매수인 주소')>-1?' 매수인 주소는 등본 주소와 같아야 합니다(잔금 후 전입했다면 새 주소).':''),0,1);
-  scrollToEl(document.getElementById('p-deal'));}
+  scrollToEl(document.getElementById('p-deal'));
+  if(r.unsorted)setTimeout(function(){toast('신고필증에서 매도인·매수인 칸을 구분하지 못했습니다. 이름과 주소는 직접 넣어 주세요.',1);},3400);}
 /* 서류 작성 화면으로 넘길 때 올린 파일을 같이 넘긴다(서류 작성 페이지의 ?handoff=reg — 같은 IndexedDB) */
 function handoff(href){
   if(!OCR.files||!window.indexedDB){location.href=href;return;}
@@ -2163,7 +2180,8 @@ async function dlDoc(kind){
   try{
     var files,msg;
     if(kind==='wimi'){
-      var out=await SRDoc.wimiFiles(SRDoc.formData(f),window.SRResume?function(zip){return SRResume.embed(zip,resumePayload(f),(SRPay.pass()||{}).token);}:null);
+      var plan=null;try{plan=(await SRDoc.applyFiles(f,relayFull(f),{gift:GIFT,court:courtName()})).plan;}catch(e){} /* 12/2 위임장의 등기의 목적 · 이전할 지분 = 그 신청서 값 */
+      var out=await SRDoc.wimiFiles(SRDoc.formData(f),window.SRResume?function(zip){return SRResume.embed(zip,resumePayload(f),(SRPay.pass()||{}).token);}:null,plan);
       files=out.files;
       if(GIFT){files=[await SRDoc.giftContract(f)].concat(files);msg='증여계약서와 위임장을 내려받았습니다. 받은 파일은 보관해 두세요.';}
       else msg=out.jointBoth?'위임장 '+out.filings+'장을 내려받았습니다. 신청서가 매수인별로 갈려 위임장도 건별로 냅니다.':'위임장을 내려받았습니다. 받은 파일은 보관해 두세요.';

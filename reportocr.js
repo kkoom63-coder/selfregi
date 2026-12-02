@@ -79,27 +79,65 @@
   }
   function amount(s){ return +String(s).replace(/[^\d]/g, ''); }
 
+  /* 성명 라벨 하나 → 이름 · 주소 · 거래지분 · 가운데 높이(주소 줄) */
+  function personAt(ls, li, k){
+    var L = ls[li], pr = { name: nameNear(ls, li, k), addr: '', share: null, top: L.top, mid: L.top + 30 };
+    for (var j = li + 1; j < ls.length && ls[j].top - L.top < 120; j++) {
+      if (ls[j].items.some(function(q){ return /^성명/.test(norm(q.s)); })) break;
+      var ak = ls[j].items.filter(function(q){ return /^주소/.test(norm(q.s)); })[0];
+      if (ak && !pr.addr) { pr.addr = addrNear(ls, j, ak); pr.mid = ls[j].top; }
+      var sk = ls[j].items.filter(function(q){ return /거래지분/.test(norm(q.s)); })[0];
+      if (sk) pr.sx = sk.x;
+      /* 지분은 「거래지분 비율」 칸 아래에서만 — 주소 끝 번지와 붙어 「22분의1」로 읽히지 않게 */
+      var sm = pr.sx != null ? norm(ls[j].items.filter(function(q){ return q.x >= pr.sx - 10; }).map(function(q){ return q.s; }).join('')).match(/^(\d{1,4})분의(\d{1,4})/) : null;
+      if (sm && !pr.share) pr.share = { d: sm[1], n: sm[2] };
+    }
+    return pr;
+  }
+
   function fromTokens(tokens){
     var lines = toLines(tokens || []);
     var flat = lines.map(function(L){ return L.text; }).join('\n');
-    if (!/신고필증/.test(norm(flat))) return { kind: 'none' };
+    /* 12/2: 「신고필증」 낱말만으로는 판단하지 않는다 — 신청서 첨부서면 목록에도 나온다(여러 쪽을 읽으면서 생긴 오판). 제목 또는 신고필증에만 있는 칸이 있어야 한다 */
+    var nf = norm(flat);
+    if (!(/신고필증/.test(nf) && /(총실제거래가격|거래지분비율)/.test(nf))) return { kind: 'none' }; /* 제목 · 「거래신고관리번호」는 신청서에도 있다 — 신고필증 서식에만 있는 칸으로 */
+    var extra = [], bj = -1;
+    lines.forEach(function(L, i){ if (bj < 0 && i > 0 && /신고필증별지/.test(norm(L.text))) bj = i; });
+    if (bj > 0) { extra = lines.slice(bj + 1); lines = lines.slice(0, bj); }
 
-    /* 성명 라벨을 위에서부터 — 위탁관리인 줄은 빼고, 앞의 두 칸이 매도인·매수인(서식 순서), 세 번째는 중개사 */
-    var names = [], addrs = [];
+    /* 사람(성명 라벨)마다: 이름 · 주소 · 거래지분, 가운데 높이(주소 줄) — 위탁관리인 줄은 뺀다 */
+    var people = [];
     lines.forEach(function(L, li){
       if (/위탁관리인/.test(L.text)) return;
       L.items.forEach(function(k){
-        var n = norm(k.s);
-        if (/^성명/.test(n)) names.push(nameNear(lines, li, k));
-        else if (/^주소/.test(n)) addrs.push(addrNear(lines, li, k));
+        if (!/^성명/.test(norm(k.s))) return;
+        people.push(personAt(lines, li, k));
       });
     });
-    /* 칸 이름(①매도인·②매수인)이 읽혔으면 그 위아래 순서를 따른다 */
-    var ys = {}; lines.forEach(function(L){ var n = norm(L.text);
-      if (/매도인/.test(n) && ys.s == null) ys.s = L.top;
-      if (/매수인/.test(n) && ys.b == null) ys.b = L.top; });
-    var buyerFirst = ys.s != null && ys.b != null && ys.b < ys.s;
-
+    /* 구역 이름 — 왼쪽 칸(x < 110pt)의 「매도인」「매수인」「개업」「공인중개사」 */
+    var sec = {};
+    lines.forEach(function(L){ L.items.forEach(function(k){
+      if (k.x > 110) return; var n = norm(k.s);
+      if (/매도인/.test(n) && sec.s == null) sec.s = L.top;
+      else if (/매수인/.test(n) && sec.b == null) sec.b = L.top;
+      else if (/개업|공인중개사/.test(n) && sec.a == null) sec.a = L.top;
+    }); });
+    var sellers = [], buyers = [], sorted = sec.s != null && sec.b != null;
+    if (sorted) {
+      people.forEach(function(pr){
+        var best = null, bd = 1e9;
+        ['s', 'b', 'a'].forEach(function(key){ if (sec[key] == null) return; var d = Math.abs(pr.mid - sec[key]); if (d < bd) { bd = d; best = key; } });
+        if (best === 's') sellers.push(pr); else if (best === 'b') buyers.push(pr);
+      });
+      if (!sellers.length || !buyers.length) sorted = false;
+    }
+    if (!sorted) {
+      /* 구역 이름을 못 읽음 — 두 사람(1:1)일 때만 종전처럼 순서로, 그 이상은 넣지 않는다 */
+      var pp = people.filter(function(pr){ return pr.name; });
+      if (sec.a == null && pp.length === 3) pp = pp.slice(0, 2);
+      if (pp.length === 2) { sellers = [pp[0]]; buyers = [pp[1]]; }
+      else { sellers = []; buyers = []; }
+    }
     /* 판독기가 라벨·숫자 사이에 빈칸을 끼운다(「계약 체 결 일」「38, 733,000」) → 줄마다 빈칸을 지운 글로 찾는다 */
     var tight = lines.map(function(L){ return norm(L.text); }).join('\n');
     /* 금액: 총 실제거래가격 = 표의 가장 큰 금액. 계약금+중도금+잔금과 맞으면 확인됨 */
@@ -109,12 +147,35 @@
     var dep = part('계약금'), mid = part('중도금'), bal = part('잔금');
     var no = (tight.match(/\d{5}-\d{4}-\d{1,2}-\d{5,8}/) || [])[0] || '';
 
+    /* 별지: 「▣ 매도인」「▣ 매수인」 머리 아래의 사람(「이하여백」이면 없음) */
+    if (extra.length) {
+      /* 사진 판독은 굵은 「▣ 매도인」「▣ 매수인」 머리를 자주 놓친다 → 「이하여백」(그 구역이 비었다는 뜻)도 단서로 쓴다.
+         머리도 이하여백도 없으면 어느 쪽인지 알 수 없으니 넣지 않고 unsorted 로 알린다 */
+      var cur = null, lost = false;
+      extra.forEach(function(L, li){
+        var n = norm(L.text).replace(/^[▣■□◼]/, '');
+        if (/^매도인/.test(n)) { cur = 's'; return; }
+        if (/^매수인/.test(n)) { cur = 'b'; return; }
+        if (/이하여백/.test(n)) { cur = cur === 'b' ? 'x' : 'b'; return; }
+        L.items.forEach(function(k){
+          if (!/^성명/.test(norm(k.s))) return;
+          var pr = personAt(extra, li, k); if (!pr.name) return;
+          if (cur === 's') sellers.push(pr); else if (cur === 'b') buyers.push(pr); else lost = true;
+        });
+      });
+      if (lost) sorted = false;
+    }
+    var clean = function(arr){ return arr.slice(0, 2).map(function(pr){ return { name: pr.name || '', addr: pr.addr || '', share: pr.share }; }); };
     return {
       kind: 'report',
-      seller: (buyerFirst ? names[1] : names[0]) || '',
-      buyer: (buyerFirst ? names[0] : names[1]) || '',
-      sellerAddr: (buyerFirst ? addrs[1] : addrs[0]) || '',
-      buyerAddr: (buyerFirst ? addrs[0] : addrs[1]) || '',
+      multi: sellers.length > 1 || buyers.length > 1,
+      unsorted: !sorted && (people.length > 2 || extra.length > 0),
+      sellers: clean(sellers),
+      buyers: clean(buyers),
+      seller: (sellers[0] && sellers[0].name) || '',
+      buyer: (buyers[0] && buyers[0].name) || '',
+      sellerAddr: (sellers[0] && sellers[0].addr) || '',
+      buyerAddr: (buyers[0] && buyers[0].addr) || '',
       price: price ? String(price) : '',
       priceOk: !!(price && dep && bal && dep + mid + bal === price),
       no: no,
@@ -128,12 +189,18 @@
     var lib = window.pdfjsLib;
     if (!lib || !file) return Promise.resolve({ kind: 'none' });
     return file.arrayBuffer().then(function(buf){ return lib.getDocument({ data: buf }).promise; })
-      .then(function(doc){ return doc.getPage(1); })
-      .then(function(page){
-        var w = page.getViewport({ scale: 1 }).width, s = 595.28 / w;
-        return page.getTextContent().then(function(tc){
-          return fromTokens(tc.items.map(function(it){ return { str: it.str, x: it.transform[4] * s, y: it.transform[5] * s }; }));
-        });
+      .then(function(doc){
+        var n = Math.min(doc.numPages, 4), jobs = [];
+        for (var i = 1; i <= n; i++) jobs.push(doc.getPage(i).then(function(page){
+          var w = page.getViewport({ scale: 1 }).width, s = 595.28 / w;
+          return page.getTextContent().then(function(tc){ return tc.items.map(function(it){ return { str: it.str, x: it.transform[4] * s, y: it.transform[5] * s }; }); });
+        }));
+        return Promise.all(jobs);
+      })
+      .then(function(pages){
+        var all = [];
+        pages.forEach(function(toks, i){ toks.forEach(function(t){ all.push({ str: t.str, x: t.x, y: t.y - i * 1000 }); }); });
+        return fromTokens(all);
       }).catch(function(){ return { kind: 'none' }; });
   }
 

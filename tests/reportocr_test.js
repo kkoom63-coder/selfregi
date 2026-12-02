@@ -1,0 +1,57 @@
+// 신고필증 판독 — 1:1 · 2:2 · 구역 이름 없는 경우 (합성 토큰, 2026-12-02)
+// 실제 서식처럼 「① 매도인」「② 매수인」은 그 구역 세로 가운데, 「③ 개업 / 공인중개사」는 두 줄로 둔다.
+global.window = global;
+require(process.argv[2] || require('path').join(__dirname, '..', 'reportocr.js'));
+const R = window.SRReport;
+const T = (rows) => { const t = []; rows.forEach(([y, items]) => items.forEach(([x, s]) => t.push({ str: s, x, y: -y }))); return t; };
+const head = [[10, [[200, '부동산거래계약 신고필증']]]];
+// 한 사람 = 3줄(성명 · 주소+지분 · 전화), 높이 70
+const person = (y, name, addr, share) => [
+  [y, [[100, '성명(법인명)'], [260, '생년월일']]], [y + 12, [[100, name], [260, '1970-01-01']]],
+  [y + 26, [[100, '주소(법인소재지)'], [400, '거래지분 비율']]], [y + 38, [[100, addr], [400, share]]],
+  [y + 54, [[100, '전화번호 02-000-0000']]]];
+const label = (y, s) => [[y, [[30, s]]]];
+const agent = (y) => [[y, [[30, '③ 개업']]], [y + 14, [[30, '공인중개사']]], [y - 8, [[100, '성명(법인명)']]], [y + 4, [[100, '박중개']]]];
+const one = T([...head,
+  ...person(60, '홍길동', '서울특별시 강남구 역삼동 1', '1분의 1'), ...label(88, '① 매도인'),
+  ...person(130, '김철수', '대전광역시 유성구 봉명동 2', '1분의 1'), ...label(175, '② 매수인'), [195, [[100, '위탁관리인']]],
+  ...agent(240)]);
+const two = T([...head,
+  ...person(60, '홍길동', '서울특별시 강남구 역삼동 1', '2분의 1'), ...person(130, '홍길순', '서울특별시 강남구 역삼동 1', '2분의 1'), ...label(130, '① 매도인'),
+  ...person(200, '김철수', '대전광역시 유성구 봉명동 2', '2분의 1'), ...person(270, '김영희', '대전광역시 유성구 봉명동 2', '2분의 1'), ...label(285, '② 매수인'), [345, [[100, '위탁관리인']]],
+  ...agent(390)]);
+const nolab = T([...head,
+  ...person(60, '홍길동', '서울특별시 강남구 역삼동 1', '2분의 1'), ...person(130, '홍길순', '서울특별시 강남구 역삼동 1', '2분의 1'),
+  ...person(200, '김철수', '대전광역시 유성구 봉명동 2', '2분의 1'), ...person(270, '김영희', '대전광역시 유성구 봉명동 2', '2분의 1')]);
+// 실물 공동명의 신고필증(12/2 사용자 제공 블로그 캡처): 첫 쪽은 매도인 · 매수인 1명씩, 나머지는 별지 쪽 「▣ 매도인 / ▣ 매수인」(없으면 「이 하 여 백」)
+const page1 = [...head,
+  ...person(60, '홍길동', '서울특별시 강남구 역삼동 1', '1분의 1'), ...label(88, '매도인'),
+  ...person(130, '김철수', '대전광역시 유성구 봉명동 2', '2분의 1'), ...label(158, '매수인'),
+  [230, [[300, '계약체결일 2026년 11월 01일']]]];
+const bj = (y, sellers, buyers) => [[y, [[200, '부동산거래계약신고필증 별지']]], [y + 30, [[15, '▣ 매도인']]],
+  ...(sellers.length ? sellers.flatMap((pr, i) => person(y + 50 + i * 70, ...pr)) : [[y + 50, [[300, '이 하 여 백']]]]),
+  [y + 200, [[15, '▣ 매수인']]], ...buyers.flatMap((pr, i) => person(y + 220 + i * 70, ...pr))];
+const one2 = T([...page1, ...bj(1000, [], [['김영희', '대전광역시 유성구 봉명동 2', '2분의 1']])]);
+const two2 = T([...page1.map((r) => r), ...bj(1000, [['홍길순', '서울특별시 강남구 역삼동 1', '2분의 1']], [['김영희', '대전광역시 유성구 봉명동 2', '2분의 1']])]);
+const r4 = R.fromTokens(one2), r5 = R.fromTokens(two2);
+// 사진 판독처럼 굵은 「▣ 매도인 / ▣ 매수인」 머리를 못 읽은 별지 — 「이 하 여 백」 다음 사람은 매수인
+const noHead = (rows) => rows.filter((r) => !(r[1] && r[1][0] && /▣/.test(r[1][0][1])));
+const r6 = R.fromTokens(T(noHead([...page1, ...bj(1000, [], [['김영희', '대전광역시 유성구 봉명동 2', '2분의 1']])])));
+const r7 = R.fromTokens(T(noHead([...page1, ...bj(1000, [['홍길순', '서울특별시 강남구 역삼동 1', '2분의 1']], [['김영희', '대전광역시 유성구 봉명동 2', '2분의 1']])])));
+const r1 = R.fromTokens(one), r2 = R.fromTokens(two), r3 = R.fromTokens(nolab);
+const names = (a) => (a || []).map((p) => p.name).join(',');
+const checks = [
+  ['1:1 매도인', r1.seller === '홍길동'], ['1:1 매수인', r1.buyer === '김철수'], ['1:1 매수인 주소', /봉명동/.test(r1.buyerAddr)], ['1:1 공동명의 아님', !r1.multi],
+  ['2:2 매도인 2명', names(r2.sellers) === '홍길동,홍길순'], ['2:2 매수인 2명', names(r2.buyers) === '김철수,김영희'],
+  ['2:2 매수인 주소', r2.buyers.every((p) => /봉명동/.test(p.addr))], ['2:2 매도인 주소', r2.sellers.every((p) => /역삼동/.test(p.addr))],
+  ['2:2 지분', r2.buyers.every((p) => p.share && p.share.d === '2' && p.share.n === '1')], ['2:2 공동명의', r2.multi],
+  ['구역 이름 없음 → 넣지 않음', !r3.seller && !r3.buyer && r3.unsorted],
+  ['별지 1:2 매도인 1명', names(r4.sellers) === '홍길동'], ['별지 1:2 매수인 2명', names(r4.buyers) === '김철수,김영희'], ['별지 1:2 계약일', r4.cause === '2026-11-01'],
+  ['별지 2:2 매도인 2명', names(r5.sellers) === '홍길동,홍길순'], ['별지 2:2 매수인 2명', names(r5.buyers) === '김철수,김영희'],
+  ['머리 없는 별지 1:2', names(r6.buyers) === '김철수,김영희' && names(r6.sellers) === '홍길동'],
+  ['머리 · 이하여백 없는 별지 → 넣지 않고 알림', r7.unsorted],
+  ['별지 매수인 주소', r5.buyers.every((p) => /봉명동/.test(p.addr))], ['별지 지분', r5.buyers[1] && r5.buyers[1].share && r5.buyers[1].share.d === '2'],
+];
+checks.forEach(([n, ok]) => { if (!ok) console.log('실패:', n); });
+const fail = checks.filter((c) => !c[1]).length;
+console.log(fail ? `실패 ${fail}건` : '전부 통과'); process.exit(fail ? 1 : 0);
