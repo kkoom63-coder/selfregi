@@ -687,11 +687,54 @@ header{background:#F4F5F8}
 .cost-c.tot span{color:#3D4350}
 .cost-c.tot b{color:#2A62F0}
 .tt-img::before{background:radial-gradient(circle,#D5DAE2 5px,transparent 5.5px) 14px 50%/12px 12px no-repeat,radial-gradient(circle,#D5DAE2 5px,transparent 5.5px) 32px 50%/12px 12px no-repeat,radial-gradient(circle,#D5DAE2 5px,transparent 5.5px) 50px 50%/12px 12px no-repeat,#F4F5F8}
+
+/* 2026-12-02 cancel_guide v2 리듬·시각 위계 정비 (guide · index 수준 통일) */
+.secbar{top:64px}
+header .hero{padding:64px 24px 60px}
+header .hero .kicker{display:none}
+.cg-band{background:#fff;padding:88px 0}
+.cg-band.gray{background:#F4F5F8}
+.cg-band>.section{margin:0 auto;padding:0 24px;max-width:1080px}
+.cg-band>.section+.section{margin-top:44px}
+.cg-band.gray #ocr-card{background:#fff;border:0;border-radius:24px;box-shadow:var(--sh);padding:28px 32px}
+.cg-band.gray .appform{background:#fff;border:0;border-radius:24px;box-shadow:none}
+.cg-band.gray .free-band{background:transparent;padding:0;margin-bottom:24px}
+.cg-band.gray .free-badge{background:#EAF0FF;color:#1F4FCC;border-radius:999px;padding:6px 14px;align-self:center}
+.cg-band.gray .faq{background:#fff;border-radius:24px;padding:8px 32px;margin-top:24px!important}
+.cg-band.gray .faq details{background:transparent;border:0;border-bottom:1px solid #E9ECF1;border-radius:0;box-shadow:none;margin-bottom:0}
+.cg-band.gray .faq details:last-child{border-bottom:0}
+.cg-band.gray .faq summary{padding:20px 0;font-size:18px;font-weight:700;color:#17171C}
+.cg-band.gray .faq .a{padding:0 0 22px;font-size:16px;color:#3D4350;line-height:1.7}
+.cg-band .srcs li{background:#F4F5F8;border:0;border-radius:16px;box-shadow:none;padding:18px 20px}
+.cg-endbar{margin-top:48px;background:#F4F5F8;border-radius:24px;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
+.cg-endbar h2{font-size:24px;font-weight:800;color:#17171C;line-height:1.35;margin:0}
+.cg-endbar h2 em{font-style:normal;color:#2A62F0}
+.cg-endbar p{font-size:16px;color:#3D4350;margin:6px 0 0;line-height:1.6}
+.cg-endbar-acts{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.cg-endbar-acts .btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:16px;background:#2A62F0;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.cg-endbar-acts .btn-primary:hover{background:#1F4FCC}
+.cg-endbar-acts .cg-link{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#1F4FCC;text-decoration:none}
+.cg-endbar-acts .cg-link:hover{text-decoration:underline}
+footer{margin-top:0;border-top:1px solid #E9ECF1}
+@media(max-width:768px){
+  header .hero{padding:40px 20px 44px}
+  .cg-band{padding:60px 0}
+  .cg-band>.section{padding:0 20px}
+  .cg-band.gray #ocr-card,.cg-band.gray .appform{padding:20px 16px;border-radius:16px}
+  .cg-band.gray .faq{padding:4px 20px;border-radius:16px}
+  .cg-band.gray .faq summary{font-size:16px}
+  /* 모바일 비용 배지 4개: 풍선 줄바꿈 금지 → 1줄 가로 스와이프 레일 */
+  .cost-no{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-right:24px;margin-right:-20px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .cost-no::-webkit-scrollbar{display:none}
+  .cost-no li{flex:none;white-space:nowrap}
+  .cg-endbar{padding:24px 20px;border-radius:16px}
+  .cg-endbar-acts,.cg-endbar-acts .btn-primary{width:100%}
+}
 </style>
 </head>
 <body>
 
-<a href="#content" class="skip-link">본문으로 건너뛰기</a>
+<a href="#main" class="skip-link">본문으로 건너뛰기</a>
 <nav>
   <div class="nav-inner">
       <div class="nav-scroll">
@@ -712,6 +755,7 @@ header{background:#F4F5F8}
   <a href="#faq" class="secbar-a">자주 묻는 질문</a>
 </div></div>
 
+<main id="main">
 <header id="content">
   <div class="hero">
     <figure class="tb-photo" aria-hidden="true"><img src="assets/hero-city.svg" alt=""></figure>
@@ -732,6 +776,7 @@ header{background:#F4F5F8}
 </header>
 
 <!-- 진행 순서(2026-10-30 개편): 소유권이전 가이드와 같은 4단 — 큰 그림 + 한 문장. 자세한 글은 아래 접기 안 -->
+<section class="cg-band">
 <div class="section" id="flow">
   <h2 class="sec-title">무엇부터 하나요? 네 단계를 순서대로 하면 됩니다</h2>
   <ol class="tt-steps">
@@ -796,8 +841,10 @@ header{background:#F4F5F8}
     </div>
   </details>
 </div>
+</section>
 
-<!-- ⑤ 신청서 작성 -->
+<!-- ⑤ 신청서 작성 (전용 연회색 도구 무대) -->
+<section class="cg-band gray">
 <!-- ⓪ 자료에서 읽어오기 (normal_form 이식, 2026.08.23) -->
 <div class="section" id="ocr-sec">
   <div class="free-band"><span class="free-badge">무료</span><div><h2 class="sec-title">말소 서류 3종, 지금 바로 무료로 받으세요</h2><p class="sec-sub">등기부 PDF를 올리면 칸이 채워지고, 신청서·위임장·해지증서를 Word 파일로 내려받습니다.</p></div></div>
@@ -1165,8 +1212,10 @@ header{background:#F4F5F8}
     </div>
   </div>
 </div>
+</section>
 
-<!-- 준비서류 한눈에(2026-10-30 개편) — 자세한 설명은 위 「단계별 자세한 설명 읽기」 -->
+<!-- 준비서류 한눈에 + 비용 (흰 바탕) -->
+<section class="cg-band">
 <div class="section" id="docs">
   <h2 class="sec-title">준비서류 한눈에</h2>
   <div class="ckl">
@@ -1196,7 +1245,10 @@ header{background:#F4F5F8}
   <ul class="cost-no"><li>취득세 없음</li><li>국민주택채권 없음</li><li>인감증명서·등본 불필요</li><li>서류 작성 무료</li></ul>
   <p class="cost-fn">등기대상 1건 · 서면 방문신청 기준 · 근저당권이 여러 건이면 건수만큼 · 대행을 맡기면 보수 별도</p>
 </div>
+</section>
 
+<!-- 자주 묻는 질문 (연회색 바탕 + 흰 패널) -->
+<section class="cg-band gray">
 <div class="section" id="faq">
   <h2 class="sec-title">자주 묻는 질문</h2>
   <div class="faq" style="margin-top:22px">
@@ -1230,8 +1282,10 @@ header{background:#F4F5F8}
     </details>
   </div>
 </div>
+</section>
 
-<!-- 근거 -->
+<!-- 근거 + 통일 마무리 바 (흰 바탕) -->
+<section class="cg-band">
 <div class="section" id="source">
   <h2 class="sec-title">이 페이지의 근거</h2>
   <p class="sec-sub">이 페이지의 금액과 절차는 아래 자료를 근거로 작성했습니다. 개별 사안에 대한 최종 확인은 관할 등기소 안내를 따라 주세요.</p>
@@ -1244,19 +1298,20 @@ header{background:#F4F5F8}
     <li><b>공동신청 원칙과 위임</b><span>등기권리자·등기의무자 공동신청, 또는 상대방의 위임장을 받아 단독 신청</span></li>
   </ul>
   <p class="srcs-note">본 페이지는 일반적인 절차 안내이며 개별 사안에 대한 법률 자문이 아닙니다. 셀프등기24는 등기 신청을 대행하지 않습니다.</p>
-</div>
 
-<!-- ⑦ 브릿지 (깔때기) -->
-<div class="bridge">
-  <div class="bridge-inner">
-    <h2>집을 파신 다음, <em>새 집으로 이사</em>하시나요?</h2>
-    <p>새 집의 소유권이전등기 순서와 비용은 가이드에서 확인하세요.</p>
-    <div class="bridge-btns">
+  <div class="cg-endbar">
+    <div>
+      <h2>집을 파신 다음, <em>새 집으로 이사</em>하시나요?</h2>
+      <p>새 집의 소유권이전등기 순서와 비용은 가이드에서 확인하세요.</p>
+    </div>
+    <div class="cg-endbar-acts">
+      <a href="calculator.html" class="cg-link" onclick="cgBridge('calc')">취득세 미리 계산하기 →</a>
       <a href="guide.html" class="btn-primary" onclick="cgBridge('guide')">소유권이전 가이드 보기</a>
-      <a href="calculator.html" class="btn-ghost" onclick="cgBridge('calc')">취득세 미리 계산하기 →</a>
     </div>
   </div>
 </div>
+</section>
+</main>
 
 <footer>
   <div class="foot-inner">

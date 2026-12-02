@@ -15,7 +15,7 @@
     try{var q=new URLSearchParams(location.search).get('notrack');
       if(q==='1')localStorage.setItem('sr_notrack','1');if(q==='0')localStorage.removeItem('sr_notrack');
       if(localStorage.getItem('sr_notrack')==='1')off=true;}catch(e){}
-    if(off)window['ga-disable-'+ID]=true;gtag('set',{page_location:cl(location.href),page_referrer:cl(document.referrer)});gtag('config',ID);function cl(u){try{var x=new URL(u);if(x.hostname!==location.hostname)return u;var k=[];x.searchParams.forEach(function(v,n){if(!/^(utm_|n_)|^(gclid|type|track)$/.test(n))k.push(n);});k.forEach(function(n){x.searchParams.delete(n);});x.hash='';return x.toString();}catch(e){return '';}}})(); /* GA 주소 정리(2026-10-17): 우리 사이트 주소는 utm·광고·type·track 외 파라미터를 지우고 보낸다 — ?addr=(동·호수)·?pass=(재발급 토큰)·결제 번호가 GA에 남지 않게. 이전 페이지 주소(referrer)도 같은 기준 */
+    if(off)window['ga-disable-'+ID]=true;gtag('set',{page_location:cl(location.href),page_referrer:cl(document.referrer)});gtag('config',ID);function cl(u){try{var x=new URL(u);if(x.hostname!==location.hostname)return u;var k=[];x.searchParams.forEach(function(v,n){if(!/^(utm_|n_)|^(gclid|type|track)$/.test(n))k.push(n);});k.forEach(function(n){x.searchParams.delete(n);});x.hash='';return x.toString();}catch(e){return '';}}})();
 </script>
 <meta charset="UTF-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -87,245 +87,79 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="assets/sr-v2.css?v=1111">
+<link rel="stylesheet" href="assets/sr-page.css?v=1202">
+<script>document.documentElement.className='js'</script>
 <style>
-body{word-break:keep-all;overflow-wrap:break-word} /* 한국어 단어 중간 줄바꿈 방지 — 팝업·패널 포함 사이트 전체 기본값(2026-10-17) */
-.skip-link{position:fixed;top:-64px;left:8px;background:var(--navy);color:#fff;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;z-index:250;transition:top .15s}
-.skip-link:focus{top:8px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --navy:#17171C;--blue:#2A62F0;
-  --text:#17171C;--muted:#667085;--border:#E9ECF1;
-  --bg:#F4F5F8;--card:#fff;--radius:12px;
-}
-html{scroll-behavior:smooth}
-body{overflow-x:hidden;font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;letter-spacing:-.01em}
-
-/* 네비게이션 — 전 페이지 표준 */
-nav{background:rgba(255,255,255,.86);backdrop-filter:saturate(140%) blur(8px);-webkit-backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
-.nav-inner{max-width:1072px;margin:0 auto;padding:0 20px;height:54px;display:flex;align-items:center;gap:2px}
-.nav-scroll{flex:1;min-width:0;display:flex;align-items:center;gap:2px}
-.nav-logo{flex-shrink:0;font-size:16px;font-weight:800;color:var(--navy);text-decoration:none;margin-right:auto;letter-spacing:-.02em}
-.nav-a{flex-shrink:0;color:#3D4350;font-size:14px;font-weight:600;padding:8px 10px;border-radius:8px;text-decoration:none;transition:all .15s}
-.nav-a:hover{color:var(--navy);background:#F4F5F8}
-.nav-a.cta{background:var(--blue);color:#fff;font-weight:700;padding:8px 14px;margin-left:4px}
-.nav-a.cta:hover{background:#1F4FCC}
-@media(max-width:600px){
-  .nav-scroll{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
-  .nav-scroll::-webkit-scrollbar{display:none}
-}
-
-/* ===== 페이지 머리말·카드 — calculator.html 틀 (2026-10-05) ===== */
-:root{--shadow:0 1px 3px rgba(23,23,28,.06)}
-.page-header{background:var(--bg);padding:44px 20px 36px}
-.page-header-inner{max-width:1032px;margin:0 auto}
-.page-eyebrow{display:inline-block;background:#EAF0FF;border:1px solid #EAF0FF;color:#1F4FCC;font-size:14px;font-weight:700;letter-spacing:.4px;padding:3px 12px;border-radius:999px;margin-bottom:12px}
-.page-header h1{font-size:var(--t-h2);font-weight:800;color:var(--navy);margin-bottom:6px;word-break:keep-all}
-.page-header p{font-size:14px;color:var(--muted);word-break:keep-all}
-.wrap{max-width:1072px;margin:0 auto;padding:20px 20px 60px}
-.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:22px;margin-bottom:14px;box-shadow:var(--shadow)}
-.ch{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.step-num{width:32px;height:32px;background:var(--navy);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0;letter-spacing:-.3px}
-.ct{font-size:14px;font-weight:700;color:var(--navy)}
-.cs{font-size:14px;color:var(--muted);margin-top:1px;word-break:keep-all}
-.card p.tx{font-size:14px;line-height:1.75;color:#3D4350;margin-top:12px;word-break:keep-all}
-.card p.tx a{color:var(--blue);font-weight:700}
-
-/* 01 매매가 입력 + 결과 */
-.calc-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.calc-in{display:flex;align-items:center;gap:8px;width:100%;max-width:340px}
-.calc-in input{flex:1;min-width:0;height:46px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;font-size:16px;font-weight:700;font-family:inherit;color:var(--navy);text-align:right;background:#fff}
-.calc-in input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(42,98,240,.12)}
-.calc-in span{font-size:14px;font-weight:700;color:var(--navy)}
-.presets{display:flex;flex-wrap:wrap;gap:6px}
-.presets button{min-height:40px;padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:#fff;font-family:inherit;font-size:14px;font-weight:600;color:#3D4350;cursor:pointer}
-.presets button:hover,.presets button[aria-pressed="true"]{border-color:var(--blue);color:#fff;background:var(--blue)}
-.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
-.sum>div{background:#F4F5F8;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
-.sum dt{font-size:14px;font-weight:700;color:#3D4350}
-.sum dd{font-size:24px;font-weight:800;color:var(--navy);margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.sum dd small{display:block;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
-.sum .us{background:#EAF0FF;border-color:#EAF0FF}
-.sum .us dd{color:var(--blue)}
-.sum .diff{background:var(--navy);border-color:var(--navy)}
-.sum .diff dt{color:#D5DAE2}.sum .diff dd{color:#fff}.sum .diff dd small{color:#D5DAE2}
-
-/* 표 */
-.tbl-wrap{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;word-break:keep-all;line-height:1.6}
-thead th{background:#F4F5F8;font-size:14px;font-weight:700;color:#3D4350;white-space:nowrap}
-tbody tr:last-child td{border-bottom:none}
-td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td small{display:block;font-size:14px;color:#3D4350;margin-top:2px;white-space:normal}
-tr.grp th{background:#F4F5F8;font-size:14px;font-weight:700;color:#3D4350;padding:8px 14px}
-tr.us td{background:#EAF0FF}
-td .m{display:block;font-weight:700;color:var(--navy)}
-td ul.pts{list-style:none;margin:4px 0 0;padding:0}
-td ul.pts li{position:relative;padding-left:11px;font-size:14px;line-height:1.65;color:#3D4350}
-td ul.pts li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:#667085}
-tr.us td ul.pts li{color:var(--navy)}
-tr.us td ul.pts li::before{background:var(--blue)}
-td b.v{font-weight:700;color:var(--navy)}
-td b.zero{font-size:16px;font-weight:800;color:var(--blue)}
-td b.tot{font-weight:800;color:var(--navy)}
-.fee-hl{font-weight:800;color:var(--navy);border-radius:8px;padding:0 3px}
-.fee-hl.flash{animation:feeflash .9s ease-out}
-@keyframes feeflash{from{background:#EAF0FF}to{background:transparent}}
-@media(prefers-reduced-motion:reduce){.fee-hl.flash{animation:none}}
-.note{background:#EAF0FF;border:1px solid #EAF0FF;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.7;color:#17171C;word-break:keep-all}
-.note b{color:#1F4FCC}
-/* 모바일: 표 행을 카드처럼 쌓는다 — 숫자 칸은 「라벨 … 값」 한 줄 */
-@media(max-width:640px){
-  table,tbody,tr,td,th{display:block}
-  thead{display:none}
-  tbody tr{padding:12px 14px;border-bottom:1px solid var(--border)}
-  tbody tr:last-child{border-bottom:none}
-  td{border:0;padding:0}
-  td+td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:6px;text-align:right}
-  td+td::before{content:attr(data-l);font-size:14px;font-weight:600;color:#3D4350;text-align:left;white-space:nowrap}
-  td.num small{display:none}
-  tr.grp{padding:0;border-bottom:1px solid var(--border)}
-  tr.grp th{padding:8px 14px}
-}
-
-/* 04 이용료로 대신하는 일 */
-.does{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.does li{display:flex;gap:12px;align-items:flex-start}
-.does .k{flex-shrink:0;width:24px;height:24px;border-radius:8px;background:#EAF0FF;color:#1F4FCC;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.does b{display:block;font-size:14px;font-weight:700;color:var(--navy)}
-.does span{display:block;font-size:14px;color:#3D4350;line-height:1.65;word-break:keep-all}
-.free-h{font-size:14px;font-weight:700;color:var(--navy);margin:18px 0 8px;padding-top:16px;border-top:1px solid var(--border)}
-.free{display:flex;flex-wrap:wrap;gap:8px}
-.free a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:14px;font-weight:700;color:var(--navy);text-decoration:none}
-.free a:hover{border-color:var(--blue);color:var(--blue)}
-.free a em{font-style:normal;font-size:14px;font-weight:700;color:#1F4FCC}
-.src-tx{font-size:14px;line-height:1.8;color:#3D4350;word-break:keep-all}
-
-/* 마무리 */
-.finish{background:var(--navy);border-radius:var(--radius);padding:28px 24px;margin-top:6px}
-.finish h3{font-size:18px;font-weight:800;color:#fff;line-height:1.45;word-break:keep-all}
-.finish p{font-size:14px;color:#D5DAE2;line-height:1.75;margin-top:8px;word-break:keep-all}
-.finish-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.finish-btns a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none}
-.finish-btns .p{background:#fff;color:var(--navy)}
-.finish-btns .p:hover{background:#EAF0FF}
-.finish-btns .g{border:1px solid rgba(255,255,255,.35);color:#fff}
-.finish-btns .g:hover{background:rgba(255,255,255,.08)}
-@media(max-width:560px){.card{padding:18px 16px}.page-header{padding:32px 20px 24px}.sum dd{font-size:24px}}
-
-
-footer{background:var(--bg);border-top:1px solid var(--border);margin-top:48px;padding:32px 20px 28px}
-.foot-inner{max-width:1072px;margin:0 auto}
-.foot-brand{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:8px}
-.foot-links{display:flex;gap:6px 14px;margin-bottom:12px;flex-wrap:wrap}
-.foot-links a{color:var(--muted);font-size:14px;text-decoration:none;padding:2px 0}
-.foot-links a:hover{color:var(--navy)}
-.foot-biz{font-size:14px;color:#3D4350;font-weight:500;margin-bottom:10px}
-.foot-biz a{color:var(--blue);text-decoration:underline}
-
-.foot-copy{font-size:14px;color:var(--muted);line-height:1.9;word-break:keep-all}
-
-.nav-logo{display:inline-flex;align-items:center;gap:7px}.nav-mark{width:22px;height:22px;flex:none}.nav-logo b{color:#2A62F0;font-weight:inherit}.nav-wm{font-weight:inherit}
-
-/* ===== index.html 기준 양식 통일 (2026-10-05) ===== */
-.nav-a{padding:8px 12px;letter-spacing:-.16px}
-/* 상단 메뉴 「부동산 계산기」 드롭다운 — 클릭으로 열고, 데스크톱은 마우스를 올려도 열림 */
-.nav-a.active{background:#EAF0FF;color:#1F4FCC;font-weight:600}
-.nav-dd-btn{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;font-family:inherit;line-height:inherit;cursor:pointer;letter-spacing:-.16px}
-.nav-dd-ic{width:12px;height:12px;transition:transform .15s}
-.nav-dd-btn[aria-expanded="true"]{background:#F4F5F8;color:var(--navy)}
-.nav-dd-btn.active[aria-expanded="true"]{background:#EAF0FF;color:#1F4FCC}
-.nav-dd-btn[aria-expanded="true"] .nav-dd-ic{transform:rotate(180deg)}
-.nav-dd-menu{position:fixed;z-index:1000;min-width:240px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 20px 48px -20px rgba(23,23,28,.22);padding:6px}
-.nav-dd-menu[hidden]{display:none}
-.nav-dd-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--navy);font-size:14px;font-weight:700;text-decoration:none;line-height:1.4}
-.nav-dd-menu a span{display:block;font-size:14px;font-weight:500;color:#3D4350;margin-top:2px}
-.nav-dd-menu a:hover,.nav-dd-menu a:focus-visible{background:#F4F5F8}
-.nav-dd-menu a[aria-current="page"]{background:#EAF0FF;color:#1F4FCC}
-@media(prefers-reduced-motion:reduce){.nav-dd-ic{transition:none}}
-
-/* 상단 메뉴 반응형 보정 (2026-10-04): 좁은 화면에서 줄바꿈·겹침 방지 */
-.nav-dd{flex-shrink:0;display:inline-flex}
-.nav-dd-btn{white-space:nowrap}
+/* joint.html 고유 부품 — 공통 레이아웃·내비·토큰은 sr-v2.css + sr-page.css 상속 */
+.cond-card{background:var(--card);border-radius:var(--r-l);box-shadow:var(--sh);padding:32px}
+.pick-bar{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.pick-g{display:flex;flex-direction:column;gap:8px}
+.pick-lbl{font-size:var(--t-14);font-weight:700;color:var(--sub)}
+.state-bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:20px 0 16px}
+.st-summary{font-size:var(--t-18);font-weight:800;color:var(--ink)}
+.st-summary em{font-style:normal;color:var(--blue-h)}
+.st-fee{font-size:var(--t-16);font-weight:700;color:var(--body);font-variant-numeric:tabular-nums}
+.st-fee b{font-size:var(--t-24);font-weight:800;color:var(--blue-h);margin-left:4px}
+.live-tbl{width:100%;border-collapse:collapse;border-top:1px solid var(--line-strong)}
+.live-tbl th,.live-tbl td{padding:16px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;transition:background var(--d)}
+.live-tbl th{width:210px;font-size:var(--t-16);font-weight:700;color:var(--body);white-space:nowrap}
+.live-tbl td{font-size:var(--t-16);color:var(--body);line-height:1.6}
+.live-tbl td strong{display:block;font-size:var(--t-18);font-weight:800;color:var(--ink);line-height:1.4;margin-bottom:4px}
+.chg-pill{display:none;margin-left:8px;padding:2px 8px;border-radius:var(--r-pill);background:var(--card);color:var(--blue-h);font-size:var(--t-14);font-weight:700;vertical-align:middle}
+.live-tbl tr.is-changed th,.live-tbl tr.is-changed td{background:var(--blue-soft)}
+.live-tbl tr.is-changed th{color:var(--blue-h)}
+.live-tbl tr.is-changed .chg-pill{display:inline-block}
+.js .live-tbl tr.flash td strong{animation:row-pop var(--d-fast) var(--ease)}
+@keyframes row-pop{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+.panel{padding:8px 32px}
+.rj-list{list-style:none;padding:0}
+.rj-list li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rj-list li:last-child{border-bottom:0}
+.rj-num{width:28px;height:28px;border-radius:var(--r-xs);background:var(--blue-soft);color:var(--blue-h);font-size:var(--t-14);font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.rj-body h3{font-size:var(--t-18);font-weight:700;color:var(--ink);line-height:1.4}
+.rj-body p{font-size:var(--t-16);color:var(--body);margin-top:6px;line-height:1.65;max-width:820px}
+.rj-body a{font-weight:700}
+.ck-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ck-stat{font-size:var(--t-16);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ck-stat b{color:var(--blue-h)}
+.ref-sub{margin-top:48px}
+.ref-sub h3{font-size:var(--t-24);margin-bottom:16px}
+.ref-wrap{background:var(--soft);border-radius:var(--r-l);padding:20px 28px}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:var(--t-16)}
+.ref-tbl th,.ref-tbl td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--line-strong);vertical-align:top;line-height:1.55}
+.ref-tbl thead th{font-size:var(--t-14);font-weight:700;color:var(--sub);white-space:nowrap}
+.ref-tbl tbody tr:last-child td{border-bottom:0}
+.ref-tbl tbody tr.is-match td{background:var(--blue-soft)}
+.ref-tbl td b{color:var(--ink)}
+@media(max-width:900px){.pick-bar{grid-template-columns:1fr}}
 @media(max-width:768px){
-  .nav-scroll{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
-  .nav-scroll::-webkit-scrollbar{display:none}
-  .nav-logo{font-size:14px;margin-right:8px}.nav-mark{width:20px;height:20px}
-  .nav-a{font-size:14px;padding:8px 10px}
-  .nav-a.cta{padding:8px 12px;margin-left:6px}
+  .ref-sub h3{font-size:var(--t-24)}
+  .cond-card{padding:24px 20px;border-radius:var(--r-m)}
+  .panel{padding:4px 20px;border-radius:var(--r-m)}
+  .ref-wrap{padding:12px 20px;border-radius:var(--r-m)}
+  .live-tbl,.live-tbl tbody,.live-tbl tr,.live-tbl th,.live-tbl td{display:block;width:100%}
+  .live-tbl tr{padding:14px 12px;border-bottom:1px solid var(--line);border-radius:var(--r-s)}
+  .live-tbl th,.live-tbl td{padding:0;border:0}
+  .live-tbl th{font-size:var(--t-14);margin-bottom:4px}
+  .live-tbl tr.is-changed th,.live-tbl tr.is-changed td{background:transparent}
+  .live-tbl tr.is-changed{background:var(--blue-soft)}
+  .rj-list li{grid-template-columns:32px 1fr;gap:10px;padding:20px 0}
+  .ref-tbl,.ref-tbl tbody,.ref-tbl tr,.ref-tbl td,.ref-tbl th{display:block}
+  .ref-tbl thead{display:none}
+  .ref-tbl tbody tr{padding:12px 10px;border-bottom:1px solid var(--line-strong);border-radius:var(--r-s)}
+  .ref-tbl td{border:0;padding:2px 0}
+  .ref-tbl td+td::before{content:attr(data-l) " · ";font-size:var(--t-14);font-weight:700;color:var(--sub)}
+  .ref-tbl tbody tr.is-match td+td::before{color:var(--body)}
 }
-@media(max-width:560px){.nav-a{font-size:14px;padding:7px 9px}.nav-a.cta{font-size:14px;padding:7px 11px}}
-
-/* 모바일 햄버거 메뉴 (768px 이하, 2026-10-04) — 상단 버튼은 숨기고 ≡ 메뉴 안으로 */
-.nav-burger{display:none}
-@media(max-width:768px){
-  .js-mnav .nav-scroll>.nav-a,.js-mnav .nav-scroll>.nav-dd,.js-mnav .nav-inner>.nav-a.cta{display:none}
-  .js-mnav .nav-scroll{overflow:visible;-webkit-mask-image:none;mask-image:none}
-  .js-mnav .nav-burger{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;margin-left:auto;margin-right:-10px;border:0;background:transparent;border-radius:8px;color:var(--navy);cursor:pointer}
-}
-.nav-burger svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
-.nav-burger path{transition:transform .2s,opacity .2s;transform-origin:12px 12px}
-.nav-burger[aria-expanded="true"] .b1{transform:translateY(5px) rotate(45deg)}
-.nav-burger[aria-expanded="true"] .b2{opacity:0}
-.nav-burger[aria-expanded="true"] .b3{transform:translateY(-5px) rotate(-45deg)}
-.mnav{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#fff;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--border)}
-.mnav[hidden]{display:none}
-.mnav-list{flex:1;padding:4px 20px 20px}
-.mnav-a{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0;border:0;border-bottom:1px solid var(--border);background:none;font-family:inherit;font-size:16px;font-weight:700;color:var(--navy);text-decoration:none;text-align:left;cursor:pointer;letter-spacing:-.02em}
-.mnav-a svg{width:14px;height:14px;transition:transform .2s;color:#3D4350}
-.mnav-acc[aria-expanded="true"]{border-bottom-color:transparent}
-.mnav-acc[aria-expanded="true"] svg{transform:rotate(180deg)}
-.mnav-sub{padding:2px 0 10px;border-bottom:1px solid var(--border)}
-.mnav-sub[hidden]{display:none}
-.mnav-sub a{display:block;padding:10px 12px;border-radius:8px;font-size:16px;font-weight:600;color:#3D4350;text-decoration:none}
-.mnav-sub a span{display:block;font-size:14px;font-weight:500;color:#3D4350;margin-top:2px}
-.mnav-sub a[aria-current="page"]{background:#EAF0FF;color:#1F4FCC}
-.mnav-cta{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);background:#fff}
-.mnav-cta a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--blue);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
-html.mnav-open,html.mnav-open body{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.nav-burger path,.mnav-a svg{transition:none}}
-
-/* 품질 기준 보강 (2026-10-04): 키보드 포커스 · 대비 · 최소 글씨 12px */
-:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--blue,#2A62F0);outline-offset:2px}
-.foot-biz,.foot-biz a,.foot-copy{font-size:14px}
-/* 푸터 — index.html 기준 */
-footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;padding:32px 20px 28px}
-.foot-inner{max-width:1072px;margin:0 auto;text-align:left}
-.foot-brand{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:6px}.foot-mark{width:18px;height:18px;flex:none}.foot-brand b{color:#2A62F0;font-weight:inherit}
-.foot-links{display:flex;gap:6px 14px;margin-bottom:12px;flex-wrap:wrap;justify-content:flex-start}
-.foot-links a{color:var(--muted);font-size:14px;text-decoration:none;padding:2px 0}
-.foot-links a:hover{color:var(--navy)}
-.foot-biz{font-size:14px;color:#3D4350;font-weight:500;margin-bottom:10px;line-height:1.7;word-break:keep-all}.foot-biz a{color:var(--blue);text-decoration:underline}
-.foot-copy{font-size:14px;color:var(--muted);line-height:1.9;word-break:keep-all}
-@media(max-width:560px){.foot-links a,footer a{display:inline-block;min-height:24px;line-height:24px}}
-/* joint.html 전용 — 절마다 결론 문단(.ans) → 표·목록 → 근거 한 줄(.src) */
-.ans{font-size:14px;line-height:1.8;color:#17171C;margin:0 0 14px;word-break:keep-all}
-.ans b{color:var(--navy)}
-.pts2{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
-.pts2 li{position:relative;padding-left:16px;font-size:14px;line-height:1.75;color:#3D4350;word-break:keep-all}
-.pts2 li::before{content:'';position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
-.pts2 b{color:var(--navy)}
-.src{font-size:14px;color:#3D4350;line-height:1.7;margin-top:12px;word-break:keep-all}
-.src a{color:var(--blue);font-weight:600}
-.note .ex{display:block;margin-top:6px;font-size:14px;color:#3D4350}
-.faq details{border-top:1px solid var(--border)}
-.faq details:last-child{border-bottom:1px solid var(--border)}
-.faq summary{cursor:pointer;list-style:none;padding:14px 28px 14px 0;font-size:14px;font-weight:700;color:var(--navy);position:relative;word-break:keep-all}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';position:absolute;right:4px;top:12px;font-size:18px;font-weight:400;color:#3D4350}
-.faq details[open] summary::after{content:'−'}
-.faq details p{font-size:14px;line-height:1.8;color:#3D4350;padding:0 0 16px;word-break:keep-all}
 </style>
-<link rel="stylesheet" href="assets/sr-v2-skin.css?v=1111">
 </head>
 <body>
-<a href="#main" class="skip-link">본문으로 건너뛰기</a>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <nav><div class="nav-inner">
   <div class="nav-scroll">
     <a href="index.html" class="nav-logo"><svg class="nav-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#17171C"><rect x="9" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="25" width="14" height="14" rx="1.5"/><rect x="41" y="41" width="14" height="14" rx="1.5"/><rect x="41" y="25" width="14" height="14" rx="1.5"/></g><rect x="41" y="9" width="14" height="14" rx="1.5" fill="#2A62F0"/></svg><strong class="nav-wm">셀프등기<b>24</b></strong></a>
-    <span class="nav-dd"><button type="button" class="nav-a nav-dd-btn active" aria-expanded="false" aria-controls="nav-dd-guide">셀프등기 가이드<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-guide" hidden><a href="guide.html">소유권이전등기 가이드<span>매매 절차·준비서류 전체</span></a><a href="joint.html" aria-current="page">공동명의 셀프등기<span>단독명의와 달라지는 점</span></a><a href="gift_guide.html">증여 셀프등기<span>가족 간 증여 절차·신고</span></a><a href="cancel_guide.html">근저당권 말소 가이드<span>대출을 다 갚았을 때</span></a><a href="reject.html">반려·각하 점검<span>접수 전에 확인할 항목</span></a></span></span>
+    <span class="nav-dd"><button type="button" class="nav-a nav-dd-btn active" aria-expanded="false" aria-controls="nav-dd-guide">셀프등기 가이드<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-guide" hidden><a href="guide.html">소유권이전등기 가이드<span>매매 절차·준비서류 전체</span></a><a href="sinchuk.html">신축 분양 아파트<span>신탁말소 서류 · 사전입력</span></a><a href="joint.html" aria-current="page">공동명의 셀프등기<span>단독명의와 달라지는 점</span></a><a href="gift_guide.html">증여 셀프등기<span>가족 간 증여 절차·신고</span></a><a href="cancel_guide.html">근저당권 말소 가이드<span>대출을 다 갚았을 때</span></a><a href="reject.html">반려·각하 점검<span>접수 전에 확인할 항목</span></a></span></span>
     <a href="cost.html" class="nav-a">등기비용 비교</a>
     <span class="nav-dd"><button type="button" class="nav-a nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-calc">부동산 계산기<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-calc" hidden><a href="calculator.html">취득세 계산기<span>매매로 취득할 때</span></a><a href="gift_tax.html">증여 취득세 계산기<span>증여로 취득할 때</span></a></span></span><span class="nav-dd"><button type="button" class="nav-a nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-data">전세 데이터<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-data" hidden><a href="jeonse_signal.html">서울 전세 신호<span>구별 임차권등기명령 · 경매</span></a><a href="jeonse_check.html">전세 계약 전 등기부 점검<span>근저당 · 압류 · 깡통전세 계산</span></a><a href="stats.html">셀프등기 통계<span>본인 신청 건수 · 비율</span></a></span></span>
     <a href="https://selfregi.tistory.com" class="nav-a" target="_blank" rel="noopener">블로그</a>
@@ -334,176 +168,409 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
 </div></nav>
 
 <main id="main">
-<div class="page-header">
-  <div class="page-header-inner">
-    <div class="page-eyebrow">등기예규·인터넷등기소 안내 기준 · 2026. 10. 확인</div>
-    <h1>공동명의 셀프등기, 단독명의와 무엇이 다른가요</h1>
-    <p>공동명의 소유권이전도 절차는 단독명의와 같습니다. 달라지는 것은 신청서·위임장 부수, 매도용 인감증명서, 등기필정보이고, 취득세 신고는 공동명의여도 1건입니다.</p>
+<!-- 첫 화면: 단독명의와 무엇이 다른지 요약 + 조건별 실시간 비교표 -->
+<section class="hero-sec" id="topHero"><div class="wrap">
+  <div class="hero-head">
+    <h1>공동명의 셀프등기,<br><em>거래 조건만 고르면</em> 필요서류가 바로 정리됩니다</h1>
+    <p class="sub">매도인·매수인 조건을 선택해 보세요. 매매계약서·주민등록등본·건축물대장 같은 기본 서류는 단독명의와 같지만, <b>소유권이전신청서 · 등기신청수수료 납부 · 국민주택채권 매입 · 이전 지분 기입 방식</b>이 선택한 조건에 따라 달라집니다.</p>
   </div>
-</div>
 
-<div class="wrap">
-  <!-- 각 절의 첫 문단(.ans)이 그 절의 결론이다. 아래 FAQ와 JSON-LD는 이 문단과 같은 내용 — 고치면 같이 고친다. -->
-  <section class="card" id="table" aria-labelledby="c1-h">
-    <div class="ch">
-      <div class="step-num">01</div>
-      <div><h2 class="ct" id="c1-h">공동명의 신청서는 몇 부인가요</h2><div class="cs">매도인·매수인 인원 조합별로 정리했습니다</div></div>
+  <div class="cond-card" id="wb">
+    <div class="pick-bar">
+      <div class="pick-g">
+        <span class="pick-lbl" id="lbS">매도인 수</span>
+        <div class="sw2" id="swS" role="group" aria-labelledby="lbS" style="--si:0">
+          <button type="button" data-s="1" data-i="0" aria-pressed="true">1명 단독</button>
+          <button type="button" data-s="2" data-i="1" aria-pressed="false">2명 공동</button>
+        </div>
+      </div>
+      <div class="pick-g">
+        <span class="pick-lbl" id="lbB">매수인 수</span>
+        <div class="sw2" id="swB" role="group" aria-labelledby="lbB" style="--si:1">
+          <button type="button" data-b="1" data-i="0" aria-pressed="false">1명 단독</button>
+          <button type="button" data-b="2" data-i="1" aria-pressed="true">2명 공동</button>
+        </div>
+      </div>
+      <div class="pick-g">
+        <span class="pick-lbl" id="lbV">등기소에 가는 사람</span>
+        <div class="sw2" id="swV" role="group" aria-labelledby="lbV" style="--si:0">
+          <button type="button" id="btnVOne" data-v="one" data-i="0" aria-pressed="true">1명 대표 방문</button>
+          <button type="button" id="btnVAll" data-v="all" data-i="1" aria-pressed="false">2명 함께 방문</button>
+        </div>
+      </div>
     </div>
-    <p class="ans"><b>매도인과 매수인이 모두 2인 이상일 때만 신청서가 2부입니다.</b> 한쪽이 1인이면 단독명의와 같이 <span class="nw">1부로 신청합니다.</span></p>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>매도인 · 매수인</th><th>신청서</th><th>위임장</th><th>매매목록</th><th>등기의 목적</th></tr></thead>
-        <tbody>
-          <tr><td data-l="조합">매도인 1 · 매수인 1</td><td data-l="신청서">1부</td><td data-l="위임장">1부</td><td data-l="매매목록">불요</td><td data-l="등기의 목적">소유권이전</td></tr>
-          <tr><td data-l="조합">매도인 2 · 매수인 1</td><td data-l="신청서">1부</td><td data-l="위임장">1부</td><td data-l="매매목록">불요</td><td data-l="등기의 목적">공유자전원지분전부이전</td></tr>
-          <tr><td data-l="조합">매도인 1 · 매수인 2</td><td data-l="신청서">1부</td><td data-l="위임장">1부</td><td data-l="매매목록">불요</td><td data-l="등기의 목적">소유권이전</td></tr>
-          <tr class="us"><td data-l="조합">매도인 2 · 매수인 2</td><td data-l="신청서"><b>2부</b></td><td data-l="위임장"><b>2부</b></td><td data-l="매매목록"><b>필요</b></td><td data-l="등기의 목적">매수인별로 나눠 적음(아래)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note"><b>2:2를 한 장에 몰아 쓰면 수리되지 않습니다.</b> 등기예규 제1363호는 수인이 수인에게 지분을 이전할 때 등기권리자별 또는 등기의무자별로 신청서를 나누도록 하고, 한 장에 함께 적은 신청은 등기관이 수리하지 않도록 정합니다. 매수인별로 나누면 이전할 지분은 「매도인 지분 × 매수인 지분」이 되어, 2분의 1씩이면 각 4분의 1입니다.
-      <span class="ex">예) 갑 지분 2분의 1 중 일부(4분의 1) 및 을 지분 2분의 1 중 일부(4분의 1) 이전</span></div>
-    <p class="src">근거: 등기예규 제1363호(수인의 공유자가 수인에게 지분을 이전하는 경우의 등기신청방법), 등기예규 제1804호 2.나(매매목록)</p>
-  </section>
 
-  <section class="card" id="docs" aria-labelledby="c2-h">
-    <div class="ch">
-      <div class="step-num">02</div>
-      <div><h2 class="ct" id="c2-h">공동명의라서 달라지는 필요서류</h2><div class="cs">단독명의 서류에 더해 확인할 점만 모았습니다</div></div>
+    <div class="state-bar" aria-live="polite">
+      <div class="st-summary" id="stSummary">매도인 1명 · 매수인 2명 · <em>매수인 1명이 대표로 등기소 방문</em></div>
+      <div class="st-fee">서면 등기신청수수료 <b id="rbFee" data-val="18000">18,000</b><b>원</b></div>
     </div>
-    <p class="ans"><b>매도용 인감증명서에 매수인 전원의 인적사항이 들어가야 합니다.</b> 1명만 적힌 인감증명서로는 신청이 각하될 수 있어, 매도인이 발급받기 전에 매수인 전원의 성명·주소·주민등록번호를 전달해야 합니다.</p>
-    <ul class="pts2">
-      <li><b>매도용 인감증명서</b> — 매수인 전원 기재. 인감증명서의 매수자와 신청서의 등기권리자가 일치하지 않으면 각하 대상입니다(등기예규, 1983. 3. 20. 등기 제118호).</li>
-      <li><b>신청서가 2부일 때(2:2) 첨부서면</b> — 동시에 신청하면 두 번째 신청서는 먼저 낸 신청서의 첨부서면을 원용할 수 있습니다. 매매계약서도 먼저 접수되는 신청서에만 붙이고 다른 신청서에는 그 뜻을 적습니다. <b>위임장은 원용할 수 없어 신청서마다 따로 냅니다.</b></li>
-      <li><b>간인</b> — 위임장이 2장 이상으로 인쇄되면 매도인 인감도장으로, 신청서가 2장 이상이면 신청인 <span class="nw">도장으로 간인합니다.</span></li>
-      <li><b>도장</b> — 신청인란에 매수인 2명이 모두 적혀도, 각 신청서에는 그 신청서 명의인의 도장만 찍습니다.</li>
-    </ul>
-    <p class="src">근거: 등기예규(1983. 3. 20. 등기 제118호), 등기예규(1985. 10. 16. 등기 제485호, 원용), 등기예규 제1363호 3.</p>
-  </section>
 
-  <section class="card" id="poa" aria-labelledby="c3-h">
-    <div class="ch">
-      <div class="step-num">03</div>
-      <div><h2 class="ct" id="c3-h">공동명의 위임장 작성방법</h2><div class="cs">위임장은 신청서에 딸려 갑니다</div></div>
-    </div>
-    <p class="ans"><b>위임장은 신청서마다 1부씩 씁니다.</b> 대리인은 실제로 등기소에 가는 1명이고, 위임인은 매도인 전원과 그 신청서의 매수인(대리인 본인은 제외)입니다.</p>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>조합</th><th>대리인(등기소에 가는 사람)</th><th>위임인</th></tr></thead>
-        <tbody>
-          <tr><td data-l="조합">1:2 (신청서 1부)</td><td data-l="대리인">매수인 A</td><td data-l="위임인">매도인 + 매수인 B (2명)</td></tr>
-          <tr><td data-l="조합">2:2 첫 번째 신청서(A 명의)</td><td data-l="대리인">매수인 A</td><td data-l="위임인">매도인 2명</td></tr>
-          <tr><td data-l="조합">2:2 두 번째 신청서(B 명의)</td><td data-l="대리인">매수인 A</td><td data-l="위임인">매도인 2명 + 매수인 B (3명)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note">매수인 두 사람이 함께 등기소에 가도 신청서 부수는 그대로이고, 위임인이 매도인뿐이 됩니다.</div>
-  </section>
+    <table class="live-tbl" aria-label="선택한 공동명의 조건에 따른 준비 기준">
+      <tbody>
+        <tr id="rowFile">
+          <th scope="row">소유권이전신청서<span class="chg-pill">변경됨</span></th>
+          <td><strong id="cvFile">신청서 1부 · 매매목록 없음</strong><span id="cdFile">한쪽이 1명이므로 매수인 두 사람을 신청서 한 장에 나란히 적습니다.</span></td>
+        </tr>
+        <tr id="rowShare">
+          <th scope="row">이전 지분 · 대지권 기입<span class="chg-pill">변경됨</span></th>
+          <td><strong id="cvShare">등기의 목적 「소유권이전」 · 취득 지분 각각 기입</strong><span id="cdShare">전유부분·대지권 비율을 적은 뒤 등기권리자 칸에 매수인별 지분(예: 각 2분의 1)을 기입합니다.</span></td>
+        </tr>
+        <tr id="rowPoa">
+          <th scope="row">위임장 · 등기소 방문<span class="chg-pill">변경됨</span></th>
+          <td><strong id="cvPoa">방문하는 매수인 1명이 대표로 대리 신청 · 위임장 1부</strong><span id="cdPoa">등기소에 가지 않는 공동매수인 1명과 매도인 1명이 위임장에 도장을 찍어 방문자에게 맡깁니다.</span></td>
+        </tr>
+        <tr id="rowFee">
+          <th scope="row">등기신청수수료 납부<span class="chg-pill">변경됨</span></th>
+          <td><strong id="cvFee">서면 18,000원 · 납부번호 1개</strong><span id="cdFee">수수료는 인원수가 아니라 신청서 건수 기준이므로 1건만 납부합니다(등기예규 제1861호).</span></td>
+        </tr>
+        <tr id="rowBond">
+          <th scope="row">국민주택채권 · 취득세<span class="chg-pill">변경됨</span></th>
+          <td><strong id="cvBond">채권은 지분별 2건 각각 매입 · 취득세 신고는 1건</strong><span id="cdBond">채권은 시가표준액에 각자 지분을 곱해 따로 매입(발행번호 2개)하고, 취득세는 대표 매수인 1건으로 신고한 뒤 나눠 낼 수 있습니다.</span></td>
+        </tr>
+        <tr id="rowSeal">
+          <th scope="row">인감증명서 · 등기필정보<span class="chg-pill">변경됨</span></th>
+          <td><strong id="cvSeal">매도용 인감증명서에 매수인 2명 모두 기재 · 등기필정보 2통 교부</strong><span id="cdSeal">매도용 인감증명서 매수자란에 두 사람 인적사항이 모두 들어가야 하며, 완료 후 등기필정보는 명의인마다 따로 나옵니다.</span></td>
+        </tr>
+      </tbody>
+    </table>
 
-  <section class="card" id="tax" aria-labelledby="c4-h">
-    <div class="ch">
-      <div class="step-num">04</div>
-      <div><h2 class="ct" id="c4-h">공동명의 취득세, 한 명이 신고하나요 각각 하나요</h2><div class="cs">신고와 납부를 나눠서 보면 정리됩니다</div></div>
-    </div>
-    <p class="ans"><b>신고는 1건입니다.</b> 위택스 취득세 신고 화면에서 대표 매수인을 선택해 한 번 신고하고, 지분은 세액을 나누는 데만 쓰입니다. 납세번호·고지서·영수필확인서도 1장입니다.</p>
-    <ul class="pts2">
-      <li><b>납부는 나눌 수 있습니다.</b> 한 납세번호에 일부납부를 반복하거나 다른 사람 명의 카드·계좌로 낼 수 있어, 지분대로 각자 나눠 내는 경우가 있습니다.</li>
-      <li>나눠 냈다면 <b>마지막 납부 건</b>을 선택해야 <span class="nw">납부확인서가 출력됩니다.</span></li>
-      <li>신고기한은 잔금일부터 60일이지만, 등기신청서에 취득세영수필확인서를 붙여야 하므로 <b>실제로는 등기 접수 전까지</b> 납부를 마쳐야 합니다.</li>
-      <li>첨부파일 칸이 1개인 화면에서는 2명분 서류를 PDF 하나로 합쳐 올려야 할 수 있습니다.</li>
-    </ul>
-    <p class="src">기준: 위택스 취득세 신고 화면(2026. 9. 확인). 화면 구성은 바뀔 수 있으니 최종 확인은 관할 시·군·구청 세무과에 해 주세요. 세액은 <a href="calculator.html">취득세 계산기</a>에서 미리 볼 수 있습니다.</p>
-  </section>
-
-  <section class="card" id="fee" aria-labelledby="c5-h">
-    <div class="ch">
-      <div class="step-num">05</div>
-      <div><h2 class="ct" id="c5-h">공동명의 등기비용 — 신청수수료와 국민주택채권</h2><div class="cs">신청서 단위로 내는 것과 매수인 단위로 내는 <span class="nw">것이 다릅니다</span></div></div>
-    </div>
-    <p class="ans"><b>등기신청수수료는 신청서 단위, 국민주택채권은 매수인 단위입니다.</b> 서면 신청 수수료 18,000원은 신청서 1건마다 내므로 2:2면 36,000원이고, 채권은 매수인마다 자기 지분만큼 따로 매입합니다.</p>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>항목</th><th>나누는 기준</th><th>1:2</th><th>2:2</th></tr></thead>
-        <tbody>
-          <tr><td data-l="항목">등기신청수수료(서면)</td><td data-l="기준">신청서 건수</td><td data-l="1:2">18,000원 · 납부번호 1개</td><td data-l="2:2">36,000원 · 납부번호 2개</td></tr>
-          <tr><td data-l="항목">국민주택채권</td><td data-l="기준">매수인별(시가표준액 × 지분)</td><td data-l="1:2">2건 · 발행번호 2개</td><td data-l="2:2">2건 · 발행번호 2개</td></tr>
-          <tr><td data-l="항목">취득세</td><td data-l="기준">신고 1건(위 04)</td><td data-l="1:2">1건</td><td data-l="2:2">1건</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note">수수료 납부의무자는 등기권리자(매수인)입니다. 한 사람이 두 건을 결제해도 되지만 납부정보의 성명은 각 명의자로 넣습니다. 종이 신청서의 채권번호 칸은 하나라서 「번호1 / 번호2」로 함께 적습니다.</div>
-    <p class="src">근거: 등기예규 제1861호(등기신청수수료 2.가·2.나·4의2.가). 금액은 서면 신청 기준이며 e-Form은 15,000원입니다.</p>
-  </section>
-
-  <section class="card" id="cert" aria-labelledby="c6-h">
-    <div class="ch">
-      <div class="step-num">06</div>
-      <div><h2 class="ct" id="c6-h">공동명의 등기필증(등기필정보)은 몇 통 나오나요</h2><div class="cs">명의인마다 따로 나옵니다</div></div>
-    </div>
-    <p class="ans"><b>매수인 2명이면 등기필정보도 2통입니다.</b> 등기필정보는 등기명의인이 된 신청인별로 작성되어, 신청서가 1부인 1:2에서도 2통이 나옵니다. <b>한 번만 교부되고 다시 발급되지 않으니</b> 각자 보관해 주세요.</p>
-    <p class="src">근거: 등기예규 제1853호 4.(신청인별 작성), 5.나.(4)(1회 교부)</p>
-  </section>
-
-  <section class="card" id="eform" aria-labelledby="c7-h">
-    <div class="ch">
-      <div class="step-num">07</div>
-      <div><h2 class="ct" id="c7-h">e-Form(전자표준양식)으로 <span class="nw">할 때 다른 점</span></h2><div class="cs">인터넷등기소 전자표준양식 FAQ 기준</div></div>
-    </div>
-    <p class="ans"><b>e-Form은 매도인·매수인이 모두 2인 이상이면 신청서를 한 장으로 작성할 수 없어, 이용자가 의무자별 또는 권리자별로 나눠 각각 작성합니다.</b> 거래가액도 첫 신청서에서 고유번호를 신청서 수만큼 반복해 입력해야 합니다.</p>
-    <p class="src">기준: 인터넷등기소 전자표준양식 FAQ(2026. 9. 30. 확인). 셀프등기24는 매도인·매수인 인원을 입력하면 신청서·위임장을 매수인별로 나눠 Word 파일로 자동완성합니다.</p>
-  </section>
-
-  <section class="card" id="faq" aria-labelledby="c8-h">
-    <div class="ch">
-      <div class="step-num">Q</div>
-      <div><h2 class="ct" id="c8-h">자주 묻는 질문</h2><div class="cs">위 내용을 질문별로 다시 정리했습니다</div></div>
-    </div>
-    <div class="faq">
-      <details><summary>부부가 아니어도 공동명의로 등기할 수 있나요?</summary><p>가능합니다. 공동명의는 2인 이상이 지분을 나눠 함께 소유하는 것으로, 부부·가족·지인 등 관계와 관계없이 같은 방법으로 신청합니다.</p></details>
-      <details><summary>공동명의 신청서는 몇 부 써야 하나요?</summary><p>매도인과 매수인이 모두 2인 이상일 때만 2부이고, 한쪽이 1인이면 1부입니다. 2:2를 한 장에 함께 적으면 수리되지 않습니다(등기예규 제1363호).</p></details>
-      <details><summary>공동명의 취득세는 한 명이 신고하나요, 각각 하나요?</summary><p>신고는 대표 매수인을 정해 1건으로 하고, 지분은 세액 산정에만 쓰입니다. 납부는 일부납부를 반복하는 방식으로 나눠 낼 수 있습니다. 등기 접수 전까지 납부를 마쳐야 합니다.</p></details>
-      <details><summary>공동명의 위임장은 몇 장 쓰나요?</summary><p>신청서마다 1부입니다. 대리인은 등기소에 가는 1명이고, 위임인은 매도인 전원과 그 신청서의 매수인(대리인 본인 제외)입니다. 위임장은 다른 신청서의 것을 원용할 수 없습니다.</p></details>
-      <details><summary>공동명의 등기필증은 몇 통 나오나요?</summary><p>등기명의인별로 작성되어 매수인 2명이면 2통입니다. 한 번만 교부되고 재발급되지 않습니다(등기예규 제1853호).</p></details>
-      <details><summary>공동명의 등기신청수수료는 얼마인가요?</summary><p>서면 신청 기준 신청서 1건마다 18,000원입니다. 1:2는 18,000원, 2:2는 신청서가 2건이라 36,000원입니다(등기예규 제1861호).</p></details>
-    </div>
-  </section>
-
-  <div class="finish">
-    <h3>공동명의 서류도 같은 요금으로 자동완성합니다</h3>
-    <p>매도인·매수인 각 2인까지, 신청서·위임장을 규정에 맞게 나눠 Word 파일로 만듭니다. 부동산 1건 9,900원이며, 최종 확인은 관할 등기소 안내를 따라 주세요.</p>
-    <div class="finish-btns">
-      <a href="normal_form.html" class="p" data-cta="joint">서류 작성하기</a>
-      <a href="guide.html" class="g">셀프등기 가이드</a>
+    <div class="card-foot">
+      <p class="cf-note"><b>부동산 1건 9,900원</b> · 2:2 신청서 2부 작성과 매매목록까지 추가 요금 없이 자동완성합니다.</p>
+      <div class="cf-acts">
+        <button type="button" class="link" data-pcshare="normal_form.html">PC로 작성 링크 보내기 →</button>
+        <a href="normal_form.html" class="btn" data-cta="joint_wb">셀프등기 서류 작성하기</a>
+      </div>
     </div>
   </div>
-</div>
+</div></section>
+
+<!-- 장면 2: 공동명의 셀프등기 시 자주 반려되는 내용 -->
+<section class="sec gray" id="mistakes"><div class="wrap">
+  <div class="sec-h" data-rv>
+    <h2>공동명의 셀프등기 시 자주 반려되는 내용</h2>
+    <p>등기소 접수 창구에서 보정명령이나 각하가 나오는 대표적인 사유 네 가지입니다.</p>
+  </div>
+  <div class="panel" data-rv>
+    <ol class="rj-list">
+      <li>
+        <span class="rj-num">1</span>
+        <div class="rj-body">
+          <h3>매도용 인감증명서에 <span class="nw">매수인 1명만 적힌 경우</span></h3>
+          <p>인감증명서의 매수자와 신청서의 등기권리자가 일치하지 않으면 각하 대상입니다(등기 제118호). 계약서에 대표 1명만 적었더라도 매도인이 인감증명서를 발급받기 전에 공동매수인 전원의 성명·주소·주민등록번호를 전달해 한 장에 모두 적혀야 합니다. 신축 분양 단지는 <a href="sinchuk.html">매수자 사전입력</a> 때 「공동매수」로 두 사람을 함께 등록합니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="rj-num">2</span>
+        <div class="rj-body">
+          <h3>매도인 2명 · 매수인 2명 거래를 신청서 1장에 함께 적은 경우</h3>
+          <p>양쪽 모두 2인 이상일 때 한 장의 신청서에 몰아 적으면 등기관이 수리하지 않습니다(등기예규 제1363호). 매수인별로 신청서를 2부 작성하고, 각자의 이전 지분(예: 갑 지분 2분의 1 중 일부 4분의 1)과 매매목록을 각각 첨부해야 합니다. 인터넷등기소 e-Form 역시 2:2 단일 작성을 지원하지 않아 두 건으로 나누어 작성합니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="rj-num">3</span>
+        <div class="rj-body">
+          <h3>신청서 2건 동시 접수 때 위임장을 1부만 내고 원용한 경우</h3>
+          <p>2:2 신청서 2건을 동시에 내면 매매계약서 원본·주민등록등본·대장·취득세영수필확인서는 첫 신청서에 붙이고 둘째 신청서에 「전건첨부원용」을 적어 갈음할 수 있습니다. 다만 <b>위임장은 원용할 수 없어 신청서마다 1부씩 총 2부를 제출</b>해야 하며(등기 제485호), 위임장이 2장 이상이면 매도인 인감도장으로 간인합니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="rj-num">4</span>
+        <div class="rj-body">
+          <h3>취득세 납부확인서 대신 단순 은행 영수증을 첨부한 경우</h3>
+          <p>공동명의 취득세는 위택스에서 대표 매수인 1건으로 신고하고, 세액만 일부납부 기능으로 지분대로 나누어 결제할 수 있습니다. 나눠 냈다면 마지막 납부 건을 선택해 <b>취득세영수필확인서(납부확인서)</b>를 출력해야 등기소에 제출할 수 있습니다.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <p class="note src">※ 등기 신청 기한은 잔금일로부터 60일 이내(초과 시 과태료 부과 가능)이며 취득세는 등기 접수 전까지 납부합니다. 증여로 2명이 함께 받는 공동수증은 매도용 인감증명서·매매목록 대신 일반용 인감증명서와 구청 검인 증여계약서를 제출합니다(<a href="gift_guide.html">증여 셀프등기 안내</a>). 근거: 등기예규 제1363호 · 제1804호 · 제1853호 · 제1861호 · 등기 제118호 · <span class="nw">등기 제485호</span></p>
+</div></section>
+
+<!-- 장면 3: 등기소 가기 전 서류 점검 & 인원 조합 기준표 -->
+<section class="sec" id="docs"><div class="wrap">
+  <div class="sec-h" data-rv>
+    <h2>공동명의 등기 전 서류 점검표</h2>
+    <p>체크 내역은 이 기기에 자동 저장됩니다. 세액은 <a href="calculator.html">취득세 계산기</a>에서 확인해 보세요.</p>
+  </div>
+
+  <div class="ck-top" data-rv>
+    <span class="ck-stat" id="jckStat">준비 확인 <b>0</b> / 8</span>
+    <button type="button" class="ck-reset" id="jckReset">초기화</button>
+  </div>
+
+  <div class="ck-grid" id="jckWrap" data-rv>
+    <div class="ck-col">
+      <h3>매도인에게 받을 서류 · 도장</h3>
+      <label><input type="checkbox" data-jck="s1"><span><b>부동산매도용 인감증명서</b><small>공동매수인 2명 전원의 성명·주소·주민등록번호 기재 확인</small></span></label>
+      <label><input type="checkbox" data-jck="s2"><span><b>등기필정보 원본</b><small>공동매도인이면 매도인 각자의 등기필정보 수령</small></span></label>
+      <label><input type="checkbox" data-jck="s3"><span><b>주민등록초본</b><small>과거 주소 변동 이력 전체 포함 발급</small></span></label>
+      <label><input type="checkbox" data-jck="s4"><span><b>위임장 인감도장 날인</b><small>2:2 거래는 신청서 2건에 맞춰 위임장 2부 각각 날인</small></span></label>
+    </div>
+    <div class="ck-col">
+      <h3>공동매수인이 준비할 서류 · 영수증</h3>
+      <label><input type="checkbox" data-jck="b1"><span><b>소유권이전신청서 · 위임장 · 매매목록</b><small>1명만 갈 때는 가지 않는 공동매수인 도장도 위임장에 날인</small></span></label>
+      <label><input type="checkbox" data-jck="b2"><span><b>매수인 전원 주민등록등본 · 건축물·토지대장</b><small>집합건축물대장(전유부) · 토지대장(대지권등록부 포함)</small></span></label>
+      <label><input type="checkbox" data-jck="b3"><span><b>매매계약서 원본 · 거래신고필증 · 전자수입인지</b><small>매매가 1억원 초과 시 전자수입인지 첨부</small></span></label>
+      <label><input type="checkbox" data-jck="b4"><span><b>취득세영수필확인서 · 지분별 채권번호 · 수수료 영수증</b><small>채권 발행번호 2개와 서면 수수료(18,000원 또는 36,000원)</small></span></label>
+    </div>
+  </div>
+
+  <div class="ref-sub" data-rv>
+    <h3>인원 조합별 기준 한눈에 보기</h3>
+    <div class="ref-wrap">
+      <table class="ref-tbl">
+        <thead><tr><th>매도인 · 매수인</th><th>신청서 · 위임장</th><th>매매목록</th><th>서면 수수료</th><th>등기의 목적 · 이전 지분</th></tr></thead>
+        <tbody>
+          <tr data-row="1:1"><td data-l="조합">매도인 1명 · 매수인 1명</td><td data-l="부수">각 1부</td><td data-l="매매목록">없음</td><td data-l="수수료">18,000원</td><td data-l="기재 방식">소유권이전 · 전부</td></tr>
+          <tr data-row="2:1"><td data-l="조합">매도인 2명 · 매수인 1명</td><td data-l="부수">각 1부</td><td data-l="매매목록">없음</td><td data-l="수수료">18,000원</td><td data-l="기재 방식">공유자전원지분전부이전</td></tr>
+          <tr data-row="1:2" class="is-match"><td data-l="조합"><b>매도인 1명 · 매수인 2명</b></td><td data-l="부수">각 1부</td><td data-l="매매목록">없음</td><td data-l="수수료">18,000원</td><td data-l="기재 방식">소유권이전 · 취득 지분 기재</td></tr>
+          <tr data-row="2:2"><td data-l="조합"><b>매도인 2명 · 매수인 2명</b></td><td data-l="부수"><b>각 2부 작성</b></td><td data-l="매매목록"><b>첨부 필수</b></td><td data-l="수수료"><b>36,000원</b></td><td data-l="기재 방식"><b>매수인별 이전 지분 각각 작성</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<!-- 장면 4: 자주 묻는 질문 & 마무리 -->
+<section class="sec gray" id="faq"><div class="wrap">
+  <div class="sec-h" data-rv>
+    <h2>자주 묻는 질문</h2>
+  </div>
+  <div class="faq-panel" data-rv>
+    <details name="jfaq"><summary class="faq-q"><span>부부가 아니어도 공동명의로 등기할 수 있나요?</span><i aria-hidden="true"></i></summary><div class="ans"><p><b>가능합니다.</b> 공동명의는 2인 이상이 지분을 나눠 함께 소유하는 것으로, 부부·가족·지인 등 관계와 관계없이 같은 방법으로 신청합니다.</p></div></details>
+    <details name="jfaq"><summary class="faq-q"><span>공동명의 신청서는 <span class="nw">몇 부 써야 하나요?</span></span><i aria-hidden="true"></i></summary><div class="ans"><p><b>매도인과 매수인이 모두 2인 이상일 때만 2부이고, 한쪽이 1인이면 1부입니다.</b> 2:2를 한 장에 함께 적으면 수리되지 않습니다(등기예규 제1363호).</p></div></details>
+    <details name="jfaq"><summary class="faq-q"><span>공동명의 취득세는 한 명이 신고하나요, <span class="nw">각각 하나요?</span></span><i aria-hidden="true"></i></summary><div class="ans"><p><b>신고는 대표 매수인을 정해 1건으로 하고, 지분은 세액 산정에만 쓰입니다.</b> 납부는 일부납부를 반복하는 방식으로 나눠 낼 수 있습니다. 등기 접수 전까지 납부를 마쳐야 합니다.</p></div></details>
+    <details name="jfaq"><summary class="faq-q"><span>공동명의 위임장은 몇 장 쓰나요?</span><i aria-hidden="true"></i></summary><div class="ans"><p><b>신청서마다 1부입니다.</b> 대리인은 등기소에 가는 1명이고, 위임인은 매도인 전원과 그 신청서의 매수인(대리인 본인 제외)입니다. 위임장은 다른 신청서의 것을 원용할 수 없습니다.</p></div></details>
+    <details name="jfaq"><summary class="faq-q"><span>공동명의 등기필증은 몇 통 나오나요?</span><i aria-hidden="true"></i></summary><div class="ans"><p><b>등기명의인별로 작성되어 매수인 2명이면 2통입니다.</b> 한 번만 교부되고 재발급되지 않습니다(등기예규 제1853호).</p></div></details>
+    <details name="jfaq"><summary class="faq-q"><span>공동명의 등기신청수수료는 얼마인가요?</span><i aria-hidden="true"></i></summary><div class="ans"><p><b>서면 신청 기준 신청서 1건마다 18,000원입니다.</b> 1:2는 18,000원, 2:2는 신청서가 2건이라 36,000원입니다(등기예규 제1861호).</p></div></details>
+  </div>
+
+  <div class="rel-links">
+    <a class="link" href="guide.html">소유권이전등기 전체 화면 가이드 보기 →</a>
+    <a class="link" href="calculator.html">매매 취득세 계산기 →</a>
+    <a class="link" href="reject.html">등기소 접수 전 반려 점검 →</a>
+  </div>
+
+  <div class="end-bar" data-rv>
+    <div class="eb-txt">
+      <h3>공동명의 서류도 같은 요금으로 자동완성합니다</h3>
+      <p>매도인·매수인 각 2인까지 신청서·위임장·매매목록을 규정에 맞게 나누어 Word 파일로 만듭니다. 부동산 1건 9,900원입니다.</p>
+    </div>
+    <div class="eb-acts">
+      <a href="normal_form.html" class="btn" data-cta="joint">셀프등기 서류 작성하기</a>
+    </div>
+  </div>
+</div></section>
 </main>
 
-<footer>
-  <div class="foot-inner">
-    <div class="foot-brand"><svg class="foot-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#17171C"><rect x="9" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="25" width="14" height="14" rx="1.5"/><rect x="41" y="41" width="14" height="14" rx="1.5"/><rect x="41" y="25" width="14" height="14" rx="1.5"/></g><rect x="41" y="9" width="14" height="14" rx="1.5" fill="#2A62F0"/></svg><span>셀프등기<b>24</b></span></div>
-    <div class="foot-links">
-      <a href="guide.html">셀프등기 가이드</a>
-      <a href="cost.html">등기비용 비교</a>
-      <a href="calculator.html">취득세 계산기</a>
-      <a href="https://selfregi.tistory.com" target="_blank" rel="noopener">블로그</a>
-      <a href="terms.html">이용약관</a>
-      <a href="privacy.html">개인정보처리방침</a>
-    </div>
-    <div class="foot-biz">셀프등기24 · 대표 허민 · 사업자등록번호 164-20-02315 · 주소 서울특별시 중구 동호로 173 · 문의 <a href="mailto:selfregi999@gmail.com">selfregi999@gmail.com</a> · 전화 070-8019-0609</div>
-    <div class="foot-copy">
-      © 2026 셀프등기24 · 개인정보를 별도로 저장하지 않으며, 개인정보를 기재하지 않아도 서류 생성이 가능합니다.<br>
-      본 서비스는 법률 자문을 제공하지 않으며 등기 신청을 대행하지 않습니다. 최종 확인은 관할 등기소 안내를 따라 주세요.
-    </div>
+<footer><div class="wrap">
+  <div class="f-links">
+    <a href="guide.html">셀프등기 가이드</a>
+    <a href="cost.html">등기비용 비교</a>
+    <a href="calculator.html">취득세 계산기</a>
+    <a href="https://selfregi.tistory.com" target="_blank" rel="noopener">블로그</a>
+    <a href="terms.html">이용약관</a>
+    <a href="privacy.html">개인정보처리방침</a>
   </div>
-</footer>
+  <p>셀프등기24 · 대표 허민 · 사업자등록번호 164-20-02315 · 주소 서울특별시 중구 동호로 173 · 문의 <a href="mailto:selfregi999@gmail.com">selfregi999@gmail.com</a> · 전화 070-8019-0609</p>
+  <p>© 2026 셀프등기24 · 개인정보를 별도로 저장하지 않으며, 개인정보를 기재하지 않아도 <span class="nw">서류 생성이 가능합니다.</span></p>
+  <p>본 서비스는 법률 자문을 제공하지 않으며 등기 신청을 대행하지 않습니다. 최종 확인은 <span class="nw">관할 등기소 안내를 따라 주세요.</span></p>
+</div></footer>
 
+<div class="dock" id="dock"><a class="btn" href="normal_form.html">셀프등기 서류 작성하기</a></div>
+
+<script src="assets/sr-v2.js?v=1111"></script>
 <script>
-/* 상단 메뉴 드롭다운(「셀프등기 가이드」·「부동산 계산기」): 클릭(모든 기기) + 마우스 올림(데스크톱).
-   2026-10-09 드롭다운이 둘이 되어 버튼마다 따로 묶는다. 하나를 열면 나머지는 닫힌다(navdd 이벤트). */
+(function(){
+  var sN = 1, bN = 2, visit = 'one';
+  var prevVals = null;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function buildData(){
+    var split = sN === 2 && bN === 2;
+    var d = { fee: split ? 36000 : 18000 };
+
+    /* 상단 한 줄 요약 */
+    var vTxt = bN === 1
+      ? '매수인 본인이 직접 등기소 방문'
+      : (visit === 'one' ? '매수인 1명이 대표로 등기소 방문' : '매수인 2명이 함께 등기소 방문');
+    d.summary = '매도인 ' + sN + '명 · 매수인 ' + bN + '명 · <em>' + vTxt + '</em>';
+
+    /* 1. 소유권이전신청서 */
+    if (split) {
+      d.fileV = '신청서 2부 작성 + 매매목록 2부 첨부';
+      d.fileD = '매도인·매수인이 모두 2인 이상이면 한 장에 적을 수 없어 매수인별로 1부씩 총 2부를 작성합니다(등기예규 제1363호).';
+    } else if (sN === 2) {
+      d.fileV = '신청서 1부 · 매매목록 없음';
+      d.fileD = '매수인이 1명이므로 매도인 두 사람의 지분 전부를 신청서 1부로 이전받습니다.';
+    } else if (bN === 2) {
+      d.fileV = '신청서 1부 · 매매목록 없음';
+      d.fileD = '한쪽이 1명이므로 매수인 두 사람을 신청서 한 장에 나란히 적습니다.';
+    } else {
+      d.fileV = '신청서 1부 · 매매목록 없음';
+      d.fileD = '일반 단독명의 매매와 동일하게 신청서 1부로 신청합니다.';
+    }
+
+    /* 2. 이전 지분 · 대지권 기입 */
+    if (split) {
+      d.shareV = '매수인별 이전 지분 각각 작성';
+      d.shareD = '각 신청서에 「갑 지분 2분의 1 중 일부(4분의 1) 및 을 지분 2분의 1 중 일부(4분의 1) 이전」처럼 나누어 적고, 대지권 비율은 부동산 표시란에 그대로 기입합니다.';
+    } else if (sN === 2) {
+      d.shareV = '등기의 목적 「공유자전원지분전부이전」 기입';
+      d.shareD = '매도인 2명의 지분 전부를 한 사람이 받으므로 이전할 지분 칸에는 「전부」를 기입합니다.';
+    } else if (bN === 2) {
+      d.shareV = '등기의 목적 「소유권이전」 · 취득 지분 각각 기입';
+      d.shareD = '전유부분·대지권 비율을 적은 뒤 등기권리자 칸에 매수인별 지분(예: 각 2분의 1)을 기입합니다.';
+    } else {
+      d.shareV = '등기의 목적 「소유권이전」 · 전부 기입';
+      d.shareD = '지분을 나누지 않고 전유부분과 대지권 전부를 단독으로 이전받습니다.';
+    }
+
+    /* 3. 위임장 · 등기소 방문 */
+    if (bN === 1) {
+      d.poaV = '매수인 본인이 직접 방문 · 매도인 위임장 1부';
+      d.poaD = '매수인은 본인이 직접 가므로 매도인 ' + sN + '명의 인감도장만 위임장 1부에 받아 첨부합니다.';
+    } else if (visit === 'all' && split) {
+      d.poaV = '매수인 2명 함께 방문 · 매도인 위임장 2부 작성';
+      d.poaD = '매수인 두 사람이 모두 방문하므로 매수인 간 위임은 필요 없고, 신청서 2부 각각에 매도인 2명의 인감이 찍힌 위임장을 붙입니다.';
+    } else if (visit === 'all') {
+      d.poaV = '매수인 2명 함께 방문 · 매도인 위임장 1부';
+      d.poaD = '매수인 두 사람이 신분증·도장을 지참해 함께 가므로 매수인 위임은 빠지고 매도인 1명의 인감만 위임장에 받습니다.';
+    } else if (split) {
+      d.poaV = '방문하는 매수인 1명이 대표로 대리 신청 · 위임장 2부 작성';
+      d.poaD = '방문하는 매수인 신청 건 위임장에는 매도인 2명이, 다른 공동매수인 신청 건 위임장에는 매도인 2명과 방문하지 않는 매수인이 도장을 찍습니다.';
+    } else {
+      d.poaV = '방문하는 매수인 1명이 대표로 대리 신청 · 위임장 1부';
+      d.poaD = '등기소에 가지 않는 공동매수인 1명과 매도인 1명이 위임장에 도장을 찍어 방문자에게 맡깁니다.';
+    }
+
+    /* 4. 등기신청수수료 */
+    if (split) {
+      d.feeV = '서면 36,000원 (18,000원 × 2건) · 납부번호 2개';
+      d.feeD = '신청서가 2부이므로 각 매수인 명의로 18,000원씩 총 2건을 납부하고 납부번호 2개를 적습니다.';
+    } else {
+      d.feeV = '서면 18,000원 · 납부번호 1개';
+      d.feeD = '수수료는 인원수가 아니라 신청서 건수 기준이므로 1건만 납부합니다(등기예규 제1861호).';
+    }
+
+    /* 5. 국민주택채권 · 취득세 */
+    if (bN === 2) {
+      d.bondV = '채권은 지분별 2건 각각 매입 · 취득세 신고는 1건';
+      d.bondD = '채권은 시가표준액에 각자 지분을 곱해 따로 매입(발행번호 2개)하고, 취득세는 대표 매수인 1건으로 신고한 뒤 나눠 낼 수 있습니다.';
+      d.sealV = '매도용 인감증명서에 매수인 2명 모두 기재 · 등기필정보 2통 교부';
+      d.sealD = '매도용 인감증명서 매수자란에 두 사람 인적사항이 모두 들어가야 하며, 완료 후 등기필정보는 명의인마다 따로 나옵니다.';
+    } else {
+      d.bondV = '채권 1건 매입 · 취득세 신고 1건';
+      d.bondD = '매수인이 1명이므로 국민주택채권과 취득세 모두 1건씩 매입·신고합니다.';
+      d.sealV = '매도용 인감증명서에 매수인 1명 기재 · 등기필정보 1통 교부';
+      d.sealD = sN === 2 ? '매도인 2명이 각자의 매도용 인감증명서와 등기필정보 원본을 내어 줍니다.' : '단독명의 매매와 동일하게 매수인 1명 인적사항을 기재합니다.';
+    }
+    return d;
+  }
+
+  function syncVisitControl(){
+    var swV = $('swV'), bOne = $('btnVOne'), bAll = $('btnVAll');
+    if (bN === 1) {
+      swV.classList.add('is-locked');
+      bOne.textContent = '매수인 본인 방문';
+      bOne.setAttribute('aria-pressed', 'true');
+      bAll.hidden = true;
+    } else {
+      swV.classList.remove('is-locked');
+      bOne.textContent = '1명 대표 방문';
+      bAll.hidden = false;
+      swV.style.setProperty('--si', visit === 'one' ? 0 : 1);
+      bOne.setAttribute('aria-pressed', String(visit === 'one'));
+      bAll.setAttribute('aria-pressed', String(visit === 'all'));
+    }
+  }
+
+  function render(anim){
+    syncVisitControl();
+    var d = buildData();
+    $('stSummary').innerHTML = d.summary;
+    if (window.SRV && SRV.tween) SRV.tween($('rbFee'), d.fee, anim ? 320 : 0);
+    else $('rbFee').textContent = d.fee.toLocaleString('ko-KR');
+
+    var rows = [
+      { tr: 'rowFile', vId: 'cvFile', dId: 'cdFile', k: 'fileV', v: d.fileV, desc: d.fileD },
+      { tr: 'rowShare', vId: 'cvShare', dId: 'cdShare', k: 'shareV', v: d.shareV, desc: d.shareD },
+      { tr: 'rowPoa', vId: 'cvPoa', dId: 'cdPoa', k: 'poaV', v: d.poaV, desc: d.poaD },
+      { tr: 'rowFee', vId: 'cvFee', dId: 'cdFee', k: 'feeV', v: d.feeV, desc: d.feeD },
+      { tr: 'rowBond', vId: 'cvBond', dId: 'cdBond', k: 'bondV', v: d.bondV, desc: d.bondD },
+      { tr: 'rowSeal', vId: 'cvSeal', dId: 'cdSeal', k: 'sealV', v: d.sealV, desc: d.sealD }
+    ];
+
+    rows.forEach(function(r){
+      var tr = $(r.tr);
+      var changed = anim && prevVals && prevVals[r.k] !== r.v;
+      $(r.vId).textContent = r.v;
+      $(r.dId).textContent = r.desc;
+      tr.classList.toggle('is-changed', !!changed);
+      if (changed && (!window.SRV || !SRV.reduce)) {
+        tr.classList.remove('flash'); void tr.offsetWidth; tr.classList.add('flash');
+      }
+    });
+
+    prevVals = { fileV: d.fileV, shareV: d.shareV, poaV: d.poaV, feeV: d.feeV, bondV: d.bondV, sealV: d.sealV };
+
+    var key = sN + ':' + bN;
+    [].forEach.call(document.querySelectorAll('tr[data-row]'), function(tr){
+      tr.classList.toggle('is-match', tr.getAttribute('data-row') === key);
+    });
+  }
+
+  function bindSw(id, fn){
+    var box = $(id);
+    box.addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('button'); if (!b || b.hidden) return;
+      box.style.setProperty('--si', b.getAttribute('data-i'));
+      [].forEach.call(box.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      fn(b);
+      render(true);
+      if (window.gtag) gtag('event', 'joint_sim', { key: sN + '_' + bN + '_' + visit });
+    });
+  }
+  bindSw('swS', function(b){ sN = +b.getAttribute('data-s'); });
+  bindSw('swB', function(b){ bN = +b.getAttribute('data-b'); });
+  bindSw('swV', function(b){ visit = b.getAttribute('data-v'); });
+  render(false);
+
+  /* 공동명의 체크리스트 저장 */
+  var JKEY = 'sr_joint_ck2', jst = {};
+  try { jst = JSON.parse(localStorage.getItem(JKEY) || '{}'); } catch (e) { jst = {}; }
+  var jboxes = document.querySelectorAll('#jckWrap input[data-jck]');
+  function updJck(){
+    var n = 0;
+    [].forEach.call(jboxes, function(b){ if (b.checked) n++; b.closest('label').classList.toggle('on', b.checked); });
+    $('jckStat').innerHTML = '준비 확인 <b>' + n + '</b> / ' + jboxes.length;
+  }
+  [].forEach.call(jboxes, function(b){
+    b.checked = !!jst[b.getAttribute('data-jck')];
+    b.addEventListener('change', function(){ jst[b.getAttribute('data-jck')] = b.checked; try { localStorage.setItem(JKEY, JSON.stringify(jst)); } catch (e) {} updJck(); });
+  });
+  updJck();
+  $('jckReset').addEventListener('click', function(){ jst = {}; try { localStorage.removeItem(JKEY); } catch (e) {} [].forEach.call(jboxes, function(b){ b.checked = false; }); updJck(); });
+
+  /* PC 링크 공유 브릿지 */
+  [].forEach.call(document.querySelectorAll('[data-pcshare]'), function(btn){
+    btn.addEventListener('click', function(){
+      var url = 'https://www.selfregi24.com/' + btn.getAttribute('data-pcshare').replace(/^\//, '');
+      if (window.gtag) gtag('event', 'pc_bridge', { from: 'joint', key: 'joint' });
+      if (navigator.share) { navigator.share({ title: '셀프등기24 · 공동명의 서류 자동완성', text: 'PC에서 열면 공동명의 신청서·위임장을 규정에 맞게 자동으로 나눠 만듭니다.', url: url }).catch(function(){}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ var o = btn.textContent; btn.textContent = '링크를 복사했습니다'; setTimeout(function(){ btn.textContent = o; }, 2200); });
+    });
+  });
+
+  if (window.SRV && SRV.reveal) SRV.reveal();
+  var dock = $('dock'), hero = $('topHero');
+  function onScroll(){ dock.classList.toggle('show', hero.getBoundingClientRect().bottom < 0); }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script>
 [].forEach.call(document.querySelectorAll('.nav-dd-btn'),function(b){
   var m=document.getElementById(b.getAttribute('aria-controls')); if(!m) return;
-  document.body.appendChild(m); /* 가로 스크롤 메뉴 안에서 잘리지 않게 body로 옮긴다 */
+  document.body.appendChild(m);
   var hover=window.matchMedia('(hover:hover) and (pointer:fine)'), t=null, via='';
   function place(){
     var r=b.getBoundingClientRect(), nb=b.closest('nav').getBoundingClientRect();
@@ -534,7 +601,6 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
 });
 </script>
 <script>
-/* 모바일 햄버거 메뉴: 상단 메뉴 항목을 복제해 ≡ 패널로 보여준다 (768px 이하) */
 (function(){
   var nav=document.querySelector('nav'),inner=nav&&nav.querySelector('.nav-inner'),sc=inner&&inner.querySelector('.nav-scroll'); if(!sc) return;
   document.documentElement.classList.add('js-mnav');
@@ -561,7 +627,6 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
   var cta=null; [].forEach.call(inner.children,function(el){ if(el.classList.contains('cta')) cta=el; });
   if(cta){ var f=document.createElement('div'); f.className='mnav-cta'; var c=cta.cloneNode(true); c.removeAttribute('class'); c.removeAttribute('id'); f.appendChild(c); p.appendChild(f); }
   document.body.appendChild(p);
-  /* 메뉴가 열린 동안 뒤 화면은 키보드·화면낭독기에서 제외 */
   function lock(on){ [].forEach.call(document.body.children,function(el){ if(el===p||el.contains(nav)||el.tagName==='SCRIPT') return; el.inert=on; }); }
   function open(){ p.style.top=Math.max(0,Math.round(nav.getBoundingClientRect().bottom))+'px'; p.hidden=false; btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','메뉴 닫기'); document.documentElement.classList.add('mnav-open'); lock(true); var f=p.querySelector('a,button'); if(f) f.focus(); }
   function close(){ p.hidden=true; btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','메뉴 열기'); document.documentElement.classList.remove('mnav-open'); lock(false); }
@@ -571,6 +636,5 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
   window.addEventListener('resize',function(){ if(window.innerWidth>768&&!p.hidden) close(); });
 })();
 </script>
-<script src="assets/sr-v2-motion.js?v=1111" data-rv=".card,.finish" defer></script>
 </body>
 </html>
