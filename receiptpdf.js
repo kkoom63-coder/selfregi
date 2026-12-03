@@ -56,6 +56,9 @@
   }
 
   function parseItems(items){
+    if (!items || !items.length) {
+      return { kind: 'scan', msg: '스캔(이미지) PDF는 자동으로 읽지 못합니다. 위택스·이택스에서 바로 저장한 원본 PDF를 올리거나 아래 칸에 직접 넣어 주세요.' };
+    }
     var text = items.map(function(i){ return i.t; }).join(' ');
     if (NOT_FOR_REGISTRY.test(text)) {
       return { kind: 'not_receipt', msg: '올리신 파일은 납부서(영수증)입니다. 등기에는 「납부확인서」가 필요합니다. 위택스·이택스 납부내역에서 납부확인서를 출력해 올려 주세요.' };

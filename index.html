@@ -47,12 +47,23 @@
 
 <style>
 /* 이 페이지에만 있는 배치. 값은 전부 sr-v2.css 의 토큰을 쓴다. */
-.hero{padding:48px 0 96px}
-.hero-g{display:grid;grid-template-columns:1fr minmax(0,520px);gap:64px;align-items:start}
-.hero-l{padding-top:56px}
+.hero{padding:48px 0 96px;overflow-anchor:none}
+.hero-g{display:grid;grid-template-columns:1fr minmax(0,520px);grid-template-areas:"l a" "n a";column-gap:64px;row-gap:24px;align-items:start}
+.hero-l{grid-area:l;padding-top:44px}
+.hero-note{grid-area:n}
+.ask{grid-area:a}
 h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);letter-spacing:-.01em;margin-bottom:16px}
-.hero .checks{margin-top:32px}
-.hero .note{margin-top:24px}
+.hero .checks{margin-top:28px}
+.rv-chip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:20px;padding:10px 16px;border-radius:var(--r-m);background:var(--soft);color:var(--ink);font-size:var(--t-14);line-height:1.4;transition:background var(--d-fast),transform var(--d-fast) var(--spring)}
+.rv-chip:hover{background:var(--blue-soft);transform:translateY(-1px)}
+.rv-chip-st{color:var(--blue);letter-spacing:1px;font-size:var(--t-16);line-height:1}
+.rv-chip b{font-weight:700;color:var(--ink)}
+.rv-chip span:last-child{color:var(--blue-h);font-weight:600}
+.resume-bar{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:24px;padding:12px 18px;border-radius:var(--r-m);background:var(--blue-soft);color:var(--ink);font-size:var(--t-16)}
+.resume-bar[hidden]{display:none}
+.resume-bar b{font-weight:700}
+.resume-bar a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:var(--r-s);background:var(--blue);color:#fff;font-size:var(--t-14);font-weight:700;white-space:nowrap}
+.resume-bar a:hover{background:var(--blue-h)}
 
 /* 질문 카드 */
 .ask{min-height:560px;display:flex;flex-direction:column}
@@ -149,6 +160,11 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 @media(max-width:768px){.pl-acts .btn{flex:1 1 100%}}
 .terms{list-style:none;padding:0;display:grid;gap:12px}
 .terms li{background:var(--soft);border-radius:var(--r-m);padding:14px 18px;font-size:var(--t-16);font-weight:600;color:var(--ink)}
+.plan-rv{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 20px;border-radius:var(--r-m);background:var(--soft);color:var(--ink);font-size:var(--t-14);line-height:1.5;transition:background var(--d-fast)}
+.plan-rv:hover{background:var(--blue-soft)}
+.plan-rv-q{color:var(--body);font-weight:500}
+.plan-rv-m{flex:none;color:var(--blue-h);font-weight:700;white-space:nowrap}
+.plan-rv-m b{color:var(--blue);font-weight:400;letter-spacing:1px;margin-right:4px}
 .plan .svc{grid-column:1/-1;border-top:1px solid var(--line);border-bottom:0}
 .plan .svc summary{font-size:var(--t-16);min-height:60px}
 .plan .svc dl{display:grid;gap:12px;padding-bottom:16px}
@@ -170,8 +186,10 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 .news b{font-size:var(--t-18);font-weight:700;grid-column:1}
 .news i{font-style:normal;grid-row:1/3;grid-column:2;color:var(--blue);font-weight:700}
 
+.tools{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){
-  .hero-g,.duo,.guide-g{grid-template-columns:1fr;gap:40px}
+  .hero-g,.duo,.guide-g{grid-template-columns:1fr;gap:28px}
+  .hero-g{grid-template-areas:"l" "a" "n";row-gap:20px}
   .duo>*{min-width:0}
   .guide-g{grid-template-areas:"l" "r" "k"}
   .hero-l{padding-top:0}
@@ -179,19 +197,36 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
   .shots{grid-template-columns:repeat(3,1fr)}
   .shot figcaption span{display:none}
   .plan{grid-template-columns:1fr}
+  .tools{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:768px){
-  .hero{padding:24px 0 64px}
-  .hero .checks{margin-top:20px;gap:8px}
-  .ask{min-height:500px}
+  .hero{padding:16px 0 56px}
+  h1 .over{font-size:var(--t-14);margin-bottom:8px}
+  .hero .sub{font-size:var(--t-16);margin-top:10px}
+  .hero .checks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px}
+  .hero .checks li{font-size:var(--t-14);gap:6px}
+  .hero .checks li::before{width:18px;height:18px;background-size:12px}
+  .rv-chip{margin-top:12px;padding:8px 12px;gap:6px;flex-wrap:nowrap;white-space:nowrap;font-size:13px}
+  .rv-chip-st{font-size:14px;letter-spacing:0}
+  .resume-bar{flex-wrap:nowrap;padding:10px 14px;margin-bottom:16px;gap:10px;font-size:13px;line-height:1.4}
+  .resume-bar a{min-height:36px;padding:6px 12px;font-size:13px}
+  .ask{min-height:0;padding:20px 18px}
+  .ask-top{min-height:40px}
+  .pal{width:40px;height:40px}
+  .q{margin-top:10px}
   .q h2{font-size:var(--t-24)}
+  .opts{gap:8px;margin-top:14px}
+  .opt{min-height:64px;padding:12px 16px}
+  .opt b{font-size:var(--t-16)}
   .big-out{font-size:var(--t-32)}
   .sum .total dd{font-size:var(--t-24)}
   .q-foot .btn{font-size:var(--t-16)}
   .cmp>div{grid-template-columns:1fr;gap:6px}
   .cmp .th{display:none}
   .plan .price,.proof-n{font-size:var(--t-48)}
+  .plan-rv-m{white-space:normal}
   .shots{gap:8px}.shot figcaption{padding:8px 10px}
+  .tools{grid-template-columns:1fr}
 }
 
 /* 표준 내비(다른 페이지와 같은 마크업 · 스크립트) — 값은 토큰 */
@@ -284,12 +319,14 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 
 <main id="main">
 <!-- ① 첫 화면: 질문에 답하면 내 등기 계획 -->
-<section class="hero"><div class="wrap hero-g">
+<section class="hero"><div class="wrap">
+  <div class="resume-bar" id="resumeBar" hidden><span id="resumeTxt"><b>작성 중이던 서류가 있습니다.</b> 이어서 진행할 수 있어요.</span><a id="resumeGo" href="normal_form.html" data-no-gg>이어서 작성 →</a></div>
+  <div class="hero-g">
   <div class="hero-l">
     <h1><span class="over">법무사 없이 하는 소유권이전등기 셀프등기</span>몇 가지만 답하면,<br><em>내 등기 계획</em>이 나와요</h1>
     <p class="sub">내 집값이면 법무사 보수가 얼마인지, <span class="nw">신청 기한은 언제까지인지</span> <span class="nw">바로 확인할 수 있습니다.</span></p>
     <ul class="checks"><li>가입 없이 바로 확인</li><li>주민등록번호는 저장하지 않습니다</li><li>등기소는 단 한 번</li></ul>
-    <p class="note">※ 법무사 보수는 기본보수 상한(대한법무사협회 보수기준 별표 2026. 8. 20. 개정 기준, 실비·부가세 별도)으로 계산합니다 · 실제 견적은 법무사마다 다릅니다</p>
+    <a class="rv-chip" href="#reviews"><span class="rv-chip-st" aria-hidden="true">★★★★★</span><b>결제 이용자 평점 4.7</b><span>실제 후기 3건 보기 →</span></a>
   </div>
 
   <div class="card ask" id="ask">
@@ -328,11 +365,12 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
       <h2 tabindex="-1" id="r-title">내 등기 계획이에요</h2>
       <div id="r-body"></div>
       <p class="note" id="r-note"></p>
-      <div class="q-foot"><button type="button" class="txt" data-restart>처음부터</button><a class="btn" href="normal_form.html" id="r-cta">등기부 올리고 시작하기</a></div>
+      <div class="q-foot"><button type="button" class="txt" data-restart>처음부터</button><a class="btn" href="normal_form.html" id="r-cta" data-no-gg>등기부 올리고 시작하기</a></div>
       <div class="more" id="r-more"></div>
     </div>
   </div>
-</div></section>
+  <p class="note hero-note">※ 법무사 보수는 기본보수 상한(대한법무사협회 보수기준 별표 2026. 8. 20. 개정 기준, 실비·부가세 별도)으로 계산합니다 · 실제 견적은 법무사마다 다릅니다</p>
+</div></div></section>
 
 <!-- ② 도구: 등기부 한 장으로 칸이 채워진다 -->
 <section class="scene gray" id="tool"><div class="wrap duo">
@@ -437,6 +475,10 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
       <li>문서 오류 등 회사 귀책이면 <span class="nw">전액 환불(이용약관 제6조)</span></li>
       <li>추가 요금 없음 · 토스페이·네이버페이 결제</li>
     </ul>
+    <a class="plan-rv" href="#reviews">
+      <span class="plan-rv-q">“등기부 PDF로 면적·대지권 비율·관할 등기소까지 자동으로 채워져서 처음인데도 어렵지 않았어요.”</span>
+      <span class="plan-rv-m"><b aria-hidden="true">★★★★☆</b>결제 이용자 후기 4.7 (3건) 보기 →</span>
+    </a>
     <details class="svc">
       <summary>서비스 제공 방식과 시점 · 재발급 · 환불<i aria-hidden="true"></i></summary>
       <dl>
@@ -474,10 +516,12 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 <section class="scene gray" id="tools"><div class="wrap">
   <div class="scene-head" data-rv><h2>무료 도구</h2></div>
   <div class="tools" data-rv>
-    <a class="tile tool" href="guide.html"><b>소유권이전등기 가이드</b><span>실제 화면 순서대로</span><i aria-hidden="true">→</i></a>
     <a class="tile tool" href="calculator.html"><b>취득세 계산기</b><span>생애최초·신생아 감면, 다주택 중과 반영</span><i aria-hidden="true">→</i></a>
-    <a class="tile tool" href="cost.html"><b>등기비용 비교</b><span>내 집값으로 법무사 보수 보기</span><i aria-hidden="true">→</i></a>
     <a class="tile tool" href="gift_tax.html"><b>증여 취득세 계산기</b><span>증여로 취득할 때</span><i aria-hidden="true">→</i></a>
+    <a class="tile tool" href="cost.html"><b>등기비용 비교</b><span>내 집값으로 법무사 보수 보기</span><i aria-hidden="true">→</i></a>
+    <a class="tile tool" href="cancel_guide.html"><b>근저당권 말소 무료 서류</b><span>대출 상환 후 말소 신청서·위임장</span><i aria-hidden="true">→</i></a>
+    <a class="tile tool" href="jeonse_check.html"><b>전세 계약 전 등기부 점검</b><span>근저당·압류·깡통전세 위험 확인</span><i aria-hidden="true">→</i></a>
+    <a class="tile tool" href="jeonse_signal.html"><b>서울 전세 신호</b><span>서울 25개 구 임차권등기·경매 흐름</span><i aria-hidden="true">→</i></a>
   </div>
 </div></section>
 
@@ -604,6 +648,26 @@ window.SR=window.SR||(function(){
   }
   function rows(list){return '<ul class="rows">'+list.map(function(r,i){return '<li'+(i?'':' class="hi"')+' data-st style="--i:'+i+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></li>';}).join('')+'</ul>';}
   function link(href,text){return '<a class="link" href="'+href+'">'+text+' →</a>';}
+  /* 재방문자 이어하기 배너: 이 기기에 작성·결제 기록이 있으면 상단에 노출 */
+  (function(){
+    var bar=$('#resumeBar'),txt=$('#resumeTxt'),goBtn=$('#resumeGo');
+    if(!bar)return;
+    try{
+      var paid=JSON.parse(localStorage.getItem('selfregi_pass_v1')||'null');
+      var hub=JSON.parse(localStorage.getItem('selfregi_hub_v1')||'null');
+      var frm=JSON.parse(localStorage.getItem('selfregi_form_v1')||'null');
+      var hasPaid=!!(paid&&paid.token);
+      var hasDraft=!!((hub&&(hub.reg||hub.cause||hub.balance||(hub.edit&&Object.keys(hub.edit).length)))||(frm&&(frm.jibun||frm.aptName)));
+      if(!hasPaid&&!hasDraft)return;
+      if(hasPaid){
+        txt.innerHTML='<b>결제한 서류가 저장되어 있습니다.</b> 이어서 내려받을 수 있어요.';
+        goBtn.textContent='서류 이어받기 →';
+      }
+      if(hub&&hub.gift)goBtn.setAttribute('href','normal_form.html?type=gift');
+      bar.hidden=false;
+      goBtn.addEventListener('click',function(){ev('resume_banner_click',{key:hasPaid?'paid':'draft'});});
+    }catch(e){}
+  })();
   function renderResult(){
     var t=state.type,body,note,cta,href,more,title='내 등기 계획이에요';
     if(t==='sale'){
@@ -625,8 +689,8 @@ window.SR=window.SR||(function(){
       more=link('calculator.html','취득세도 계산해 보기')+link('guide.html','네 단계 가이드 보기');
     }else if(t==='gift'){
       title='증여 등기, 이렇게 준비해요';
-      body=rows([['서류 자동완성','9,900원'],['받는 서류','계약서 · 위임장 · 신청서'],['먼저 할 일','구청 검인']]);
-      note='대가 없는 단순 증여만 작성해요(부담부증여·미성년 수증인 제외). 증여세 신고는 수증인이 홈택스 또는 세무서에 직접 해요.';
+      body=rows([['서류 자동완성','9,900원'],['받는 서류','계약서 · 위임장 · 신청서'],['인쇄 방법','PC에서 열어 바로 출력']]);
+      note='대가 없는 단순 증여만 작성해요(부담부증여·미성년 수증인 제외). 휴대폰으로 입력·결제해도 카톡으로 링크를 보내 PC에서 바로 인쇄할 수 있어요. 증여세 신고는 수증인이 홈택스 또는 세무서에 직접 해요.';
       cta='증여 서류 작성하기';href='normal_form.html?type=gift';
       more=link('gift_tax.html','증여 취득세 계산해 보기')+link('gift_guide.html','증여 등기 절차 보기');
     }else{
@@ -637,7 +701,7 @@ window.SR=window.SR||(function(){
     }
     $('#r-title').textContent=title;$('#r-body').innerHTML=body;$('#r-note').textContent=note;
     var c=$('#r-cta');c.textContent=cta;c.setAttribute('href',href);$('#r-more').innerHTML=more;
-    var df=$('#r-diff');if(df&&!SRV.reduce){df.dataset.val=0;df.textContent='0';setTimeout(function(){SRV.tween(df,d,700);},380);}
+    var df=$('#r-diff');if(df&&!SRV.reduce){df.dataset.val=0;df.textContent='0';setTimeout(function(){SRV.tween(df,d,550);},180);}
   }
   $$('.opt',ask).forEach(function(b){b.addEventListener('click',function(){state.type=b.dataset.type;ev('case_select',{key:b.dataset.type==='sale'?'general':b.dataset.type,from:'ask'});path=pathFor(state.type);go(1);});});
   $$('[data-next]',ask).forEach(function(b){b.addEventListener('click',function(){
@@ -669,7 +733,7 @@ window.SR=window.SR||(function(){
   /* ── ⑤ 요금: 고르면 값이 굴러서 바뀐다 ── */
   var PLANS={
     sale:{tag:'매매 소유권이전등기 · 부동산 1건 · 부가세 포함',price:9900,desc:'위임장 · 소유권이전등기신청서 · 매매목록(해당 시) 자동완성 (Word 파일). 공동명의(각 2인까지)도 결제는 한 번입니다.',cta:'매매 서류 작성하기',href:'normal_form.html',guide:'소유권이전등기 가이드 보기',ghref:'guide.html'},
-    gift:{tag:'증여 소유권이전등기 · 부동산 1건 · 부가세 포함',price:9900,desc:'증여계약서(구청 검인용) · 위임장 · 소유권이전등기신청서(증여) 자동완성 (Word 파일). 대가 없는 단순 증여만 작성합니다.',cta:'증여 서류 작성하기',href:'normal_form.html?type=gift',guide:'증여 셀프등기 가이드 보기',ghref:'gift_guide.html'},
+    gift:{tag:'증여 소유권이전등기 · 부동산 1건 · 부가세 포함',price:9900,desc:'증여계약서(구청 검인용) · 위임장 · 소유권이전등기신청서(증여) 자동완성 (Word 파일). 휴대폰에서 준비하고 PC에서 바로 인쇄해 도장만 찍으면 됩니다.',cta:'증여 서류 작성하기',href:'normal_form.html?type=gift',guide:'증여 셀프등기 가이드 보기',ghref:'gift_guide.html'},
     cancel:{tag:'근저당권 말소 · 서류 무료',price:0,desc:'신청서·위임장·해지증서를 무료로 내려받습니다. 직접 신청 시 공과금 실비는 1건 기준 11,200원입니다.',cta:'근저당권 말소 가이드 보기',href:'cancel_guide.html'}
   };
   var seg=$('#seg'),tabs=$$('#seg button'),plan=$('#plan'),pp=$('#pl-price'),pu=$('#pl-unit'),pt;
@@ -791,6 +855,8 @@ window.SR=window.SR||(function(){
   };
   window.ggOpen=function(url){
     pending=url; shown=true; lastFocus=document.activeElement;
+    var isGift=/[?&]type=gift(?:&|$)/.test(pending||'');
+    document.getElementById('ggH').textContent=isGift?'증여 서류를 작성하기 전에 가이드를 보시겠습니까?':'서류를 작성하기 전에 가이드를 보시겠습니까?';
     back.classList.add('open'); document.body.style.overflow='hidden';
     document.getElementById('ggGo').focus();
     try{ window.SR&&SR.track('guide_gate_shown',{from:'case'}); }catch(e){}
@@ -801,7 +867,8 @@ window.SR=window.SR||(function(){
   }
   function choose(c){
     try{ window.SR&&SR.track('guide_gate_choice',{key:c}); }catch(e){}
-    location.href = (c==='guide') ? 'guide.html' : pending;
+    var isGift=/[?&]type=gift(?:&|$)/.test(pending||'');
+    location.href = (c==='guide') ? (isGift ? 'gift_guide.html' : 'guide.html') : pending;
   }
   document.getElementById('ggGo').addEventListener('click',function(){ choose('guide'); });
   document.getElementById('ggSkip').addEventListener('click',function(){ choose('form'); });
@@ -820,7 +887,7 @@ window.SR=window.SR||(function(){
 })();
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('#main a[href^="normal_form.html"],#dock a[href^="normal_form.html"]');
-  if(!a||!window.ggNeeded)return;var u=a.getAttribute('href');
+  if(!a||a.hasAttribute('data-no-gg')||!window.ggNeeded)return;var u=a.getAttribute('href');
   if(ggNeeded(u)){e.preventDefault();ggOpen(u);}
 });
 </script>

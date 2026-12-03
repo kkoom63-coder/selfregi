@@ -39,6 +39,21 @@ const noHead = (rows) => rows.filter((r) => !(r[1] && r[1][0] && /▣/.test(r[1]
 const r6 = R.fromTokens(T(noHead([...page1, ...bj(1000, [], [['김영희', '대전광역시 유성구 봉명동 2', '2분의 1']])])));
 const r7 = R.fromTokens(T(noHead([...page1, ...bj(1000, [['홍길순', '서울특별시 강남구 역삼동 1', '2분의 1']], [['김영희', '대전광역시 유성구 봉명동 2', '2분의 1']])])));
 const r1 = R.fromTokens(one), r2 = R.fromTokens(two), r3 = R.fromTokens(nolab);
+// 12/3 회귀 테스트: ① 라벨 상단 정렬 2:1 서식 ② 법인 매도인(주식회사/신탁사) ③ 3인 공동명의 overflow 감지 ④ receiptpdf 스캔 PDF 안내
+const topAligned21 = T([...head,
+  ...label(60, '① 매도인'), ...person(60, '홍길동', '서울특별시 강남구 역삼동 1', '2분의 1'), ...person(130, '홍길순', '서울특별시 강남구 역삼동 1', '2분의 1'),
+  ...label(200, '② 매수인'), ...person(200, '김철수', '대전광역시 유성구 봉명동 2', '1분의 1'),
+  ...agent(280)]);
+const corpSeller = T([...head,
+  ...person(60, '한국자산신탁 주식회사', '서울특별시 강남구 역삼동 1', '1분의 1'), ...label(88, '① 매도인'),
+  ...person(130, '김철수', '대전광역시 유성구 봉명동 2', '1분의 1'), ...label(175, '② 매수인')]);
+const threeBuyers = T([...page1, ...bj(1000, [], [
+  ['김영희', '대전광역시 유성구 봉명동 2', '3분의 1'],
+  ['김민수', '대전광역시 유성구 봉명동 2', '3분의 1']
+])]);
+const r8 = R.fromTokens(topAligned21), r9 = R.fromTokens(corpSeller), r10 = R.fromTokens(threeBuyers);
+require(require('path').join(__dirname, '..', 'receiptpdf.js'));
+const rcptScan = window.SRReceipt.parseItems([]);
 const names = (a) => (a || []).map((p) => p.name).join(',');
 const checks = [
   ['1:1 매도인', r1.seller === '홍길동'], ['1:1 매수인', r1.buyer === '김철수'], ['1:1 매수인 주소', /봉명동/.test(r1.buyerAddr)], ['1:1 공동명의 아님', !r1.multi],
@@ -51,6 +66,10 @@ const checks = [
   ['머리 없는 별지 1:2', names(r6.buyers) === '김철수,김영희' && names(r6.sellers) === '홍길동'],
   ['머리 · 이하여백 없는 별지 → 넣지 않고 알림', r7.unsorted],
   ['별지 매수인 주소', r5.buyers.every((p) => /봉명동/.test(p.addr))], ['별지 지분', r5.buyers[1] && r5.buyers[1].share && r5.buyers[1].share.d === '2'],
+  ['상단 정렬 2:1 매도인 2명', names(r8.sellers) === '홍길동,홍길순'], ['상단 정렬 2:1 매수인 1명', names(r8.buyers) === '김철수'],
+  ['법인 매도인 인식', r9.seller === '한국자산신탁 주식회사' && r9.buyer === '김철수'],
+  ['3인 공동명의 overflow 감지', r10.overflow === true && r10.buyers.length === 2],
+  ['납부확인서 스캔 PDF 판별', rcptScan.kind === 'scan' && /스캔/.test(rcptScan.msg)],
 ];
 checks.forEach(([n, ok]) => { if (!ok) console.log('실패:', n); });
 const fail = checks.filter((c) => !c[1]).length;

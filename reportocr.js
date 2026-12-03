@@ -5,11 +5,20 @@
    입력 토큰 계약은 regocr·regocr_pp와 같다: { str, x, y }, x·y는 A4 폭 595pt 기준, y는 아래에서 잰 값.
    사용: SRReport.fromTokens(tokens) / SRReport.parsePdf(file) → { kind:'report', seller, buyer, price, … } | { kind:'none' } */
 (function(){
-  var NAME = /^[가-힣]{2,5}$/;
-  var NOT_NAME = /^(성명|법인명|생년월일|국적|주소|전화|번호|휴대|대한민국|거래|지분|비율|위탁|관리인|상호|등록|사무소|소재지|매도인|매수인|개업|공인|중개사|대표|외국인|법인)/;
+  var NAME = /^[가-힣]{2,6}$/;
+  var CORP = /(주식회사|\(주\)|㈜|유한회사|합자회사|합명회사|신탁|건설|개발|공사|조합|재단|법인|은행|산업|홀딩스|디앤씨|디벨로퍼|자산관리)/;
+  var NOT_NAME = /^(성명|법인명|법인소재지|법인등록|생년월일|국적|주소|전화|번호|휴대|대한민국|거래|지분|비율|위탁|관리인|상호|등록|사무소|소재지|매도인|매수인|개업|공인|중개사|대표|외국인)/;
   var LINE_TOL = 5;
 
   function norm(s){ return String(s || '').replace(/\s+/g, ''); }
+  function isName(raw){
+    var w = norm(raw).replace(/[()·]/g, '');
+    if (!w || NOT_NAME.test(w)) return '';
+    if (NAME.test(w)) return w;
+    var c = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (c.length >= 2 && c.length <= 30 && CORP.test(c) && !NOT_NAME.test(norm(c)) && !/^\d{4}[-.]\d{2}|^\d{6}-/.test(norm(c))) return c;
+    return '';
+  }
 
   /* 토큰을 위에서 아래로 줄로 묶는다(같은 높이 ±5pt). 각 줄 안은 왼쪽부터. */
   function toLines(tokens){
@@ -29,15 +38,23 @@
     return lines;
   }
 
-  /* 「성명(법인명)」 라벨 바로 아래 줄(또는 같은 줄 오른쪽)에서 이름 하나 */
+  /* 「성명(법인명)」 라벨 바로 아래 줄(또는 같은 줄 오른쪽)에서 이름·법인명 하나 */
   function nameNear(lines, li, lab){
     var cands = [];
     function scan(L, sameLine){
-      L.items.forEach(function(k){
-        var w = norm(k.s).replace(/[()·]/g, '');
-        if (!NAME.test(w) || NOT_NAME.test(w)) return;
-        if (sameLine ? (k.x > lab.x && k.x - lab.x < 160) : Math.abs(k.x - lab.x) < 70) cands.push(w);
+      var inCol = L.items.filter(function(k){
+        return sameLine ? (k.x > lab.x && k.x - lab.x < 150) : (k.x >= lab.x - 20 && k.x - lab.x < 150);
       });
+      inCol.forEach(function(k){
+        var hit = isName(k.s);
+        if (hit && (sameLine || Math.abs(k.x - lab.x) < 70)) cands.push(hit);
+      });
+      if (!cands.length && inCol.length > 1) {
+        var joined = inCol.filter(function(k){ return !/^\d{4}[-.]\d{2}|^\d{6}-|^(생년월일|국적|대한민국)$/.test(norm(k.s)); })
+          .map(function(k){ return k.s; }).join(' ');
+        var hit2 = isName(joined);
+        if (hit2) cands.push(hit2);
+      }
     }
     scan(lines[li], true);
     for (var j = li + 1; j < lines.length && lines[j].top - lines[li].top < 40 && !cands.length; j++) scan(lines[j], false);
@@ -124,7 +141,14 @@
     }); });
     var sellers = [], buyers = [], sorted = sec.s != null && sec.b != null;
     if (sorted) {
+      /* 12/3: 「① 매도인」 라벨이 구역 위쪽 정렬인 서식(2:1·2:2)에서 매도인 2번이 매수인 라벨에 가까워 오분류되던 문제 방지 */
+      var topAligned = people.length > 0 && sec.s <= people[0].top + 12 && sec.b > sec.s + 30;
       people.forEach(function(pr){
+        if (topAligned) {
+          if (pr.top < sec.b - 12) sellers.push(pr);
+          else if (sec.a == null || pr.top < sec.a - 12) buyers.push(pr);
+          return;
+        }
         var best = null, bd = 1e9;
         ['s', 'b', 'a'].forEach(function(key){ if (sec[key] == null) return; var d = Math.abs(pr.mid - sec[key]); if (d < bd) { bd = d; best = key; } });
         if (best === 's') sellers.push(pr); else if (best === 'b') buyers.push(pr);
@@ -169,6 +193,7 @@
     return {
       kind: 'report',
       multi: sellers.length > 1 || buyers.length > 1,
+      overflow: sellers.length > 2 || buyers.length > 2,
       unsorted: !sorted && (people.length > 2 || extra.length > 0),
       sellers: clean(sellers),
       buyers: clean(buyers),
