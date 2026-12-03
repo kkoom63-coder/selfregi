@@ -38,6 +38,7 @@
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "말소를 꼭 해야 하나요? 기한이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "근저당권 말소등기에는 소유권이전등기와 같은 신청 기한 규정이 없습니다. 다만 신청하지 않으면 등기부 을구에 근저당권이 그대로 남아, 이후 매매·전세 계약이나 추가 대출 과정에서 해당 기재에 대한 확인을 요청받을 수 있습니다."}}, {"@type": "Question", "name": "비용은 얼마나 드나요?", "acceptedAnswer": {"@type": "Answer", "text": "직접 신청하면 공과금 실비만 듭니다. 등기대상 1건 기준 등록면허세 6,000원, 지방교육세 1,200원, 등기신청수수료 4,000원(서면 방문 기준)으로 합계 11,200원입니다. 취득세와 국민주택채권은 없습니다. 근저당권이 여러 건이거나 토지·건물이 따로 등기된 주택은 건수만큼 계산하고, 대행을 맡기면 보수가 별도로 듭니다."}}, {"@type": "Question", "name": "근저당권자가 대신 해주는 것 아닌가요?", "acceptedAnswer": {"@type": "Answer", "text": "근저당권 말소등기는 등기권리자와 등기의무자가 공동으로 신청하거나, 한쪽이 상대방의 위임장을 받아 혼자 신청할 수 있습니다. 해지증서와 위임장에 근저당권자의 날인을 받으면 본인이 직접 접수할 수 있습니다. 근저당권자가 자체 양식을 쓰는 곳도 있으니 상환할 때 먼저 물어보세요."}}, {"@type": "Question", "name": "집을 팔 때는 언제 말소하나요?", "acceptedAnswer": {"@type": "Answer", "text": "잔금으로 대출을 상환하는 경우, 상환·서류 수령·말소 신청이 잔금일 하루에 몰립니다. 매수인의 소유권이전등기와 같은 관할 등기소에 접수되므로, 잔금일 전에 근저당권자에게 서류 준비 가능 여부와 수령 방법을 미리 확인해 두세요."}}, {"@type": "Question", "name": "공동명의거나 근저당이 여러 개면요?", "acceptedAnswer": {"@type": "Answer", "text": "근저당권이 여러 개면 각각 말소 대상이 되어 건수만큼 등록면허세·수수료를 계산합니다. 공유물 전부에 설정된 근저당권이면 공유자 중 1인이 단독으로 전부 말소를 신청할 수 있습니다(민법 제265조 단서). 특정 지분에만 설정된 근저당권이면 그 지분권자만 신청할 수 있습니다. 개별 사안은 관할 등기소에 확인해 주세요."}}, {"@type": "Question", "name": "등기소에 꼭 방문해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "방문 접수가 기본입니다. 인터넷등기소 전자신청은 당사자 본인 또는 자격자대리인만 할 수 있어(부동산등기규칙 제67조), 근저당권자의 위임장을 받아 혼자 신청하는 경우에는 방문 접수로 진행합니다."}}, {"@type": "Question", "name": "이 가이드로 할 수 없는 경우는요?", "acceptedAnswer": {"@type": "Answer", "text": "대출을 아직 상환 중이면 상환을 마친 뒤 진행할 수 있습니다. 집을 사서 소유권을 가져오는 경우는 소유권이전 셀프등기 가이드를 보세요. 근저당권자와 다툼이 있는 경우는 개별 사안이므로 법률 전문가 상담이 필요합니다."}}]}
 </script>
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/sr-modal.css?v=1">
 <style>
 body{word-break:keep-all;overflow-wrap:break-word} /* 한국어 단어 중간 줄바꿈 방지 — 팝업·패널 포함 사이트 전체 기본값(2026-10-17) */
 /* 키보드 사용자용 본문 바로가기. position:fixed 로 둔다 —
@@ -694,17 +695,27 @@ header .hero{padding:64px 24px 60px}
 header .hero .kicker{display:none}
 .cg-band{background:#fff;padding:88px 0}
 .cg-band.gray{background:#F4F5F8}
+.cg-band.compact{padding:52px 0}
 .cg-band>.section{margin:0 auto;padding:0 24px;max-width:1080px}
 .cg-band>.section+.section{margin-top:44px}
+.cg-band.gray .tt{background:#fff;border-radius:20px;padding:24px;border:1px solid #E9ECF1}
 .cg-band.gray #ocr-card{background:#fff;border:0;border-radius:24px;box-shadow:var(--sh);padding:28px 32px}
 .cg-band.gray .appform{background:#fff;border:0;border-radius:24px;box-shadow:none}
 .cg-band.gray .free-band{background:transparent;padding:0;margin-bottom:24px}
 .cg-band.gray .free-badge{background:#EAF0FF;color:#1F4FCC;border-radius:999px;padding:6px 14px;align-self:center}
-.cg-band.gray .faq{background:#fff;border-radius:24px;padding:8px 32px;margin-top:24px!important}
-.cg-band.gray .faq details{background:transparent;border:0;border-bottom:1px solid #E9ECF1;border-radius:0;box-shadow:none;margin-bottom:0}
-.cg-band.gray .faq details:last-child{border-bottom:0}
-.cg-band.gray .faq summary{padding:20px 0;font-size:18px;font-weight:700;color:#17171C}
-.cg-band.gray .faq .a{padding:0 0 22px;font-size:16px;color:#3D4350;line-height:1.7}
+.cg-track-guide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}
+.cg-track-card{background:#fff;border:1px solid #E5E8EB;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.cg-track-tag{display:inline-flex;align-self:flex-start;font-size:14px;font-weight:800;color:#1F4FCC;background:#EEF4FF;padding:2px 9px;border-radius:999px;margin-bottom:2px}
+.cg-track-card.final .cg-track-tag{background:#17171C;color:#fff}
+.cg-track-card b{font-size:15px;font-weight:800;color:#17171C}
+.cg-track-card span{font-size:14px;color:#3D4350;line-height:1.55;word-break:keep-all}
+.fgrp-tag{margin-left:auto;font-size:14px;font-weight:700;color:#6B7280;background:#F4F5F8;padding:2px 9px;border-radius:999px}
+.dl-step{display:inline-block;font-size:14px;font-weight:800;opacity:.88;margin-bottom:2px}
+.cg-band .faq{background:#F4F5F8;border-radius:24px;padding:8px 32px;margin-top:24px!important}
+.cg-band .faq details{background:transparent;border:0;border-bottom:1px solid #E5E8EB;border-radius:0;box-shadow:none;margin-bottom:0}
+.cg-band .faq details:last-child{border-bottom:0}
+.cg-band .faq summary{padding:20px 0;font-size:18px;font-weight:700;color:#17171C}
+.cg-band .faq .a{padding:0 0 22px;font-size:16px;color:#3D4350;line-height:1.7}
 .cg-band .srcs li{background:#F4F5F8;border:0;border-radius:16px;box-shadow:none;padding:18px 20px}
 .cg-endbar{margin-top:48px;background:#F4F5F8;border-radius:24px;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
 .cg-endbar h2{font-size:24px;font-weight:800;color:#17171C;line-height:1.35;margin:0}
@@ -719,10 +730,13 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
 @media(max-width:768px){
   header .hero{padding:40px 20px 44px}
   .cg-band{padding:60px 0}
+  .cg-band.compact{padding:36px 0}
   .cg-band>.section{padding:0 20px}
+  .cg-band.gray .tt{padding:18px 16px;border-radius:16px}
+  .cg-track-guide{grid-template-columns:1fr}
   .cg-band.gray #ocr-card,.cg-band.gray .appform{padding:20px 16px;border-radius:16px}
-  .cg-band.gray .faq{padding:4px 20px;border-radius:16px}
-  .cg-band.gray .faq summary{font-size:16px}
+  .cg-band .faq{padding:4px 20px;border-radius:16px}
+  .cg-band .faq summary{font-size:16px}
   /* 모바일 비용 배지 4개: 풍선 줄바꿈 금지 → 1줄 가로 스와이프 레일 */
   .cost-no{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-right:24px;margin-right:-20px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   .cost-no::-webkit-scrollbar{display:none}
@@ -748,10 +762,10 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
   </div>
 </nav>
 <div class="secbar" id="secbar" role="navigation" aria-label="말소 가이드 목차" aria-hidden="true"><div class="secbar-inner">
+  <a href="#cost" class="secbar-a">실비 11,200원</a>
   <a href="#flow" class="secbar-a">진행 순서</a>
-  <a href="#ocr-sec" class="secbar-a">무료 서류 작성</a>
   <a href="#docs" class="secbar-a">준비서류</a>
-  <a href="#cost" class="secbar-a">비용</a>
+  <a href="#ocr-sec" class="secbar-a">무료 서류 작성</a>
   <a href="#faq" class="secbar-a">자주 묻는 질문</a>
 </div></div>
 
@@ -775,16 +789,39 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
   </div>
 </header>
 
-<!-- 진행 순서(2026-10-30 개편): 소유권이전 가이드와 같은 4단 — 큰 그림 + 한 문장. 자세한 글은 아래 접기 안 -->
-<section class="cg-band">
+<!-- 1막. 확신: 실비 11,200원 + 불필요 항목 한눈에 (흰 바탕) -->
+<section class="cg-band compact">
+<div class="section" id="cost">
+  <h2 class="sec-title">직접 하면 실비 11,200원입니다</h2>
+  <div class="cost-row">
+    <div class="cost-c"><span>등록면허세</span><b>6,000원</b></div>
+    <div class="cost-c"><span>지방교육세</span><b>1,200원</b></div>
+    <div class="cost-c"><span>등기신청수수료</span><b>4,000원</b></div>
+    <div class="cost-c tot"><span>합계</span><b>11,200원</b></div>
+  </div>
+  <ul class="cost-no"><li>취득세 없음</li><li>국민주택채권 없음</li><li>인감증명서·등본 불필요</li><li>서류 작성 무료</li></ul>
+  <p class="cost-fn">등기대상 1건 · 서면 방문신청 기준 · 근저당권이 여러 건이면 건수만큼 · 대행을 맡기면 보수 별도</p>
+</div>
+</section>
+
+<!-- 2막. 전체 지도: 4단계 진행 순서 (연회색 바탕 + 흰 단계 카드) -->
+<section class="cg-band gray">
 <div class="section" id="flow">
   <h2 class="sec-title">무엇부터 하나요? 네 단계를 순서대로 하면 됩니다</h2>
   <ol class="tt-steps">
-  <li class="tt" id="card-1"><div class="tt-tx"><div class="tt-h"><span class="tt-n">1</span><span class="tt-w">상환할 때</span></div><h3 class="tt-t">말소 서류 받기</h3><p class="tt-d">해지증서·위임장을 여기서 만들어 날인받습니다.</p><div class="tt-go"><a class="tt-cta" href="#ocr-sec">무료로 서류 만들기 ↓</a><span>등기부 PDF 한 장으로 시작</span></div></div><figure class="tt-img" data-url="selfregi24.com"><img src="hero_app_cancel.webp" alt="셀프등기24 근저당권 말소 서류 작성 화면" loading="lazy"></figure></li>
-  <li class="tt" id="card-2"><div class="tt-tx"><div class="tt-h"><span class="tt-n">2</span><span class="tt-w">온라인</span></div><h3 class="tt-t">등록면허세 7,200원 납부</h3><p class="tt-d">위택스(서울은 이택스)에서 「근저당권 말소」로 신고·납부하고 영수필확인서를 출력합니다.</p><a class="tt-a" href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스 열기 ↗</a></div><figure class="tt-img" data-url="wetax.go.kr"><img src="wetax_1.webp" alt="위택스 첫 화면" loading="lazy"></figure></li>
-  <li class="tt" id="card-3"><div class="tt-tx"><div class="tt-h"><span class="tt-n">3</span><span class="tt-w">온라인</span></div><h3 class="tt-t">수수료 4,000원 납부</h3><p class="tt-d">인터넷등기소에서 전자납부하고, 받은 납부번호를 저장하면 신청서에 채워집니다.</p>
-      <div class="tl-save"><label for="rl-fee">납부번호</label><input type="text" id="rl-fee" inputmode="numeric" autocomplete="off" placeholder="영수필확인서의 납부번호"><button type="button" onclick="cgSave('fee')">저장</button></div></div><figure class="tt-img" data-url="iros.go.kr"><img src="irosfee_1.webp" alt="인터넷등기소 첫 화면" loading="lazy"></figure></li>
-  <li class="tt" id="card-4"><div class="tt-tx"><div class="tt-h"><span class="tt-n">4</span><span class="tt-w">등기소 한 번</span></div><h3 class="tt-t">서류를 묶어 접수</h3><p class="tt-d">부동산 소재지 관할 등기소에 아래 서류를 순서대로 묶어 <span class="nw">한 번에 냅니다.</span></p></div><div class="tt-pack" aria-label="접수할 서류 묶음"><div class="tt-pack-h">접수 서류 묶음</div><ol><li>근저당권말소등기 신청서<em>무료 작성</em></li><li>해지증서<em>무료 작성 · 날인</em></li><li>위임장<em>무료 작성 · 날인</em></li><li>등록면허세 영수필확인서</li><li>등기신청수수료 영수필확인서</li><li>등기필정보 · 법인등기사항증명서</li></ol></div></li>
+  <li class="tt" id="card-1"><div class="tt-tx"><div class="tt-h"><span class="tt-n">1</span><span class="tt-w">상환할 때</span></div><h3 class="tt-t">은행에서 말소 서류 받기</h3><p class="tt-d">아래에서 무료로 만든 <b>해지증서·위임장</b>에 은행 날인을 받고, 등기필정보·법인등기사항증명서를 함께 수령합니다.</p><div class="tt-go"><a class="tt-cta" href="#ocr-sec">1단계 서류 먼저 만들기 ↓</a><span>등기부 PDF 한 장으로 바로 출력</span></div></div><figure class="tt-img" data-url="selfregi24.com"><img src="hero_app_cancel.webp" alt="셀프등기24 근저당권 말소 서류 작성 화면" loading="lazy"></figure></li>
+  <li class="tt" id="card-2"><div class="tt-tx"><div class="tt-h"><span class="tt-n">2</span><span class="tt-w">온라인</span></div><h3 class="tt-t">등록면허세 7,200원 납부</h3><p class="tt-d">위택스(서울은 이택스)에서 「근저당권 말소」로 신고·납부하고 영수필확인서를 출력합니다.</p>
+    <div style="margin-top:12px">
+      <a class="sr-portal" data-tone="teal" href="https://www.wetax.go.kr" target="_blank" rel="noopener" aria-label="위택스 새 창으로 열기"><span class="sr-portal-ic" aria-hidden="true">위</span><span class="sr-portal-tx"><span class="sr-portal-name">위택스 열기</span><span class="sr-portal-host">wetax.go.kr · 새 창</span></span><span class="sr-portal-arr" aria-hidden="true">↗</span></a>
+      <div class="sr-portal-sub"><span>서울 소재 부동산이라면</span><a class="sr-ext" href="https://etax.seoul.go.kr" target="_blank" rel="noopener">서울 이택스</a></div>
+    </div>
+  </div><figure class="tt-img" data-url="wetax.go.kr"><img src="wetax_1.webp" alt="위택스 첫 화면" loading="lazy"></figure></li>
+  <li class="tt" id="card-3"><div class="tt-tx"><div class="tt-h"><span class="tt-n">3</span><span class="tt-w">온라인</span></div><h3 class="tt-t">수수료 4,000원 납부</h3><p class="tt-d">인터넷등기소에서 전자납부하고, 영수필확인서의 납부번호를 저장하면 아래 신청서에 자동으로 들어갑니다.</p>
+    <div style="margin-top:12px">
+      <a class="sr-portal" data-tone="indigo" href="https://www.iros.go.kr" target="_blank" rel="noopener" aria-label="인터넷등기소 새 창으로 열기"><span class="sr-portal-ic" aria-hidden="true">등</span><span class="sr-portal-tx"><span class="sr-portal-name">인터넷등기소 열기</span><span class="sr-portal-host">iros.go.kr · 새 창</span></span><span class="sr-portal-arr" aria-hidden="true">↗</span></a>
+    </div>
+    <div class="tl-save"><label for="rl-fee">납부번호</label><input type="text" id="rl-fee" inputmode="numeric" autocomplete="off" placeholder="영수필확인서의 납부번호"><button type="button" onclick="cgSave('fee')">저장</button></div></div><figure class="tt-img" data-url="iros.go.kr"><img src="irosfee_1.webp" alt="인터넷등기소 첫 화면" loading="lazy"></figure></li>
+  <li class="tt" id="card-4"><div class="tt-tx"><div class="tt-h"><span class="tt-n">4</span><span class="tt-w">등기소 한 번</span></div><h3 class="tt-t">신청서 출력 후 등기소 접수</h3><p class="tt-d">아래에서 무료로 만든 신청서와 받은 서류를 순서대로 묶어 부동산 소재지 관할 등기소에 <span class="nw">한 번에 냅니다.</span></p></div><div class="tt-pack" aria-label="접수할 서류 묶음"><div class="tt-pack-h">접수 서류 묶음</div><ol><li>근저당권말소등기 신청서<em>4단계 무료 작성</em></li><li>해지증서<em>1단계 작성 · 은행 날인</em></li><li>위임장<em>1단계 작성 · 은행 날인</em></li><li>등록면허세 영수필확인서</li><li>등기신청수수료 영수필확인서</li><li>등기필정보 · 법인등기사항증명서</li></ol></div></li>
   </ol>
   <details class="all">
     <summary>단계별 자세한 설명 읽기</summary>
@@ -800,13 +837,13 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
       <div class="tl-n">2</div>
       <span class="tl-place">온라인 · 위택스</span>
       <div class="tl-t">등록면허세 신고·납부</div>
-      <div class="tl-d"><a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>(서울은 이택스)에서 등록면허세(등록분)를 신고합니다. 등기 원인은 <b>근저당권 말소</b>, 세액은 1건당 등록면허세 6,000원 + 지방교육세 1,200원입니다. 납부 후 <b>영수필확인서를 출력</b>해 등기소에 낼 서류 묶음에 끼워 두세요. 온라인이 어려우면 시·군·구청 세무과에서 고지서를 받아 은행에 납부해도 됩니다.</div>
+      <div class="tl-d"><a class="sr-ext" href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>(서울은 <a class="sr-ext" href="https://etax.seoul.go.kr" target="_blank" rel="noopener">이택스</a>)에서 등록면허세(등록분)를 신고합니다. 등기 원인은 <b>근저당권 말소</b>, 세액은 1건당 등록면허세 6,000원 + 지방교육세 1,200원입니다. 납부 후 <b>영수필확인서를 출력</b>해 등기소에 낼 서류 묶음에 끼워 두세요. 온라인이 어려우면 시·군·구청 세무과에서 고지서를 받아 은행에 납부해도 됩니다.</div>
     </div>
     <div class="tl-step">
       <div class="tl-n">3</div>
       <span class="tl-place">온라인 · 인터넷등기소</span>
       <div class="tl-t">등기신청수수료 납부 + 신청서 작성</div>
-      <div class="tl-d"><a href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a>에서 등기신청수수료(말소 1건 4,000원)를 전자납부하고 영수필확인서를 출력합니다. 이어서 등기신청양식에서 <b>'해지에 의한 근저당권 말소등기 신청서'</b> 서식을 내려받아 작성합니다. 말소할 등기의 <b>접수연월일·접수번호</b>는 등기부등본 을구에 적힌 것을 그대로 옮겨 적습니다.</div>
+      <div class="tl-d"><a class="sr-ext" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a>에서 등기신청수수료(말소 1건 4,000원)를 전자납부하고 영수필확인서를 출력합니다. 이어서 등기신청양식에서 <b>'해지에 의한 근저당권 말소등기 신청서'</b> 서식을 내려받아 작성합니다. 말소할 등기의 <b>접수연월일·접수번호</b>는 등기부등본 을구에 적힌 것을 그대로 옮겨 적습니다.</div>
     </div>
     <div class="tl-step">
       <div class="tl-n">4</div>
@@ -843,11 +880,45 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
 </div>
 </section>
 
-<!-- ⑤ 신청서 작성 (전용 연회색 도구 무대) -->
+<!-- 2막-B. 준비서류 한눈에 (흰 바탕 — 서류 작성 도구 바로 앞에서 체크) -->
+<section class="cg-band">
+<div class="section" id="docs">
+  <h2 class="sec-title">준비서류 한눈에</h2>
+  <p class="sec-sub">은행에서 받을 2가지만 놓치지 않으면 나머지는 온라인과 아래 무료 서류 작성으로 끝납니다.</p>
+  <div class="ckl">
+    <div class="ckl-g"><h3>근저당권자에게 받기 <small>상환할 때</small></h3><ul>
+      <li>해지증서 · 위임장 <small>아래에서 무료로 만들어 날인받기</small></li>
+      <li>등기필정보 <span class="rj">자주 반려</span><small>일련번호·비밀번호를 신청서에 그대로</small></li>
+      <li>법인등기사항증명서 <span class="rj">자주 반려</span><small>날인한 지배인이 표시된 것</small></li></ul></div>
+    <div class="ckl-g"><h3>온라인으로 준비 <small>위택스 · 인터넷등기소</small></h3><ul>
+      <li>등록면허세 영수필확인서</li>
+      <li>등기신청수수료 영수필확인서</li>
+      <li>근저당권말소등기 신청서 <small>아래에서 무료로 작성</small></li></ul></div>
+    <div class="ckl-g"><h3>등기소 가는 날</h3><ul>
+      <li>신분증</li>
+      <li>위 서류 묶음</li></ul></div>
+  </div>
+</div>
+</section>
+
+<!-- 3막. 무료 서류 작성 워크스페이스 (전용 연회색 도구 무대) -->
 <section class="cg-band gray">
 <!-- ⓪ 자료에서 읽어오기 (normal_form 이식, 2026.08.23) -->
 <div class="section" id="ocr-sec">
-  <div class="free-band"><span class="free-badge">무료</span><div><h2 class="sec-title">말소 서류 3종, 지금 바로 무료로 받으세요</h2><p class="sec-sub">등기부 PDF를 올리면 칸이 채워지고, 신청서·위임장·해지증서를 Word 파일로 내려받습니다.</p></div></div>
+  <div class="free-band"><span class="free-badge">무료</span><div><h2 class="sec-title">말소 서류 3종, 지금 바로 무료로 받으세요</h2><p class="sec-sub">등기부 PDF를 올리면 칸이 채워지고, 은행 날인용(1단계)과 등기소 제출용(4단계) Word 파일을 따로 내려받습니다.</p></div></div>
+
+  <div class="cg-track-guide" aria-label="서류 2종 내려받는 시점 안내">
+    <div class="cg-track-card">
+      <span class="cg-track-tag">1단계 · 은행 방문 전</span>
+      <b>위임장 및 해지증서 먼저 뽑기</b>
+      <span>등기부 PDF만 올리면 바로 출력됩니다. 은행에 가져가 날인을 받으세요.</span>
+    </div>
+    <div class="cg-track-card final">
+      <span class="cg-track-tag">4단계 · 등기소 가기 전</span>
+      <b>근저당권말소등기 신청서 최종 뽑기</b>
+      <span>은행에서 받은 등기필정보와 수수료 납부번호까지 채워 출력합니다.</span>
+    </div>
+  </div>
 
   <div id="ocr-card">
     <div class="ch"><div class="ci">0</div><div>
@@ -878,8 +949,9 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
         <li>결제 후 <b>PDF 저장</b>으로 받기</li>
         <li>받은 PDF를 위에 그대로 올리세요</li>
       </ol>
-      <a class="getreg-go" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소 열기
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      <div style="margin-top:12px">
+        <a class="sr-portal" data-tone="indigo" href="https://www.iros.go.kr" target="_blank" rel="noopener" aria-label="인터넷등기소 새 창으로 열기"><span class="sr-portal-ic" aria-hidden="true">등</span><span class="sr-portal-tx"><span class="sr-portal-name">인터넷등기소 열기</span><span class="sr-portal-host">iros.go.kr · 새 창</span></span><span class="sr-portal-arr" aria-hidden="true">↗</span></a>
+      </div>
       <div class="getreg-note">열람 1,100원 · 발급 1,400원(2026. 11. 23. 인상, 등기사항증명서 등 수수료규칙). 신청서 작성에는 열람본으로 충분합니다.</div>
     </details>
 
@@ -1008,8 +1080,8 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
       </div>
 
       <div class="fgrp">
-        <div class="fgrp-h"><span class="fgrp-n">3</span>날인받은 해지증서·등기필정보를 보고 입력</div>
-        <div class="fgrp-s"><b>근저당권자의 날인을 받은 해지증서</b>와 <b>근저당권자에게 받은 등기필정보</b>을 보고 옮겨 적습니다.</div>
+        <div class="fgrp-h"><span class="fgrp-n">3</span>은행에서 날인·수령한 서류 입력 <span class="fgrp-tag">4단계 신청서용 · 위임장만 뽑을 땐 생략</span></div>
+        <div class="fgrp-s"><b>근저당권자의 날인을 받은 해지증서</b>와 <b>근저당권자에게 받은 등기필정보</b>를 보고 옮겨 적습니다. 은행 방문 전에 위임장·해지증서만 먼저 뽑으려면 비워 두셔도 됩니다.</div>
         <div class="frow">
           <div class="ffield"><label for="af-cy">해지일(등기원인일자)</label><input type="text" id="af-cy" inputmode="numeric" placeholder="년"></div>
           <div class="ffield"><label for="af-cm">&nbsp;</label><input type="text" id="af-cm" inputmode="numeric" placeholder="월"></div>
@@ -1043,7 +1115,7 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
       </div>
 
       <div class="fgrp">
-        <div class="fgrp-h"><span class="fgrp-n">5</span>납부 후 받은 정보</div>
+        <div class="fgrp-h"><span class="fgrp-n">5</span>납부 후 받은 정보 <span class="fgrp-tag">4단계 신청서용</span></div>
         <div class="fgrp-s">위택스·인터넷등기소에서 납부를 마치면 채워집니다. 근저당권이 1건이면 금액은 기본값 그대로 두셔도 됩니다.</div>
         <div class="frow">
           <div class="ffield"><label for="af-lictax">등록면허세</label><input type="text" id="af-lictax" inputmode="numeric" value="6,000"></div>
@@ -1058,18 +1130,20 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
 
       <div class="appform-dlbar">
         <div class="dl-grid">
-          <button type="button" class="appform-dlbtn primary" onclick="downloadCancelForm()">
-            <span class="dl-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg></span>
-            <span class="dl-body">
-              <span class="dl-t">근저당권말소등기신청서</span>
-              <span class="dl-s">등기소 제출용 · .docx</span>
-            </span>
-          </button>
           <button type="button" class="appform-dlbtn alt" onclick="downloadCancelWimi()">
             <span class="dl-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="12" cy="15" r="2.4"/><path d="M12 17.4V21l1.6-1 1.4 1v-3.6"/></svg></span>
             <span class="dl-body">
+              <span class="dl-step">1단계 · 은행 방문 전</span>
               <span class="dl-t">위임장 및 해지증서</span>
               <span class="dl-s">근저당권자 날인용 · .docx</span>
+            </span>
+          </button>
+          <button type="button" class="appform-dlbtn primary" onclick="downloadCancelForm()">
+            <span class="dl-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg></span>
+            <span class="dl-body">
+              <span class="dl-step">4단계 · 등기소 제출용</span>
+              <span class="dl-t">근저당권말소등기신청서</span>
+              <span class="dl-s">최종 접수용 · .docx</span>
             </span>
           </button>
         </div>
@@ -1214,41 +1288,8 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
 </div>
 </section>
 
-<!-- 준비서류 한눈에 + 비용 (흰 바탕) -->
+<!-- 4막. 안심: 자주 묻는 질문 + 근거 + 마무리 바 (흰 바탕) -->
 <section class="cg-band">
-<div class="section" id="docs">
-  <h2 class="sec-title">준비서류 한눈에</h2>
-  <div class="ckl">
-    <div class="ckl-g"><h3>근저당권자에게 받기 <small>상환할 때</small></h3><ul>
-      <li>해지증서 · 위임장 <small>여기서 무료로 만들어 날인받기</small></li>
-      <li>등기필정보 <span class="rj">자주 반려</span><small>일련번호·비밀번호를 신청서에 그대로</small></li>
-      <li>법인등기사항증명서 <span class="rj">자주 반려</span><small>날인한 지배인이 표시된 것</small></li></ul></div>
-    <div class="ckl-g"><h3>온라인으로 준비 <small>위택스 · 인터넷등기소</small></h3><ul>
-      <li>등록면허세 영수필확인서</li>
-      <li>등기신청수수료 영수필확인서</li>
-      <li>근저당권말소등기 신청서 <small>여기서 무료로 작성</small></li></ul></div>
-    <div class="ckl-g"><h3>등기소 가는 날</h3><ul>
-      <li>신분증</li>
-      <li>위 서류 묶음</li></ul></div>
-  </div>
-</div>
-
-<!-- 비용 -->
-<div class="section" id="cost">
-  <h2 class="sec-title">직접 하면 실비 11,200원입니다</h2>
-  <div class="cost-row">
-    <div class="cost-c"><span>등록면허세</span><b>6,000원</b></div>
-    <div class="cost-c"><span>지방교육세</span><b>1,200원</b></div>
-    <div class="cost-c"><span>등기신청수수료</span><b>4,000원</b></div>
-    <div class="cost-c tot"><span>합계</span><b>11,200원</b></div>
-  </div>
-  <ul class="cost-no"><li>취득세 없음</li><li>국민주택채권 없음</li><li>인감증명서·등본 불필요</li><li>서류 작성 무료</li></ul>
-  <p class="cost-fn">등기대상 1건 · 서면 방문신청 기준 · 근저당권이 여러 건이면 건수만큼 · 대행을 맡기면 보수 별도</p>
-</div>
-</section>
-
-<!-- 자주 묻는 질문 (연회색 바탕 + 흰 패널) -->
-<section class="cg-band gray">
 <div class="section" id="faq">
   <h2 class="sec-title">자주 묻는 질문</h2>
   <div class="faq" style="margin-top:22px">
@@ -1282,10 +1323,7 @@ footer{margin-top:0;border-top:1px solid #E9ECF1}
     </details>
   </div>
 </div>
-</section>
 
-<!-- 근거 + 통일 마무리 바 (흰 바탕) -->
-<section class="cg-band">
 <div class="section" id="source">
   <h2 class="sec-title">이 페이지의 근거</h2>
   <p class="sec-sub">이 페이지의 금액과 절차는 아래 자료를 근거로 작성했습니다. 개별 사안에 대한 최종 확인은 관할 등기소 안내를 따라 주세요.</p>
@@ -1393,6 +1431,7 @@ function cgSync(){
     var k=CG_KEYS[i],v=d[k]||'';
     var a=document.getElementById('rl-'+k);
     if(a&&document.activeElement!==a)a.value=v;
+    if(k==='fee'){var af=document.getElementById('af-feeno');if(af&&document.activeElement!==af)af.value=v;}
   }
 }
 function cgSave(key,fromVault){
@@ -1976,31 +2015,49 @@ function afDetectCourt(){
   try{ if(name) SR.track('court_auto',{ok:1}); }catch(e){}
 }
 
-/* ── 등기부 판독 가이드 모달 ── */
-var GM_LAST_FOCUS = null;
+/* ── 등기부 판독 가이드 모달 (공용 SRModal v2 위임) ── */
 function openRegGuide(){
   var m = document.getElementById('reg-guide');
   if(!m) return;
-  GM_LAST_FOCUS = document.activeElement;
+  if(window.SRModal){
+    var svg = m.querySelector('.gm-img-wrap svg');
+    var items = m.querySelectorAll('.gm-litem');
+    var cards = '';
+    for(var i = 0; i < items.length; i++){
+      var it = items[i];
+      var num = (it.querySelector('.gm-lnum') || {}).textContent || (i + 1);
+      var txt = (it.querySelector('.gm-ltxt') || {}).innerHTML || '';
+      var isEul = it.classList.contains('eul');
+      cards += '<div class="srm-lcard' + (isEul ? ' warn' : '') + '">'
+        + '<div class="srm-lcard-h"><span class="srm-lnum">' + num + '</span><span>' + (isEul ? '을구 (지울 근저당권)' : '표제부 (부동산 표시)') + '</span></div>'
+        + '<p>' + txt + '</p></div>';
+    }
+    var note = (m.querySelector('.gm-note') || {}).innerHTML || '';
+    var bodyHTML =
+      '<div class="srm-act"><span class="srm-act-dot" aria-hidden="true">▸</span><span>부동산 정보는 표제부(1~7), 지울 근저당권은 을구(8~9)에서 확인하세요</span></div>'
+      + '<p class="srm-custom-lead">서류의 부동산 표시는 매매계약서가 아니라 <b>등기사항전부증명서(등기부등본)</b> 기준으로 적어야 합니다(부동산등기규칙 제43조). 그림을 누르면 크게 확대됩니다.</p>'
+      + SRModal.portalHTML('iros')
+      + '<div class="srm-legend">' + cards + '</div>'
+      + (note ? '<div class="srm-tip">' + note + '</div>' : '');
+    SRModal.openCustom({
+      title: '등기부등본, 어디를 보고 입력하나요?',
+      badge: '재현 이미지',
+      badgeType: 'rec',
+      svgHTML: svg ? svg.outerHTML : '',
+      bodyHTML: bodyHTML,
+      closeText: '확인 · 닫기'
+    });
+    try{ SR.track('reg_guide_open',{from:'cancel'}); }catch(e){}
+    return;
+  }
   m.classList.add('open');
   document.body.style.overflow = 'hidden';
-  var btn = m.querySelector('.gm-close');
-  if(btn) btn.focus();
-  try{ SR.track('reg_guide_open',{from:'cancel'}); }catch(e){}
 }
 function closeRegGuide(){
+  if(window.SRModal){ SRModal.close(); return; }
   var m = document.getElementById('reg-guide');
-  if(!m) return;
-  m.classList.remove('open');
-  document.body.style.overflow = '';
-  if(GM_LAST_FOCUS && GM_LAST_FOCUS.focus) GM_LAST_FOCUS.focus();
-  GM_LAST_FOCUS = null;
+  if(m){ m.classList.remove('open'); document.body.style.overflow = ''; }
 }
-document.addEventListener('keydown', function(e){
-  if(e.key !== 'Escape') return;
-  var m = document.getElementById('reg-guide');
-  if(m && m.classList.contains('open')) closeRegGuide();
-});
 
 function afTogglePw(btn){
   var el = document.getElementById('af-ppw');
@@ -2698,6 +2755,7 @@ function cgBridge(to){
   window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(spy); } },{passive:true}); spy();
 })();
 </script>
+<script src="assets/sr-modal.js?v=1" defer></script>
 <script src="assets/sr-v2-motion.js?v=1111" data-rv=".section,.bridge" defer></script>
 </body>
 </html>

@@ -41,7 +41,7 @@
 
     <!-- 납부번호 셀 강조 박스 -->
     <rect x="398" y="186" width="292" height="40" rx="4" fill="none" stroke="#e02424" stroke-width="2"/>
-    <text x="398" y="246" fill="#e02424" font-size="11.5" font-weight="700">★ 이 번호를 신청서 3단계 등기신청수수료란에 옮겨 적으세요</text>
+    <text x="398" y="246" fill="#e02424" font-size="11.5" font-weight="700">★ 이 번호를 번호 보관함에 저장하면 신청서에 자동 반영됩니다</text>
 
     <!-- Row 3 : 납부의무자 성명 / 등록번호 -->
     <rect x="66" y="256" width="628" height="44" fill="none" stroke="#d1d9e6" stroke-width="1"/>

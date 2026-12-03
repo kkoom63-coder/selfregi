@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="'Noto Sans KR','Malgun Gothic',sans-serif">
+  <rect width="760" height="540" fill="#F4F6FA"/>
+  <!-- 상단 브라우저/정부24 헤더 -->
+  <rect x="0" y="0" width="760" height="52" fill="#FFFFFF"/>
+  <line x1="0" y1="52" x2="760" y2="52" stroke="#E2E8F0"/>
+  <circle cx="34" cy="26" r="10" fill="#1D4ED8"/>
+  <path d="M34 16 A10 10 0 0 1 34 36 A5 5 0 0 1 34 26 A5 5 0 0 0 34 16 Z" fill="#DC2626"/>
+  <text x="52" y="31" font-size="14" font-weight="800" fill="#17171C">정부24</text>
+  <text x="112" y="30" font-size="11.5" fill="#64748B">민원신청 &gt; 주민등록표 등본(초본) 발급</text>
+  <text x="728" y="30" text-anchor="end" font-size="11" font-weight="700" fill="#94A3B8">재현 이미지</text>
+
+  <!-- 메인 카드 -->
+  <rect x="32" y="68" width="696" height="422" rx="10" fill="#FFFFFF" stroke="#DCE2EC" stroke-width="1.2"/>
+  <text x="58" y="102" font-size="16" font-weight="800" fill="#17171C">주민등록표 등본 발급 신청</text>
+  <line x1="58" y1="116" x2="702" y2="116" stroke="#E5E8EB"/>
+
+  <!-- 1. 주소 확인 -->
+  <text x="58" y="142" font-size="12.5" font-weight="700" fill="#1E293B">1. 주민등록상 주소 확인</text>
+  <rect x="58" y="152" width="180" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="72" y="172" font-size="12" fill="#334155">경기도</text>
+  <text x="222" y="172" font-size="10" fill="#64748B">▾</text>
+  <rect x="248" y="152" width="180" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="262" y="172" font-size="12" fill="#334155">화성시</text>
+  <text x="412" y="172" font-size="10" fill="#64748B">▾</text>
+
+  <!-- 2. 발급형태 선택 (핵심 ①) -->
+  <text x="58" y="214" font-size="12.5" font-weight="700" fill="#1E293B">2. 발급형태 선택</text>
+  <rect x="58" y="224" width="644" height="106" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <!-- 라디오: 선택발급 -->
+  <circle cx="80" cy="246" r="6.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="94" y="250" font-size="12" fill="#64748B">기본발급 (주민등록번호 뒷자리 미포함)</text>
+  <circle cx="332" cy="246" r="6.5" fill="#2A62F0"/>
+  <circle cx="332" cy="246" r="2.6" fill="#FFFFFF"/>
+  <text x="346" y="250" font-size="12" font-weight="700" fill="#17171C">선택발급 (항목 직접 선택)</text>
+
+  <!-- 세부 체크 옵션 -->
+  <rect x="74" y="264" width="612" height="54" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <!-- 체크 1: 과거 주소 변동 -->
+  <rect x="90" y="283" width="14" height="14" rx="3" fill="#2A62F0"/>
+  <path d="M93 290 l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="294" font-size="11.5" fill="#334155">과거의 주소 변동 사항</text>
+
+  <!-- 체크 2: 주민등록번호 뒷자리 (핵심 강조) -->
+  <rect x="266" y="274" width="234" height="34" rx="6" fill="#EEF4FF"/>
+  <rect x="278" y="284" width="14" height="14" rx="3" fill="#2A62F0"/>
+  <path d="M281 291 l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="295" font-size="12" font-weight="800" fill="#1E40AF">주민등록번호 뒷자리 포함</text>
+
+  <!-- 체크 3: 세대 구성 사유 -->
+  <rect x="520" y="283" width="14" height="14" rx="3" fill="#2A62F0"/>
+  <path d="M523 290 l3 3 l5 -6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="542" y="294" font-size="11.5" fill="#334155">세대 구성 사유·일자</text>
+
+  <!-- 빨간 점선 박스 ① -->
+  <rect x="262" y="270" width="242" height="42" rx="7" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <circle cx="262" cy="270" r="11" fill="#DC2626"/>
+  <text x="262" y="274.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">1</text>
+
+  <!-- 3. 수령방법 (핵심 ②) -->
+  <text x="58" y="362" font-size="12.5" font-weight="700" fill="#1E293B">3. 수령방법 선택</text>
+  <rect x="58" y="372" width="212" height="36" rx="6" fill="#EEF4FF" stroke="#2A62F0" stroke-width="1.4"/>
+  <circle cx="78" cy="390" r="6" fill="#2A62F0"/><circle cx="78" cy="390" r="2.4" fill="#FFFFFF"/>
+  <text x="92" y="394" font-size="12" font-weight="700" fill="#1E40AF">온라인발급 (본인출력)</text>
+
+  <rect x="282" y="372" width="170" height="36" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <circle cx="302" cy="390" r="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="316" y="394" font-size="12" fill="#64748B">전자문서지갑</text>
+
+  <rect x="464" y="372" width="170" height="36" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <circle cx="484" cy="390" r="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="498" y="394" font-size="12" fill="#64748B">방문수령 (유료)</text>
+
+  <!-- 빨간 점선 박스 ② -->
+  <rect x="54" y="368" width="220" height="44" rx="7" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <circle cx="54" cy="368" r="11" fill="#DC2626"/>
+  <text x="54" y="372.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">2</text>
+
+  <!-- 하단 신청 버튼 -->
+  <line x1="58" y1="426" x2="702" y2="426" stroke="#E5E8EB"/>
+  <rect x="300" y="440" width="160" height="38" rx="8" fill="#2A62F0"/>
+  <text x="380" y="464" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">신청하기</text>
+
+  <!-- 하단 안내 -->
+  <text x="380" y="518" text-anchor="middle" font-size="11" fill="#64748B">재현 이미지 — 주민등록번호 뒷자리 '포함'을 선택하지 않으면 등기소에서 보정 대상이 됩니다</text>
+</svg>

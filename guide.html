@@ -93,6 +93,7 @@
 }
 </script>
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="stylesheet" href="assets/sr-modal.css?v=1">
 <style>
 body{word-break:keep-all;overflow-wrap:break-word} /* 한국어 단어 중간 줄바꿈 방지 — 팝업·패널 포함 사이트 전체 기본값(2026-10-17) */
 /* 키보드 사용자용 본문 바로가기. position:fixed 로 둔다 —
@@ -573,9 +574,7 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
 #what .basis{max-width:none;border-top:1px solid var(--border);padding-top:12px;margin-top:16px}
 @media(max-width:640px){#what{padding:22px 20px;margin-top:28px}}
 .h4-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.site-links{display:flex;flex-wrap:wrap;gap:6px}
-.site-links a,.gm-site{display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#1F4FCC;background:#F0F9FF;border:1px solid #EAF0FF;border-radius:999px;padding:4px 10px;text-decoration:none;white-space:nowrap}
-.site-links a:hover,.gm-site:hover{background:#EAF0FF}
+.site-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .gm-site{margin-top:10px;font-size:14px;padding:6px 12px}
 .gm-site[hidden]{display:none}
 
@@ -887,7 +886,7 @@ header{background:#F4F5F8}
       <div class="pitem"><div><b>등기사항전부증명서(등기부등본)</b><small>잔금일 기준 최신본 권장 — 중개사에게 받으면 편리</small></div></div>
     </div>
     <div class="stp-box">
-      <h4 class="h4-links"><span>온라인으로 받는 서류</span><span class="site-links"><a href="https://www.gov.kr" target="_blank" rel="noopener" aria-label="정부24 새 창으로 열기">정부24 ↗</a><a href="https://efamily.scourt.go.kr" target="_blank" rel="noopener" aria-label="대법원 전자가족관계등록시스템 새 창으로 열기">전자가족관계등록시스템 ↗</a></span></h4>
+      <h4 class="h4-links"><span>온라인으로 받는 서류</span><span class="site-links"><a class="sr-ext" href="https://www.gov.kr" target="_blank" rel="noopener" aria-label="정부24 새 창으로 열기">정부24</a><a class="sr-ext" href="https://efamily.scourt.go.kr" target="_blank" rel="noopener" aria-label="대법원 전자가족관계등록시스템 새 창으로 열기">전자가족관계등록시스템</a></span></h4>
       <div class="pitem warn" id="r-mask"><div><b>주민등록등본</b> <span class="rj-badge">자주 반려되는 항목</span> <button type="button" class="rj-link" onclick="copyRejectLink('mask')" aria-label="주민등록등본 반려 항목 링크 복사">링크</button> <a class="pgo" href="#g=gov24" onclick="openShot('gov24');return false">화면 가이드</a><small>매수인 본인 · <b>주민번호 뒷자리 포함</b>으로 발급</small><small class="rj-why">발급 화면에서 주민등록번호를 &lsquo;전체 표시&rsquo;로 선택하세요. 뒷자리가 별표(******)로 가려진 서류는 본인 확인이 되지 않아 보정 요구를 받는 경우가 많습니다.</small></div></div>
       <div class="pitem"><div><b>토지대장 · 건축물대장(집합·전유부)</b> <a class="pgo" href="#g=gov24" onclick="openShot('gov24');return false">화면 가이드</a><small>정부24 무료 발급</small></div></div>
       <div class="pitem"><div><b>가족관계증명서</b> <a class="pgo" href="#g=gov24" onclick="openShot('gov24');return false">화면 가이드</a><small>취득세 신고용 — 등기 신청 때는 제출하지 않음</small></div></div>
@@ -1130,35 +1129,8 @@ header{background:#F4F5F8}
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- 대형 2-pane 모달 -->
-<div class="zm-back" id="zmBack" role="dialog" aria-modal="true" aria-label="이미지 확대 보기">
-  <div class="zm-top">
-    <span class="zm-title" id="zmTitle"></span>
-    <button class="zm-btn" id="zmMinus" aria-label="축소">−</button>
-    <span class="zm-pct" id="zmPct">100%</span>
-    <button class="zm-btn" id="zmPlus" aria-label="확대">＋</button>
-    <button class="zm-btn" id="zmX" aria-label="닫기">✕</button>
-  </div>
-  <div class="zm-body" id="zmBody"><img id="zmImg" alt=""></div>
-  <div class="zm-hint">휠/핀치로 확대 · 드래그로 이동 · 화면을 다시 누르면 닫힙니다</div>
-</div>
-<div class="gm-back" id="gmBack" role="dialog" aria-modal="true" aria-labelledby="gmSideT">
-  <div class="gm">
-    <aside class="gm-side">
-      <div class="gm-side-h"><span class="k">화면 가이드</span><div class="t" id="gmSideT"></div></div>
-      <div class="gm-steplist" id="gmSteplist"></div>
-    </aside>
-    <div class="gm-main">
-      <div class="gm-top"><span class="gm-count" id="gmCount"></span><div class="gm-dots" id="gmDots" aria-label="단계 이동"></div><button class="gm-copy" id="gmCopy" aria-label="이 가이드 링크 복사" title="가이드 링크 복사">링크</button><button class="gm-x" id="gmX" aria-label="닫기">✕</button></div>
-      <div class="gm-img" id="gmImg"></div>
-      <div class="gm-cap"><div class="gm-cap-t" id="gmCapT"></div><div class="gm-cap-d" id="gmCapD"></div><a class="gm-site" id="gmSite" target="_blank" rel="noopener" hidden></a></div>
-      <div class="gm-relay" id="gmRelay" style="display:none"></div>
-      <div class="gm-foot"><button class="gm-nav" id="gmPrev">← 이전</button><button class="gm-nav next" id="gmNext">다음 →</button></div>
-    </div>
-  </div>
-</div>
-
 <script src="guide_shots.js"></script>
+<script src="assets/sr-modal.js?v=1"></script>
 <script>
 /* 이미지는 roadmap.html과 동일하게 배포 루트 기준 상대경로(파일명 그대로) 참조.
    img/guide/ 하위 폴더가 아니라 roadmap.html이 쓰는 것과 같은 파일을 그대로 씀 —
@@ -1317,29 +1289,9 @@ function renderShots(){
 }
 renderShots();
 
-var cur=null,step=0,gmBack=document.getElementById('gmBack');
-function openShot(key,startStep){
-  cur=null;
-  for(var i=0;i<SHOTS.length;i++)if(SHOTS[i].key===key){cur=SHOTS[i];break;}
-  if(!cur||!cur.steps.length)return;
-  try{window.SR&&SR.track('guide_open',{key:key});}catch(e){}
-  if(typeof startStep==='number'&&startStep>=0&&startStep<cur.steps.length){step=startStep;}
-  else{var p=GPOS[key];step=(p&&!p.done&&p.step>0&&p.step<cur.steps.length)?p.step:0;}
-  document.getElementById('gmSideT').textContent=cur.title;
-  var list='';
-  for(var j=0;j<cur.steps.length;j++)list+='<button type="button" class="gm-sitem" onclick="goStep('+j+')"><span class="sn">'+(j+1)+'</span><span class="stxt">'+cur.steps[j].t+'</span></button>';
-  document.getElementById('gmSteplist').innerHTML=list;
-  var dots='';
-  for(var d=0;d<cur.steps.length;d++)dots+='<button type="button" onclick="goStep('+d+')" aria-label="'+(d+1)+'단계로 이동"></button>';
-  document.getElementById('gmDots').innerHTML=dots;
-  gmBack.classList.add('open');document.body.style.overflow='hidden';render();
-}
-function closeShot(){
-  gmBack.classList.remove('open');document.body.style.overflow='';cur=null;
-  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-  renderShots();
-}
-function goStep(i){step=i;render();}
+/* 공용 화면 가이드 모달(assets/sr-modal.js) 연결 래퍼 — 기존 onclick · #g= 딥링크 100% 유지 */
+function openShot(key,startStep){if(window.SRModal)SRModal.open(key,startStep);}
+function closeShot(){if(window.SRModal)SRModal.close();}
 /* 반려 항목 딥링크: #r=<키> → 해당 pitem(id="r-<키>")으로 스크롤 + 일시 강조.
    블로그 글에서 특정 반려 사유로 바로 착지시키기 위한 진입점. 키 추가는 id만 붙이면 된다. */
 function gotoReject(key){
@@ -1366,121 +1318,6 @@ function copyGuideLink(key,st){
   function fallback(){var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){toast(url);}document.body.removeChild(ta);}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,fallback);}else{fallback();}
 }
-/* 캡션 파서: (실제 화면)/(재현 이미지…) 라벨과 ★팁을 분리 */
-function parseCap(d){
-  var src=null,tip=null,body=d;
-  var mRec=body.match(/\s*\(재현 이미지[^)]*\)\s*/); if(mRec){src='rec';body=body.replace(mRec[0],' ');}
-  var mReal=body.indexOf('(실제 화면)'); if(mReal>-1){src='real';body=body.replace('(실제 화면)','');}
-  var st=body.indexOf('★');
-  if(st>-1){tip=body.slice(st+1).trim();body=body.slice(0,st);}
-  return {body:body.trim(),tip:tip,src:src};
-}
-/* ===== 모바일 초점 확대 =====
-   빨간 박스 좌표(이미지 폭·높이 대비 0~1): [가로/세로 비율, x0, y0, x1, y1].
-   webp는 빨간 선 픽셀, svg는 점선 사각형 좌표에서 뽑았다. 이미지를 바꾸면 이 값도 다시 뽑아야 한다. */
-var FOCUS={"app_ex_1.svg":[1.6522,0.0737,0.2174,0.9263,0.6913],"app_ex_11.svg":[1.6522,0.1421,0.3652,0.7605,0.6043],"app_ex_6.svg":[1.6522,0.0737,0.2957,0.9263,0.4652],"bond_paper_1.svg":[1.3333,0.075,0.2133,0.925,0.4733],"bond_paper_2.svg":[2.3529,0.07,0.2706,0.49,0.5647],"estamp_2r.webp":[1.6647,0.1571,0.0618,0.3,0.5089],"estamp_3r.webp":[1.4344,0.6114,0.3217,0.6936,0.3617],"estamp_4r.webp":[1.436,0.2687,0.4378,0.8062,0.9926],"estamp_5r.webp":[1.3269,0.2424,0.6713,0.9447,0.9895],"estamp_6r.webp":[1.1331,0.043,0.2289,0.9628,0.9773],"estamp_7.svg":[1.2258,0.0368,0.3065,0.9632,0.7484],"estamp_7r.webp":[1.3707,0.2383,0.1503,0.6871,0.984],"estamp_8.webp":[1.3208,0.3914,0.8962,0.5014,0.9689],"estamp_9.svg":[1.1143,0.3949,0.5657,0.5795,0.9057],"gigum_1.webp":[1.3308,0.5264,0.3394,0.7336,0.3755],"gigum_10.svg":[1.6889,0.0711,0.5956,0.9289,0.7333],"gigum_2a.webp":[1.2578,0.0887,0.2413,0.6948,0.5676],"gigum_2b.webp":[1.3035,0.235,0.2942,0.9421,0.7374],"gigum_3.webp":[1.3133,0.0757,0.2955,0.7743,0.6238],"gigum_5.webp":[1.2567,0.84,0.0386,0.9371,0.2038],"gigum_6.webp":[1.209,0.2357,0.4715,0.4829,0.5078],"gigum_8.svg":[1.6889,0.0395,0.3733,0.5,0.7378],"gigum_9.svg":[1.6889,0.0395,0.2133,0.9605,0.6311],"gover24_1.webp":[1.4056,0.1021,0.2942,0.6129,0.4076],"gover24_2.webp":[1.1686,0.7457,0.5125,0.9264,0.576],"gover24_3a.webp":[1.3672,0.6829,0.6543,0.9036,0.7402],"gover24_4.webp":[1.322,0.6807,0.6733,0.9007,0.7526],"gover24_5a.webp":[1.4286,0.1607,0.0796,0.2829,0.1633],"gover24_5b.webp":[1.0558,0.27,0.448,0.91,0.7549],"gover24_6.svg":[0.9596,0.0395,0.1301,0.3645,0.9823],"iros_1.webp":[1.3861,0.7829,0.1099,0.8771,0.1624],"iros_2.webp":[3.1042,0.225,0.8891,0.3221,0.9446],"iros_3.webp":[2.4348,0.0657,0.847,0.7736,0.9565],"iros_4.webp":[1.7435,0.0486,0.2503,0.9593,0.8306],"irosfee_1.webp":[1.3258,0.7879,0.0511,0.8786,0.1089],"irosfee_2.webp":[1.3359,0.0143,0.0191,0.5264,0.1861],"irosfee_3.webp":[1.3295,0.8686,0.8281,0.9564,0.8879],"irosfee_4.webp":[1.3295,0.1864,0.4264,0.9543,0.8262],"irosfee_5.webp":[1.3121,0.0321,0.5398,0.9721,0.627],"irosfee_6.webp":[1.1811,0.1497,0.5648,0.9847,0.9983],"irosfee_7.webp":[1.1882,0.5104,0.2283,0.9914,0.994],"paper_1.webp":[0.7037,0.0558,0.0077,0.9612,0.2733],"paper_2.webp":[0.7037,0.068,0.2647,0.9381,0.3971],"paper_3.webp":[0.7037,0.0752,0.3894,0.9284,0.5525],"paper_4.webp":[0.7037,0.0655,0.55,0.943,0.8924],"tax_3.svg":[1.215,0.3282,0.3676,0.5333,0.3988],"tax_4.svg":[1.215,0.7333,0.2928,0.9667,0.3333],"tax_5.svg":[1.215,0.2564,0.19,0.9821,0.704],"tax_5a.svg":[1.25,0.1929,0.1429,0.8214,0.4286],"tax_5b1.svg":[1.6596,0.8641,0.2,0.9821,0.2681],"tax_5b2.svg":[1.6596,0.3372,0.1957,0.9705,0.5957],"tax_5c.svg":[1.6596,0.2372,0.2681,0.9705,0.8085],"tax_6.svg":[1.215,0.2385,0.5826,0.9821,0.6417],"tax_7.svg":[1.215,0.9077,0.947,0.9769,0.9875],"tax_8.svg":[1.215,0.1731,0.2492,0.9795,0.9875],"wetax_1.webp":[1.1513,0.6721,0.037,0.7293,0.0699],"wetax_2.webp":[1.1715,0.1029,0.1623,0.1943,0.1908]};
-var FV_MQ=window.matchMedia('(max-width:760px)');
-function fvCrop(f,cw,ch){
-  var ar=f[0],ih=1/ar,bx0=f[1],by0=f[2]*ih,bx1=f[3],by1=f[4]*ih;
-  var bw=bx1-bx0,bh=by1-by0,pad=Math.max(.09,Math.max(bw,bh)*.35);
-  var w=Math.max(bw+pad*2,(bh+pad*2)*cw/ch);
-  w=Math.min(1,Math.max(w,.42)); /* 원본 폭의 42%보다 더 들어가지 않는다 — 사이트 맥락이 보이게 */
-  var h=w*ch/cw; if(h>ih){h=ih;w=Math.min(1,h*cw/ch);}
-  return {x:Math.min(Math.max((bx0+bx1)/2-w/2,0),1-w),y:Math.min(Math.max((by0+by1)/2-h/2,0),Math.max(ih-h,0)),w:w,h:h};
-}
-function fvPlace(v,img,f,full){
-  var cw=v.clientWidth; if(!cw){if(v.isConnected)requestAnimationFrame(function(){fvPlace(v,img,f,v.classList.contains('full'));});return;}
-  if(full){v.style.height=Math.round(cw/f[0])+'px';img.style.width=cw+'px';img.style.transform='translate(0,0)';return;}
-  var ch=Math.round(Math.min(window.innerHeight*.48,cw*.82));v.style.height=ch+'px';
-  var c=fvCrop(f,cw,ch),px=cw/c.w;
-  img.style.width=px+'px';img.style.transform='translate('+(-c.x*px)+'px,'+(-c.y*px)+'px)';
-  var r=v.querySelector('.gm-fv-mini i');
-  r.style.left=c.x*100+'%';r.style.top=c.y*f[0]*100+'%';r.style.width=c.w*100+'%';r.style.height=c.h*f[0]*100+'%';
-}
-function buildFocus(wrap,im,src){
-  var f=FOCUS[src],full=true; /* 원본 먼저 — 이용자가 실제 사이트에서 처음 보는 화면. 확대는 버튼으로 */
-  var v=document.createElement('div');v.className='gm-fv';
-  var mini=document.createElement('button');mini.type='button';mini.className='gm-fv-mini';mini.setAttribute('aria-label','전체 화면 보기');
-  var mi=new Image();mi.src=src;mi.alt='';mini.appendChild(mi);mini.appendChild(document.createElement('i'));
-  var btn=document.createElement('button');btn.type='button';btn.className='gm-fv-btn';btn.textContent='확대해서 보기';
-  v.appendChild(im);v.appendChild(mini);v.appendChild(btn);
-  wrap.classList.add('has-fv');wrap.appendChild(v);
-  function toggle(){full=!full;v.classList.toggle('full',full);btn.textContent=full?'확대해서 보기':'전체 화면 보기';fvPlace(v,im,f,full);if(window.gtag)gtag('event','guide_fv',{mode:full?'full':'focus'});}
-  btn.addEventListener('click',toggle);mini.addEventListener('click',toggle);
-  v.classList.add('full');im.style.transition='none';fvPlace(v,im,f,true);requestAnimationFrame(function(){im.style.transition='';});
-  v._fv=function(){fvPlace(v,im,f,full);};
-}
-window.addEventListener('resize',function(){var v=document.querySelector('#gmImg .gm-fv');if(v&&v._fv)v._fv();});
-function render(){
-  var s=cur.steps[step];
-  saveGpos(cur.key,step,cur.steps.length);
-  history.replaceState(null,'','#g='+cur.key+'&s='+(step+1));
-  document.getElementById('gmCount').textContent=(step+1)+' / '+cur.steps.length;
-  var wrap=document.getElementById('gmImg');wrap.innerHTML='';
-  var im=new Image();im.src=s.img;im.alt=s.t+' — 누르면 크게 볼 수 있습니다';im.title='누르면 크게 보기';
-  im.onerror=function(){wrap.innerHTML='<div class="gm-fallback"><b>이미지를 불러오지 못했습니다</b>('+s.img+')<br>아래 설명을 참고해 주세요.</div>';};
-  im.addEventListener('click',function(){openZoom(s.img,(step+1)+'. '+s.t);});
-  wrap.classList.remove('has-fv');
-  if(FV_MQ.matches&&FOCUS[s.img])buildFocus(wrap,im,s.img);else wrap.appendChild(im);
-  for(var k=1;k<=2;k++){var nx=cur.steps[step+k];if(nx){var pi=new Image();pi.src=nx.img;}} /* 다음 2장 미리 받기 — '다음'을 누를 때 대기 없앰 */
-  var cap=parseCap(s.d);
-  var tEl=document.getElementById('gmCapT');
-  tEl.textContent=(step+1)+'. '+s.t;
-  if(cap.src)tEl.innerHTML=tEl.textContent.replace(/</g,'&lt;')+'<span class="gm-srcbadge '+cap.src+'">'+(cap.src==='real'?'실제 화면':'재현 이미지')+'</span>';
-  var dEl=document.getElementById('gmCapD');
-  dEl.textContent=cap.body;
-  if(cap.tip){var tp=document.createElement('div');tp.className='gm-tip';var bb=document.createElement('b');bb.textContent='TIP';tp.appendChild(bb);tp.appendChild(document.createTextNode(cap.tip));dEl.appendChild(tp);}
-  var dts=document.getElementById('gmDots').children;
-  for(var dd=0;dd<dts.length;dd++)dts[dd].classList.toggle('on',dd===step);
-  document.getElementById('gmPrev').disabled=(step===0);
-  document.getElementById('gmNext').textContent=(step===cur.steps.length-1)?'닫기':'다음 →';
-  var rl=document.getElementById('gmRelay');
-  if(cur.relays&&cur.relays.length&&step===cur.steps.length-1){
-    var rh='<div class="gm-relay-h">✎ 방금 확인한 번호를 보관함에 저장하세요 — 서류 작성 시 자동으로 채워집니다</div>';
-    for(var r=0;r<cur.relays.length;r++)rh+=relayInputHTML(cur.relays[r]);
-    rl.innerHTML=rh;rl.style.display='block';
-    for(var q=0;q<cur.relays.length;q++)renderRelay(cur.relays[q]);
-  }else{rl.style.display='none';rl.innerHTML='';}
-  var items=document.querySelectorAll('.gm-sitem');
-  for(var i=0;i<items.length;i++)items[i].classList.toggle('on',i===step);
-  if(items[step]&&items[step].scrollIntoView)items[step].scrollIntoView({block:'nearest'});
-}
-document.getElementById('gmPrev').addEventListener('click',function(){if(step>0){step--;render();}});
-document.getElementById('gmNext').addEventListener('click',function(){if(!cur)return;if(step<cur.steps.length-1){step++;render();}else closeShot();});
-document.getElementById('gmX').addEventListener('click',closeShot);
-/* ===== 이미지 줌 라이트박스 ===== */
-var zmBack=document.getElementById('zmBack'),zmBody=document.getElementById('zmBody'),zmImg=document.getElementById('zmImg'),zmScale=1,zmFitW=0;
-function openZoom(src,title){
-  zmImg.src=src;zmImg.alt=title||'확대한 화면';document.getElementById('zmTitle').textContent=title||'';
-  zmBack.classList.add('open');
-  zmImg.onload=function(){zmFitW=Math.min(zmBody.clientWidth-32,zmImg.naturalWidth*2);zmScale=1;applyZoom();};
-  if(zmImg.complete&&zmImg.naturalWidth)zmImg.onload();
-}
-function applyZoom(){
-  zmImg.style.width=Math.round(zmFitW*zmScale)+'px';
-  document.getElementById('zmPct').textContent=Math.round(zmScale*100)+'%';
-}
-function setZoom(v){zmScale=Math.min(4,Math.max(.5,v));applyZoom();}
-function closeZoom(){zmBack.classList.remove('open');zmImg.src='';}
-document.getElementById('zmPlus').addEventListener('click',function(){setZoom(zmScale*1.3);});
-document.getElementById('zmMinus').addEventListener('click',function(){setZoom(zmScale/1.3);});
-document.getElementById('zmX').addEventListener('click',closeZoom);
-zmBack.addEventListener('click',function(e){if(e.target===zmBack||e.target===zmBody)closeZoom();});
-zmBody.addEventListener('wheel',function(e){if(e.ctrlKey||e.metaKey||!e.shiftKey){e.preventDefault();setZoom(zmScale*(e.deltaY<0?1.12:0.89));}},{passive:false});
-(function(){ /* 드래그 팬 */
-  var down=false,sx=0,sy=0,sl=0,st=0;
-  zmBody.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')return;down=true;sx=e.clientX;sy=e.clientY;sl=zmBody.scrollLeft;st=zmBody.scrollTop;zmBody.classList.add('drag');zmBody.setPointerCapture(e.pointerId);});
-  zmBody.addEventListener('pointermove',function(e){if(!down)return;zmBody.scrollLeft=sl-(e.clientX-sx);zmBody.scrollTop=st-(e.clientY-sy);});
-  ['pointerup','pointercancel'].forEach(function(ev){zmBody.addEventListener(ev,function(){down=false;zmBody.classList.remove('drag');});});
-})();
-(function(){ /* 핀치 줌 (모바일) */
-  var d0=0,s0=1;
-  zmBody.addEventListener('touchstart',function(e){if(e.touches.length===2){d0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);s0=zmScale;}},{passive:true});
-  zmBody.addEventListener('touchmove',function(e){if(e.touches.length===2&&d0){e.preventDefault();var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);setZoom(s0*d/d0);}},{passive:false});
-  zmBody.addEventListener('touchend',function(){d0=0;});
-})();
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&zmBack.classList.contains('open')){e.stopPropagation();closeZoom();}},true);
-document.getElementById('gmCopy').addEventListener('click',function(){if(cur)copyGuideLink(cur.key,step);});
 (function(){
   var m=location.hash.match(/[#&]g=([a-z0-9]+)(?:&s=(\d+))?/i);
   if(m){openShot(m[1],m[2]?parseInt(m[2],10)-1:undefined);return;}
@@ -1493,13 +1330,6 @@ window.addEventListener('hashchange',function(){
   if(m){openShot(m[1],m[2]?parseInt(m[2],10)-1:undefined);return;}
   var r=location.hash.match(/[#&]r=([a-z0-9_-]+)/i);
   if(r)gotoReject(r[1]);
-});
-gmBack.addEventListener('click',function(e){if(e.target===gmBack)closeShot();});
-document.addEventListener('keydown',function(e){
-  if(!gmBack.classList.contains('open'))return;
-  if(e.key==='Escape')closeShot();
-  if(e.key==='ArrowLeft'&&step>0){step--;render();}
-  if(e.key==='ArrowRight'&&cur&&step<cur.steps.length-1){step++;render();}
 });
 </script>
 <!-- 셀프등기24 계측 레이어 v1 (벤더 독립) -->
@@ -1642,25 +1472,6 @@ window.SR=window.SR||(function(){
     var c=links[cur]; if(c&&bar.classList.contains('on')){ var inn=bar.firstElementChild,r=c.getBoundingClientRect(),ir=inn.getBoundingClientRect(); if(r.left<ir.left||r.right>ir.right) inn.scrollLeft+=r.left-ir.left-24; }
   }
   window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(spy); } },{passive:true}); spy();
-})();
-</script>
-<script>
-/* 화면 가이드 모달: 지금 보는 단계의 공식 사이트 바로가기 */
-(function(){
-  var el=document.getElementById('gmSite'),cap=document.getElementById('gmCapT'); if(!el||!cap) return;
-  var S={gov24:['정부24','https://www.gov.kr'],efamily:['전자가족관계등록시스템','https://efamily.scourt.go.kr'],wetax:['위택스','https://www.wetax.go.kr'],nhuf:['주택도시기금','https://nhuf.molit.go.kr'],stamp:['전자수입인지','https://www.e-revenuestamp.or.kr'],efee:['인터넷등기소','https://www.iros.go.kr']};
-  function pick(g,t){
-    if(g==='gov24') return /가족관계|대법원|이용약관 동의/.test(t)?S.efamily:S.gov24;
-    if(g==='bondonline') return /주택도시기금|매입대상금액|시가표준액|본인부담금 확인/.test(t)?S.nhuf:null;
-    return S[g]||null;
-  }
-  function upd(){
-    var m=/[#&]g=(\w+)/.exec(location.hash), g=m?m[1]:'', s=pick(g,cap.textContent||'');
-    if(!s){ el.hidden=true; return; }
-    el.hidden=false; el.href=s[1]; el.textContent=s[0]+' 열기 ↗'; el.setAttribute('aria-label',s[0]+' 새 창으로 열기');
-  }
-  new MutationObserver(upd).observe(cap,{childList:true,characterData:true,subtree:true});
-  window.addEventListener('hashchange',upd); upd();
 })();
 </script>
 <script>
