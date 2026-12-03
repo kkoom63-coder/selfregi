@@ -1,0 +1,373 @@
+/* ==========================================================================
+   셀프등기24 계산기 공용 2단 워크스페이스 · 네이티브 제휴 카드(.sr-aff) (v2)
+   assets/sr-calc.css — calculator.html · gift_tax.html 공용
+   ========================================================================== */
+:root {
+  --calc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+body main#main {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ── 상단 v2 컴팩트 히어로 + 슬림 세그먼트 토글 ── */
+.calc-hero {
+  background: #fff !important;
+  border-bottom: 1px solid #E9ECF1;
+  padding: 36px 24px 28px !important;
+}
+.calc-hero-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+}
+.calc-hero-tx {
+  flex: 1;
+  min-width: 280px;
+  max-width: 680px;
+}
+.calc-hero .page-eyebrow {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 0;
+  background: none !important;
+  border: 0 !important;
+  color: #2A62F0 !important;
+  font-size: 14px;
+  font-weight: 700;
+}
+.calc-hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3vw, 34px) !important;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: #17171C !important;
+}
+.calc-hero p {
+  margin: 0;
+  font-size: 15px !important;
+  line-height: 1.65;
+  color: #4B5563 !important;
+  word-break: keep-all;
+}
+.calc-hero p b { color: #17171C; }
+
+/* 슬림 매매|증여 세그먼트 토글 (normal_form 통일) */
+.calc-mode {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: #F4F5F8;
+  border: 1px solid #E5E8EB;
+  border-radius: 14px;
+}
+.calc-mode a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 6px 18px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  font-size: 15px;
+  font-weight: 700;
+  color: #4B5563 !important;
+  line-height: 1.25;
+  transition: background-color .18s var(--calc-ease), color .18s var(--calc-ease), transform .1s var(--calc-ease), box-shadow .18s var(--calc-ease);
+}
+.calc-mode a span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6B7280;
+  margin-top: 1px;
+}
+.calc-mode a:hover:not(.on) { color: #17171C !important; }
+.calc-mode a:active { transform: scale(0.975); }
+.calc-mode a.on {
+  background: #fff;
+  color: #17171C !important;
+  box-shadow: 0 2px 10px -3px rgba(15, 20, 34, 0.14);
+}
+.calc-mode a.on span { color: #2A62F0; font-weight: 600; }
+
+/* ── 메인 2단 분할 워크스페이스 ── */
+.calc-stage {
+  background: #F4F5F8;
+  padding: 28px 0 56px;
+}
+.calc-stage-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+  gap: 22px;
+  align-items: start;
+}
+.calc-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.calc-sticky {
+  position: sticky;
+  top: 82px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* 카드 v2 정돈 */
+.calc-stage .card,
+.calc-below .card {
+  background: #fff;
+  border: 1px solid #E9ECF1;
+  border-radius: 20px;
+  padding: 24px 26px;
+  box-shadow: 0 2px 12px -4px rgba(15, 20, 34, 0.04);
+  margin-bottom: 0 !important;
+}
+.calc-below {
+  background: #fff;
+  border-top: 1px solid #E9ECF1;
+  padding: 48px 0 64px;
+}
+.calc-below-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.calc-below .card {
+  box-shadow: none;
+  border-color: #E5E8EB;
+}
+.calc-plan-wrap {
+  margin-top: 22px;
+}
+.calc-plan-wrap .pl {
+  margin-top: 0;
+  border-radius: 20px;
+  padding: 24px 26px;
+  border-color: #E9ECF1;
+}
+
+/* 감면·범위 안내 정돈 (파란 줄글 벽 해소) */
+.calc-bnote {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F8F9FB;
+  border: 1px solid #EAEDF2;
+  font-size: 14px;
+  color: #3D4350;
+  line-height: 1.62;
+  word-break: keep-all;
+}
+.calc-bnote ul {
+  margin: 0;
+  padding-left: 16px;
+}
+.calc-bnote li + li { margin-top: 4px; }
+.calc-bnote small {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #6B7280;
+}
+.calc-scope {
+  margin-top: 10px;
+  border: 1px solid #EAEDF2;
+  border-radius: 12px;
+  background: #fff;
+}
+.calc-scope summary {
+  list-style: none;
+  min-height: 44px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3D4350;
+  cursor: pointer;
+}
+.calc-scope summary::-webkit-details-marker { display: none; }
+.calc-scope summary::after { content: "▾"; color: #6B7280; transition: transform .18s var(--calc-ease); }
+.calc-scope[open] summary::after { transform: rotate(180deg); }
+.calc-scope p {
+  margin: 0;
+  padding: 0 14px 12px;
+  font-size: 14px;
+  color: #4B5563;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+/* 우측 결과 카드 강조 */
+.calc-sticky .res-total {
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.calc-sticky .res-total .v {
+  font-size: clamp(22px, 2.2vw, 26px);
+}
+.calc-sticky .res-ph {
+  padding: 4px 0 0;
+}
+.calc-sticky .ph-ex {
+  margin-top: 10px;
+  border-radius: 14px;
+  background: #F8F9FB;
+  border: 1px solid #EAEDF2;
+}
+
+/* ==========================================================================
+   공용 네이티브 스폰서 카드 (.aff.sr-aff) — 숨고·공정위 규정 100% 준수
+   셀프등기24 블루와 시각적으로 분리된 은은한 라벤더 틴트 + 외부 이동 ↗ 규격
+   ========================================================================== */
+aside.card.aff.sr-aff {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  background: #F9F8FD !important;
+  border: 1px solid #E5E0F5 !important;
+  border-radius: 20px !important;
+  padding: 18px 20px 14px !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+.sr-aff-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sr-aff-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #DDD6F3;
+  color: #5B35D5;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+.sr-aff-logo {
+  height: 22px;
+  width: auto;
+  border-radius: 5px;
+  object-fit: contain;
+  display: block;
+}
+.sr-aff-fallback {
+  display: none;
+  font-size: 14px;
+  font-weight: 800;
+  color: #5B35D5;
+  letter-spacing: -0.02em;
+}
+.sr-aff-logo.is-err { display: none; }
+.sr-aff-logo.is-err + .sr-aff-fallback { display: inline-block; }
+.sr-aff-meta {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6B7280;
+}
+.sr-aff-h {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #17171C;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.sr-aff-d {
+  margin: 3px 0 0;
+  font-size: 14px;
+  color: #4B5563;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.sr-aff-d b { color: #5B35D5; font-weight: 700; }
+.sr-aff-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sr-aff-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 13px;
+  background: #fff;
+  border: 1px solid #E1DBF5;
+  border-radius: 12px;
+  color: #17171C !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: border-color .16s var(--calc-ease), background-color .16s var(--calc-ease), transform .1s var(--calc-ease), box-shadow .16s var(--calc-ease);
+}
+.sr-aff-btn:hover {
+  border-color: #693BF2;
+  background: #FCFBFF;
+  box-shadow: 0 4px 14px -8px rgba(105, 59, 242, 0.35);
+}
+.sr-aff-btn:active { transform: scale(0.975); }
+.sr-aff-btn i {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 800;
+  color: #693BF2;
+  transition: transform .16s var(--calc-ease);
+}
+.sr-aff-btn:hover i { transform: translate(2px, -2px); }
+.sr-aff-disc {
+  margin: 2px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #EAE5F7;
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.4;
+}
+
+/* ── 반응형 (<= 979px): 1열 전환 + 모바일 골든 스팟(결과 직후 광고) ── */
+@media (max-width: 979px) {
+  .calc-hero { padding: 26px 20px 22px !important; }
+  .calc-mode { width: 100%; }
+  .calc-mode a { flex: 1; padding: 8px 10px; }
+  .calc-stage { padding: 20px 0 40px; }
+  .calc-stage-in, .calc-below-in { padding: 0 16px; }
+  .calc-grid { grid-template-columns: 1fr; gap: 16px; }
+  .calc-sticky { position: static; }
+  .calc-stage .card, .calc-below .card { padding: 20px 18px; border-radius: 16px; }
+  .calc-below { padding: 32px 0 48px; }
+}
+@media (max-width: 480px) {
+  .sr-aff-acts { grid-template-columns: 1fr; }
+}

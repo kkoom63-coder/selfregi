@@ -419,6 +419,7 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
 @media(max-width:560px){.basis:not(.gift-tbl) tr:first-child{display:none}.basis:not(.gift-tbl) tr{display:block;padding:10px 12px;border-bottom:1px solid var(--border)}.basis:not(.gift-tbl) tr:last-child{border-bottom:0}.basis:not(.gift-tbl) td{display:block;padding:0!important;border:0!important;font-size:14px}.basis:not(.gift-tbl) td:first-child{font-weight:700;color:var(--navy);margin-bottom:2px}.basis:not(.gift-tbl) td:last-child{font-size:14px;margin-top:4px}}
 </style>
 <link rel="stylesheet" href="assets/sr-v2-skin.css?v=1111">
+<link rel="stylesheet" href="assets/sr-calc.css?v=1">
 </head>
 <body>
 
@@ -436,16 +437,22 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
   </div>
 </nav>
 
-<div class="page-header">
-  <div class="page-header-inner">
-    <div class="page-eyebrow">아파트 기준 · 2026 현행세법 (참고용)</div>
-    <h1>아파트 취득세(취등록세) 계산기</h1>
-    <p>신생아 출산가구 최대 500만원, 생애최초 최대 200만원 <span class="nw">감면까지 반영합니다.</span></p>
-    <!-- 취득 방법 탭(2026-10-29): 계산기 이용자 70%가 45세 이상 → 자녀 증여 갈래를 맨 위에 --><nav class="mode-tab" aria-label="취득 방법"><a href="calculator.html" class="on" aria-current="page">매매로 살 때<span>매매가 기준</span></a><a href="gift_tax.html"  onclick="window.SR&&SR.track('calc_mode',{to:'gift'})">증여로 받을 때<span>부모·배우자에게</span></a></nav>
+<div class="page-header calc-hero">
+  <div class="calc-hero-in">
+    <div class="calc-hero-tx">
+      <div class="page-eyebrow">아파트 기준 · 2026 현행세법 (참고용)</div>
+      <h1>아파트 취득세(취등록세) 계산기</h1>
+      <p>신생아 출산가구 최대 500만원, 생애최초 최대 200만원 <span class="nw">감면까지 반영합니다.</span></p>
+    </div>
+    <!-- 취득 방법 탭(2026-10-29): 슬림 세그먼트 토글 --><nav class="calc-mode" aria-label="취득 방법"><a href="calculator.html" class="on" aria-current="page">매매로 살 때<span>매매가 기준</span></a><a href="gift_tax.html" onclick="window.SR&&SR.track('calc_mode',{to:'gift'})">증여로 받을 때<span>부모·배우자에게</span></a></nav>
   </div>
 </div>
 
 <main id="main">
+<section class="calc-stage">
+<div class="calc-stage-in">
+  <div class="calc-grid">
+  <div class="calc-inputs">
   <div class="card">
     <div class="ch">
       <div class="step-num">01</div>
@@ -504,23 +511,23 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
         <button class="seg-btn" data-val="first" onclick="setSeg('seg-benefit',this)">생애최초 주택</button>
         <button class="seg-btn" data-val="baby" onclick="setSeg('seg-benefit',this)">출산·양육 가구</button>
       </div>
-      <div class="cs" style="margin-top:6px; color:var(--blue);">
-        * 생애최초: 본인·배우자 무주택, 취득가액 12억원 이하, 아파트는 200만원 한도<br>
-        * 출산가구: 출산일 전 1년 ~ 후 5년 내 취득, 취득가액 12억원 이하, 1가구 1주택, 자녀 1명당 1주택, 500만원 한도<br>
-        * 두 감면 모두 <b>2028년 12월 31일까지</b> 적용되며, 취득일부터 3년 이내에 매각·증여하거나 임대 등 다른 용도로 사용하면 감면세액이 추징됩니다.<br>
-        <span style="color:var(--muted)">근거: 지방세특례제한법 제36조의3·제36조의5 (2026. 6. 2. 시행 기준)</span>
+      <div class="calc-bnote">
+        <ul>
+          <li><b>생애최초</b>: 본인·배우자 무주택, 취득가액 12억원 이하, 아파트 200만원 한도</li>
+          <li><b>출산·양육</b>: 출산일 전 1년~후 5년 내 취득, 12억원 이하 1가구 1주택(자녀 1명당 1주택), 500만원 한도</li>
+          <li>두 감면 모두 <b>2028년 12월 31일까지</b> 적용 (취득 후 3년 내 매각·증여·임대 시 추징)</li>
+        </ul>
+        <small>근거: 지방세특례제한법 제36조의3·제36조의5 (2026. 6. 2. 시행 기준)</small>
       </div>
-      <div class="scope-note">
-        <b>이 계산기는 아파트를 기준으로 합니다.</b> 아파트가 아닌 공동주택·도시형생활주택·다가구주택 중
-        전용면적 60제곱미터 이하이고 취득가액 3억원(수도권 6억원) 이하인 경우, 그리고 인구감소지역 주택은
-        생애최초 감면 기준이 200만원이 아니라 300만원이어서 결과가 달라집니다.
-        오피스텔·상가·토지도 세율 체계가 다릅니다.
-        해당하시면 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>의
-        「지방세 미리계산」을 이용하시는 편이 정확합니다. 서울은 이택스(etax.seoul.go.kr)입니다.
-      </div>
+      <details class="calc-scope">
+        <summary>아파트 외 주택·오피스텔·인구감소지역이라면?</summary>
+        <p><b>이 계산기는 아파트를 기준으로 합니다.</b> 아파트가 아닌 공동주택·도시형생활주택·다가구주택 중 전용면적 60㎡ 이하이고 취득가액 3억원(수도권 6억원) 이하인 경우, 그리고 인구감소지역 주택은 생애최초 감면 한도가 300만원이어서 결과가 달라집니다. 오피스텔·상가·토지도 세율 체계가 다르므로 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스 ↗</a>「지방세 미리계산」(서울은 <a href="https://etax.seoul.go.kr" target="_blank" rel="noopener">이택스 ↗</a>)을 이용해 주세요.</p>
+      </details>
     </div>
   </div>
+  </div><!-- /.calc-inputs -->
 
+  <div class="calc-sticky">
   <div class="card">
     <div class="ch">
       <div class="step-num grn">세</div>
@@ -576,34 +583,48 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
         <p class="pl-fn">입력과 단계 안내는 무료 · 위임장·신청서 Word 파일은 9,900원 · * 법무사 보수: 대한법무사협회 보수기준 별표(2026. 8. 20. 개정) 기본보수 상한 · 실비·부가세 별도 · 법무사마다 다름 <a href="cost.html">비용 비교 →</a></p>
       </div>
 
-      <!-- 잔금일까지 할 일(2026-10-17, 10/26 제목 변경): 단계는 스크립트가 그린다(#pl-list) -->
-      <div class="pl" id="plan">
-        <div class="pl-h">잔금일까지 할 일</div>
-        <p class="pl-sub">잔금일을 넣으면 은행·매도인·등기소 할 일이 날짜로 나옵니다.</p>
-        <label class="pl-in"><span>잔금일</span><input type="date" id="pl-date"></label>
-        <ol class="pl-list" id="pl-list"></ol>
-        <div class="pl-dl" id="pl-dl" hidden></div>
-        <div class="pl-bar" id="pl-bar" hidden><button type="button" id="pl-share">휴대폰에 보관</button><button type="button" id="pl-ics">캘린더에 추가</button></div>
-        <p class="pl-fn">* 날짜는 일반적인 순서이며 최종 확인은 관할 등기소에서 하세요.</p>
-      </div>
     </div>
   </div>
 
-  <!-- 제휴 광고(링크프라이스·숨고, 2026-10-29): 결과 카드와 분리한 독립 카드, 높이는 아래 접힘 카드 수준.
-       광고임이 바로 보이게 로고·배지·연보라 바탕(사용자 결정). 숨고 규칙: 더보기·별도 페이지 뒤에 숨기지 않는다 -->
-  <aside class="card aff" aria-label="제휴 광고">
-    <div class="aff-brand"><span class="aff-tag">광고</span><img class="aff-logo" src="https://img.linkprice.com/files/glink/soomgo/20250717/NrVw2YYIxgabj_3.%20%E1%84%8B%E1%85%A5%E1%84%91%E1%85%B5%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%B3_%E1%84%80%E1%85%B5%E1%84%87%E1%85%A9%E1%86%AB%E1%84%85%E1%85%A9%E1%84%80%E1%85%A9%E1%84%92%E1%85%A7%E1%86%BC%E1%84%87%E1%85%A2%E1%84%82%E1%85%A5_120%2060.png" alt="숨고" width="120" height="60" loading="lazy"></div>
-    <div class="aff-t">
-      <div class="ct">잔금일이 정해졌다면, 이사·청소 견적도 <span class="nw">지금 받아 두세요</span></div>
-      <div class="cs">숨고에서 업체별 견적을 <b>무료</b>로 받아 보세요</div>
+  <!-- 제휴 광고(링크프라이스·숨고, v2 네이티브 스폰서 카드): 결과 카드 직후 황금 배치 + 숨고·공정위 규정 준수 -->
+  <aside class="card aff sr-aff" aria-label="제휴 광고">
+    <div class="sr-aff-top">
+      <span class="sr-aff-badge">광고</span>
+      <img class="sr-aff-logo" src="https://img.linkprice.com/files/glink/soomgo/20250717/NrVw2YYIxgabj_3.%20%E1%84%8B%E1%85%A5%E1%84%91%E1%85%B5%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%B3_%E1%84%80%E1%85%B5%E1%84%87%E1%85%A9%E1%86%AB%E1%84%85%E1%85%A9%E1%84%80%E1%85%A9%E1%84%92%E1%85%A7%E1%86%BC%E1%84%87%E1%85%A2%E1%84%82%E1%85%A5_120%2060.png" alt="숨고" width="120" height="60" loading="lazy" onerror="this.classList.add('is-err')">
+      <span class="sr-aff-fallback">숨고</span>
+      <span class="sr-aff-meta">무료 견적 비교</span>
     </div>
-    <div class="aff-b">
-      <a href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%EA%B5%AD%EB%82%B4-%EC%9D%B4%EC%82%AC" target="_blank" rel="sponsored noopener" data-aff="move">이사 견적 받기 →</a>
-      <a href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%EC%9D%B4%EC%82%AC-%EC%9E%85%EC%A3%BC-%EC%B2%AD%EC%86%8C-%EC%97%85%EC%B2%B4" target="_blank" rel="sponsored noopener" data-aff="clean">청소 견적 받기 →</a>
+    <div>
+      <div class="sr-aff-h">잔금일이 정해졌다면, 이사·청소 견적도 <span class="nw">지금 받아 두세요</span></div>
+      <p class="sr-aff-d">숨고에서 업체별 견적을 <b>무료</b>로 받아 보세요</p>
     </div>
+    <div class="sr-aff-acts">
+      <a class="sr-aff-btn" href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%EA%B5%AD%EB%82%B4-%EC%9D%B4%EC%82%AC" target="_blank" rel="sponsored noopener" data-aff="move"><span>이사 견적 받기</span><i aria-hidden="true">↗</i></a>
+      <a class="sr-aff-btn" href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%EC%9D%B4%EC%82%AC-%EC%9E%85%EC%A3%BC-%EC%B2%AD%EC%86%8C-%EC%97%85%EC%B2%B4" target="_blank" rel="sponsored noopener" data-aff="clean"><span>청소 견적 받기</span><i aria-hidden="true">↗</i></a>
+    </div>
+    <p class="sr-aff-disc">제휴 광고 · 셀프등기24가 수수료를 받을 수 있습니다</p>
     <img src="https://track.linkprice.com/lpshow.php?m_id=soomgo&amp;a_id=A100709312&amp;p_id=0000&amp;l_id=7LcT&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" alt="" style="display:none">
   </aside>
-  <p class="aff-note">제휴 광고 · 셀프등기24가 수수료를 받을 수 있습니다</p>
+  </div><!-- /.calc-sticky -->
+  </div><!-- /.calc-grid -->
+
+  <!-- 잔금일까지 할 일: 독립 카드(입력·결과와 겹치지 않게 아래 배치, 잔금일 넣으면 바로 일정 생성) -->
+  <div class="calc-plan-wrap">
+    <div class="pl" id="plan">
+      <div class="pl-h">잔금일까지 할 일</div>
+      <p class="pl-sub">잔금일을 넣으면 은행·매도인·등기소 할 일이 날짜로 나옵니다.</p>
+      <label class="pl-in"><span>잔금일</span><input type="date" id="pl-date"></label>
+      <ol class="pl-list" id="pl-list"></ol>
+      <div class="pl-dl" id="pl-dl" hidden></div>
+      <div class="pl-bar" id="pl-bar" hidden><button type="button" id="pl-share">휴대폰에 보관</button><button type="button" id="pl-ics">캘린더에 추가</button></div>
+      <p class="pl-fn">* 날짜는 일반적인 순서이며 최종 확인은 관할 등기소에서 하세요.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="calc-below">
+<div class="calc-below-in">
 
   <!-- 하단(2026-11-10 시안): 증여 계산기와 같은 틀 — 계산 근거 · 자주 묻는 질문 · 세금을 확인하셨다면.
        세율 질문 8개는 화면에 내지 않고 구조화 데이터(FAQPage)에만 둔다(10/28까지 노출이 좋던 상태 유지). 계산 로직을 바꾸면 이 표와 구조화 데이터도 같이 고친다 -->
@@ -672,7 +693,8 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
       <a href="guide.html">매매 등기 절차 보기</a> · <a href="normal_form.html" onclick="window.SR&&SR.track('calc_cta',{key:'bottom_form'})">서류 작성하기 →</a>
     </div>
   </div>
-
+</div>
+</section>
 </main>
 
 <footer>

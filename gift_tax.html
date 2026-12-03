@@ -334,6 +334,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
 .aff{display:flex;align-items:center;gap:16px;background:#EAF0FF;border-color:#EAF0FF}.aff-brand{display:flex;align-items:center;gap:8px;flex:none}.aff-logo{width:56px;height:28px;border-radius:8px;object-fit:cover;flex:none}.aff-t{flex:1;min-width:0}.aff-tag{display:inline-block;font-size:14px;font-weight:700;color:#1F4FCC;background:#fff;border:1px solid #EAF0FF;border-radius:999px;padding:0 8px;line-height:18px}.aff .cs{margin-top:3px}.aff .cs b{color:#1F4FCC;font-weight:700}.aff.card{margin-bottom:6px}.aff-note{margin:0 0 14px;padding:0 4px;font-size:14px;color:var(--muted)}.aff-b{display:flex;gap:8px;flex:none}.aff-b a{padding:9px 14px;background:#fff;border:1px solid #EAF0FF;border-radius:8px;font-size:14px;font-weight:700;color:#1F4FCC;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s}.aff-b a:hover{border-color:#2A62F0;background:#EAF0FF}.aff-b a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}@media(max-width:400px){.aff-b{flex-direction:column}}@media(max-width:720px){.aff{flex-direction:column;align-items:stretch;gap:10px}.aff .ct{font-size:16px;line-height:1.45}.aff .cs{margin-top:4px;line-height:1.5}.aff-b{width:100%}.aff-b a{flex:1;text-align:center;padding:11px 8px}}
 </style>
 <link rel="stylesheet" href="assets/sr-v2-skin.css?v=1111">
+<link rel="stylesheet" href="assets/sr-calc.css?v=1">
 </head>
 <body>
 <a href="#main" class="skip-link">본문으로 건너뛰기</a>
@@ -351,20 +352,22 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
   </div>
 </nav>
 
-<div class="page-header">
-  <div class="page-header-inner">
-    <div class="page-eyebrow">증여 취득 · 2026 현행 지방세법 (참고용)</div>
-    <h1>증여 취득세 계산기</h1>
-    <p>증여는 매매와 과세표준이 다릅니다. 매매는 실제 거래가액으로 계산하지만,
-    <b>증여는 공시가격이 아니라 &lsquo;시가인정액&rsquo;</b>이 원칙입니다(지방세법 제10조의2제1항).
-    그래서 공시가격으로 계산하면 실제 세액보다 적게 나올 수 있습니다.
-    배우자나 부모에게서 받는 단순한 증여라면 <b>예상 증여세</b>도 함께 확인하실 수 있습니다.</p>
-    <!-- 취득 방법 탭(2026-10-29): 계산기 이용자 70%가 45세 이상 → 자녀 증여 갈래를 맨 위에 --><nav class="mode-tab" aria-label="취득 방법"><a href="calculator.html" >매매로 살 때<span>매매가 기준</span></a><a href="gift_tax.html" class="on" aria-current="page">증여로 받을 때<span>부모·배우자에게</span></a></nav>
+<div class="page-header calc-hero">
+  <div class="calc-hero-in">
+    <div class="calc-hero-tx">
+      <div class="page-eyebrow">증여 취득 · 2026 현행 지방세법 (참고용)</div>
+      <h1>증여 취득세 계산기</h1>
+      <p><b>증여는 공시가격이 아니라 &lsquo;시가인정액&rsquo;</b>이 원칙입니다(지방세법 제10조의2제1항). 배우자·부모에게 받는 단순 증여라면 <b>예상 증여세</b>도 함께 확인하세요.</p>
+    </div>
+    <!-- 취득 방법 탭: 슬림 세그먼트 토글 --><nav class="calc-mode" aria-label="취득 방법"><a href="calculator.html">매매로 살 때<span>매매가 기준</span></a><a href="gift_tax.html" class="on" aria-current="page">증여로 받을 때<span>부모·배우자에게</span></a></nav>
   </div>
 </div>
 
 <main class="wrap" id="main">
-  <div class="col">
+<section class="calc-stage">
+<div class="calc-stage-in">
+  <div class="calc-grid">
+  <div class="calc-inputs">
 
   <!-- ── 입력 ─────────────────────────────── -->
   <div class="card">
@@ -501,7 +504,9 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
         1억원을 추가로 공제합니다 (상속세 및 증여세법 제53조의2). 이 공제를 이전에 일부라도 받으셨다면 계산 범위를 벗어납니다.</p>
     </div>
   </div>
+  </div><!-- /.calc-inputs -->
 
+  <div class="calc-sticky">
   <!-- ── 결과 ─────────────────────────────── -->
   <div class="card">
     <div class="ch">
@@ -511,19 +516,31 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
     <div class="result-area" id="out"></div>
   </div>
 
-  <!-- 제휴 광고(링크프라이스·숨고, 2026-11-10): 매매 계산기와 같은 틀. 결과 카드 바로 아래 독립 카드 -->
-  <aside class="card aff" aria-label="제휴 광고">
-    <div class="aff-brand"><span class="aff-tag">광고</span><img class="aff-logo" src="https://img.linkprice.com/files/glink/soomgo/20250717/NrVw2YYIxgabj_3.%20%E1%84%8B%E1%85%A5%E1%84%91%E1%85%B5%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%B3_%E1%84%80%E1%85%B5%E1%84%87%E1%85%A9%E1%86%AB%E1%84%85%E1%85%A9%E1%84%80%E1%85%A9%E1%84%92%E1%85%A7%E1%86%BC%E1%84%87%E1%85%A2%E1%84%82%E1%85%A5_120%2060.png" alt="숨고" width="120" height="60" loading="lazy"></div>
-    <div class="aff-t">
-      <div class="ct">증여세 신고·감정평가, 전문가 견적을 <span class="nw">비교해 보세요</span></div>
-      <div class="cs">숨고에서 세무·회계사, 감정평가사 견적을 <span class="nw"><b>무료</b>로 받아 보세요</span></div>
+  <!-- 제휴 광고(링크프라이스·숨고, v2 네이티브 스폰서 카드): 결과 카드 직후 황금 배치 -->
+  <aside class="card aff sr-aff" aria-label="제휴 광고">
+    <div class="sr-aff-top">
+      <span class="sr-aff-badge">광고</span>
+      <img class="sr-aff-logo" src="https://img.linkprice.com/files/glink/soomgo/20250717/NrVw2YYIxgabj_3.%20%E1%84%8B%E1%85%A5%E1%84%91%E1%85%B5%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%B3_%E1%84%80%E1%85%B5%E1%84%87%E1%85%A9%E1%86%AB%E1%84%85%E1%85%A9%E1%84%80%E1%85%A9%E1%84%92%E1%85%A7%E1%86%BC%E1%84%87%E1%85%A2%E1%84%82%E1%85%A5_120%2060.png" alt="숨고" width="120" height="60" loading="lazy" onerror="this.classList.add('is-err')">
+      <span class="sr-aff-fallback">숨고</span>
+      <span class="sr-aff-meta">무료 견적 비교</span>
     </div>
-    <div class="aff-b">
-      <a href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%ED%9A%8C%EA%B3%84-%EC%84%B8%EB%AC%B4-%EB%8C%80%ED%96%89" target="_blank" rel="sponsored noopener" data-aff="tax">세무·회계사 견적 받기 →</a>
-      <a href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%EA%B0%90%EC%A0%95%ED%8F%89%EA%B0%80" target="_blank" rel="sponsored noopener" data-aff="appraise">감정평가 견적 받기 →</a>
+    <div>
+      <div class="sr-aff-h">증여세 신고·감정평가, 전문가 견적을 <span class="nw">비교해 보세요</span></div>
+      <p class="sr-aff-d">숨고에서 세무·회계사, 감정평가사 견적을 <span class="nw"><b>무료</b>로 받아 보세요</span></p>
     </div>
+    <div class="sr-aff-acts">
+      <a class="sr-aff-btn" href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%ED%9A%8C%EA%B3%84-%EC%84%B8%EB%AC%B4-%EB%8C%80%ED%96%89" target="_blank" rel="sponsored noopener" data-aff="tax"><span>세무·회계사 견적</span><i aria-hidden="true">↗</i></a>
+      <a class="sr-aff-btn" href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%EA%B0%90%EC%A0%95%ED%8F%89%EA%B0%80" target="_blank" rel="sponsored noopener" data-aff="appraise"><span>감정평가 견적</span><i aria-hidden="true">↗</i></a>
+    </div>
+    <p class="sr-aff-disc">제휴 광고 · 셀프등기24가 수수료를 받을 수 있습니다</p>
   </aside>
-  <p class="aff-note">제휴 광고 · 셀프등기24가 수수료를 받을 수 있습니다</p>
+  </div><!-- /.calc-sticky -->
+  </div><!-- /.calc-grid -->
+</div>
+</section>
+
+<section class="calc-below">
+<div class="calc-below-in">
 
   <!-- 본문(2026-10-30 SEO/GEO): 증여가액별 표 — 세율은 아래 「계산 근거」 표와 같은 값 -->
   <section class="card seo" aria-labelledby="sec-gift-price">
@@ -622,7 +639,8 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
       <b>증여 등기 서류도 자동완성합니다.</b> 가족 간 대가 없는 단순 증여라면 증여계약서(구청 검인용)·위임장·소유권이전등기신청서를 부동산 1건 9,900원에 받을 수 있습니다. 부담부증여·미성년 수증인은 대상이 아닙니다. <a href="gift_guide.html">증여 등기 절차 보기</a> · <a href="normal_form.html?type=gift">증여 서류 작성하기 →</a>
     </div>
   </div>
-  </div>
+</div>
+</section>
 </main>
 
 <footer>
