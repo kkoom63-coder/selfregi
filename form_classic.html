@@ -571,7 +571,7 @@ input.ocr-warn{border-color:#DC2626!important;box-shadow:0 0 0 3px rgba(220,38,3
 .noreg-a{display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:#F4F5F8;font-family:inherit;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;text-align:left;cursor:pointer}
 </style>
 
-<link rel="stylesheet" href="assets/sr-v2-skin.css?v=1111">
+<link rel="stylesheet" href="assets/sr-v2-skin.css?v=1208">
 <style id="sr-v2-skin">
 /* v2 표면(2026-11-11) — 이 페이지의 진한 띠 · 고유 부품. 구조 · 문구 · 동작은 그대로다. */
 .d1{background:#2A62F0}
@@ -1230,24 +1230,30 @@ html .jr-i.done .jr-t small,html .jr-i.now .jr-t small{color:#3D4350}
   <span class="pvb-n">채운 칸 <b id="pvbDone">0</b> · 남은 칸 <b id="pvbLeft">0</b></span>
   <span class="pvb-go">보기</span>
 </button>
-<footer>
-  <div class="foot-inner">
-    <div class="foot-brand"><svg class="foot-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#17171C"><rect x="9" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="25" width="14" height="14" rx="1.5"/><rect x="41" y="41" width="14" height="14" rx="1.5"/><rect x="41" y="25" width="14" height="14" rx="1.5"/></g><rect x="41" y="9" width="14" height="14" rx="1.5" fill="#2A62F0"/></svg><span>셀프등기<b>24</b></span></div>
-    <div class="foot-links">
-      <a href="guide.html">셀프등기 가이드</a>
-      <a href="cost.html">등기비용 비교</a>
-      <a href="calculator.html">취득세 계산기</a>
-      <a href="https://selfregi.tistory.com" target="_blank" rel="noopener">블로그</a>
-      <a href="terms.html">이용약관</a>
-      <a href="privacy.html">개인정보처리방침</a>
-    </div>
-    <div class="foot-biz">셀프등기24 · 운영 원더빗스튜디오 · 대표 허민 · 사업자등록번호 164-20-02315 · 주소 서울특별시 중구 동호로 173 · 문의 <a href="mailto:selfregi999@gmail.com">selfregi999@gmail.com</a> · 전화 070-8019-0609</div>
-    <div class="foot-copy">
-      © 2026 원더빗스튜디오 · 개인정보를 별도로 저장하지 않으며, 개인정보를 기재하지 않아도 서류 생성이 가능합니다.<br>
-      본 서비스는 법률 자문을 제공하지 않으며 등기 신청을 대행하지 않습니다. 최종 확인은 관할 등기소 안내를 따라 주세요.
-    </div>
+<footer class="sr-foot"><div class="sf-in">
+  <div class="sf-links">
+    <a href="guide.html">셀프등기 가이드</a><span class="sf-dot" aria-hidden="true">·</span>
+    <a href="cost.html">등기비용 비교</a><span class="sf-dot" aria-hidden="true">·</span>
+    <a href="calculator.html">취득세 계산기</a><span class="sf-dot" aria-hidden="true">·</span>
+    <a href="https://selfregi.tistory.com" target="_blank" rel="noopener">블로그</a>
   </div>
-</footer>
+  <div class="sf-links">
+    <a href="terms.html">이용약관</a><span class="sf-dot" aria-hidden="true">·</span>
+    <a href="privacy.html"><b>개인정보처리방침</b></a>
+  </div>
+  <details class="sf-biz">
+    <summary>원더빗스튜디오 사업자 정보 <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <div class="sf-biz-card"><dl>
+      <div><dt>서비스 · 운영</dt><dd>셀프등기24 · 원더빗스튜디오</dd></div>
+      <div><dt>대표자</dt><dd>허민</dd></div>
+      <div><dt>사업자등록번호</dt><dd>164-20-02315</dd></div>
+      <div><dt>주소</dt><dd>서울특별시 중구 동호로 173</dd></div>
+      <div><dt>문의</dt><dd><a href="mailto:selfregi999@gmail.com">selfregi999@gmail.com</a> · 070-8019-0609</dd></div>
+    </dl></div>
+  </details>
+  <p class="sf-disc">개인정보를 별도로 저장하지 않으며, 법률 자문이나 등기 신청 대행을 제공하지 않습니다. 최종 확인은 관할 등기소 안내를 따라 주세요.</p>
+  <p class="sf-copy">© 2026 원더빗스튜디오</p>
+</div></footer>
 <div class="toast" id="toast"></div>
 
 <!-- 등기부 안내 가이드 모달 -->
@@ -2891,7 +2897,7 @@ if (window.SRPay && SRPay.setGuard) SRPay.setGuard(function () {
 });
 </script>
 <script>
-/* 모바일 햄버거 메뉴: 상단 메뉴 항목을 복제해 ≡ 패널로 보여준다 (768px 이하) */
+/* 모바일 햄버거 메뉴(2026-12-08 단일화): 자체 상단 헤더+닫기 버튼 포함 전체 덮개 — 어떤 스크롤 위치에서도 닫기 버튼 유지 */
 (function(){
   var nav=document.querySelector('nav'),inner=nav&&nav.querySelector('.nav-inner'),sc=inner&&inner.querySelector('.nav-scroll'); if(!sc) return;
   document.documentElement.classList.add('js-mnav');
@@ -2899,7 +2905,12 @@ if (window.SRPay && SRPay.setGuard) SRPay.setGuard(function () {
   btn.setAttribute('aria-label','메뉴 열기'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','mnav');
   btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg>';
   inner.appendChild(btn);
-  var p=document.createElement('div'); p.id='mnav'; p.className='mnav'; p.hidden=true; p.setAttribute('role','dialog'); p.setAttribute('aria-label','전체 메뉴');
+  var p=document.createElement('div'); p.id='mnav'; p.className='mnav'; p.hidden=true; p.setAttribute('role','dialog'); p.setAttribute('aria-modal','true'); p.setAttribute('aria-label','전체 메뉴');
+  var head=document.createElement('div'); head.className='mnav-head';
+  head.innerHTML='<a href="index.html" class="mnav-brand"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#17171C"><rect x="9" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="25" width="14" height="14" rx="1.5"/><rect x="41" y="41" width="14" height="14" rx="1.5"/><rect x="41" y="25" width="14" height="14" rx="1.5"/></g><rect x="41" y="9" width="14" height="14" rx="1.5" fill="#2A62F0"/></svg><span>셀프등기<b>24</b></span></a>'
+    +'<button type="button" class="mnav-x" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  p.appendChild(head);
+  var xbtn=head.querySelector('.mnav-x');
   var list=document.createElement('div'); list.className='mnav-list'; p.appendChild(list);
   [].forEach.call(sc.children,function(el){
     if(el.tagName==='A'&&el.classList.contains('nav-a')){ var a=el.cloneNode(true); a.removeAttribute('id'); a.className='mnav-a'; list.appendChild(a); }
@@ -2918,13 +2929,13 @@ if (window.SRPay && SRPay.setGuard) SRPay.setGuard(function () {
   var cta=null; [].forEach.call(inner.children,function(el){ if(el.classList.contains('cta')) cta=el; });
   if(cta){ var f=document.createElement('div'); f.className='mnav-cta'; var c=cta.cloneNode(true); c.removeAttribute('class'); c.removeAttribute('id'); f.appendChild(c); p.appendChild(f); }
   document.body.appendChild(p);
-  /* 메뉴가 열린 동안 뒤 화면은 키보드·화면낭독기에서 제외 */
-  function lock(on){ [].forEach.call(document.body.children,function(el){ if(el===p||el.contains(nav)||el.tagName==='SCRIPT') return; el.inert=on; }); }
-  function open(){ p.style.top=Math.max(0,Math.round(nav.getBoundingClientRect().bottom))+'px'; p.hidden=false; btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','메뉴 닫기'); document.documentElement.classList.add('mnav-open'); lock(true); var f=p.querySelector('a,button'); if(f) f.focus(); }
-  function close(){ p.hidden=true; btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','메뉴 열기'); document.documentElement.classList.remove('mnav-open'); lock(false); }
+  function lock(on){ [].forEach.call(document.body.children,function(el){ if(el===p||el.tagName==='SCRIPT') return; el.inert=on; }); }
+  function open(){ p.hidden=false; btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','메뉴 닫기'); document.documentElement.classList.add('mnav-open'); lock(true); xbtn.focus(); }
+  function close(){ p.hidden=true; btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','메뉴 열기'); document.documentElement.classList.remove('mnav-open'); lock(false); btn.focus(); }
   btn.addEventListener('click',function(){ p.hidden?open():close(); });
+  xbtn.addEventListener('click',close);
   p.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a')) close(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!p.hidden){ close(); btn.focus(); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!p.hidden) close(); });
   window.addEventListener('resize',function(){ if(window.innerWidth>768&&!p.hidden) close(); });
 })();
 </script>
