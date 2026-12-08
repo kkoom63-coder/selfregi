@@ -188,7 +188,7 @@ button{font-family:inherit;cursor:pointer}
 .pe-f .pv-in{width:100%;min-width:0}
 .pe-sh span{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--sub2)}
 .pe-sh span .pv-in{width:64px}
-.pe-ck{margin:2px -8px 6px}
+.pe-ck{margin:2px -8px 6px;min-height:44px} .pe .btn{min-height:44px} /* 12/2 PC 화면 누르는 곳 36·38px → 44 */
 .pe .btn{margin-top:8px;font-size:14px;padding:11px 12px}
 .pv-f{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px}
 .pv-f label{font-size:14px;color:var(--sub2)}
@@ -369,7 +369,7 @@ html.demo-on .demo{display:block}
 .pe-sg-ask{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px}
 .pe-sg-t{flex:1 1 240px;min-width:0}
 .pe-sg-r{margin-left:auto}
-.pe-sg button{min-height:32px;border:1px solid var(--blue);background:var(--card);color:var(--blue);border-radius:8px;padding:4px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pe-sg button{min-height:44px;border:1px solid var(--blue);background:var(--card);color:var(--blue);border-radius:8px;padding:4px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .pe-sg button:hover{background:#EAF0FF}
 .pe-sg .pe-sg-ok{display:none}
 .pe-sg.ok{padding:6px 12px;background:var(--ok-bg);border-color:var(--ok-bd)}
@@ -680,7 +680,8 @@ p,.pv-r,.ck span,.rvl p{font-size:14px;line-height:1.6}
 .pg-back:hover{color:var(--navy)}
 .pg-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 .pg-seg{display:inline-flex;flex:none;padding:4px;background:#F4F5F8;border-radius:999px}
-.pg-seg a{display:inline-flex;align-items:center;min-height:36px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:600;color:var(--sub);text-decoration:none;transition:background-color var(--d2) var(--ease),color var(--d2) var(--ease),box-shadow var(--d2) var(--ease)}
+.pg-seg a{display:inline-flex;align-items:center;min-height:36px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--sub);text-decoration:none;white-space:nowrap;transition:background-color var(--d2) var(--ease),color var(--d2) var(--ease),box-shadow var(--d2) var(--ease)}
+@media(max-width:480px){.pg-seg a{padding:0 13px}}
 .pg-seg a:hover{color:var(--navy)}
 .pg-seg a[aria-current="page"]{background:#fff;color:var(--navy);box-shadow:none;cursor:default}
 .pg-seg a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -744,6 +745,17 @@ p,.pv-r,.ck span,.rvl p{font-size:14px;line-height:1.6}
   .s7 .s7-t,.s7:not(.cur):not(.sel) .s7-t{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .pv-x{min-height:32px;min-width:44px;margin-left:2px}
 }
+.ps-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:12px 16px;margin-bottom:12px;background:#F4F5F8;border:1px solid #E9ECF1;border-radius:12px;font-size:14px;color:#3D4350}
+.ps-bar .home-ck{margin:0;min-height:44px;background:#fff;padding:0 14px;border-radius:999px;border:1px solid #D5DAE2;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ps-bar .home-ck:hover{border-color:#2A62F0;color:#1F4FCC}
+.ps-card{border-color:#2A62F0;background:#fff}
+.ps-card .pv-x{min-height:44px;display:inline-flex;align-items:center}
+.ps-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#1F4FCC;text-decoration:none}
+.ps-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:#F4F5F8;border-radius:12px;margin:10px 0 14px}
+.ps-seg button{min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#667085;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.ps-seg button[aria-pressed="true"]{background:#fff;color:#17171C;box-shadow:0 1px 3px rgba(23,23,28,.08)}
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+@media (max-width:640px){.ps-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -751,7 +763,7 @@ p,.pv-r,.ck span,.rvl p{font-size:14px;line-height:1.6}
   <div class="nav-inner">
     <div class="nav-scroll">
       <a href="index.html" class="nav-logo"><svg class="nav-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#17171C"><rect x="9" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="25" width="14" height="14" rx="1.5"/><rect x="41" y="41" width="14" height="14" rx="1.5"/><rect x="41" y="25" width="14" height="14" rx="1.5"/></g><rect x="41" y="9" width="14" height="14" rx="1.5" fill="#2A62F0"/></svg><strong class="nav-wm">셀프등기<b>24</b></strong></a>
-      <span class="nav-dd"><button type="button" class="nav-a nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-guide">셀프등기 가이드<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-guide" hidden><a href="guide.html">소유권이전등기 가이드<span>매매 절차·준비서류 전체</span></a><a href="joint.html">공동명의 셀프등기<span>단독명의와 달라지는 점</span></a><a href="gift_guide.html">증여 셀프등기<span>가족 간 증여 절차·신고</span></a><a href="cancel_guide.html">근저당권 말소 가이드<span>대출을 다 갚았을 때</span></a><a href="reject.html">반려·각하 점검<span>접수 전에 확인할 항목</span></a></span></span>
+      <span class="nav-dd"><button type="button" class="nav-a nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-guide">셀프등기 가이드<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-guide" hidden><a href="guide.html">소유권이전등기 가이드<span>매매 절차·준비서류 전체</span></a><a href="sinchuk.html">신축 분양 아파트<span>신탁말소 서류 · 사전입력</span></a><a href="joint.html">공동명의 셀프등기<span>단독명의와 달라지는 점</span></a><a href="gift_guide.html">증여 셀프등기<span>가족 간 증여 절차·신고</span></a><a href="cancel_guide.html">근저당권 말소 가이드<span>대출을 다 갚았을 때</span></a><a href="reject.html">반려·각하 점검<span>접수 전에 확인할 항목</span></a></span></span>
       <a href="cost.html" class="nav-a">등기비용 비교</a>
       <span class="nav-dd"><button type="button" class="nav-a nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-calc">부동산 계산기<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-calc" hidden><a href="calculator.html">취득세 계산기<span>매매로 취득할 때</span></a><a href="gift_tax.html">증여 취득세 계산기<span>증여로 취득할 때</span></a></span></span><span class="nav-dd"><button type="button" class="nav-a nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-data">전세 데이터<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-data" hidden><a href="jeonse_signal.html">서울 전세 신호<span>구별 임차권등기명령 · 경매</span></a><a href="jeonse_check.html">전세 계약 전 등기부 점검<span>근저당 · 압류 · 깡통전세 계산</span></a><a href="stats.html">셀프등기 통계<span>본인 신청 건수 · 비율</span></a></span></span>
       <a href="https://selfregi.tistory.com" class="nav-a" target="_blank" rel="noopener">블로그</a>
@@ -760,12 +772,12 @@ p,.pv-r,.ck span,.rvl p{font-size:14px;line-height:1.6}
   </div>
 </nav>
 
-<div class="wrap pg-h"><a class="pg-back" href="index.html#start"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>다른 등기 고르기</a><div class="pg-row"><div><h1 id="pg-h1">소유권이전등기 신청서·위임장 자동완성</h1><p id="pg-p">등기부 한 장을 올리면 위임장·신청서에 들어갈 부동산 정보와 매도인이 채워지고, 셀프등기 순서를 한 단계씩 안내합니다.</p></div><nav class="pg-seg" aria-label="거래 종류"><a id="pg-sale" href="normal_form.html" aria-current="page">매매</a><a id="pg-gift" href="normal_form.html?type=gift">증여</a></nav></div></div>
+<div class="wrap pg-h"><a class="pg-back" href="index.html#start"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>다른 등기 고르기</a><div class="pg-row"><div><h1 id="pg-h1">소유권이전등기 신청서·위임장 자동완성</h1><p id="pg-p">등기부 한 장을 올리면 위임장·신청서에 들어갈 부동산 정보와 매도인이 채워지고, 셀프등기 순서를 한 단계씩 안내합니다.</p></div><nav class="pg-seg" aria-label="거래 종류"><a id="pg-sale" href="normal_form.html" aria-current="page">매매</a><a id="pg-presale" href="normal_form.html?case=presale">매매(분양)</a><a id="pg-gift" href="normal_form.html?type=gift">증여</a></nav></div></div>
 <!-- 첫 화면 미리 적기(2026-10-23) — 처음 온 사람(저장값 없음)에게 render()가 그리는 것과 같은 HTML. 스크립트를 실행하지 않는 검색 로봇도 화면 글을 읽는다.
      render()가 곧바로 덮어쓰므로 동작에는 영향 없음. 첫 화면 문구·구조를 바꾸면 다시 뽑아 교체: chrome --headless=new --dump-dom http://localhost:4600/normal_form.html 의 #app 안쪽(새 프로필 = 저장값 없음) -->
 <main class="wrap" id="app" aria-live="polite"><!--PRE:START--><section class="home" aria-label="내 집"><div class="home-eb">내 셀프등기</div><div class="home-addr empty">아직 집 정보가 없어요</div><div class="home-sub">등기부를 올리면 주소와 매도인이 여기에 나옵니다</div><button type="button" class="home-ck" data-prep="1">준비서류 체크리스트 <b>0 / 13</b></button><div class="home-date"><label for="bal">잔금일</label><input type="date" id="bal" value=""></div><ol class="stp7" aria-label="진행 단계"><li><button type="button" class="s7 cur sel" data-ph="1" aria-current="step"><span class="s7-n">1</span><span class="s7-t">매매정보</span></button></li><li><button type="button" class="s7" data-ph="2"><span class="s7-n">2</span><span class="s7-t">채권·인지</span></button></li><li><button type="button" class="s7" data-ph="3"><span class="s7-n">3</span><span class="s7-t">수수료·취득세</span></button></li><li><button type="button" class="s7" data-ph="4"><span class="s7-n">4</span><span class="s7-t">위임장</span></button></li><li><button type="button" class="s7" data-ph="5"><span class="s7-n">5</span><span class="s7-t">신청서</span></button></li><li><button type="button" class="s7" data-ph="6"><span class="s7-n">6</span><span class="s7-t">잔금일</span></button></li><li><button type="button" class="s7" data-ph="7"><span class="s7-n">7</span><span class="s7-t">접수</span></button></li></ol><p class="stp-note">단계마다 입력·체크를 모두 마치면 번호가 ✓로 바뀝니다 · 둘러볼 때는 단계 번호를 누르세요</p></section><div class="hgrid"><div class="stage"><section class="ocr" id="reg" aria-labelledby="ocr-t"><div class="ch"><div class="ci">0</div><div class="ct" id="ocr-t">서류로 자동 채우기</div><span></span></div><p class="hero-note"><b>등기부나 신고필증 중 있는 것부터 올리면 됩니다.</b> 민감정보는 출력 후 적어도 됩니다.</p><div class="drop" id="dz"><svg class="dz-ic" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#2A62F0" stroke-width="2"></path><path d="M26 2v10h10" fill="none" stroke="#2A62F0" stroke-width="2"></path><path d="M9 22h20M9 28h20M9 34h13" stroke="#2A62F0" stroke-width="2.4" stroke-linecap="round"></path></svg><div class="slot-t">등기부 · 신고필증 올리기</div><div class="sub">등기부는 주소·매도인, 신고필증은 이름·거래가액·계약일을 채웁니다.<br><b>사진이면 여러 장을 한꺼번에</b> 올려 주세요.</div><label class="fb" for="fi">파일 선택</label><input type="file" id="fi" accept="application/pdf,image/*,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple="" hidden=""><div class="say"></div></div><div class="reg-row"><p class="reg-safe">올린 서류는 이 기기 안에서만 읽고, <span class="reg-nw">서버로 보내지 않습니다</span></p></div><p class="ocr-docs"><b>취득세 납부확인서</b>를 올리면 세액도 채워집니다.</p><p class="reg-how">등기부가 없다면 인터넷등기소에서 회원가입 없이 열람(1,100원)한 뒤 PDF로 저장해 올리세요.</p><a class="iros" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소 바로가기 ↗</a><p class="reg-how">받아 둔 위임장 파일(.docx)을 올리면 다른 기기에서 입력한 내용을 이어서 씁니다.</p></section><p class="dm-row"><button type="button" class="dm-open" data-dm="1">올릴 수 있는 서류 보기</button></p><section class="wz" aria-labelledby="wz-t"><div class="wz-h"><span class="ph-n">1</span><div><h2 class="ph-t" id="wz-t">매매정보</h2><span class="ph-w">계약·당사자 정보</span></div></div><div class="wz-card" id="p-deal"><div class="wz-ct"><b>계약 정보</b><span class="pill">매매계약서 · 신고필증</span></div><div class="fld"><label for="dl-cause">계약일 <small>등기원인 — 잔금일이 아니라 계약서 작성일</small></label><input type="date" id="dl-cause" data-deal="cause" value=""></div><div class="fld"><label for="dl-price">거래가액 <small>매매계약서·신고필증 금액</small></label><input id="dl-price" data-deal="price" data-num="1" inputmode="numeric" placeholder="숫자만" value=""></div><div class="fld"><label for="dl-report">거래신고관리번호 <small>부동산거래계약 신고필증</small></label><input id="dl-report" data-deal="report" autocomplete="off" placeholder="예: 12345-2026-10-1234567" value=""></div><div class="fld"><label for="dl-share">이전할 지분 <small>매도인 지분을 모두 사면 「전부」</small></label><select id="dl-share" data-deal="share"><option selected="">전부</option><option>2분의 1</option></select></div></div><div class="wz-card"><div class="pv pe" id="pe"><div class="pv-h">매도인 · 매수인</div><div class="pe-p"><div class="pe-t">매도인</div><span class="pe-f"><label for="pe-s0-name">성명</label><input id="pe-s0-name" class="pv-in" value="" autocomplete="off"></span><span class="pe-f"><label for="pe-s0-addr">주소</label><input id="pe-s0-addr" class="pv-in" value="" placeholder="초본상 현재 주소" autocomplete="off"></span></div><label class="ck pe-ck"><input type="checkbox" id="pe-sj"><span>매도인이 2명(공동명의)</span></label><div class="pe-p"><div class="pe-t">매수인</div><span class="pe-f"><label for="pe-b0-name">성명</label><input id="pe-b0-name" class="pv-in" value="" autocomplete="off"></span><span class="pe-f"><label for="pe-b0-addr">주소</label><input id="pe-b0-addr" class="pv-in" value="" placeholder="등본상 주소" autocomplete="off"></span><span class="pe-f"><label for="pe-b0-rrn">주민번호</label><input id="pe-b0-rrn" class="pv-in" value="" placeholder="비워 두면 출력 후 직접" autocomplete="off" inputmode="numeric"></span></div><label class="ck pe-ck"><input type="checkbox" id="pe-bj"><span>매수인이 2명(공동명의)</span></label><p class="sm" id="pe-sum">신청서·위임장은 1부입니다.</p><button type="button" class="btn" data-pe="ok">완료</button></div></div><p class="hero-note">입력과 단계 안내는 무료입니다. <b>위임장·신청서 Word 파일은 4단계에서 9,900원 결제 후</b> 받습니다.</p><div class="wz-nav"><span></span><button type="button" class="btn" data-ph="2" data-next="1">다음: 채권·인지 →</button></div></section><p class="disc">세액·채권 금액은 각 기관 영수증 기준이며, 최종 확인은 관할 등기소에서 하세요.</p></div><aside class="pvp pvp-empty" aria-label="문서 반영 미리보기"><div class="pvp-bar"><b>문서 반영 미리보기</b><span>채운 칸 1 · 남은 칸 17</span><button type="button" data-pvp="1">보기</button></div><div class="pvp-c"><div class="pvp-h"><h2>문서 반영 미리보기</h2><span class="pvp-cn">채운 칸 <b>1</b> · 남은 칸 <b>17</b></span><button type="button" class="pvp-x" data-pvp="0">닫기</button></div><div class="pv"><div class="pv-h">위임장 · 신청서 공통</div><div class="pv-r"><span class="pv-k">부동산의 표시</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="addr">입력</button></span></div><div class="pv-r"><span class="pv-k">구조</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="struct">입력</button></span></div><div class="pv-r"><span class="pv-k">전유면적</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="area">입력</button></span></div><div class="pv-r"><span class="pv-k">대지권 비율</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="land">입력</button></span></div><div class="pv-r"><span class="pv-k">이전할 지분</span><span class="pv-v">전부 <button type="button" class="pv-x" data-edit="share">고치기</button></span></div><div class="pv-r"><label class="pv-k" for="cause">등기원인</label><span class="pv-v"><input type="date" id="cause" class="pv-in" aria-label="매매계약 체결일" value=""></span></div><div class="pv-r"><span class="pv-k">매도인</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">매도인 주소</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">매수인</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">매수인 주소</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">대리인 (위임장)</span><span class="pv-v miss">아직 입력 전</span></div></div><div class="pv"><div class="pv-h">신청서에만</div><div class="pv-r"><span class="pv-k">매수인 주민번호</span><span class="pv-v"><span class="pv-s">비워 두면 직접 기재</span></span></div><div class="pv-r"><span class="pv-k">거래가액</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="price">입력</button></span></div><div class="pv-r"><span class="pv-k">거래신고관리번호</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="report">입력</button></span></div><div class="pv-r"><span class="pv-k">부동산 고유번호</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="uid">입력</button></span></div><div class="pv-r"><span class="pv-k">시가표준액</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">취득세</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">국민주택채권</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">수수료 납부번호</span><span class="pv-v miss">아직 입력 전</span></div></div><a class="sample" href="sample_wimi.png" target="_blank" rel="noopener"><svg class="sample-ic" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#2A62F0" stroke-width="2"></path><path d="M26 2v10h10" fill="none" stroke="#2A62F0" stroke-width="2"></path><path d="M9 22h20M9 28h20M9 34h13" stroke="#2A62F0" stroke-width="2.4" stroke-linecap="round"></path></svg><span><b>결제 후 받는 위임장 견본</b><small>가상 인물로 채운 견본 · 눌러서 크게 보기</small></span></a></div></aside></div><!--PRE:END--></main>
 <script>/* 저장값·이용권·이어서 하기·증여·예시 모드로 들어온 사람에게는 위 첫 화면이 맞지 않으므로 render() 전까지 가린다(깜빡임 방지). render()가 pre-hide를 지운다 */
-(function(){try{var q=location.search+location.hash,a=document.getElementById('app');if(/type=gift|pass=|[#&]r=|demo=/.test(q)){a.classList.add('pre-hide');return;}
+(function(){try{var q=location.search+location.hash,a=document.getElementById('app');if(/type=gift|case=presale|pass=|[#&]r=|demo=/.test(q)){a.classList.add('pre-hide');return;}
 ['selfregi_hub_v1','selfregi_form_v1','selfregi_pass_v1','selfregi_relay_v1'].some(function(k){var v=localStorage.getItem(k);return v&&v!=='{}'&&v!=='null'&&v!=='[]';})&&a.classList.add('pre-hide');}catch(e){}})();</script>
 <section class="wrap seo" id="about" aria-labelledby="seo-h">
 <h2 id="seo-h">자주 묻는 질문</h2>
@@ -790,9 +802,9 @@ p,.pv-r,.ck span,.rvl p{font-size:14px;line-height:1.6}
       <a href="terms.html">이용약관</a>
       <a href="privacy.html">개인정보처리방침</a>
     </div>
-    <div class="foot-biz">셀프등기24 · 대표 허민 · 사업자등록번호 164-20-02315 · 주소 서울특별시 중구 동호로 173 · 문의 <a href="mailto:selfregi999@gmail.com">selfregi999@gmail.com</a> · 전화 070-8019-0609</div>
+    <div class="foot-biz">셀프등기24 · 운영 원더빗스튜디오 · 대표 허민 · 사업자등록번호 164-20-02315 · 주소 서울특별시 중구 동호로 173 · 문의 <a href="mailto:selfregi999@gmail.com">selfregi999@gmail.com</a> · 전화 070-8019-0609</div>
     <div class="foot-copy">
-      © 2026 셀프등기24 · 개인정보를 별도로 저장하지 않으며, 개인정보를 기재하지 않아도 서류 생성이 가능합니다.<br>
+      © 2026 원더빗스튜디오 · 개인정보를 별도로 저장하지 않으며, 개인정보를 기재하지 않아도 서류 생성이 가능합니다.<br>
       본 서비스는 법률 자문을 제공하지 않으며 등기 신청을 대행하지 않습니다. 최종 확인은 관할 등기소 안내를 따라 주세요.
     </div>
   </div>
@@ -958,6 +970,45 @@ var DEMOS=[
 ];
 var mode='real',S=realState();
 function demoOn(){return mode!=='real';}
+var PRESALE_Q=!GIFT&&/[?&]case=presale(&|$)/.test(location.search);
+if(PRESALE_Q&&!demoOn()){S.hub.presale=Object.assign({on:true,trust:true},S.hub.presale||{});S.hub.presale.on=true;wr(K.hub,S.hub);}
+function isPresale(){return !GIFT&&!!(S.hub.presale&&S.hub.presale.on);}
+function isTrustPs(){return isPresale()&&S.hub.presale.trust!==false;}
+function syncSeg(){
+  if(GIFT)return;
+  var ps=isPresale(),ms=document.getElementById('pg-sale'),mp=document.getElementById('pg-presale'),mg=document.getElementById('pg-gift'),h=document.getElementById('pg-h1'),q=document.getElementById('pg-p');
+  [ms,mp,mg].forEach(function(el){if(el)el.removeAttribute('aria-current');});
+  if(ps&&mp)mp.setAttribute('aria-current','page');
+  else if(ms)ms.setAttribute('aria-current','page');
+  if(h)h.textContent=ps?'신축 분양 소유권이전등기 서류 자동완성':'소유권이전등기 신청서·위임장 자동완성';
+  if(q)q.textContent=ps?'보존등기가 끝난 등기부를 올리면 부동산 정보·신탁사·신탁원부가 자동으로 채워지고, 분양 셀프등기 순서를 한 단계씩 안내합니다.':'등기부 한 장을 올리면 위임장·신청서에 들어갈 부동산 정보와 매도인이 채워지고, 셀프등기 순서를 한 단계씩 안내합니다.';
+}
+function corpKind(nm){
+  var s=String(nm||'').replace(/\s+/g,'');if(!s)return '';
+  if(/신탁/.test(s))return 'trust';
+  if(/주식회사|유한회사|㈜|\(주\)|건설|개발|디앤씨|산업|주택|도시공사|정비사업조합|재건축|재개발|지역주택조합|디벨로퍼|자산관리|홀딩스|법인/.test(s))return 'builder';
+  return '';
+}
+function normSeller(nm){
+  return String(nm||'').replace(/\(수탁자\)|\(위탁자\)|주식회사|\(주\)|㈜|유한회사|\(유\)/g,'').replace(/[\s·.,()\[\]\-]/g,'');
+}
+function sameSeller(a,b){
+  var na=normSeller(a),nb=normSeller(b);if(!na||!nb)return true;
+  return na===nb;
+}
+function setPresaleMode(on,trustVal){
+  if(GIFT)return;
+  if(on){var g=reg();S.hub.presale=Object.assign({on:true,trust:true},(g&&g.presale)||{},S.hub.presale||{},{on:true});if(trustVal!==undefined)S.hub.presale.trust=!!trustVal;}
+  else if(S.hub.presale){S.hub.presale.on=false;}
+  saveHub();
+  try{var u=new URL(location.href);if(on)u.searchParams.set('case','presale');else u.searchParams.delete('case');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  syncSeg();render();
+}
+(function(){
+  var ms=document.getElementById('pg-sale'),mp=document.getElementById('pg-presale');
+  if(!GIFT&&ms)ms.addEventListener('click',function(e){e.preventDefault();if(!isPresale())return;setPresaleMode(false);track('hub_presale',{key:'tab_off'});toast('일반 매매 서류로 전환했습니다.');});
+  if(!GIFT&&mp)mp.addEventListener('click',function(e){e.preventDefault();if(isPresale())return;setPresaleMode(true);track('hub_presale',{key:'tab_on'});toast('매매(분양) 서류로 전환했습니다.');});
+})();
 function saveHub(){if(demoOn())return;wr(K.hub,S.hub);syncForm();}
 function saveRelay(vals){
   Object.keys(vals).forEach(function(k){S.relay[k]=Array.isArray(vals[k])?(vals[k][0]||''):vals[k];});
@@ -990,9 +1041,9 @@ function summarize(res){
   var g={addr:jb.addr,apt:jb.apt,dong:jb.dong,floor:ex.floor,ho:ex.ho,
     struct:String(P.exclusiveStruct||'').replace(/[\d.,]+\s*(?:㎡|m2|m²).*$/,'').trim(),area:P.exclusiveArea||'',
     land:r?(r.denom+'분의 '+r.num):'',uid:res.uid||'',
-    owners:(res.owners||[]).map(function(o){var sh=o.share&&!o.share.sole?o.share:{};return {name:o.name||'',share:o.shareRaw||'',sd:sh.denom?String(sh.denom):'',sn:sh.num?String(sh.num):'',regAddr:o.registryAddress||''};}),
+    owners:(res.owners||[]).map(function(o){var sh=o.share&&!o.share.sole?o.share:{};return {name:o.name||'',share:o.shareRaw||'',sd:sh.denom?String(sh.denom):'',sn:sh.num?String(sh.num):'',regAddr:o.registryAddress||'',regNo:o.regNo||''};}),
     liens:(res.activeLiens||[]).map(function(L){return {purpose:L.purpose||'',amount:L.maxAmount||'',creditor:L.creditor||''};}),
-    blockers:(res.blockers||[]).map(function(b){return b.purpose;}),isTrust:!!res.isTrust,
+    blockers:(res.blockers||[]).map(function(b){return b.purpose;}),isTrust:!!res.isTrust,presale:res.presale||null,gapguFound:!!res._gapguFound,
     /* 소유권 제한 판정(2026-10-25, 리포트 D1): none일 때만 「없음」. 사진 판독(regfields)은 상태가 없어 hasBlocker로 정한다 */
     blk:res.blockerStatus||(res.hasBlocker?'check':(res._ocr?'ocr':'none')),blkW:res.blockerWords||[],
     /* 제한 등기 상세(2026-10-25): 요약표 「등기목적」은 「약정/금지사항/환매특약」 같은 분류 이름이라 주요등기사항 문구까지 넘긴다(접수일·접수번호는 뺀다) */
@@ -1004,6 +1055,14 @@ function summarize(res){
   g.low={};Object.keys(LOW).forEach(function(k){if(CF[k]==='low')g.low[LOW[k]]=1;});
   if((res._confirm||[]).length)g.low.addr=1;
   g.got=['addr','floor','ho','struct','area','land','uid'].filter(function(k){return has(g[k]);}).length+(g.owners.length&&has(g.owners[0].name)?1:0);
+  if(!g.presale&&!g.gapguFound&&g.owners.length>=1&&g.owners.length<=2){
+    var allCorp=g.owners.every(function(o){return !!corpKind(o.name)||(o.regNo&&/^\d{6}-\d{7}$/.test(String(o.regNo).replace(/\s+/g,'')));});
+    if(allCorp){
+      var hasTr=g.isTrust||g.owners.some(function(o){return corpKind(o.name)==='trust';});
+      g.presale={trust:hasTr,preserveDate:null,preserveNo:null,trustBook:null,landTrustRank:null};
+      if(hasTr)g.isTrust=true;
+    }
+  }
   return g;
 }
 
@@ -1096,8 +1155,9 @@ function regScan(){
   if(g.lienSt==='unread'&&!g.liens.length&&g.lienN)row(false,'확인 필요','근저당권 — 요약표를 읽지 못해 말소 여부를 확인하지 못했습니다','등기부 원본 을구와 「주요 등기사항 요약」 3번에서 지금 남아 있는 근저당을 확인해 주세요.');
   else row(!g.liens.length,g.liens.length?'확인 필요':'없음','근저당권'+(g.liens.length?' '+g.liens.length+'건 — '+(GIFT?'증여 후에도 등기부에 남습니다 · 채무를 넘겨받으면 부담부증여(이 서비스 대상 아님)':'잔금일 상환·말소 서류를 받기로 했는지'):''),g.liens.map(function(L){return (L.creditor||L.purpose)+(L.amount?' · 채권최고액 '+L.amount+'원':'');}).join(' / '));
   blkRow(g,row);
-  row(!g.isTrust,g.isTrust?'확인 필요':'아님','신탁(현재 소유자가 수탁자)','');
-  if(g.sepReg)row(false,'확인 필요','표제부 「별도등기 있음」','');
+  if(isTrustPs()&&g.isTrust)row(true,'신축 신탁','신탁사 분양 단지 — 소유권이전 및 신탁등기 말소를 1건으로 함께 신청합니다',g.presale&&g.presale.trustBook?'신탁원부 '+g.presale.trustBook:'');
+  else row(!g.isTrust,g.isTrust?'확인 필요':'아님','신탁(현재 소유자가 수탁자)','');
+  if(g.sepReg){if(isTrustPs())row(true,'안내','표제부 「별도등기 있음」 — 신탁사 날인용 대지지분포기증서·토지신탁말소 위임장을 함께 만듭니다','');else row(false,'확인 필요','표제부 「별도등기 있음」','');}
   var co=coOwnerSale();if(co)row(false,'확인 필요','공유 — 소유자 '+g.owners.length+'명 중 '+esc(co.name)+' 님 지분만 이전','신청서 「등기의 목적」은 갑구 순위번호를 보고 직접 적습니다');
   var cp=coPartial();if(cp)row(false,'확인 필요','공유 — 소유자 '+cp.total+'명 중 '+cp.sel+'명만 매도인','빠진 공유자: '+cp.missing.join(', ')+' · 「등기의 목적」은 공란으로 두고 갑구 순위번호를 보고 직접 적습니다');
   g.owners.forEach(function(o){if(o.regAddr)row(false,'대조','매도인 등기부 주소 — 초본의 현재 주소와 이어지는지',o.regAddr);});
@@ -1167,9 +1227,13 @@ function hubForm(){
   if(b.length<2)b=b.slice(0,1).map(function(o){delete o.shareDenom;delete o.shareNum;return o;});
   if(s.length<2)s=s.slice(0,1).map(function(o){delete o.shareDenom;delete o.shareNum;return o;});
   var cd=(S.hub.cause||'').split('-'),bd=(S.hub.balance||'').split('-'),sh=shareTxt(),fr=frac(sh);
+  var ps=isPresale()?Object.assign({on:true,trust:true},(reg()&&reg().presale)||{},S.hub.presale||{}):null;
   var o=Object.assign(clone(x),{v:3,ts:Date.now(),dealType:GIFT?'gift':'sale',
     buyerName:b[0]?b[0].name:'',buyerAddr:b[0]?b[0].addr:'',buyerRrn:rrnOf(0),
-    sellerName:s[0]?s[0].name:'',sellerAddr:s[0]?s[0].addr:'',sellerCeo:'',sellerCorpReg:'',
+    sellerName:s[0]?s[0].name:'',sellerAddr:s[0]?s[0].addr:'',
+    sellerCeo:isPresale()?(has(E.ceo)?E.ceo:(x.sellerCeo||'')):'',
+    sellerCorpReg:isPresale()?(has(E.corpReg)?E.corpReg:(x.sellerCorpReg||'')):'',
+    presale:ps,balanceIso:S.hub.balance||'',
     buyerJoint:b.length>1,sellerJoint:s.length>1,buyers:b,sellers:s,agentIdx:Math.min(Math.max(+P.agent||0,0),Math.max(b.length-1,0)),
     jibun:p.jibun,dong:p.dong,ho:p.ho,total:p.total,unit:p.unit,aptName:p.apt,propStruct:p.struct,propArea:p.area,floor:p.floor,propertyUid:p.uid,
     dealReportNo:has(E.report)?E.report:(x.dealReportNo||''),dealPrice:has(E.price)?digits(E.price):(x.dealPrice||''),
@@ -1221,7 +1285,7 @@ var T={
   apply:{t:'소유권이전등기 신청서 받기',shot:'app',done:function(){return !!S.hub.apply;},
     note:function(d){if(d)return '받음 · 납부 번호 반영';if(!S.pass)return '위임장 결제 후';var n=payLeftFor();return n?'납부 번호 '+n+'건 남음':(!f('tax')?'취득세 칸은 비워 둡니다 · 납부 후 다시 받거나 직접 적기':'납부 번호가 자동으로 들어갑니다');}},
   rj:{t:'자주 반려되는 사유 최종 점검',done:function(){return !!S.hub.rjok;},
-    note:function(d){if(d)return '확인함';var g=S.hub.reg;if(!g)return '등기부를 올리면 자동 점검';var n=(g.liens.length?1:0)+(blkOn(g)?1:0)+(g.isTrust?1:0)+(g.sepReg?1:0);return '등기부 자동 점검 · '+(n?'확인 필요 '+n+'건':'특이사항 없음');}},
+    note:function(d){if(d)return '확인함';var g=S.hub.reg;if(!g)return '등기부를 올리면 자동 점검';var n=(g.liens.length?1:0)+(blkOn(g)?1:0)+((g.isTrust&&!isTrustPs())?1:0)+((g.sepReg&&!isTrustPs())?1:0);return '등기부 자동 점검 · '+(n?'확인 필요 '+n+'건':'특이사항 없음');}},
   visit:{t:'등기소 접수',done:function(){return !!S.hub.visit;},note:function(d){return d?'접수 완료':'관할 등기소 한 번 · 제출 순서대로';}}
 };
 /* 진행 순서. 이미 냈다고 고른 납부는 번호가 없어도 다음으로 넘어간다(가이드를 보고 온 사람) */
@@ -1337,13 +1401,32 @@ function dealCheck(k,v){
   if(k==='report'){if(!/^\d{3,6}-\d{4}-\d{1,2}-\d{4,8}$/.test(v.replace(/\s/g,'')))return '거래신고관리번호 모양이 신고필증 예(12345-2026-10-1234567)와 다릅니다. 신고필증을 보고 다시 확인해 주세요.';
     if(R.no&&R.no.replace(/\s/g,'')!==v.replace(/\s/g,''))return '신고필증에서 읽은 관리번호('+R.no+')와 다릅니다.';}
   return '';}
+function presaleBox(){
+  if(!isPresale())return '<div class="ps-bar"><span>신축 분양 아파트 첫 입주인가요?</span><button type="button" class="home-ck" data-ps-on="1">매매(분양)으로 전환</button></div>';
+  var x=S.form||{},ps=Object.assign({},(reg()&&reg().presale)||{},S.hub.presale||{}),tr=isTrustPs();
+  var ceo=ed('ceo')||x.sellerCeo||'',cr=ed('corpReg')||x.sellerCorpReg||'';
+  return '<div class="wz-card ps-card" id="p-presale"><div class="wz-ct"><b>신축 분양 추가 정보</b><button type="button" class="pv-x" data-ps-off="1">일반 매매로 전환</button></div>'
+    +'<div class="ps-seg" role="group" aria-label="매도인 법인 구분">'
+    +'<button type="button" data-ps-trust="1" aria-pressed="'+tr+'">매도인이 신탁사</button>'
+    +'<button type="button" data-ps-trust="0" aria-pressed="'+(!tr)+'">시행사·시공사·조합</button></div>'
+    +'<p class="sm" style="margin:0 0 12px">'+(tr?'매도인이 신탁사(수탁자)인 단지입니다. 소유권이전·신탁말소 신청서와 위임장, 그리고 신탁사가 날인할 신탁재산 포기증서·토지 신탁등기변경 위임장까지 총 4종을 만듭니다. 건물 등기부 표제부에 토지 별도등기가 없으면 3·4번 서류는 생략할 수 있습니다.':'매도인이 신탁사 외 법인(시행사·시공사·조합)인 단지입니다. 등기목적은 소유권이전, 등기원인은 매매로 일반 매매와 같고, 매도 법인의 대표이사·법인등록번호를 서류에 함께 적습니다.')+'</p>'
+    +'<div class="ps-grid">'
+    +'<div class="fld"><label for="dl-ceo">매도 법인 대표이사 성명 <small>법인 등기부·인감증명서 확인</small></label><input id="dl-ceo" data-deal="ceo" autocomplete="off" placeholder="예: 홍길동 (비우면 공란 인쇄)" value="'+esc(ceo)+'"></div>'
+    +'<div class="fld"><label for="dl-corpreg">매도 법인등록번호 <small>등기부 갑구 소유자 옆 13자리</small></label><input id="dl-corpreg" data-deal="corpReg" autocomplete="off" placeholder="예: 110111-0000000" value="'+esc(cr)+'"></div>'
+    +'</div>'
+    +(tr?'<div class="ps-grid" style="margin-top:8px">'
+      +'<div class="fld"><label for="ps-pdate">보존등기 접수일 <small>등기부 갑구 1번</small></label><input id="ps-pdate" data-ps-f="preserveDate" autocomplete="off" placeholder="예: 2026년10월15일" value="'+esc(ps.preserveDate||'')+'"></div>'
+      +'<div class="fld"><label for="ps-pno">보존등기 접수번호 <small>등기부 갑구 1번</small></label><input id="ps-pno" data-ps-f="preserveNo" autocomplete="off" placeholder="예: 제54321호" value="'+esc(ps.preserveNo||'')+'"></div>'
+      +'</div><div class="fld" style="margin-top:8px"><label for="ps-book">신탁원부 번호 <small>갑구 1번 권리자란 · 비워 두면 공란으로 인쇄</small></label><input id="ps-book" data-ps-f="trustBook" autocomplete="off" placeholder="예: 제2026-1234호" value="'+esc(ps.trustBook||'')+'"></div>':'')
+    +'<p class="sm" style="margin:6px 0 0"><a class="ps-link" href="sinchuk.html#check" target="_blank" rel="noopener">신축 셀프등기 준비서류 · 매수자 사전입력 안내 보기 ↗</a></p></div>';
+}
 /* ① 매매정보 — 계약일·거래가액·관리번호·이전할 지분은 바꾸는 즉시 저장, 매도인·매수인은 편집기 */
 function dealScreen(){
   if(GIFT)return giftScreen();
   var x=S.form||{},pr=ed('price')||digits(x.dealPrice),rp=ed('report')||x.dealReportNo||'',sh=shareTxt();
-  return '<div class="wz-card" id="p-deal"><div class="wz-ct"><b>계약 정보</b><span class="pill">매매계약서 · 신고필증</span></div>'
-    +'<div class="fld"><label for="dl-cause">계약일 <small>등기원인 — 잔금일이 아니라 계약서 작성일</small></label><input type="date" id="dl-cause" data-deal="cause" value="'+esc(causeIso())+'"></div>'
-    +'<div class="fld"><label for="dl-price">거래가액 <small>매매계약서·신고필증 금액</small></label><input id="dl-price" data-deal="price" data-num="1" inputmode="numeric" placeholder="숫자만" value="'+esc(pr?Number(pr).toLocaleString('ko-KR'):'')+'"></div>'
+  return presaleBox()+'<div class="wz-card" id="p-deal"><div class="wz-ct"><b>'+(isPresale()?'분양계약 정보':'계약 정보')+'</b><span class="pill">'+(isPresale()?'분양계약서 · 신고필증':'매매계약서 · 신고필증')+'</span></div>'
+    +'<div class="fld"><label for="dl-cause">계약일 <small>등기원인 — 잔금일이 아니라 '+(isPresale()?'분양계약서':'계약서')+' 작성일</small></label><input type="date" id="dl-cause" data-deal="cause" value="'+esc(causeIso())+'"></div>'
+    +'<div class="fld"><label for="dl-price">거래가액 <small>'+(isPresale()?'분양계약서·신고필증 금액':'매매계약서·신고필증 금액')+'</small></label><input id="dl-price" data-deal="price" data-num="1" inputmode="numeric" placeholder="숫자만" value="'+esc(pr?Number(pr).toLocaleString('ko-KR'):'')+'"></div>'
     +'<div class="fld"><label for="dl-report">거래신고관리번호 <small>부동산거래계약 신고필증</small></label><input id="dl-report" data-deal="report" autocomplete="off" placeholder="예: 12345-2026-10-1234567" value="'+esc(rp)+'"></div>'
     +'<div class="fld"><label for="dl-share">이전할 지분 <small>매도인 지분을 모두 사면 「전부」</small></label><select id="dl-share" data-deal="share">'+SHARE.map(function(o){return '<option'+(o===sh?' selected':'')+'>'+o+'</option>';}).join('')+'</select></div>'
     +'</div>'
@@ -1379,7 +1462,7 @@ function render(){
     +'<div class="pvp-c"><div class="pvp-h"><h2>문서 반영 미리보기</h2><span class="pvp-cn">채운 칸 <b>'+pv.ok+'</b> · 남은 칸 <b>'+pv.left+'</b></span><button type="button" class="pvp-x" data-pvp="0">닫기</button></div>'+pv.html
     +(GIFT?'':'<a class="sample" href="sample_wimi.png" target="_blank" rel="noopener">'+DZ_IC.replace('dz-ic','sample-ic')+'<span><b>결제 후 받는 위임장 견본</b><small>가상 인물로 채운 견본 · 눌러서 크게 보기</small></span></a>') /* 10/24 사용자: 링크로 줄이니 안 보인다 → 버튼 형태로 복귀 */
     +'</div>'+(RV_STEP[STEPS[VIEW-1].k]?reviewLine('rvl-side'):'')+'</aside></div>'; /* 넓은 화면(961px~, 휴대폰 「데스크톱 보기」 포함)은 미리보기 아래 */
-  A.innerHTML=W(html);A.classList.remove('pre-hide');bind();motion();
+  syncSeg();A.innerHTML=W(html);A.classList.remove('pre-hide');bind();motion();
 }
 /* 그린 뒤 움직임만 덧붙인다 — 단계를 바꿨을 때 화면 들어오기, 새로 끝난 단계 ✓, 방금 판독한 칸 차례로 밝히기 */
 function motion(){
@@ -1400,7 +1483,7 @@ function homeCard(){
   if(GIFT)dd=giftDue();
   var sub=sellerName()?'매도인 '+sellerName():'';
   return '<section class="home" aria-label="내 집">'
-    +'<div class="home-eb">내 셀프등기'+(GIFT?' · 증여':'')+'</div>'
+    +'<div class="home-eb">내 셀프등기'+(GIFT?' · 증여':(isPresale()?(isTrustPs()?' · 분양 · 신탁사 매도':' · 분양 · 법인 매도'):''))+'</div>'
     +(a?'<div class="home-addr">'+esc(a)+'</div>'+(sub?'<div class="home-sub">'+esc(sub)+'</div>':'')
        :'<div class="home-addr empty">아직 집 정보가 없어요</div><div class="home-sub">등기부를 올리면 주소와 매도인이 여기에 나옵니다</div>')
     +'<button type="button" class="home-ck" data-prep="1">준비서류 체크리스트 <b>'+prepCnt()+' / '+prepItems().length+'</b></button>'
@@ -1438,9 +1521,9 @@ function regCard(){
     +'<div class="slot-t">서류 올리기</div><div class="sub">'+(g?'등기부 '+g.got+'칸 반영됨 · ':'')+'등기부 · '+(GIFT?'':'신고필증 · ')+'취득세 납부확인서 · 받아 둔 위임장(.docx)</div>'
     +'<label class="fb" for="fi">파일 선택</label><input type="file" id="fi" accept="'+FI_ACCEPT+'" multiple hidden></div>'+regRow()+'</section>'+'<p class="dm-row"><button type="button" class="dm-open" data-dm="1">올릴 수 있는 서류 보기</button></p>';
   /* 올린 뒤에도 업로드 상자는 그대로 둔다(다른 서류·다시 올리기). 채운 결과는 오른쪽 미리보기에 */
-  return '<section class="ocr" id="reg" aria-labelledby="ocr-t"><div class="ch"><div class="ci'+(g?' ok':'')+'">'+(g?'✓':'0')+'</div><div class="ct" id="ocr-t">'+(GIFT||g?'등기부로 자동 채우기':'서류로 자동 채우기')+'</div><span></span></div>'
+  return '<section class="ocr" id="reg" aria-labelledby="ocr-t"><div class="ch"><div class="ci'+(g?' ok':'')+'">'+(g?'✓':'0')+'</div><div class="ct" id="ocr-t">'+(GIFT||g||isPresale()?'등기부로 자동 채우기':'서류로 자동 채우기')+'</div><span></span></div>'
     +(g?'<p class="sum"><span class="lv'+(g.got<6||g.ocr?' oc':'')+'">'+(g.got<6?'정확도 낮음':(g.ocr?'정확도 보통':'정확도 높음'))+'</span>등기부에서 <b>'+g.got+'칸</b>을 채웠습니다. 미리보기에서 고칠 수 있습니다.</p>'
-      :'<p class="hero-note"><b>'+(GIFT?'등기부 PDF 한 장이면 주소·증여인이 채워집니다.':'등기부나 신고필증 중 있는 것부터 올리면 됩니다.')+'</b> 민감정보는 출력 후 적어도 됩니다.</p>')
+      :'<p class="hero-note"><b>'+(GIFT?'등기부 PDF 한 장이면 주소·증여인이 채워집니다.':(isPresale()?'보존등기가 끝난 건물 등기부를 올리면 신탁사·신탁원부 정보까지 자동으로 채워집니다.':'등기부나 신고필증 중 있는 것부터 올리면 됩니다.'))+'</b> 민감정보는 출력 후 적어도 됩니다.</p>')
     +'<div class="drop" id="dz">'+DZ_IC
     +'<div class="slot-t">'+(GIFT?'등기사항전부증명서 올리기':'등기부 · 신고필증 올리기')+'</div>'
     +'<div class="sub">'+(GIFT?'인터넷등기소에서 받은 PDF는 글자를 그대로 가져옵니다.':'등기부는 주소·매도인, 신고필증은 이름·거래가액·계약일을 채웁니다.')+'<br><b>사진이면 여러 장을 한꺼번에</b> 올려 주세요.</div>'
@@ -1485,7 +1568,7 @@ function causeIso(){if(S.hub.cause)return S.hub.cause;var x=S.form||{};if(!has(x
 function pvBody(g){
   g=g||{};
   var x=S.form||{},R=S.relay||{},cd=S.hub.cause||'',p=prop(),P=pvParty();
-  var cw=GIFT?'증여':'매매',cause=cd?cd.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1년 $2월 $3일 '+cw):(has(x.causeYr)?(x.causeYr+'년 '+x.causeMo+'월 '+x.causeDy+'일 '+cw):'');
+  var cw=GIFT?'증여':(isTrustPs()?'매매 및 신탁재산의 처분':'매매'),cause=cd?cd.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1년 $2월 $3일 '+cw):(has(x.causeYr)?(x.causeYr+'년 '+x.causeMo+'월 '+x.causeDy+'일 '+cw):'');
   var price=ed('price')?won(ed('price')):(has(x.dealPrice)?won(x.dealPrice):''),buyer=buyerName(),agent=(P.b[Math.min(+P.agent||0,P.b.length-1)]||{}).name||'';
   var road=(S.form&&S.form.propRoadAddr)||(reg()&&reg().road)||'';
   var common=[['부동산의 표시',addr(),0,'addr']].concat(has(road)?[['도로명주소',road]]:[]).concat([['구조',p.struct,0,'struct'],['전유면적',has(p.area)?p.area+'㎡':'',0,'area'],['대지권 비율',has(p.total)&&has(p.unit)?p.total+'분의 '+p.unit:'',0,'land'],['이전할 지분',shareTxt(),0,'share'],['등기원인',cause,'cause'],
@@ -1529,7 +1612,18 @@ function peSave(){
   S.form=Object.assign({},S.form||{},{buyers:b.map(function(q,i){return {name:q.name,addr:q.addr,rrn:fr(r[i])};}),buyerRrn:fr(r[0])});
   OPEN.ed_party=false;OPEN.pdraft=OPEN.prrn=OPEN.pjs=OPEN.pjb=null;saveHub();track('hub_party',{key:s.length+':'+b.length});
   var bad=(js&&shareOk(s)===false)||(jb&&shareOk(b)===false);
-  toast(bad?'저장했습니다. 지분 합계가 1이 아닙니다 — 등기부와 대조해 주세요.':'저장했습니다',bad,bad);render();return true;
+  toast(bad?'저장했습니다. 지분 합계가 1이 아닙니다 — 등기부와 대조해 주세요.':'저장했습니다',bad,bad);render();
+  if(!GIFT&&s[0]&&has(s[0].name)){
+    var rptS=S.hub.rptRaw&&S.hub.rptRaw.seller,regS=reg()&&reg().owners&&reg().owners[0]&&reg().owners[0].name;
+    if(has(rptS)&&!sameSeller(s[0].name,rptS)){
+      sellerMismatchDlg('입력한 매도인(공급계약서)',s[0].name,'신고필증 매도인',rptS,function(){var P2=party();P2.s[0].name=rptS;S.hub.party=P2;OPEN.pdraft=OPEN.prrn=OPEN.pjs=OPEN.pjb=null;saveHub();render();toast('신고필증 매도인으로 맞췄습니다.');});
+    }else if(has(regS)&&!sameSeller(s[0].name,regS)){
+      sellerMismatchDlg('입력한 매도인',s[0].name,'등기부 소유자',regS,function(){var P2=party();P2.s[0].name=regS;S.hub.party=P2;OPEN.pdraft=OPEN.prrn=OPEN.pjs=OPEN.pjb=null;saveHub();render();toast('등기부 소유자로 맞췄습니다.');});
+    }else if(!isPresale()&&!S.hub.psAsked&&!(reg()&&reg().gapguFound&&!reg().presale)){
+      var ck=corpKind(s[0].name);if(ck)presaleSuggestDlg('입력하신',s[0].name,ck);
+    }
+  }
+  return true;
 }
 /* 매도인 주소 — 읽어 둔 값 하나(신고필증이 있으면 신고필증, 없으면 같은 이름의 등기부 소유자 주소).
    초본과 같을 때만 넣는다(반려 1위가 주소 불일치). 3안(2026-10-25): 입력칸은 다른 칸과 같은 폭, 바로 아래 제안 상자에
@@ -1549,12 +1643,12 @@ function pvLive(){var pv=pvBody(reg()),t=document.createElement('div');t.innerHT
 /* 미리보기 「매도인 주소」 확인 필요: 주소가 비어 있는데 읽어 둔 주소가 있는 매도인이 있으면 */
 function sAddrPending(){var P=pvParty();return P.s.some(function(q,i){return !has(q.addr)&&!!sAddrSrc(i,q.name);});}
 function sAddrIn(i,q){
-  var id='pe-s'+i+'-addr',r=sAddrSrc(i,q.name),inp=pIn(id,'주소',q.addr,'초본상 현재 주소');
+  var corp=isPresale(),id='pe-s'+i+'-addr',r=sAddrSrc(i,q.name),inp=pIn(id,'주소',q.addr,corp?'법인 본점 주소':'초본상 현재 주소'); /* 12/2 신축: 법인 매도인은 초본이 없다 — 법인 등기사항증명서 본점 */
   if(!r)return inp;
   var on=q.addr===r.v,src=r.src==='신고필증'?'신고필증(신고 당시)':r.src;
   return inp+'<div class="pe-sg'+(on?' ok':'')+'" id="'+id+'-sg" data-sg="'+i+'" data-v="'+esc(r.v)+'">'
     +'<div class="pe-sg-ask"><span class="pe-sg-t"><span class="pe-sg-h">'+esc(src)+'에서 읽은 주소</span><span class="pe-sg-v" id="'+id+'-sv">'+esc(r.v)+'</span></span>'
-    +'<div class="pe-sg-r"><button type="button" data-sgfill="'+i+'" aria-describedby="'+id+'-sv">초본과 같으면 넣기</button></div></div>'
+    +'<div class="pe-sg-r"><button type="button" data-sgfill="'+i+'" aria-describedby="'+id+'-sv">'+(corp?'본점 주소가 같으면 넣기':'초본과 같으면 넣기')+'</button></div></div>'
     +'<div class="pe-sg-ok" role="status"><span>&#10003; '+esc(r.src)+' 주소를 넣었습니다</span><button type="button" data-sgundo="'+i+'">되돌리기</button></div>'
     +'</div>';}
 function partyEd(){
@@ -1694,7 +1788,9 @@ function wimiPv(full){var p=prop();if(!has(p.jibun))return ''; /* full: 결제 �
   var top='<b>1동의 건물의 표시</b>'+(has(p.uid)?' [고유번호 : '+esc(p.uid)+']':'')+'<br>'+esc(p.jibun+(has(p.apt)?' '+p.apt:'')+(dn?' 제'+dn:''))
     +'<br><b>전유부분의 건물의 표시</b><br>건물의 번호 '+esc((has(p.floor)?'제'+p.floor+'층 ':'')+(has(p.ho)?'제'+p.ho+'호':''))
     +(has(p.struct)||has(p.area)?'<br>구조 '+esc(p.struct||'')+(has(p.area)?' 면적 '+esc(p.area)+'㎡':''):''); /* 대지권 비율은 이용자가 잘 모르는 값이라 흐린 쪽으로(사용자 10/26) */
-  var rest=(has(p.total)&&has(p.unit)?row('대지권의 비율',p.total+' 분의 '+p.unit):'')+row('등기원인과 그 연월일',c?c[0]+'년 '+(+c[1])+'월 '+(+c[2])+'일 매매':'')+row('등기의 목적','소유권이전')+row('이전할 지분',shareTxt())
+  var psM=isTrustPs()?Object.assign({},(reg()&&reg().presale)||{},S.hub.presale||{}):null;
+  var psMTxt=psM?((psM.preserveDate||'년 월 일')+' 접수 '+(psM.preserveNo||'제 호')+(psM.trustBook?' 신탁원부 '+psM.trustBook:'')+'로 경료한 신탁등기말소'):'';
+  var rest=(has(p.total)&&has(p.unit)?row('대지권의 비율',p.total+' 분의 '+p.unit):'')+row('등기원인과 그 연월일',c?c[0]+'년 '+(+c[1])+'월 '+(+c[2])+'일 '+(isTrustPs()?'매매 및 신탁재산의 처분':'매매'):'')+row('등기의 목적',isTrustPs()?'소유권이전 및 신탁등기의 말소':'소유권이전')+row('이전할 지분',shareTxt())+(psMTxt?row('말소할 사항',psMTxt):'')
     +row('대리인',[ag.name,ag.addr].filter(has).join(' '))+row('위임인(매도인)',P.s.map(function(q){return [q.name,q.addr].filter(has).join(' ');}).join(' / '))
     +row('위임인(매수인)',P.b.map(function(q){return [q.name,q.addr].filter(has).join(' ');}).join(' / '));
   if(full)return '<div class="wpv full"><div class="wpv-doc"><div class="wpv-h">위임장</div><div class="wpv-top"><div class="wpv-l">부동산의 표시</div><div class="wpv-sec">'+top+'</div></div>'+rest+'</div>'
@@ -1717,6 +1813,7 @@ function panel(k,d){
       +(k==='wetax'&&GIFT?'<p class="sm">증여세는 홈택스(세무서)에 따로 신고합니다. 등기 서류에는 들어가지 않습니다.</p>':'')
       +(k==='wetax'?(S.hub.rcpt&&f('tax')?'<p class="rc-ok'+(S.hub.rcpt===2?' bad':'')+'">'+(S.hub.rcpt===2?'납부확인서에서 읽었지만 세액 합계가 맞지 않습니다 · 원본과 대조해 주세요':'납부확인서에서 읽은 값입니다 · 원본과 대조해 주세요')+'</p>'
         :'<p class="sm">위택스·이택스 <b>납부확인서 PDF</b>를 맨 위 「서류 올리기」에 올리면 세액이 자동으로 채워집니다. <button type="button" class="link" data-toreg="1">서류 올리기로 이동 ↑</button></p>'):'')
+      +(k==='efee'&&isTrustPs()?'<p class="sm">매도인이 신탁사면 소유권이전(18,000원) 외에 <b>신탁등기 말소분(등기신청수수료 3,000원 · 등록면허세 7,200원 등)</b>이 추가될 수 있으니 관할 등기소·위택스 안내를 함께 확인해 주세요.</p>':'')
       +'<div style="margin-top:12px">'+fieldsHtml(k)+'</div><button type="button" class="btn'+(p?'':' line')+'" data-save="'+k+'">저장</button>'
       +(p?shotBtn(k):'');
   case 'stamp':
@@ -1725,10 +1822,10 @@ function panel(k,d){
   case 'pass':
     if(GIFT)return giftPass(d);
     if(d){var ru=window.SRPay&&!demoOn()?SRPay.reissueUrl():'';
-      return '<p>위임장을 인쇄해 매도인 인감도장으로 날인받고, 2장 이상이면 간인합니다.</p><button type="button" class="btn" data-dl="wimi">위임장 Word 파일 다운로드</button>'
+      return '<p>'+(isTrustPs()?'위임장 · 신탁재산 포기증서 · 토지 신탁등기변경 위임장 3종을 인쇄해 신탁사(분양사무실) 법인인감 날인을 받고, 2장 이상이면 간인합니다.':'위임장을 인쇄해 매도인 인감도장으로 날인받고, 2장 이상이면 간인합니다.')+'</p><button type="button" class="btn" data-dl="wimi">'+(isTrustPs()?'신탁사 날인 서류 3종 받기':'위임장 Word 파일 다운로드')+'</button>'
         +(ru?'<p class="sm">재발급 링크: <a href="'+esc(ru)+'" style="word-break:break-all">'+esc(ru.replace(/^https?:\/\//,'').slice(0,40))+'…</a> — 다른 기기에서도 다시 받을 수 있습니다.</p>':'')+'<button type="button" class="btn line" data-wpv="1">내가 입력한 값으로 위임장 미리보기</button>';} /* 날인 방법 안내는 뻔해서 빼고 입력값 확인으로(사용자 10/26) */
     return wimiPv()+'<div class="pay-p"><b>9,900원</b><span>부동산 1건 · 부가세 포함</span></div>'
-      +'<p class="pay-d">위임장 · 소유권이전등기신청서 · 매매목록(해당 시)</p>'
+      +'<p class="pay-d">'+(isTrustPs()?'위임장 · 소유권이전 및 신탁등기 말소 신청서 · 신탁재산 포기증서 · 토지 신탁등기변경 위임장':'위임장 · 소유권이전등기신청서 · 매매목록(해당 시)')+'</p>'
       +'<p class="pay-re"><b>결제일부터 30일 또는 잔금일부터 14일 중 늦은 날까지</b> 고쳐서 몇 번이든 다시 받을 수 있습니다</p>' /* 서비스 제공 방식 「재발급」·약관 제5조와 같은 문구(사용자 10/26) */ /* 사용자 10/26: 재발급 기간을 카드 안에서 강조(법무사 보수 비교 줄은 빼기) */
       +'<button type="button" class="btn" data-pay="1">9,900원 결제하고 서류 받기</button>'
       +'<p class="sm">토스페이 · 네이버페이</p>'
@@ -2003,20 +2100,28 @@ function readReg(files,skipRcpt,extraDocs){
     /* 소재지번을 못 읽었으면 등기부가 아니거나 거의 읽지 못한 것 — 빈 미리보기를 「정확도 높음」으로 보여주지 않는다 */
     if(!has(g.addr))throw new Error('등기부를 제대로 읽지 못했습니다. <a href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a>에서 등기사항전부증명서를 새로 발급받아 PDF로 올리면 정확하게 읽힙니다.');
     /* 새 등기부를 올리면 부동산 칸을 고친 값은 버리고, 매도인은 새 등기부 소유자로 바꾼다(같은 이름이면 적어 둔 주소 유지) */
-    var E=S.hub.edit||{};['addr','jibun','apt','dong','floor','ho','struct','area','land','uid'].forEach(function(k){delete E[k];});S.hub.court='';
+    var E=S.hub.edit=S.hub.edit||{};['addr','jibun','apt','dong','floor','ho','struct','area','land','uid'].forEach(function(k){delete E[k];});S.hub.court='';
     if(S.hub.party&&g.owners.length){var old=S.hub.party.s;S.hub.party.s=g.owners.slice(0,2).map(function(o){
       var m=old.filter(function(q){return q.name===o.name;})[0];return {name:o.name,addr:m?m.addr:'',sd:g.owners.length>1?o.sd:'',sn:g.owners.length>1?o.sn:''};});}
+    if(!GIFT&&g.presale){S.hub.presale=Object.assign({},S.hub.presale||{},g.presale,{on:true,auto:true});
+      var cReg=g.owners[0]&&g.owners[0].regNo&&!/\*/.test(g.owners[0].regNo)?g.owners[0].regNo:'';
+      if(cReg&&!has(E.corpReg))E.corpReg=cReg;}
+    else if(!GIFT&&!g.presale&&!PRESALE_Q&&S.hub.presale&&S.hub.presale.auto){S.hub.presale.on=false;}
     S.hub.reg=g;saveHub();OPEN.ph=null;FILLED=Date.now();
     var exTxt=[];
     if(extraDocs&&extraDocs.rpt){applyReport(extraDocs.rpt,'pdf',true);exTxt.push('신고필증');}
     if(extraDocs&&extraDocs.rcpt){applyReceipt(extraDocs.rcpt,true);exTxt.push('납부확인서');}
     track('hub_ocr_ok',{step:S.hub.reg.got,type:res._ocr?'photo':'pdf'});
     setOcr({busy:false,pct:1,say:'',err:''});
-    var bt=blkToast(S.hub.reg);
+    var bt=blkToast(S.hub.reg)+(isPresale()&&g.presale?(isTrustPs()?' · 매도인이 신탁사로 확인되어 매매(분양) 서류로 전환했습니다':' · 매도인이 법인으로 확인되어 매매(분양) 서류로 전환했습니다'):'');
     var baseMsg=res._ocr?'사진에서 '+S.hub.reg.got+'칸을 읽었습니다. 원본과 꼭 대조해 주세요.'+(heic?' (HEIC '+heic+'장은 건너뜀)':''):'등기부에서 '+S.hub.reg.got+'칸을 채웠습니다';
     if(exTxt.length)baseMsg+=' ('+exTxt.join('·')+'도 함께 반영)';
     toast(baseMsg+bt,!!bt,!!res._ocr||!!bt);
     scrollToEl(document.getElementById('reg'));
+    var rptSel=S.hub.rptRaw&&S.hub.rptRaw.seller,regSel=g.owners&&g.owners[0]&&g.owners[0].name;
+    if(!GIFT&&has(rptSel)&&has(regSel)&&!sameSeller(regSel,rptSel)){
+      sellerMismatchDlg('등기부 소유자',regSel,'신고필증 매도인',rptSel,function(){var P2=party();P2.s[0].name=rptSel;S.hub.party=P2;OPEN.pdraft=OPEN.prrn=OPEN.pjs=OPEN.pjb=null;saveHub();render();toast('신고필증 매도인으로 변경했습니다.');});
+    }
   }).catch(function(e){
     if(extraDocs&&(extraDocs.rpt||extraDocs.rcpt)){
       if(extraDocs.rpt)applyReport(extraDocs.rpt,'pdf',!!extraDocs.rcpt);
@@ -2044,6 +2149,8 @@ function applyReport(r,type,silent){
   var P=party(),E=S.hub.edit=S.hub.edit||{},got=[],kept=0;
   /* 12/2 공동명의 신고필증 — 매도인 · 매수인을 2명씩(빈 칸만). 매수인 주소와 거래지분도 넣는다 */
   var SS=r.sellers||[],BB=r.buyers||[];
+  var prevSeller=P.s&&P.s[0]&&has(P.s[0].name)?P.s[0].name:'';
+  var rptSellerName=r.seller||(SS[0]&&SS[0].name)||'';
   if(SS.length>1||BB.length>1){
     var fillP=function(arr,src,buyer){src.slice(0,2).forEach(function(x,i){if(!arr[i])arr[i]={name:'',addr:'',sd:'',sn:''};var q=arr[i];
       if(x.name){if(!has(q.name))q.name=x.name;else kept++;}if(buyer&&x.addr){if(!has(q.addr))q.addr=x.addr;else kept++;}if(x.share&&!has(q.sd)&&!has(q.sn)){q.sd=x.share.d;q.sn=x.share.n;}});};
@@ -2053,16 +2160,21 @@ function applyReport(r,type,silent){
   /* 매수인 주소는 바로 채우고(빈 칸만), 매도인 주소는 초본과 대조한 뒤 「넣기」로 채운다(당사자 입력 칸 아래 제안 상자) */
   if(r.buyerAddr&&P.b[0]){if(!has(P.b[0].addr)){P.b[0].addr=r.buyerAddr;got.push('매수인 주소');}else kept++;}
   S.hub.rpt={s:r.sellerAddr||''};
-  S.hub.rptRaw={price:r.price||'',no:r.no||''}; /* D8: 손으로 고친 값과 대조용 */
+  S.hub.rptRaw={price:r.price||'',no:r.no||'',seller:rptSellerName}; /* D8 + 매도인 교차 대조용 */
   if(r.price){if(!has(E.price)){E.price=r.price;got.push('거래가액');}else kept++;}
   if(r.no){if(!has(E.report)){E.report=r.no;got.push('신고관리번호');}else kept++;}
   if(r.cause){if(!has(S.hub.cause)){S.hub.cause=r.cause;got.push('계약일');}else kept++;}
   if(r.balance){if(!has(S.hub.balance)){S.hub.balance=r.balance;got.push('잔금일');}else kept++;}
   track('report_ocr',{type:type,step:got.length,multi:r.multi?1:0,unsorted:r.unsorted?1:0});
+  var mismatch=!GIFT&&has(prevSeller)&&has(rptSellerName)&&!sameSeller(prevSeller,rptSellerName);
   if(!got.length){
     if(silent)return;
-    render();
-    toast(kept?'신고필증을 읽었지만 이미 적어 둔 값이 있어 바꾸지 않았습니다.':'신고필증을 읽지 못했습니다. 계약 정보 칸에 직접 넣어 주세요.',!kept);
+    saveHub();render();
+    if(mismatch){
+      sellerMismatchDlg(reg()?'등기부 소유자':'입력한 매도인(공급계약서)',prevSeller,'신고필증 매도인',rptSellerName,function(){var P2=party();P2.s[0].name=rptSellerName;S.hub.party=P2;OPEN.pdraft=OPEN.prrn=OPEN.pjs=OPEN.pjb=null;saveHub();render();toast('신고필증 매도인으로 맞췄습니다.');});
+    }else{
+      toast(kept?'신고필증을 읽었지만 이미 적어 둔 값이 있어 바꾸지 않았습니다.':'신고필증을 읽지 못했습니다. 계약 정보 칸에 직접 넣어 주세요.',!kept);
+    }
     scrollToEl(document.getElementById('p-deal'));return;
   }
   S.hub.party=P;saveHub();FILLED=Date.now();
@@ -2070,6 +2182,11 @@ function applyReport(r,type,silent){
   OPEN.ph=1;render();
   toast('신고필증에서 '+got.join('·')+'을 채웠습니다. 원본과 대조해 주세요.'+(r.price&&!r.priceOk?' 거래가액은 특히 확인해 주세요.':'')+(got.indexOf('매수인 주소')>-1?' 매수인 주소는 등본 주소와 같아야 합니다(잔금 후 전입했다면 새 주소).':'')+(r.overflow?' 3명 이상 공동명의는 앞 2명만 채웠습니다. 나머지는 확인해 주세요.':''),0,1);
   scrollToEl(document.getElementById('p-deal'));
+  if(mismatch){
+    sellerMismatchDlg(reg()?'등기부 소유자':'입력한 매도인(공급계약서)',prevSeller,'신고필증 매도인',rptSellerName,function(){var P2=party();P2.s[0].name=rptSellerName;S.hub.party=P2;saveHub();render();toast('신고필증 매도인으로 맞췄습니다.');});
+  }else if(!GIFT&&!isPresale()&&has(rptSellerName)&&!(reg()&&reg().gapguFound&&!reg().presale)){
+    var rck=corpKind(rptSellerName);if(rck)presaleSuggestDlg('신고필증',rptSellerName,rck);
+  }
   if(r.unsorted)setTimeout(function(){toast('신고필증에서 매도인·매수인 칸을 구분하지 못했습니다. 이름과 주소는 직접 넣어 주세요.',1);},3400);}
 /* 서류 작성 화면으로 넘길 때 올린 파일을 같이 넘긴다(서류 작성 페이지의 ?handoff=reg — 같은 IndexedDB) */
 function handoff(href){
@@ -2233,13 +2350,14 @@ async function dlDoc(kind){
       var out=await SRDoc.wimiFiles(SRDoc.formData(f),window.SRResume?function(zip){return SRResume.embed(zip,resumePayload(f),(SRPay.pass()||{}).token);}:null,plan);
       files=out.files;
       if(GIFT){files=[await SRDoc.giftContract(f)].concat(files);msg='증여계약서와 위임장을 내려받았습니다. 받은 파일은 보관해 두세요.';}
+      else if(isTrustPs()&&SRDoc.presaleTrustFiles){var psEx=await SRDoc.presaleTrustFiles(f,{court:courtName()});files=files.concat(psEx);msg='위임장과 신탁 말소 서류(총 '+files.length+'종)를 내려받았습니다. 신탁사 법인인감 날인을 받으세요.';}
       else msg=out.jointBoth?'위임장 '+out.filings+'장을 내려받았습니다. 신청서가 매수인별로 갈려 위임장도 건별로 냅니다.':'위임장을 내려받았습니다. 받은 파일은 보관해 두세요.';
       if(!plan&&out.jointBoth)msg+=' (등기의 목적·이전 지분을 원본과 꼭 대조해 주세요)';
       if(out.overflow.length)msg='위임인이 4명 이상이라 앞 3명만 인쇄됩니다. 나머지('+out.overflow.join(', ')+')는 손으로 적어 주세요.';
     }else{
       var ap=await SRDoc.applyFiles(f,relayFull(f),{gift:GIFT,court:courtName()});
       files=ap.files;var mk=GIFT?null:await SRDoc.mokrokFile(f);if(mk)files.push(mk);
-      msg=ap.jointBoth?'신청서 2건'+(mk?'과 매매목록':'')+'을 내려받았습니다. 매수인별로 나눠 접수합니다(등기예규 제1363호).':'신청서를 내려받았습니다.';
+      msg=ap.jointBoth?'신청서 2건'+(mk?'과 매매목록':'')+'을 내려받았습니다. 매수인별로 나눠 접수합니다(등기예규 제1363호).':(isTrustPs()?'소유권이전 및 신탁등기말소 신청서를 내려받았습니다.':'신청서를 내려받았습니다.');
       if(ap.partialGap)msg='공유자 중 일부의 지분 이전이라 「등기의 목적」을 공란으로 두었습니다. 등기부 갑구 순위번호를 보고 직접 적어 주세요.';
       else if(ap.coOwnerGap)msg='공유자 1명의 지분 이전이라 「등기의 목적」을 공란으로 두었습니다. 등기부 갑구 순위번호를 보고 직접 적어 주세요.';
       else if(ap.purposeGap)msg='지분이 비어 있어 「등기의 목적」을 공란으로 두었습니다. 지분을 채우고 다시 받거나 직접 적어 주세요.';
@@ -2253,9 +2371,37 @@ async function dlDoc(kind){
   dlBusy=false;
 }
 /* ---------- 준비서류 체크리스트 팝업(10/23) — 1단계 아래 펼침 대신 내 집 카드 버튼으로. 한 장 인쇄(SRBundle 인쇄 틀) ---------- */
-function prepGroups(){return DOCS.concat([{g:GIFT?'잔금 전 증여인과 미리':'잔금 전 매도인과 미리',items:REQ},{g:GIFT?'날인하는 날 증여인에게 받기':'잔금일 매도인에게 받기',items:SELLER}]);}
+function prepGroups(){
+  if(isPresale()){
+    var psDocs=DOCS.map(function(g,gi){
+      if(gi!==0)return g;
+      return {g:'분양계약 · 등기부 서류',items:[
+        {id:'c_contract',t:'분양 공급계약서 원본',s:'유상옵션 계약서 포함 · 취득세 신고와 등기 신청에 모두 필요'},
+        {id:'c_reg',t:'등기사항전부증명서(등기부등본)',s:'보존등기 완료 후 최신본'}
+      ]};
+    });
+    var prePs=[
+      {id:'ps_pre',t:'인터넷등기소 매수자 사전입력 확인서',s:'서류 수령 1달 안에 등록 후 분양사무실에 전달'},
+      {id:'ps_ask',t:'분양사무실 서류 교부 일정 확인',s:'보존등기 완료 후 위임장 날인 및 법인서류 수령 일정'}
+    ];
+    var selPs=[
+      {id:'ps_seal',t:'부동산매도용 법인 인감증명서',s:'내 이름·주민등록번호·등본상 현재 주소가 맞는지 확인'},
+      {id:'ps_wimi',t:'법인인감 날인 위임장',s:'매도 법인 인감도장 날인(2장 이상이면 간인)'},
+      {id:'ps_corp',t:'법인 등기사항증명서 · 등기필정보',s:'분양사무실(매도 법인)에서 수령'},
+      {id:'ps_pay',t:'잔금완납 확인서 · 부동산거래계약 신고필증',s:'분양 잔금 · 유상옵션 완납 확인서 포함'}
+    ];
+    if(isTrustPs())selPs.push({id:'ps_trust',t:'신탁재산 포기증서 · 토지 신탁등기변경 위임장',s:'건물 등기부 표제부에 토지 별도등기가 있는 경우 신탁사 법인인감 날인'});
+    return psDocs.concat([{g:'잔금 전 수분양자 사전준비',items:prePs},{g:'분양사무실·매도 법인에서 받기',items:selPs}]);
+  }
+  return DOCS.concat([{g:GIFT?'잔금 전 증여인과 미리':'잔금 전 매도인과 미리',items:REQ},{g:GIFT?'날인하는 날 증여인에게 받기':'잔금일 매도인에게 받기',items:SELLER}]);
+}
 function prepItems(){return prepGroups().reduce(function(a,g){return a.concat(g.items);},[]);}
 function prepCnt(){var c=S.hub.checks||{};return prepItems().filter(function(x){return c[x.id];}).length;}
+function prepSheet(){var c=S.hub.checks||{},a=addr();
+  return W('<div class="bd-sheet"><div class="bd-top"><div class="bd-t">준비서류 체크리스트</div><div class="bd-m">'+(a?esc(a)+'<br>':'')+'챙긴 서류에 체크해 두면 이 기기에 남습니다 · 첨부서류는 발행일부터 3개월 이내</div></div>'
+    +prepGroups().map(function(g){return '<div class="bd-f"><div class="bd-fh">'+esc(g.g)+'</div><table class="bd-tb"><tbody>'
+      +g.items.map(function(x){return '<tr><td class="c" style="width:44px"><input type="checkbox" class="pc-ck" data-pck="'+x.id+'"'+(c[x.id]?' checked':'')+' aria-label="'+esc(x.t)+'"></td><td><b>'+esc(x.t)+'</b>'+(x.s?'<div class="bd-n">'+esc(x.s)+'</div>':'')+'</td></tr>';}).join('')+'</tbody></table></div>';}).join('')
+    +'<p class="bd-foot">필요 서류는 사안에 따라 달라질 수 있습니다. 최종 확인은 관할 등기소에서 하세요. · 셀프등기24</p></div>');}
 /* 12/1 PC 잇기: 휴대폰에서 넣은 내용을 링크(#r=, 주민번호는 resume.js scrub)로 PC에 보낸다. 휴대폰은 공유 창 먼저(카톡으로 바로), 없으면 복사 → prompt */
 function pcHas(){try{return !!(addr()||sellerName()||buyerName()||S.hub.cause||S.hub.balance||(typeof isPresale==='function'&&isPresale()));}catch(e){return false;}}
 async function sharePcBridge(from){
@@ -2283,11 +2429,6 @@ async function sharePcBridge(from){
   window.prompt('아래 링크를 복사해 PC 브라우저에서 여세요:',u);
 }
 function pcDone(how,src){if(src!=='why')return;PCB=how;render();var b=A.querySelector('[data-pcbridge="why"]');if(b)b.focus({preventScroll:true});}
-function prepSheet(){var c=S.hub.checks||{},a=addr();
-  return W('<div class="bd-sheet"><div class="bd-top"><div class="bd-t">준비서류 체크리스트</div><div class="bd-m">'+(a?esc(a)+'<br>':'')+'챙긴 서류에 체크해 두면 이 기기에 남습니다 · 첨부서류는 발행일부터 3개월 이내</div></div>'
-    +prepGroups().map(function(g){return '<div class="bd-f"><div class="bd-fh">'+esc(g.g)+'</div><table class="bd-tb"><tbody>'
-      +g.items.map(function(x){return '<tr><td class="c" style="width:44px"><input type="checkbox" class="pc-ck" data-pck="'+x.id+'"'+(c[x.id]?' checked':'')+' aria-label="'+esc(x.t)+'"></td><td><b>'+esc(x.t)+'</b>'+(x.s?'<div class="bd-n">'+esc(x.s)+'</div>':'')+'</td></tr>';}).join('')+'</tbody></table></div>';}).join('')
-    +'<p class="bd-foot">필요 서류는 사안에 따라 달라질 수 있습니다. 최종 확인은 관할 등기소에서 하세요. · 셀프등기24</p></div>');}
 function openPrep(){if(!window.SRBundle||!SRBundle.openHtml)return;SRBundle.openHtml(prepSheet(),'준비서류 체크리스트');
   var b=document.getElementById('bd-body');if(b&&!b._pc){b._pc=1;b.addEventListener('change',function(e){var x=e.target;if(!x.matches||!x.matches('[data-pck]'))return;
     var id=x.getAttribute('data-pck');S.hub.checks=S.hub.checks||{};if(x.checked)S.hub.checks[id]=1;else delete S.hub.checks[id];saveHub();render();});}
@@ -2299,8 +2440,10 @@ function importPayload(d){
   if((r.dealType==='gift')!==GIFT)return r.dealType==='gift'?'gift':'sale';
   function fv(id){return sf[id]&&sf[id].v?String(sf[id].v):'';}
   var E=S.hub.edit=S.hub.edit||{};
-  [['jibun','jibun'],['apt','aptName'],['dong','dong'],['floor','floor'],['ho','ho'],['struct','propStruct'],['area','propArea'],['uid','propertyUid'],['report','dealReportNo']].forEach(function(p){if(has(r[p[1]]))E[p[0]]=String(r[p[1]]);});
+  [['jibun','jibun'],['apt','aptName'],['dong','dong'],['floor','floor'],['ho','ho'],['struct','propStruct'],['area','propArea'],['uid','propertyUid'],['report','dealReportNo'],['ceo','sellerCeo'],['corpReg','sellerCorpReg']].forEach(function(p){if(has(r[p[1]]))E[p[0]]=String(r[p[1]]);});
   if(has(r.dealPrice))E.price=digits(r.dealPrice);
+  if(!GIFT&&r.presale&&r.presale.on)S.hub.presale=clone(r.presale);
+  if(!GIFT&&has(r.balanceIso)&&!S.hub.balance)S.hub.balance=String(r.balanceIso);
   if(has(r.total)&&has(r.unit))E.land=r.total+'분의 '+r.unit;
   var sh=has(r.transferShare)?r.transferShare:(d.t==='part'&&has(fv('transfer-denom'))&&has(fv('transfer-num'))?fv('transfer-denom')+'분의 '+fv('transfer-num'):'');if(has(sh))E.share=sh;
   if(has(r.causeYr)&&has(r.causeMo)&&has(r.causeDy))S.hub.cause=r.causeYr+'-'+('0'+r.causeMo).slice(-2)+'-'+('0'+r.causeDy).slice(-2);
@@ -2353,6 +2496,29 @@ function nextDlg(ms,to){
   if(d.showModal)d.showModal();else d.setAttribute('open','');
   track('hub_next_block',{key:'show',step:VIEW});
 }
+function presaleSuggestDlg(srcLabel,sellerName,kind){
+  var d=document.getElementById('nx-dlg');if(!d){d=document.createElement('dialog');d.id='nx-dlg';d.className='nx-dlg';d.setAttribute('aria-labelledby','nx-t');document.body.appendChild(d);}
+  function cl(){if(d.close)d.close();else d.removeAttribute('open');}
+  d.innerHTML='<h2 id="nx-t">매매(분양) 서류로 작성할까요?</h2>'
+    +'<p>'+esc(srcLabel)+' 매도인이 <b>'+esc(sellerName)+'</b>('+(kind==='trust'?'신탁사':'법인')+')로 확인됩니다. 신축 분양 아파트 첫 입주라면 「매매(분양)」으로 전환해 신탁말소·법인 서류를 함께 준비할 수 있습니다.</p>'
+    +'<div class="nx-b"><button type="button" class="btn" data-psg="yes">매매(분양)으로 전환</button><button type="button" class="btn line" data-psg="no">일반 매매 유지</button></div>';
+  d.querySelector('[data-psg="yes"]').onclick=function(){cl();S.hub.psAsked=1;setPresaleMode(true,kind==='trust');track('hub_presale',{key:'suggest_yes'});toast('매매(분양) 서류로 전환했습니다.');};
+  d.querySelector('[data-psg="no"]').onclick=function(){cl();S.hub.psAsked=1;saveHub();track('hub_presale',{key:'suggest_no'});};
+  if(d.showModal)d.showModal();else d.setAttribute('open','');
+  track('hub_presale',{key:'suggest_show'});
+}
+function sellerMismatchDlg(aLabel,aVal,bLabel,bVal,onPickB){
+  var d=document.getElementById('nx-dlg');if(!d){d=document.createElement('dialog');d.id='nx-dlg';d.className='nx-dlg';d.setAttribute('aria-labelledby','nx-t');document.body.appendChild(d);}
+  function cl(){if(d.close)d.close();else d.removeAttribute('open');}
+  d.innerHTML='<h2 id="nx-t">매도인 이름이 서류끼리 서로 다릅니다</h2>'
+    +'<p>공급계약서·신고필증·등기부의 매도인이 다르면 등기소에서 보정이나 반려가 나올 수 있습니다. 특히 신축 신탁사 분양은 계약서상 시행사(위탁자)와 실제 등기부 매도인(수탁자 신탁사)이 다른 경우가 있으니 꼭 대조해 주세요.</p>'
+    +'<ul><li><b>'+esc(aLabel)+'</b><span>'+esc(aVal)+'</span></li><li><b>'+esc(bLabel)+'</b><span>'+esc(bVal)+'</span></li></ul>'
+    +'<div class="nx-b"><button type="button" class="btn" data-sm="keep">'+esc(aLabel)+' 유지</button><button type="button" class="btn line" data-sm="pick">'+esc(bLabel)+'으로 맞추기</button></div>';
+  d.querySelector('[data-sm="keep"]').onclick=function(){cl();track('hub_seller_mismatch',{key:'keep'});};
+  d.querySelector('[data-sm="pick"]').onclick=function(){cl();track('hub_seller_mismatch',{key:'pick'});if(onPickB)onPickB();};
+  if(d.showModal)d.showModal();else d.setAttribute('open','');
+  track('hub_seller_mismatch',{key:'show'});
+}
 /* 체크·표시를 바꿔 단계가 끝나도 보던 단계에 머문다 — 지금 단계(CUR)가 넘어가며 화면이 튀지 않게(10/24 피드백 2·3의 잔여) */
 function pin(){OPEN.ph=OPEN.ph||VIEW;}
 function goTask(k){OPEN.ph=stepOf(k);if(k==='reg'){render();scrollToEl(document.getElementById('reg'));return;}OPEN[k]=true;render();scrollToEl(document.getElementById('t-'+k));}
@@ -2387,9 +2553,13 @@ function bind(){
     S.hub.asked=1;OPEN.ask=false;saveHub();var P=S.hub.pre||{};track('hub_pre',{step:PAY.filter(function(k){return P[k];}).length});
     var nk=nowKey();render();if(nk&&nk!=='reg')goTask(nk);};});
   A.querySelectorAll('[data-prep]').forEach(function(x){x.onclick=openPrep;});
+  A.querySelectorAll('[data-pcbridge]').forEach(function(x){x.onclick=function(){var f=x.getAttribute('data-pcbridge');if(f==='why')track('hub_why',{key:'pc'});sharePcBridge(f);};});
+  A.querySelectorAll('[data-ps-on]').forEach(function(x){x.onclick=function(){setPresaleMode(true);track('hub_presale',{key:'on'});toast('매매(분양) 서류로 전환했습니다.');};});
+  A.querySelectorAll('[data-ps-off]').forEach(function(x){x.onclick=function(){setPresaleMode(false);track('hub_presale',{key:'off'});toast('일반 매매 서류로 전환했습니다.');};});
+  A.querySelectorAll('[data-ps-trust]').forEach(function(x){x.onclick=function(){var tr=x.getAttribute('data-ps-trust')==='1';S.hub.presale=Object.assign({on:true},S.hub.presale||{},{on:true,trust:tr});saveHub();track('hub_presale',{key:tr?'trust':'builder'});render();};});
+  A.querySelectorAll('[data-ps-f]').forEach(function(i){i.onchange=function(){var k=i.getAttribute('data-ps-f'),v=i.value.trim();S.hub.presale=Object.assign({on:true,trust:true},S.hub.presale||{});S.hub.presale[k]=v;saveHub();track('hub_presale',{key:k});};});
   A.querySelectorAll('[data-dm]').forEach(function(x){x.onclick=openDocs;});
   A.querySelectorAll('[data-why]').forEach(function(x){x.onclick=function(){track('hub_why',{key:x.getAttribute('data-why')});track('hub_noreg');};}); /* 12/1 시안 A: 열람 버튼(새 창) — hub_noreg 는 종전 지표와 잇기 위해 함께 */
-  A.querySelectorAll('[data-pcbridge]').forEach(function(x){x.onclick=function(){var f=x.getAttribute('data-pcbridge');if(f==='why')track('hub_why',{key:'pc'});sharePcBridge(f);};});
   A.querySelectorAll('[data-manual]').forEach(function(x){x.onclick=function(){track('hub_manual');var w=A.querySelector('.wz');scrollToEl(w);var f=w&&w.querySelector('input,select,textarea');if(f)setTimeout(function(){f.focus({preventScroll:true});},450);};});
   A.querySelectorAll('[data-wpv]').forEach(function(x){x.onclick=function(){if(window.SRBundle&&SRBundle.openHtml){SRBundle.openHtml(wimiPv(true),'내가 입력한 값으로 채운 위임장');track('hub_wpv',{});}};});
   /* 후기 넘기기(미리보기 아래) — 버튼·좌우 밀기 */
@@ -2420,7 +2590,7 @@ function bind(){
     render();var i=A.querySelector('[data-ed="'+k+'"]');if(i)i.focus();};});
   ['pe-sj','pe-bj'].forEach(function(id){var c=document.getElementById(id);if(c)c.onchange=function(){peRead();render();};});
   A.querySelectorAll('[data-pe]').forEach(function(x){x.onclick=peSave;});
-  var pe=document.getElementById('pe');if(pe){var lt;pe.addEventListener('input',function(e){if(!/^pe-[sb]\d-(name|addr)$/.test(e.target.id||''))return;clearTimeout(lt);lt=setTimeout(function(){peRead();pvLive();},150);});}
+  var pe=document.getElementById('pe');if(pe){var lt;pe.addEventListener('input',function(e){if(!/^pe-[sb]\d-(name|addr)$/.test(e.target.id||''))return;clearTimeout(lt);lt=setTimeout(function(){if(!document.body.contains(pe))return;peRead();pvLive();},150);});}
   function edSave(k){
     var E=S.hub.edit=S.hub.edit||{};
     if(k==='addr'){A.querySelectorAll('[data-sub]').forEach(function(i){var f=i.getAttribute('data-sub'),v=i.value.trim();

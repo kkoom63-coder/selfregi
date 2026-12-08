@@ -73,15 +73,20 @@
       : buyers;
     var scopedAgentIdx = (typeof onlyBuyerIdx === 'number') ? (onlyBuyerIdx === ai ? 0 : -1) : ai;
     var _g = d.dealType === 'gift';
-    var slots = sellers.map(function (p) { return { role: _g ? '증여인' : '매도인', name: p.name, addr: p.addr }; })
-      .concat(scoped.filter(function (p, i) { return i !== scopedAgentIdx; })
-        .map(function (p) { return { role: _g ? '수증인' : '매수인', name: p.name, addr: p.addr }; }));
+    var _ps = !!(d.presale && d.presale.on);
+    var _psTrust = !!(_ps && d.presale.trust !== false);
+    var slots = sellers.map(function (p, idx) {
+      var nm = p.name || '';
+      if (_ps && idx === 0 && d.sellerCeo) nm = nm + (nm ? ' (대표이사 ' + d.sellerCeo + ')' : d.sellerCeo);
+      return { role: _g ? '증여인' : (_psTrust ? '매도인겸수탁자' : '매도인'), name: nm, addr: p.addr };
+    }).concat(scoped.filter(function (p, i) { return i !== scopedAgentIdx; })
+      .map(function (p) { return { role: _g ? '수증인' : '매수인', name: p.name, addr: p.addr }; }));
     var n = slots.length;
     var tpl = (typeof WIMI_B64 !== 'undefined') ? WIMI_B64 : null;
     var overflow = slots.slice(SLOT_MAX);
     var agent = buyers[ai] || buyers[0] || {};
     var tokens = {
-      CAUSE: _g ? '증여' : (d.dealType === 'sale') ? '매매' : '전유부분의 취득',   /* 신탁 케이스 등기원인 문구 [미확인] */
+      CAUSE: _g ? '증여' : (_psTrust ? '매매 및 신탁재산의 처분' : ((d.dealType === 'sale') ? '매매' : '전유부분의 취득')),
       TRANSFER_SHARE: d.transferShare || '',
       AGENT_NAME: agent.name || '',
       AGENT_ADDR: agent.addr || ''
@@ -135,13 +140,34 @@
       _wimi.overflow.forEach(function (p) { if (overflow.indexOf(p.name) < 0) overflow.push(p.name); });
       var pl = plan && plan[jointBoth ? k : 0];
       if (pl) _wimi.tokens.TRANSFER_SHARE = pl.share || '';
-      var wimiHook = pl ? function (zip) {
-        return zip.file('word/document.xml').async('string').then(function (xml) {
-          zip.file('word/document.xml', xml.replace('<w:t>소유권이전</w:t>', '<w:t>' + xe(pl.purpose || '') + '</w:t>'));
-          return beforeSave ? beforeSave(zip) : null;
-        });
-      } : (beforeSave || null);
-      var blob = await fill(_wimi.tpl, Object.assign(wimiReps(d), _wimi.tokens), wimiHook);
+      var isTrustWimi = !!(d.presale && d.presale.on && d.presale.trust !== false);
+      var wimiHook = function (zip) {
+        var p = Promise.resolve();
+        if (pl || isTrustWimi) {
+          p = zip.file('word/document.xml').async('string').then(function (xml) {
+            var purp = pl ? (pl.purpose || '') : '소유권이전 및 신탁등기의 말소';
+            xml = xml.replace('<w:t>소유권이전</w:t>', '<w:t>' + xe(purp) + '</w:t>');
+            if (isTrustWimi) {
+              var ps = d.presale || {};
+              var dt = String(ps.preserveDate || '').trim(), no = String(ps.preserveNo || '').trim(), bk = String(ps.trustBook || '').trim();
+              var mTxt = (dt || '      년   월   일') + ' 접수 ' + (no || '제        호') + (bk ? ' 신탁원부 ' + bk : '') + '로 경료한 신탁등기말소';
+              var mRow = '<w:tr><w:trPr><w:trHeight w:val="460"/></w:trPr>'
+                + '<w:tc><w:tcPr><w:tcW w:w="3268" w:type="dxa"/><w:gridSpan w:val="2"/>'
+                + '<w:tcBorders><w:top w:val="single" w:sz="3" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="9" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="3" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="3" w:space="0" w:color="000000"/></w:tcBorders>'
+                + '<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="a3"/><w:spacing w:line="240" w:lineRule="auto"/><w:ind w:rightChars="116" w:right="232"/><w:jc w:val="distribute"/><w:rPr><w:rFonts w:ascii="굴림" w:eastAsia="굴림" w:hAnsi="굴림"/><w:sz w:val="22"/></w:rPr></w:pPr>'
+                + '<w:r><w:rPr><w:rFonts w:ascii="굴림" w:eastAsia="굴림" w:hAnsi="굴림"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">  말 소 할 사 항</w:t></w:r></w:p></w:tc>'
+                + '<w:tc><w:tcPr><w:tcW w:w="5878" w:type="dxa"/><w:gridSpan w:val="2"/>'
+                + '<w:tcBorders><w:top w:val="single" w:sz="3" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="3" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="3" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="9" w:space="0" w:color="000000"/></w:tcBorders>'
+                + '<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="a3"/><w:spacing w:line="240" w:lineRule="auto"/><w:ind w:firstLineChars="50" w:firstLine="110"/><w:jc w:val="left"/><w:rPr><w:rFonts w:ascii="굴림" w:eastAsia="굴림" w:hAnsi="굴림"/><w:sz w:val="22"/></w:rPr></w:pPr>'
+                + '<w:r><w:rPr><w:rFonts w:ascii="굴림" w:eastAsia="굴림" w:hAnsi="굴림"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + xe(mTxt) + '</w:t></w:r></w:p></w:tc></w:tr>';
+              xml = xml.replace(/(w14:paraId="309BF780"[\s\S]*?<\/w:tc><\/w:tr>)/, '$1' + mRow);
+            }
+            zip.file('word/document.xml', xml);
+          });
+        }
+        return p.then(function () { return beforeSave ? beforeSave(zip) : null; });
+      };
+      var blob = await fill(_wimi.tpl, Object.assign(wimiReps(d), _wimi.tokens), (beforeSave || pl || isTrustWimi) ? wimiHook : null);
       var name;
       if (jointBoth) {
         var bn = (d.buyers[k] && d.buyers[k].name) || ('매수인' + (k + 1));
@@ -172,6 +198,7 @@
       transferShare: s(f.transferShare) || '전부', transferMode: f.transferMode === 'part' ? 'part' : 'all',
       settleYear: s(f.settleYear), settleMonth: s(f.settleMonth),
       dealType: f.dealType === 'gift' ? 'gift' : 'sale',
+      presale: f.presale || null, sellerCeo: s(f.sellerCeo), sellerCorpReg: s(f.sellerCorpReg),
       buyerJoint: buyers.length > 1, sellerJoint: sellers.length > 1,
       buyers: buyers, sellers: sellers, agentIdx: +f.agentIdx || 0
     };
@@ -261,7 +288,10 @@
        등기의 목적은 공란, 이전할 지분은 그 공유자의 등기부 지분(일부만 넘기면 이용자가 적은 지분). */
     var co = (!jointBoth && sellerArr.length === 1 && f.coOwnerSale) ? f.coOwnerSale : null;
     var coShare = co ? (partShare || ((co.sd && co.sn) ? co.sd + '분의 ' + co.sn : '')) : '';
+    var isPresale = !!(f.presale && f.presale.on && !opt.gift);
+    var isTrustPresale = !!(isPresale && f.presale.trust !== false);
     function regPurposeFor(bi) {
+      if (isTrustPresale) return '소유권이전 및 신탁등기의 말소';
       if (co) return '';
       if (!jointBoth && partShare && sellerArr.length === 1) return '소유권 일부이전';
       /* D3(2026-10-25): 등기부 공유자가 매도인보다 많으면 「공유자전원」이 아니다 — 갑구 순위번호가 필요한 문구라 공란으로 둔다 */
@@ -276,13 +306,49 @@
     var bondNoAll = bondNoArr.filter(Boolean).join(' / ');
     var feeArr = _arr('fee');
 
+    var sellerNames = sellerArr.map(function (p, idx) {
+      var nm = p.name || '';
+      if (isPresale && idx === 0 && f.sellerCeo) nm = nm + (nm ? NL + '대표이사 ' + f.sellerCeo : f.sellerCeo);
+      return nm;
+    });
+    function presaleCancelText() {
+      var ps = f.presale || {};
+      var dt = String(ps.preserveDate || '').trim(), no = String(ps.preserveNo || '').trim(), bk = String(ps.trustBook || '').trim();
+      var head = (dt || '      년   월   일') + ' 접수 ' + (no || '제        호') + '로 등기된 소유권보존신탁등기';
+      if (bk) head += '(신탁원부 ' + bk + ')';
+      return head + ' · 신탁주의사항 및 별도등기 말소';
+    }
+    function applyPresaleHook(zip) {
+      if (!isPresale) return null;
+      return zip.file('word/document.xml').async('string').then(function (xml) {
+        if (f.sellerCorpReg) {
+          xml = xml.replace(/(w14:paraId="5DEA4555"[\s\S]*?<\/w:pPr>)(<\/w:p>)/,
+            '$1<w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t>' + xe(f.sellerCorpReg) + '</w:t></w:r>$2');
+        }
+        if (isTrustPresale) {
+          xml = xml.replace('소유권이전등기신청(매매)', '소유권이전 및 신탁등기말소 신청');
+          xml = xml.replace('일 매매</w:t>', '일 매매 및 신탁재산의 처분</w:t>');
+          var cancelTxt = xe(presaleCancelText());
+          var cancelRow = '<w:tr><w:trPr><w:trHeight w:val="45"/><w:jc w:val="center"/></w:trPr>'
+            + '<w:tc><w:tcPr><w:tcW w:w="2939" w:type="dxa"/><w:gridSpan w:val="6"/>'
+            + '<w:tcBorders><w:top w:val="single" w:sz="3" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="9" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="3" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="3" w:space="0" w:color="000000"/></w:tcBorders>'
+            + '<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="a3"/><w:spacing w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve"> 말 소 할 사 항</w:t></w:r></w:p></w:tc>'
+            + '<w:tc><w:tcPr><w:tcW w:w="6146" w:type="dxa"/><w:gridSpan w:val="12"/>'
+            + '<w:tcBorders><w:top w:val="single" w:sz="3" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="3" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="3" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="9" w:space="0" w:color="000000"/></w:tcBorders>'
+            + '<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="a3"/><w:spacing w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + cancelTxt + '</w:t></w:r></w:p></w:tc></w:tr>';
+          xml = xml.replace(/(소유권이전 및 신탁등기의 말소<\/w:t><\/w:r><\/w:p><\/w:tc><\/w:tr>)/, '$1' + cancelRow);
+        }
+        zip.file('word/document.xml', xml);
+      });
+    }
+
     /* 신청서 건수와 무관하게 동일한 값 (부동산·계약·매도인·취득세) */
     var common = {
       DEAL_REPORT_NO: f.dealReportNo || '',
       DEAL_PRICE: fmtWon(f.dealPrice),
       CAUSE_Y: f.causeYr || '', CAUSE_M: f.causeMo || '', CAUSE_D: f.causeDy || '',
       CAUSE_DATE: '', // 등기소 접수(신청)일자 — 방문 당일 확정되므로 의도적으로 공란
-      SELLER_NAME: joinLines(sellerArr.map(function (p) { return p.name; })),
+      SELLER_NAME: joinLines(sellerNames),
       SELLER_ADDR: joinLines(sellerArr.map(function (p) { return p.addr; })),
       APPL_SELLER: sellerArr.map(function (p) { return p.name; }).filter(Boolean).join(', '),
       SELLER_SHARE: joinLines(sellerArr.map(function (p) { return _shareOf(p); })),
@@ -328,10 +394,11 @@
         FEE_NO: feeArr[0] || ''
       };
       plan.push({ purpose: perFiling.REG_PURPOSE, share: perFiling.TRANSFER_SHARE });
-      var blob = await fill(opt.gift ? GIFT_APPLY_B64 : SINCHUNGSEO_B64, Object.assign({}, common, perFiling));
+      var blob = await fill(opt.gift ? GIFT_APPLY_B64 : SINCHUNGSEO_B64, Object.assign({}, common, perFiling), isPresale ? applyPresaleHook : null);
       var nm = jointBoth ? (buyerArr[k].name || ('매수인' + (k + 1))) : (f.buyerName || '');
       var seq = jointBoth ? '_' + (k + 1) + 'of2' : '';
-      files.push({ blob: blob, name: '소유권이전등기신청서' + (opt.gift ? '(증여)' : '') + seq + '_' + nm + '_' + suffix + '.docx' });
+      var docTitle = opt.gift ? '소유권이전등기신청서(증여)' : (isTrustPresale ? '소유권이전및신탁등기말소신청서' : '소유권이전등기신청서');
+      files.push({ blob: blob, name: docTitle + seq + '_' + nm + '_' + suffix + '.docx' });
     }
     return { files: files, plan: plan, jointBoth: jointBoth, purposeGap: purposeGap, coOwnerGap: !!co, partialGap: partialGap };
   }
@@ -474,10 +541,134 @@
     return { blob: blob, name: '증여계약서_' + (donor.name || '') + '_' + (f.dong ? f.dong + '동' : '') + (f.ho || '') + '호.docx' };
   }
 
+  /* 신축·신탁 분양 매도인(신탁사) 단독 날인 서류 2종 — ③ 신탁등기변경(일부포기)증서 · ④ 토지 신탁등기변경(일부말소) 위임장
+     근거(2026-12-01 원문 대조): 부동산등기법 제87조①(신탁재산에서 빠지면 말소를 이전등기와 동시에) · ③(신탁등기 말소는 수탁자 단독),
+     「신탁등기사무처리에 관한 예규」(제1799호) 5.가.(1)(2)(신탁재산 일부 처분 → 신탁등기 변경을 함께).
+     서면 이름 「신탁등기변경(일부포기)증서」 · 원인 「신탁재산의 일부처분」 · 목적 「신탁등기변경(일부말소)」은 예규에 없고 사용자 실무 샘플이 근거
+     (docs/ops/research/sinchuk_registration_2026-11-27.md). */
+  async function wrapDocx(bodyXml) {
+    var documentXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+      + '<w:body>' + bodyXml
+      + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
+      + '<w:pgMar w:top="1418" w:right="1134" w:bottom="1418" w:left="1134" w:header="851" w:footer="992" w:gutter="0"/>'
+      + '</w:sectPr></w:body></w:document>';
+    var zip = new JSZip();
+    zip.file('[Content_Types].xml',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+      + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+      + '<Default Extension="xml" ContentType="application/xml"/>'
+      + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+      + '</Types>');
+    zip.folder('_rels').file('.rels',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+      + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+      + '</Relationships>');
+    zip.folder('word').file('document.xml', documentXml);
+    zip.folder('word').folder('_rels').file('document.xml.rels',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>');
+    return await zip.generateAsync({ type: 'blob', mimeType: DOCX_MIME, compression: 'DEFLATE' });
+  }
+  function tbl2Col(rows) {
+    var W1 = 2400, W2 = 6600;
+    var trs = rows.map(function (r) {
+      var lines = Array.isArray(r[1]) ? r[1] : String(r[1] || '').split('\n');
+      var c2 = '<w:tc><w:tcPr><w:tcW w:w="' + W2 + '" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
+        + lines.map(function (l) { return mmPara(l, { before: 40, after: 40, size: 21 }); }).join('') + '</w:tc>';
+      return mmRow(mmCell(r[0], W1, { align: 'center', bold: true, before: 60, after: 60, size: 21 }) + c2);
+    }).join('');
+    return '<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>'
+      + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
+        .map(function (s) { return '<w:' + s + ' w:val="single" w:sz="6" w:space="0" w:color="000000"/>'; }).join('')
+      + '</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="' + W1 + '"/><w:gridCol w:w="' + W2 + '"/></w:tblGrid>'
+      + trs + '</w:tbl>';
+  }
+  async function presaleTrustFiles(f, opt) {
+    if (!f || !f.presale || !f.presale.on || f.presale.trust === false) return [];
+    opt = opt || {};
+    var ps = f.presale || {}, s0 = (f.sellers || [])[0] || {};
+    var buyers = (f.buyers && f.buyers.length) ? f.buyers : [{ name: f.buyerName || '', addr: f.buyerAddr || '' }];
+    var ai = Math.min(+f.agentIdx || 0, Math.max(buyers.length - 1, 0));
+    var agent = buyers[ai] || buyers[0] || {};
+    var ownerNames = buyers.map(function (p) { return p.name; }).filter(Boolean).join(', ');
+    var suffix = (f.dong ? f.dong + '동' : '') + (f.ho || '') + '호';
+    var unitLabel = [f.dong ? '제' + f.dong + '동' : '', f.ho ? '제' + f.ho + '호' : ''].filter(Boolean).join(' ');
+    // 대지권 비율의 분모가 토지 면적과 같다는 보장이 없어(필지 여러 개 등) 지목 · 면적은 빈칸으로 둔다.
+    var landDesc = [f.jibun || '소재지번 :                                 ', '지목 · 면적 :                (토지 등기부 표제부대로)'];
+    var bldgRef = [f.aptName, unitLabel].filter(Boolean).join(' ');
+    var ratioTxt = (f.total && f.unit) ? (f.total + '분의 ' + f.unit) : '        분의     ';
+    var ownerTag = unitLabel ? (unitLabel + (ownerNames ? ' 소유자 ' + ownerNames : '')) : ownerNames;
+    var landTrust = [];
+    if (ps.landTrustRank) landTrust.push('토지 갑구 ' + ps.landTrustRank + '번 신탁등기');
+    if (ps.landTrustDate || ps.landTrustNo) landTrust.push((ps.landTrustDate || '    년  월  일') + ' 접수 ' + (ps.landTrustNo || '제        호'));
+    if (ps.landTrustBook || ps.trustBook) landTrust.push('신탁원부 ' + (ps.landTrustBook || ps.trustBook));
+    if (!landTrust.length) landTrust.push('토지 등기부 갑구 신탁등기 (접수일 · 접수번호 · 신탁원부 번호는 신탁사에서 확인·기재)');
+    var landRegPhrase = (ps.landTrustDate || ps.landTrustNo)
+      ? ((ps.landTrustDate || '      년   월   일') + ' 접수 ' + (ps.landTrustNo || '제        호'))
+      : '      년   월   일 접수 제        호';
+    var courtLabel = opt.court || '관할 등기소';
+    // 실물 신탁 분양 샘플 기준: 토지 신탁등기변경 원인일자와 포기증서 작성일은 분양계약일이 아니라 잔금·처분 연월
+    var yr = String(f.settleYear || '').trim() || '    ';
+    var mo = String(f.settleMonth || '').trim() || '  ';
+    var corpName = s0.name || f.sellerName || '(수탁자 상호)';
+    var corpAddr = s0.addr || f.sellerAddr || '(수탁자 본점 소재지)';
+    var ceoLine = f.sellerCeo ? '대표이사 ' + f.sellerCeo + '   (인)' : '대표이사                (인)';
+    var agentNameLine = '성  명 : ' + (agent.name || '                                 ');
+    var agentAddrLine = '주  소 : ' + (agent.addr || '                                 ');
+
+    // ③ 신탁재산처분에 따른 포기증서 (신탁등기변경 · 지분일부포기)
+    var pogiBody =
+      mmPara('신탁재산처분에 따른 포기증서', { align: 'center', bold: true, size: 34, after: 100 })
+      + mmPara('(신탁등기변경 · 대지지분 일부포기)', { align: 'center', size: 22, after: 240 })
+      + tbl2Col([
+        ['부동산의 표시\n(토지)', landDesc.concat([ratioTxt + ' 지분포기' + (ownerTag ? ' (' + ownerTag + ')' : '')])],
+        ['해당 구분건물', [bldgRef || ((f.jibun || '') + ' 구분건물')]],
+        ['대상 신탁등기', landTrust],
+        ['포기 내용', [
+          '위 부동산에 대하여 위탁자 (                    )와 수탁자 ' + corpName + ' 간 신탁체결하고 ' + landRegPhrase + '로 ' + courtLabel + '에 접수하였던바 신탁재산처분으로 인하여 위 호수 세대의 토지지분(' + ratioTxt + ')을 포기합니다.',
+          '나머지 신탁재산에 관한 기존 신탁계약의 조건은 동일성을 유지합니다.'
+        ]]
+      ])
+      + mmPara('', { before: 240 })
+      + mmPara(yr + '년   ' + mo + '월      일', { align: 'center', size: 22, after: 240 })
+      + mmPara('신청인 겸 수탁자', { bold: true, size: 22, after: 80 })
+      + mmPara('상    호 : ' + corpName + (f.sellerCorpReg ? ' (' + f.sellerCorpReg + ')' : ''), { size: 22, after: 60 })
+      + mmPara('본    점 : ' + corpAddr, { size: 22, after: 60 })
+      + mmPara('           ' + ceoLine, { size: 22, after: 120 });
+
+    // ④ 위임장(토지 신탁등기변경 — 신탁사 단독 신청용, 잔금·처분 연월 및 대리인 자동 기재)
+    var landWimiBody =
+      mmPara('위     임     장 (토지 신탁등기변경)', { align: 'center', bold: true, size: 30, after: 240 })
+      + tbl2Col([
+        ['부동산의 표시\n(토지)', landDesc.concat(bldgRef ? ['(관련 전유부분: ' + bldgRef + ')'] : [])],
+        ['등기원인과 그 연월일', [yr + '년  ' + mo + '월     일  신탁재산의 처분']],
+        ['등 기 의 목 적', ['신탁등기변경']],
+        ['변경할 신탁사항', landTrust.concat(['신탁재산의 처분(' + (unitLabel ? unitLabel + ' ' : '') + '지분 ' + ratioTxt + ')을 원인으로 한 신탁재산의 변경(지분일부포기)'])],
+        ['대   리   인', [agentNameLine, agentAddrLine]]
+      ])
+      + mmPara('', { before: 180 })
+      + mmPara('위 사람을 대리인으로 정하고 위 부동산의 신탁등기변경 신청 및 취하에 관한 모든 권한을 위임합니다. 또한 복대리인 선임을 허락합니다.', { size: 21, after: 200 })
+      + mmPara(yr + '년   ' + mo + '월      일', { align: 'center', size: 22, after: 220 })
+      + mmPara('위임인(신청인 겸 수탁자)', { bold: true, size: 22, after: 80 })
+      + mmPara('상    호 : ' + corpName + (f.sellerCorpReg ? ' (' + f.sellerCorpReg + ')' : ''), { size: 22, after: 60 })
+      + mmPara('본    점 : ' + corpAddr, { size: 22, after: 60 })
+      + mmPara('           ' + ceoLine, { size: 22, after: 120 });
+
+    return [
+      { blob: await wrapDocx(pogiBody), name: '신탁재산처분포기증서(대지지분포기)_' + suffix + '.docx' },
+      { blob: await wrapDocx(landWimiBody), name: '위임장(토지신탁등기변경)_' + suffix + '.docx' }
+    ];
+  }
+
   root.SRDoc = {
     NL: NL, joinLines: joinLines, xe: xe, fmtWon: fmtWon, b64ToBytes: b64ToBytes,
     fill: fill, wimiPlan: wimiPlan, wimiReps: wimiReps, wimiFiles: wimiFiles, formData: formData,
     partiesOf: partiesOf, applyFiles: applyFiles, buildMaemaeMokrok: buildMaemaeMokrok,
-    mokrokNeeded: mokrokNeeded, mokrokFile: mokrokFile, giftContract: giftContract, SLOT_MAX: SLOT_MAX
+    mokrokNeeded: mokrokNeeded, mokrokFile: mokrokFile, giftContract: giftContract,
+    presaleTrustFiles: presaleTrustFiles, SLOT_MAX: SLOT_MAX
   };
 })(window);

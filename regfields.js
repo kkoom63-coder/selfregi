@@ -248,6 +248,25 @@
     out.owners = extractOwners(S, K, out);
     out.ownerCount = out.owners.length;
     out.isJointOwnership = out.ownerCount > 1;
+    if (out.owners.some(function (o) { return /신탁/.test(o.name || ''); })) out.isTrust = true;
+    /* 사진 판독 경로에서도 매도인이 신탁사·건설사(법인)이거나 보존등기 단독이면 신축 정보를 채운다 */
+    (function () {
+      var o0 = out.owners[0] || {}, nm = sq(o0.name || '');
+      var trustOwner = out.isTrust || /신탁/.test(nm);
+      var corpOwner = /주식회사|유한회사|㈜|\(주\)|건설|개발|디앤씨|산업|주택|도시공사|조합/.test(nm);
+      var gapOnlyPreserve = /소유권보존/.test(ALL) && (!/소유권이전/.test(ALL) || (/신탁원부/.test(ALL) && !/매매|증여|상속|신탁등기말소/.test(ALL)));
+      if (!trustOwner && !corpOwner && !gapOnlyPreserve) return;
+      var bk = ALL.match(/신탁원부제(\d{4}-\d+)호/);
+      var pr = ALL.match(/소유권보존(\d{4}년\d{1,2}월\d{1,2}일).*?제(\d+)호/);
+      var ld = ALL.match(/별도등기있음\d*토지\(갑구(\d+)번신탁등기\)/);
+      out.presale = {
+        trust: !!trustOwner,
+        preserveDate: pr ? pr[1] : null,
+        preserveNo: pr ? '제' + pr[2] + '호' : null,
+        trustBook: bk ? '제' + bk[1] + '호' : null,
+        landTrustRank: ld ? ld[1] : null
+      };
+    })();
 
     // (11) 교차검증 — 그럴싸하게 틀린 값을 잡는다
     crossCheck(out, S);

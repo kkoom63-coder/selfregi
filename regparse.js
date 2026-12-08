@@ -1071,9 +1071,69 @@
       }
       if (ga >= 0) out._encWords = blockWords(lines.slice(ga, gz).map(function (L) { return L.text; }).join(' '));
     }
+    var _lineTexts = lines.map(function (L) { return L.text; });
+    out._gapguFound = _lineTexts.some(function (s) { var sq = squash(s); return /갑구/.test(sq) && /소유권에관한사항/.test(sq); });
+    out.presale = detectPresale(_lineTexts);
     validate(out);
     if (opt && opt.ocr) { ocrConfidence(out); crossCheck(out, lines); }
     return out;
+  }
+
+  /* 신축(분양) 판별 (2026-11-27) — 갑구에 「소유권보존」만 있고 「소유권이전」이 없으면 아직 아무도 산 적 없는
+     새 집이다. 보존과 함께 「신탁」(신탁원부)이 있으면 신탁사가 매도인 → 소유권이전 및 신탁등기 말소를 1건으로
+     신청한다(부동산등기규칙 제144조①). 대지권 표시의 「별도등기 있음 1토지(갑구 n번 신탁등기)」는 토지 쪽 신탁.
+     반환: null | { trust, preserveDate, preserveNo, trustBook, landTrustRank } */
+  function detectPresale(texts) {
+    var T = texts.map(squash), ga = -1, gz = T.length;
+    for (var i = 0; i < T.length; i++) {
+      if (ga < 0 && /갑구/.test(T[i]) && /소유권에관한사항/.test(T[i])) ga = i;
+      else if (ga >= 0 && (/을구/.test(T[i]) || /주요등기사항요약/.test(T[i]))) { gz = gi_end(T, i); break; }
+    }
+    function gi_end(_, idx) { return idx; }
+    if (ga < 0) return null;
+    var gap = T.slice(ga, gz).join('');
+    if (!/소유권보존/.test(gap)) return null;
+    /* 시행사 보존등기 직후 신탁사로 「소유권이전(원인: 신탁)」만 마친 신축 단지도 분양 대상이다.
+       반면 매매·증여·상속·경매 등 일반 이전이 한 번이라도 있으면 구축 매매다. */
+    if (/소유권이전/.test(gap)) {
+      if (/매매|증여|상속|경매|교환|공유물분할|신탁등기말소|신탁재산의귀속/.test(gap) || !/신탁원부/.test(gap)) return null;
+    }
+    var tr = /소유권이전/.test(gap) ? gap.match(/소유권이전(\d{4}년\d{1,2}월\d{1,2}일).*?제(\d+)호/) : null;
+    var pr = tr || gap.match(/소유권보존(\d{4}년\d{1,2}월\d{1,2}일).*?제(\d+)호/);   // 접수번호는 소유자 줄 다음에 온다
+    var book = gap.match(/신탁원부제(\d{4}-\d+)호/);
+    var trust = (!!book || /수탁자/.test(gap)) && !/신탁등기말소/.test(gap);
+    var land = T.join('').match(/별도등기있음\d*토지\(갑구(\d+)번신탁등기\)/);
+    return {
+      trust: trust,
+      preserveDate: pr ? pr[1] : null,
+      preserveNo: pr ? '제' + pr[2] + '호' : null,
+      trustBook: book ? '제' + book[1] + '호' : null,
+      landTrustRank: land ? land[1] : null
+    };
+  }
+
+  /* 요약표·소유자명 기준 신축 매도법인 보조 판별 — 갑구 본문 표가 생략·훼손된 등기부라도
+     현재 소유자(단독 또는 2개 법인 공동사업주체)가 신탁사(수탁자)이거나 건설사·시행사·조합 법인이면 신축 분양 판별을 돕는다.
+     갑구 본문을 정상적으로 읽고 구축(매매 등 이전 이력 있음)으로 판정된 경우에는 validate()에서 호출하지 않는다. */
+  var RE_TRUST_CORP = /신탁/;
+  var RE_BUILDER_CORP = /주식회사|유한회사|㈜|\(주\)|건설|개발|디앤씨|산업|주택|도시공사|정비사업조합|재건축|재개발|지역주택조합/;
+  function isCorpOwner(o) {
+    var nm = squash((o && o.name) || '');
+    if (!nm) return false;
+    var unmaskedCorp = o.regNo && /^\d{6}-\d{7}$/.test(squash(o.regNo));
+    return o.role === '수탁자' || RE_TRUST_CORP.test(nm) || RE_BUILDER_CORP.test(nm) || !!unmaskedCorp;
+  }
+  function detectPresaleFromOwners(owners, isTrust, allText) {
+    if (!owners || owners.length < 1 || owners.length > 2) return null;
+    if (!owners.every(isCorpOwner)) return null;
+    var sqAll = squash(allText || '');
+    var book = sqAll.match(/신탁원부제(\d{4}-\d+)호/);
+    var land = sqAll.match(/별도등기있음\d*토지\(갑구(\d+)번신탁등기\)/);
+    var hasTrust = isTrust || owners.some(function (o) { return o.role === '수탁자' || RE_TRUST_CORP.test(squash(o.name || '')); });
+    if (hasTrust) {
+      return { trust: true, preserveDate: null, preserveNo: null, trustBook: book ? '제' + book[1] + '호' : null, landTrustRank: land ? land[1] : null };
+    }
+    return { trust: false, preserveDate: null, preserveNo: null, trustBook: null, landTrustRank: null };
   }
 
   // 별도등기 판정 (R2 우회 — 텍스트 논리)
@@ -1468,7 +1528,12 @@
     }
     out.ownerCount = out.owners.length;
     out.isJointOwnership = out.owners.length > 1;
-    out.isTrust = out.owners.some(function (o) { return o.role === '수탁자'; });
+    out.isTrust = out.owners.some(function (o) { return o.role === '수탁자' || RE_TRUST_CORP.test(squash(o.name || '')); });
+    if (!out.presale && !out._gapguFound) {
+      out.presale = detectPresaleFromOwners(out.owners, out.isTrust, (out.encumbrances || []).map(function (r) { return (r.purpose || '') + (r.rest || ''); }).join(' '));
+    } else if (out.presale && !out.presale.trust && out.isTrust) {
+      out.presale.trust = true;
+    }
     out.hasMortgage = out.liens.length > 0;
 
     /* ---- 근저당권 말소(Case C) 신청 가능 여부 ----
@@ -1508,7 +1573,12 @@
       out.cancel.reasons.push('현재 유효한 근저당권이 확인되지 않습니다. 이미 말소되었을 수 있습니다.');
     }
     var BLOCKERS = /압류|가압류|가처분|경매|예고등기|환매|신탁|가등기/;
-    out.blockers = (out.encumbrances || []).filter(function (r) { return BLOCKERS.test(r.purpose); });
+    /* 신축 신탁 단지의 「신탁주의사항」 부기(요약표에는 「약정/금지사항/환매특약」으로 찍힌다)는 제한 등기가 아니다.
+       소유권이전 및 신탁등기 말소 때 함께 직권 말소된다(부동산등기규칙 제144조③) → 제한 목록에서 뺀다. */
+    var PS = out.presale && out.presale.trust;
+    if (PS) out.isTrust = true;
+    var trustNote = function (r) { return PS && /신탁원부|신탁주의사항/.test(squash((r.purpose || '') + (r.rest || ''))); };
+    out.blockers = (out.encumbrances || []).filter(function (r) { return !trustNote(r) && BLOCKERS.test(r.purpose); });
     out.hasBlocker = out.blockers.length > 0;
     /* blockerStatus(2026-10-25, 리포트 D1): 판독 실패를 「없음」으로 보이지 않게 한다.
        none  = 요약표 2번이 「기록사항 없음」 — 이때만 화면에 「없음」
@@ -1520,7 +1590,7 @@
     out.blockerWordsFrom = encSt === 'absent' ? 'body' : 'summary';
     if (out.hasBlocker) out.blockerStatus = 'found';
     else if (encSt === 'none') out.blockerStatus = 'none';
-    else if (encSt === 'rows') out.blockerStatus = (out.encumbrances || []).length ? 'found' : 'none';
+    else if (encSt === 'rows') out.blockerStatus = (out.encumbrances || []).filter(function (r) { return !trustNote(r); }).length ? 'found' : 'none';
     else {
       out.blockerStatus = 'check';
       w.push('소유권 제한(압류·가압류·가처분·경매·신탁 등)을 자동으로 확인하지 못했습니다' +
@@ -1532,7 +1602,8 @@
              out.blockers.map(function (r) { return r.purpose; }).join(', ') +
              '). 셀프등기 진행 전 확인이 필요합니다.');
     }
-    if (out.isTrust) w.push('현재 소유자가 수탁자(신탁)입니다. 일반 매매 케이스와 절차가 다릅니다.');
+    if (PS) w.push('신탁사가 매도인인 신축 아파트입니다(소유권보존 · 신탁원부 ' + (out.presale.trustBook || '확인 필요') + '). 소유권이전과 신탁등기 말소를 한 건으로 함께 신청합니다.');
+    else if (out.isTrust) w.push('현재 소유자가 수탁자(신탁)입니다. 일반 매매 케이스와 절차가 다릅니다.');
   }
 
   // 사용자가 입력한 매도인 주소와 등기부 주소를 대조한다.
@@ -1591,7 +1662,7 @@
     parseRegistry: parseRegistry,
     parseTokens: parseTokens,
     compareSellerAddress: compareSellerAddress,
-    _internal: { itemsToLines: itemsToLines, tokensToLines: tokensToLines, sliceSections: sliceSections, parseSection: parseSection, headerBands: headerBands, COLS: COLS, SUB: SUB, splitByBands: splitByBands, parseSummary: parseSummary, ratioText: ratioText, parseRatio: parseRatio, snapStruct: snapStruct, structFrom: structFrom, headerIdent: headerIdent, markCancelled: markCancelled, parseEul: parseEul, parseEulText: parseEulText, eulPartyText: eulPartyText, eulParty: eulParty, markCancelled: markCancelled, headerIdent: headerIdent, looseRatio: looseRatio, respace: respace, judgeSeparateReg: judgeSeparateReg, parseRatio: parseRatio }
+    _internal: { itemsToLines: itemsToLines, tokensToLines: tokensToLines, sliceSections: sliceSections, parseSection: parseSection, headerBands: headerBands, COLS: COLS, SUB: SUB, splitByBands: splitByBands, parseSummary: parseSummary, ratioText: ratioText, parseRatio: parseRatio, snapStruct: snapStruct, structFrom: structFrom, headerIdent: headerIdent, markCancelled: markCancelled, parseEul: parseEul, parseEulText: parseEulText, eulPartyText: eulPartyText, eulParty: eulParty, looseRatio: looseRatio, respace: respace, judgeSeparateReg: judgeSeparateReg, detectPresale: detectPresale, detectPresaleFromOwners: detectPresaleFromOwners }
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = RegParse;

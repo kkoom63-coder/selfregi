@@ -255,7 +255,7 @@ function renderTop(st){
 /* 1) 이미 끝낸 것 고르기 */
 function viewStart(){
   V.innerHTML='<div class="eyebrow">2단계 · 납부</div><h1 class="q">이미 끝낸 것을 고르세요</h1>'
-    +'<p class="why">고른 것은 번호만 옮겨 적고, 나머지는 화면을 따라 하면 됩니다.</p>'
+    +'<p class="why">고른 것은 번호만 옮겨 적고, 나머지는 화면을 <span class="nw">따라 하면 됩니다.</span></p>'
     +'<div class="tiles">'+TASKS.map(function(t){
       return '<button type="button" class="tile" data-k="'+t.key+'" aria-pressed="'+(FLOW.pre[t.key]?'true':'false')+'"><b>'+t.done+'</b><span>'+t.sub+'</span></button>';
     }).join('')+'<button type="button" class="tile wide" data-k="none" aria-pressed="false"><b>아직 하나도 안 했어요</b></button></div>'

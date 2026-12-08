@@ -22,4 +22,38 @@ eq('요약표 없음 → 판단 보류(유효로 둠)', I.markCancelled(eul(), [
 var C = require('./summary_cases.js');
 var s = I.parseSummary(I.tokensToLines(C.page({ enc: [], liens: [], merged: true }), { ocr: false }));
 eq('합성 요약표 3번 상태', s.lienStatus, 'none');
+console.log('[신축 판별 — 2026-11-27, 값은 합성]');
+var PS_TRUST = ['【 갑 구 】 ( 소유권에 관한 사항 )', '순위번호 등 기 목 적 접 수 등 기 원 인 권리자 및 기타사항',
+  '1 소유권보존 2026년1월2일 소유자 주식회사예시자산신탁 110111-0000000', '제12345호 서울특별시 예시로 1',
+  '신탁재산처분에의한 신탁원부 제2026-1234호', '신탁', '1-2 신탁주의사항 이 부동산에 관하여 임대차 등의 법률행위를',
+  '【 을 구 】 ( 소유권 이외의 권리에 관한 사항 )'];
+var psLand = ['( 대지권의 표시 )', '2 별도등기 있음', '1토지(갑구 1번 신탁등기)'].concat(PS_TRUST);
+eq('신탁 보존 → trust', I.detectPresale(psLand), { trust: true, preserveDate: '2026년1월2일', preserveNo: '제12345호', trustBook: '제2026-1234호', landTrustRank: '1' });
+eq('신탁 없는 보존 → 시공사 자체', I.detectPresale(['【 갑 구 】 ( 소유권에 관한 사항 )', '1 소유권보존 2026년1월2일 소유자 예시건설주식회사', '제222호', '【 을 구 】']),
+  { trust: false, preserveDate: '2026년1월2일', preserveNo: '제222호', trustBook: null, landTrustRank: null });
+eq('이전 있으면 신축 아님', I.detectPresale(['【 갑 구 】 ( 소유권에 관한 사항 )', '1 소유권보존 2020년1월2일', '2 소유권이전 2021년3월4일 제9호 매매', '【 을 구 】']), null);
+eq('시행사 보존 후 신탁사 신탁이전 → 신축 trust', I.detectPresale(['【 갑 구 】 ( 소유권에 관한 사항 )', '1 소유권보존 2026년2월1일 소유자 주식회사예시디앤씨', '제100호', '2 소유권이전 2026년2월1일 수탁자 한국자산신탁주식회사', '제101호 신탁 신탁원부 제2026-555호', '【 을 구 】']),
+  { trust: true, preserveDate: '2026년2월1일', preserveNo: '제101호', trustBook: '제2026-555호', landTrustRank: null });
+eq('소유자명 신탁사 자동 감지', I.detectPresaleFromOwners([{ name: '주식회사하나자산신탁', role: '수탁자' }], true, ''),
+  { trust: true, preserveDate: null, preserveNo: null, trustBook: null, landTrustRank: null });
+eq('소유자명 시공사 자동 감지', I.detectPresaleFromOwners([{ name: '현대건설주식회사', regNo: '110111-0000000' }], false, ''),
+  { trust: false, preserveDate: null, preserveNo: null, trustBook: null, landTrustRank: null });
+eq('개인 소유자는 신축 아님', I.detectPresaleFromOwners([{ name: '홍길동', regNo: '800101-*******' }], false, ''), null);
+eq('시행사·시공사 2개 법인 공동소유 보조 감지', I.detectPresaleFromOwners([{ name: '예시개발주식회사', regNo: '110111-0000001' }, { name: '예시건설주식회사', regNo: '110111-0000002' }], false, ''),
+  { trust: false, preserveDate: null, preserveNo: null, trustBook: null, landTrustRank: null });
+eq('법인+개인 혼재는 신축 아님', I.detectPresaleFromOwners([{ name: '예시개발주식회사', regNo: '110111-0000001' }, { name: '홍길동', regNo: '800101-*******' }], false, ''), null);
+eq('갑구 못 찾으면 null', I.detectPresale(['아무 글자']), null);
+/* 갑구 본문에 매매 이력이 있으면 법인 소유자라도 구축(오탐 방지) */
+var OLD_CORP_TOKS = [
+  { str: '[집합건물] 서울특별시 강남구 역삼동 123 예시빌딩 제1동 제3층 제301호', x: 40, y: 780 },
+  { str: '【 갑 구 】 ( 소유권에 관한 사항 )', x: 40, y: 700 },
+  { str: '1 소유권보존 2015년1월2일 제100호 소유자 홍길동', x: 40, y: 660 },
+  { str: '2 소유권이전 2022년5월10일 제200호 매매 소유자 주식회사예시자산관리 110111-0000000', x: 40, y: 620 },
+  { str: '【 을 구 】 ( 소유권 이외의 권리에 관한 사항 )', x: 40, y: 560 },
+  { str: '주요 등기사항 요약 (참고용)', x: 40, y: 500 },
+  { str: '1. 소유지분현황 (갑구)', x: 40, y: 470 },
+  { str: '주식회사예시자산관리 (소유자) 110111-0000000 단독소유 2', x: 40, y: 440 }
+];
+var oldCorpRes = R.parseTokens(OLD_CORP_TOKS);
+eq('구축 법인 매도 등기부는 신축 오탐 안 됨', oldCorpRes.presale, null);
 console.log(fail ? '\n실패 ' + fail + '건' : '\n전부 통과'); process.exit(fail ? 1 : 0);
