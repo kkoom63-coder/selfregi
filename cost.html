@@ -39,7 +39,7 @@
 ]}
 </script>
 <link rel="stylesheet" href="assets/sr-v2.css?v=1210">
-<link rel="stylesheet" href="assets/sr-page.css?v=1202">
+<link rel="stylesheet" href="assets/sr-page.css?v=1210">
 <script>document.documentElement.className='js'</script>
 <style>
 /* cost.html 고유 부품 — 공통 레이아웃·내비·토큰은 sr-v2.css + sr-page.css 상속 */
@@ -96,7 +96,7 @@
 .tier-tbl tbody tr:last-child td,.cmp-tbl tbody tr:last-child td{border-bottom:0}
 .tier-tbl td .m,.tier-tbl td b.avg{font-weight:800;color:var(--ink)}
 .tier-tbl td .sub-brk{display:block;font-size:var(--t-14);color:var(--sub);margin-top:2px}
-.tier-tbl tr.is-match td,.cmp-tbl tr.us td{background:var(--blue-soft)}
+.tier-tbl tr.is-match td,.cmp-tbl tr.us td{background:var(--blue-soft);border-bottom:0}
 .tier-tbl tr.is-match td:first-child{border-radius:var(--r-s) 0 0 var(--r-s)}
 .tier-tbl tr.is-match td:last-child{border-radius:0 var(--r-s) var(--r-s) 0}
 .tier-tbl tr.is-match td .m,.tier-tbl tr.is-match td b.avg{color:var(--blue-h)}
@@ -156,14 +156,15 @@
   .same-bar{padding:18px}.sb-copy strong{font-size:var(--t-16)}.sb-copy span{font-size:var(--t-14)}.same-cta{display:none}
   .cmp-tbl,.cmp-tbl tbody,.cmp-tbl tr,.cmp-tbl td,.cmp-tbl th{display:block}
   .cmp-tbl thead{display:none}
-  .cmp-tbl tbody tr{padding:14px 10px;border-bottom:1px solid var(--line-strong);border-radius:var(--r-s)}
+  .cmp-tbl tbody tr{padding:14px 10px;border-bottom:1px solid var(--line-strong);border-radius:0}
   .cmp-tbl tbody tr:last-child{border-bottom:0}
-  .cmp-tbl td{border:0;padding:0}.cmp-tbl td.num{text-align:right;white-space:normal}
+  .cmp-tbl tbody tr.us{border-bottom:0;border-radius:var(--r-s)}
+  .cmp-tbl td{border:0;padding:0;border-radius:0}.cmp-tbl td.num{text-align:right;white-space:normal}
   .cmp-tbl td+td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding-top:8px}
   .cmp-tbl td+td::before{content:attr(data-l) " · ";font-size:var(--t-14);font-weight:700;color:var(--sub);text-align:left;white-space:nowrap}
   .cmp-tbl tr.us td+td::before{color:var(--body)}
   .cmp-tbl td.num small{flex-basis:100%;text-align:right;margin-top:2px}
-  .cmp-tbl tr.grp{padding:0;border-bottom:1px solid var(--line-strong)}.cmp-tbl tr.grp th{padding:8px 10px;border-radius:var(--r-xs)}
+  .cmp-tbl tr.grp{padding:0;border-bottom:0;border-radius:0}.cmp-tbl tr.grp th{padding:8px 10px;border-bottom:0;border-radius:var(--r-xs)}
   .does li{grid-template-columns:30px 1fr;gap:10px}
 }
 @media(max-width:359px){.calc-card,.tot-panel{padding:20px 14px}}
@@ -281,21 +282,21 @@
   <div class="tot-panel" data-rv>
     <div class="fixed-box">
       <div class="fb-lead">
-        <strong>법무사에게 맡겨도 직접 신청해도 똑같이 내는 공과금 3가지</strong>
+        <strong>법무사에게 맡겨도 직접 신청해도 똑같이 내는 공과금</strong>
         <a class="link" href="calculator.html">내 취득세 계산기 →</a>
       </div>
       <div class="fixed-grid">
         <div class="fg-item">
           <b>취득세 · 지방교육세 · 농어촌특별세</b>
-          <span>매매가·주택 수·전용면적으로 정해지며 등기 접수 전까지 납부합니다.</span>
+          <span>매매가·주택 수·전용면적으로 정해지며 등기 접수 전에 냅니다.</span>
         </div>
         <div class="fg-item">
           <b>국민주택채권</b>
-          <span>공동주택 공시가격(시가표준액) 기준으로 매입 후 즉시매도 할인액만 부담합니다.</span>
+          <span>공시가격 기준으로 매입한 뒤 즉시매도 할인액만 부담합니다.</span>
         </div>
         <div class="fg-item">
           <b>인지세 (전자수입인지)</b>
-          <span>1억원 이하 면제 · 10억원 이하 15만원 · <span class="nw">10억원 초과 35만원</span> 정액입니다.</span>
+          <span>1억원 이하 면제, 10억원 이하 15만원, 10억원 초과 35만원입니다.</span>
         </div>
       </div>
     </div>
@@ -461,7 +462,7 @@
 
 <div class="dock" id="dock"><a class="btn" id="dockCta" href="normal_form.html" data-cta="dock">셀프등기 서류 작성하기</a></div>
 
-<script src="assets/sr-v2.js?v=1111"></script>
+<script src="assets/sr-v2.js?v=1210"></script>
 <script>
 (function(){
   /* 법무사 기본보수 상한 — calculator.html lawyerBaseFee 와 같은 산정식

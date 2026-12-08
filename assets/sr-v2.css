@@ -255,6 +255,7 @@ footer details.sf-biz dd a{color:var(--blue-h);text-decoration:underline;text-un
   body:has(.dock) footer.sr-foot{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
   .dock{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;transform:translateY(160%);transition:transform .4s var(--spring)}
   .dock.show{transform:none}
+  .dock.dock-hide{transform:translateY(160%)!important;opacity:0!important;pointer-events:none!important}
   .dock .btn{width:100%;box-shadow:var(--sh)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

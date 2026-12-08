@@ -88,7 +88,7 @@
 }
 </script>
 <link rel="stylesheet" href="assets/sr-v2.css?v=1210">
-<link rel="stylesheet" href="assets/sr-page.css?v=1202">
+<link rel="stylesheet" href="assets/sr-page.css?v=1210">
 <script>document.documentElement.className='js'</script>
 <style>
 /* joint.html 고유 부품 — 공통 레이아웃·내비·토큰은 sr-v2.css + sr-page.css 상속 */
@@ -139,15 +139,19 @@
   .panel{padding:4px 20px;border-radius:var(--r-m)}
   .ref-wrap{padding:12px 20px;border-radius:var(--r-m)}
   .live-tbl,.live-tbl tbody,.live-tbl tr,.live-tbl th,.live-tbl td{display:block;width:100%}
-  .live-tbl tr{padding:14px 12px;border-bottom:1px solid var(--line);border-radius:var(--r-s)}
+  .live-tbl tr{padding:14px 12px;border-bottom:1px solid var(--line);border-radius:0}
+  .live-tbl tr:last-child{border-bottom:0}
   .live-tbl th,.live-tbl td{padding:0;border:0}
   .live-tbl th{font-size:var(--t-14);margin-bottom:4px}
   .live-tbl tr.is-changed th,.live-tbl tr.is-changed td{background:transparent}
-  .live-tbl tr.is-changed{background:var(--blue-soft)}
+  .live-tbl tr.is-changed{background:var(--blue-soft);border-bottom:0;border-radius:var(--r-s)}
   .rj-list li{grid-template-columns:32px 1fr;gap:10px;padding:20px 0}
   .ref-tbl,.ref-tbl tbody,.ref-tbl tr,.ref-tbl td,.ref-tbl th{display:block}
   .ref-tbl thead{display:none}
-  .ref-tbl tbody tr{padding:12px 10px;border-bottom:1px solid var(--line-strong);border-radius:var(--r-s)}
+  .ref-tbl tbody tr{padding:12px 10px;border-bottom:1px solid var(--line-strong);border-radius:0}
+  .ref-tbl tbody tr:last-child{border-bottom:0}
+  .ref-tbl tbody tr.is-match{background:var(--blue-soft);border-bottom:0;border-radius:var(--r-s)}
+  .ref-tbl tbody tr.is-match td{background:transparent}
   .ref-tbl td{border:0;padding:2px 0}
   .ref-tbl td+td::before{content:attr(data-l) " · ";font-size:var(--t-14);font-weight:700;color:var(--sub)}
   .ref-tbl tbody tr.is-match td+td::before{color:var(--body)}
@@ -353,7 +357,7 @@
   <div class="end-bar" data-rv>
     <div class="eb-txt">
       <h3>공동명의 서류도 같은 요금으로 자동완성합니다</h3>
-      <p>매도인·매수인 각 2인까지 신청서·위임장·매매목록을 규정에 맞게 나누어 Word 파일로 만듭니다. 부동산 1건 9,900원입니다.</p>
+      <p>매도인·매수인 각 2인까지 신청서·위임장·매매목록을 규정에 맞게 나누어 Word 파일로 만듭니다. 9,900원에 받을 수 있습니다.</p>
     </div>
     <div class="eb-acts">
       <a href="normal_form.html" class="btn" data-cta="joint">셀프등기 서류 작성하기</a>
@@ -390,7 +394,7 @@
 
 <div class="dock" id="dock"><a class="btn" href="normal_form.html">셀프등기 서류 작성하기</a></div>
 
-<script src="assets/sr-v2.js?v=1111"></script>
+<script src="assets/sr-v2.js?v=1210"></script>
 <script>
 (function(){
   var sN = 1, bN = 2, visit = 'one';

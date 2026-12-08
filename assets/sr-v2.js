@@ -131,4 +131,23 @@
     return run;
   };
 
+  /* 하단 고정 CTA(.dock)가 본문 파란 CTA 버튼 또는 푸터와 한 화면에 겹치지 않게 자동 숨김 */
+  function initSmartDock() {
+    var dock = document.getElementById('dock');
+    if (!dock || !('IntersectionObserver' in window)) return;
+    var targets = [].slice.call(document.querySelectorAll('main a.btn, footer'));
+    if (!targets.length) return;
+    var vis = new Set();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) vis.add(e.target);
+        else vis.delete(e.target);
+      });
+      dock.classList.toggle('dock-hide', vis.size > 0);
+    }, { threshold: 0.05 });
+    targets.forEach(function (t) { io.observe(t); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSmartDock);
+  else initSmartDock();
+
 })();

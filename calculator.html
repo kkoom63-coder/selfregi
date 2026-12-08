@@ -410,8 +410,8 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
 .next{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .next a{flex:1;min-width:180px;display:block;padding:13px 16px;border-radius:12px;text-decoration:none;
   font-size:14px;font-weight:700;text-align:center;word-break:keep-all}
-.next a.p{background:var(--navy);color:#fff}
-.next a.s{background:#fff;color:var(--navy);border:1.5px solid var(--border)}
+.next a.p{background:#2A62F0;color:#fff;border-radius:16px}
+.next a.s{background:#fff;color:var(--navy);border:1.5px solid var(--border);border-radius:16px}
 .basis-t{font-size:14px;font-weight:800;color:var(--navy);margin:18px 0 4px}
 .seo h2{font-size:24px;font-weight:800;color:var(--navy);margin:0 0 8px;line-height:1.4}.seo-lead{font-size:16px;line-height:1.75;color:var(--text);margin:0 0 12px}.seo-lead b{color:var(--navy)}.seo-fn{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.6}.seo .basis td.hl{font-weight:700;color:var(--navy);white-space:nowrap}.qa{border-top:1px solid var(--border)}.qa:first-of-type{border-top:0}.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:14px 0;font-size:16px;font-weight:600;color:var(--navy)}.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"+";color:var(--muted);font-weight:400}.qa[open] summary::after{content:"2"}.qa p{font-size:14px;line-height:1.75;color:#3D4350;margin:0 0 14px}@media(max-width:560px){.seo h2{font-size:18px}.seo-lead{font-size:16px}}
 @media(max-width:560px){.pc{display:none}}.ls>span+span::before{content:" · "}@media(max-width:560px){.ls>span{display:block}.ls>span+span::before{content:none}}.seo .basis{font-size:14px}.seo .basis th,.seo .basis td{padding:9px 12px}@media(max-width:560px){.gift-tbl th:nth-child(2),.gift-tbl td:nth-child(2),.gift-tbl th:nth-child(3),.gift-tbl td:nth-child(3){display:none}.seo .basis th,.seo .basis td{padding:9px 8px}}.seo-lead b{white-space:nowrap}
@@ -580,7 +580,7 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
       <div class="lw" hidden>
         <p class="lw-t">법무사에게 소유권이전등기를 맡기면 세금과 별도로 보수 약 <b id="r-lawyer-fee">0원</b>이 듭니다</p>
         <div class="lw-b"><a href="guide.html" class="lw-g calc-self-a">셀프등기 가이드 보기 →</a><a href="normal_form.html" class="lw-go">9,900원으로 위임장·신청서 자동완성 →</a></div>
-        <p class="pl-fn">입력과 단계 안내는 무료 · 위임장·신청서 Word 파일은 9,900원 · * 법무사 보수: 대한법무사협회 보수기준 별표(2026. 8. 20. 개정) 기본보수 상한 · 실비·부가세 별도 · 법무사마다 다름 <a href="cost.html">비용 비교 →</a></p>
+        <p class="pl-fn">* 법무사 기본보수 상한 기준(대한법무사협회 별표, 실비·부가세 별도 · 실제 견적은 법무사마다 다름)</p>
       </div>
 
     </div>
@@ -681,16 +681,11 @@ html.mnav-open,html.mnav-open body{overflow:hidden}
   <div class="card">
     <div class="ch">
       <div class="step-num">✓</div>
-      <div><div class="ct">세금을 확인하셨다면</div><div class="cs">매매로 산 아파트의 소유권이전등기는 법무사 없이 본인이 직접 신청할 수 있습니다.
-      절차와 준비서류는 무료로 확인하실 수 있습니다.</div></div>
+      <div><div class="ct">세금을 확인하셨다면</div><div class="cs">등기부만 올리면 위임장·소유권이전등기신청서를 9,900원에 받을 수 있습니다.</div></div>
     </div>
     <div class="next">
+      <a href="normal_form.html" class="p" onclick="window.SR&&SR.track('calc_cta',{key:'bottom_form'})">서류 작성 시작하기</a>
       <a href="guide.html" class="s" onclick="window.SR&&SR.track('calc_cta',{key:'bottom_guide'})">셀프등기 절차 가이드 보기</a>
-      <a href="gift_tax.html" class="s" onclick="window.SR&&SR.track('calc_mode',{key:'gift_bottom'})">증여 취득세 계산기</a>
-    </div>
-    <div class="ntc inf">
-      <b>매매 등기 서류도 자동완성합니다.</b> 등기부를 올리면 부동산·매도인 정보가 채워지고, 위임장·소유권이전등기신청서를 부동산 1건 9,900원에 받을 수 있습니다.
-      <a href="guide.html">매매 등기 절차 보기</a> · <a href="normal_form.html" onclick="window.SR&&SR.track('calc_cta',{key:'bottom_form'})">서류 작성하기 →</a>
     </div>
   </div>
 </div>

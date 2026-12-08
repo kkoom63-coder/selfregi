@@ -176,8 +176,12 @@
 .sr-faq details,.faq-panel details{max-width:780px}
 .sr-faq details:last-child,.faq-panel details:last-child{border-bottom:0}
 
-/* ── 9. 전 페이지 통일 마무리 바 (.sr-endbar) + 관련 링크 ── */
-.sr-rel,.rel-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
+/* ── 9. 전 페이지 통일 마무리 바 (.sr-endbar) + 관련 링크(1열 리스트 행 통일) ── */
+.sr-rel,.rel-links{display:grid;gap:0;margin-top:24px;background:var(--card);border-radius:var(--r-m);padding:4px 20px}
+.sr-sec:not(.gray) .sr-rel,.sec:not(.gray) .rel-links{background:var(--soft)}
+.sr-rel a,.rel-links a{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid var(--line);font-size:var(--t-16);font-weight:700;color:var(--ink)}
+.sr-rel a:last-child,.rel-links a:last-child{border-bottom:0}
+.sr-rel a:hover,.rel-links a:hover{color:var(--blue-h)}
 .sr-endbar,.end-bar{margin-top:32px;background:var(--card);border-radius:var(--r-l);padding:32px;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
 .sr-sec:not(.gray) .sr-endbar{background:var(--soft)}
 .sr-endbar-txt h3,.eb-txt h3{font-size:var(--t-24)}
