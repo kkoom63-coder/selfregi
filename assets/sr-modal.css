@@ -566,6 +566,27 @@
   font-size: 12px;
   margin-top: 1px;
 }
+.srm-act-tx {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 6px;
+  flex: 1;
+  min-width: 0;
+}
+.srm-act-seg {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
+}
+.srm-act-arr {
+  flex: none;
+  margin-right: 5px;
+  opacity: 0.72;
+}
+.srm-act-btn {
+  white-space: nowrap;
+}
 .srm-desc {
   margin: 0;
   font-size: 15px;

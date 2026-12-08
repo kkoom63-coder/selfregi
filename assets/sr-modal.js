@@ -58,6 +58,27 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
+  /* 1줄 행동 명령(act): 화살표(→) 단위·[버튼명]이 중간에 쪼개지지 않고 화살표째 다음 줄로 넘어가도록 구조화 */
+  function formatAct(str) {
+    var s = String(str || ''), parts = [], buf = '', depth = 0;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (ch === '[') depth++;
+      else if (ch === ']' && depth > 0) depth--;
+      if (depth === 0 && s.slice(i, i + 3) === ' → ') {
+        parts.push(buf.trim());
+        buf = '';
+        i += 2;
+        continue;
+      }
+      buf += ch;
+    }
+    if (buf.trim()) parts.push(buf.trim());
+    return '<span class="srm-act-tx">' + parts.map(function (seg, idx) {
+      var h = esc(seg).replace(/\[([^\]]{1,16})\]/g, '<span class="srm-act-btn">[$1]</span>');
+      return '<span class="srm-act-seg">' + (idx > 0 ? '<span class="srm-act-arr" aria-hidden="true">→</span>' : '') + '<span>' + h + '</span></span>';
+    }).join('') + '</span>';
+  }
   function parseCap(text) {
     var src = null, tip = null, body = String(text || '');
     var mRec = body.match(/\s*\(재현 이미지[^)]*\)\s*/);
@@ -420,7 +441,7 @@
       + '<div class="srm-eyebrow"><span class="srm-stepno">STEP ' + (idx + 1 < 10 ? '0' : '') + (idx + 1) + '</span>'
       + (st.warn ? '<span class="srm-warnpill">실수·반려 주의</span>' : '') + '</div>'
       + '<h3 class="srm-h">' + esc(st.t) + '</h3>'
-      + (st.act ? '<div class="srm-act"><span class="srm-act-dot" aria-hidden="true">▸</span><span>' + esc(st.act) + '</span></div>' : '')
+      + (st.act ? '<div class="srm-act"><span class="srm-act-dot" aria-hidden="true">▸</span>' + formatAct(st.act) + '</div>' : '')
       + '<p class="srm-desc">' + esc(cap.body) + '</p>'
       + (cap.tip ? '<div class="srm-tip' + (st.warn ? ' warn' : '') + '"><b>' + (st.warn ? '주의' : 'TIP') + '</b>' + esc(cap.tip) + '</div>' : '')
       + (st.extra ? '<details class="srm-extra"><summary>예외 상황 · 자세히 보기</summary><p>' + esc(st.extra) + '</p></details>' : '')
