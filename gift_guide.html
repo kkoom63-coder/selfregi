@@ -89,6 +89,7 @@
 </script>
 <link rel="stylesheet" href="assets/sr-v2.css?v=1210">
 <link rel="stylesheet" href="assets/sr-page.css?v=1210">
+<link rel="stylesheet" href="assets/sr-aff.css?v=1209">
 <script>document.documentElement.className='js'</script>
 <style>
 /* gift_guide.html 고유 부품 — 공통 레이아웃·내비·토큰은 sr-v2.css + sr-page.css 상속 */
@@ -150,19 +151,9 @@
 .tax-tile dl div{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:var(--t-16)}
 .tax-tile dt{color:var(--sub);font-weight:600}
 .tax-tile dd{color:var(--ink);font-weight:600;line-height:1.5}
+.tax-tile .tax-src{margin-top:12px}
+.gg-aff-wrap{margin-top:24px}
 .tax-tile .foot-l{margin-top:auto;padding-top:18px}
-.aff{margin-top:24px;display:flex;align-items:center;gap:16px;background:var(--blue-soft);border-radius:var(--r-l);padding:24px 28px}
-.aff-brand{display:flex;align-items:center;gap:8px;flex:none}
-.aff-logo{width:56px;height:28px;border-radius:var(--r-xs);object-fit:cover;flex:none}
-.aff-ad{display:inline-block;font-size:var(--t-14);font-weight:700;color:var(--blue-h);background:var(--card);border-radius:var(--r-pill);padding:2px 10px;white-space:nowrap}
-.aff-t{flex:1;min-width:0}
-.aff-t .ct{font-size:var(--t-18);font-weight:700;color:var(--ink)}
-.aff-t .cs{font-size:var(--t-14);color:var(--body);margin-top:4px}
-.aff-t .cs b{color:var(--blue-h)}
-.aff-b{display:flex;gap:8px;flex:none}
-.aff-b a{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;background:var(--card);border-radius:var(--r-s);font-size:var(--t-14);font-weight:700;color:var(--blue-h);white-space:nowrap}
-.aff-b a:hover{background:var(--blue);color:#fff}
-.aff-note{margin-top:8px;font-size:var(--t-14);color:var(--sub)}
 .bond-panel{background:var(--card);border-radius:var(--r-l);padding:28px 32px}
 .bond-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .bond-top h3{font-size:var(--t-24)}
@@ -180,10 +171,10 @@
 .eb-price s{color:var(--sub);font-weight:600;margin-right:6px;font-size:var(--t-14)}
 .eb-price em{font-style:normal;color:var(--blue-h)}
 .scope-note{margin-top:16px}
-@media(max-width:900px){.route-nodes{grid-template-columns:1fr 1fr}.sp-facts,.tax-duo,.bond-filters{grid-template-columns:1fr}.aff{flex-direction:column;align-items:stretch}.aff-b{width:100%}.aff-b a{flex:1}}
+@media(max-width:900px){.route-nodes{grid-template-columns:1fr 1fr}.sp-facts,.tax-duo,.bond-filters{grid-template-columns:1fr}}
 @media(max-width:768px){
   .sp-top .sp-h,.bond-top h3{font-size:var(--t-24)}
-  .route-card,.bond-panel,.tax-tile,.aff{padding:24px 20px;border-radius:var(--r-m)}
+  .route-card,.bond-panel,.tax-tile{padding:24px 20px;border-radius:var(--r-m)}
   .panel{padding:8px 20px;border-radius:var(--r-m)}
   .route-nodes{grid-template-columns:1fr}
   .rnode{min-height:60px;flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 10px}
@@ -202,7 +193,6 @@
   .cmp-tbl td.gift::before{color:var(--blue-h)}
   .bond-tbl tbody tr.is-match td+td::before{color:var(--body)}
 }
-@media(max-width:420px){.aff-b{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -382,6 +372,7 @@
         <div><dt>신고 기한</dt><dd>취득일이 속한 달 말일부터 3개월, 등기 전이면 접수일까지</dd></div>
         <div><dt>등기소 제출</dt><dd>취득세영수필확인서를 등기신청서에 필수 첨부</dd></div>
       </dl>
+      <p class="note tax-src">근거: 지방세법 제20조제1항</p>
       <div class="foot-l"><a class="link" href="gift_tax.html">증여 취득세 계산기에서 예상 세액 보기 →</a></div>
     </article>
     <article class="tax-tile">
@@ -391,23 +382,32 @@
         <div><dt>신고 기한</dt><dd>증여일이 속한 달의 말일부터 3개월 이내</dd></div>
         <div><dt>등기소 제출</dt><dd>등기소 제출 서류 아님 · 등기를 마친 뒤 기한 안에 별도 신고</dd></div>
       </dl>
+      <p class="note tax-src">근거: 상속세 및 증여세법 제68조제1항</p>
       <p class="note foot-l">실제 세액은 재산 평가 방법과 10년 내 증여 이력에 따라 달라지므로 관할 세무서에서 확인해 주세요.</p>
     </article>
   </div>
 
   <!-- 제휴 광고(링크프라이스·숨고, 2026-11-15) -->
-  <aside class="aff" aria-label="제휴 광고" data-rv>
-    <div class="aff-brand"><span class="aff-ad">광고</span><img class="aff-logo" src="https://img.linkprice.com/files/glink/soomgo/20250717/NrVw2YYIxgabj_3.%20%E1%84%8B%E1%85%A5%E1%84%91%E1%85%B5%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%B3_%E1%84%80%E1%85%B5%E1%84%87%E1%85%A9%E1%86%AB%E1%84%85%E1%85%A9%E1%84%80%E1%85%A9%E1%84%92%E1%85%A7%E1%86%BC%E1%84%87%E1%85%A2%E1%84%82%E1%85%A5_120%2060.png" alt="숨고" width="120" height="60" loading="lazy"></div>
-    <div class="aff-t">
-      <div class="ct">증여세 신고·감정평가, 전문가 견적을 <span class="nw">비교해 보세요</span></div>
-      <div class="cs">숨고에서 세무사 · 감정평가사 견적을 <span class="nw"><b>무료</b>로 받아볼 수 있습니다</span></div>
+  <div class="gg-aff-wrap" data-rv>
+  <aside class="card aff sr-aff" aria-label="제휴 광고">
+    <div class="sr-aff-top">
+      <span class="sr-aff-badge">광고</span>
+      <img class="sr-aff-logo" src="https://img.linkprice.com/files/glink/soomgo/20250717/NrVw2YYIxgabj_3.%20%E1%84%8B%E1%85%A5%E1%84%91%E1%85%B5%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%B3_%E1%84%80%E1%85%B5%E1%84%87%E1%85%A9%E1%86%AB%E1%84%85%E1%85%A9%E1%84%80%E1%85%A9%E1%84%92%E1%85%A7%E1%86%BC%E1%84%87%E1%85%A2%E1%84%82%E1%85%A5_120%2060.png" alt="숨고" width="120" height="60" loading="lazy" onerror="this.classList.add('is-err')">
+      <span class="sr-aff-fallback">숨고</span>
+      <span class="sr-aff-meta">무료 견적 비교</span>
     </div>
-    <div class="aff-b">
-      <a href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%ED%9A%8C%EA%B3%84-%EC%84%B8%EB%AC%B4-%EB%8C%80%ED%96%89" target="_blank" rel="sponsored noopener" data-aff="tax">세무·회계사 견적 받기 →</a>
-      <a href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%EA%B0%90%EC%A0%95%ED%8F%89%EA%B0%80" target="_blank" rel="sponsored noopener" data-aff="appraise">감정평가 견적 받기 →</a>
+    <div>
+      <div class="sr-aff-h">증여세 신고·감정평가, 전문가 견적을 <span class="nw">비교해 보세요</span></div>
+      <p class="sr-aff-d">숨고에서 세무사 · 감정평가사 견적을 <span class="nw"><b>무료</b>로 받아볼 수 있습니다</span></p>
     </div>
+    <div class="sr-aff-acts">
+      <a class="sr-aff-btn" href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%ED%9A%8C%EA%B3%84-%EC%84%B8%EB%AC%B4-%EB%8C%80%ED%96%89" target="_blank" rel="sponsored noopener" data-aff="tax"><span>세무·회계사 견적</span><i aria-hidden="true">↗</i></a>
+      <a class="sr-aff-btn" href="https://lpweb.kr/click.php?m=soomgo&a=A100709312&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%EA%B0%90%EC%A0%95%ED%8F%89%EA%B0%80" target="_blank" rel="sponsored noopener" data-aff="appraise"><span>감정평가 견적</span><i aria-hidden="true">↗</i></a>
+    </div>
+    <p class="sr-aff-disc">제휴 광고 · 셀프등기24가 <span class="nw">수수료를 받을 수 있습니다</span></p>
+    <img src="https://track.linkprice.com/lpshow.php?m_id=soomgo&amp;a_id=A100709312&amp;p_id=0000&amp;l_id=tP17&amp;l_cd1=2&amp;l_cd2=0" width="1" height="1" alt="" style="display:none">
   </aside>
-  <p class="aff-note">제휴 광고 · 셀프등기24가 수수료를 받을 수 있습니다 · 근거: 지방세법 제20조제1항, <span class="nw">상속세 및 증여세법 제68조제1항</span></p>
+  </div>
 </div></section>
 
 <!-- 장면 4: 국민주택채권 매입 비율 -->

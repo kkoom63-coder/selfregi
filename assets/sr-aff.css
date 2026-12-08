@@ -1,0 +1,119 @@
+/* 공용 네이티브 제휴 카드(.sr-aff) — sr-calc.css 의 카드 블록을 떼어 낸 것(2026-12-09).
+   지금은 gift_guide.html 만 연결. calculator · gift_tax 는 계산기 개편 때 이 파일로 합친다. */
+:root{--calc-ease:cubic-bezier(0.22,1,0.36,1)}
+aside.card.aff.sr-aff {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  background: #F9F8FD !important;
+  border: 1px solid #E5E0F5 !important;
+  border-radius: var(--r-l) !important;
+  padding: 18px 20px 14px !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+.sr-aff-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sr-aff-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #DDD6F3;
+  color: #5B35D5;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+.sr-aff-logo {
+  height: 22px;
+  width: auto;
+  border-radius: var(--r-xs);
+  object-fit: contain;
+  display: block;
+}
+.sr-aff-fallback {
+  display: none;
+  font-size: 14px;
+  font-weight: 800;
+  color: #5B35D5;
+  letter-spacing: -0.02em;
+}
+.sr-aff-logo.is-err { display: none; }
+.sr-aff-logo.is-err + .sr-aff-fallback { display: inline-block; }
+.sr-aff-meta {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6B7280;
+}
+.sr-aff-h {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #17171C;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.sr-aff-d {
+  margin: 3px 0 0;
+  font-size: 14px;
+  color: #4B5563;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.sr-aff-d b { color: #5B35D5; font-weight: 700; }
+.sr-aff-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sr-aff-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 13px;
+  background: #fff;
+  border: 1px solid #E1DBF5;
+  border-radius: 12px;
+  color: #17171C !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: border-color .16s var(--calc-ease), background-color .16s var(--calc-ease), transform .1s var(--calc-ease), box-shadow .16s var(--calc-ease);
+}
+.sr-aff-btn:hover {
+  border-color: #693BF2;
+  background: #FCFBFF;
+  box-shadow: 0 4px 14px -8px rgba(105, 59, 242, 0.35);
+}
+.sr-aff-btn:active { transform: scale(0.975); }
+.sr-aff-btn i {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 800;
+  color: #693BF2;
+  transition: transform .16s var(--calc-ease);
+}
+.sr-aff-btn:hover i { transform: translate(2px, -2px); }
+.sr-aff-disc {
+  margin: 2px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #EAE5F7;
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.4;
+}
+
+
+@media(min-width:769px){.sr-aff .nw{white-space:nowrap}}
+.sr-aff-acts{grid-template-columns:repeat(2,minmax(0,1fr))}
