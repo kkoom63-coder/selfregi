@@ -2,43 +2,71 @@
    값은 assets/sr-v2.css 의 :root 와 같다(사본). 한쪽 값을 바꾸면 다른 쪽도 바꾼다. */
 :root{
   --ink:#17171C;--body:#3D4350;--sub:#667085;--line:#E9ECF1;--line-strong:#D5DAE2;--soft:#F4F5F8;
-  --blue-h:#1F4FCC;--blue-soft:#EAF0FF;--warn-ink:#A2410B;--warn-soft:#FFF1E7;
+  --blue:#2A62F0;--blue-h:#1F4FCC;--blue-soft:#EAF0FF;--warn-ink:#A2410B;--warn-soft:#FFF1E7;
+  --r-l:24px;--r-m:16px;--r-s:12px;--r-xs:8px;--r-pill:999px;
+  --t-14:14px;--t-16:16px;--t-18:18px;--t-24:24px;
+  --frame:1080px;--gutter:20px;
   --sh:0 20px 48px -20px rgba(23,23,28,.22);
   --ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.3,1.5,.5,1);--d-fast:.2s;--d:.45s;--d-slow:.8s;
-  --t-h1:48px;--t-h2:32px;
+  --t-h1:44px;--t-h2:30px;
   /* 기존 페이지 변수의 v2 값 */
+  --navy:#17171C;--text:#17171C;--muted:#667085;--border:#E9ECF1;
   --bg:#fff;--card:#fff;--radius:16px;--shadow:none;
 }
-@media(max-width:768px){:root{--t-h1:32px;--t-h2:24px}}
+@media(max-width:768px){:root{--t-h1:30px;--t-h2:24px}}
 html,body{overflow-x:clip!important}
 body{letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
 .secbar{top:64px!important}
 h1,h2,h3{letter-spacing:-.035em;text-wrap:pretty}
 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #2A62F0;outline-offset:3px}
 
-/* 표준 내비: 흰 반투명, 높이 64 */
-nav:has(>.nav-inner){background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:0}
-.nav-inner{height:64px}
-.nav-logo{font-size:18px;color:var(--ink);min-height:44px}
-.nav-mark{width:24px;height:24px}
-.nav-inner .nav-a{font-size:16px;color:var(--body);padding:10px 14px;border-radius:999px;transition:background var(--d-fast),color var(--d-fast),transform var(--d-fast) var(--spring)}
+/* 표준 내비: 흰 반투명, 높이 64 (레거시 스킨 8종 단일 원본) */
+nav:has(>.nav-inner){position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(233,236,241,.7)}
+.nav-inner{max-width:var(--frame);margin:0 auto;padding:0 var(--gutter);height:64px;display:flex;align-items:center;gap:4px}
+.nav-scroll{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.nav-logo{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:var(--ink);min-height:44px;margin-right:auto;flex-shrink:0;text-decoration:none;letter-spacing:-.02em}
+.nav-logo b{color:var(--blue);font-weight:inherit}
+.nav-wm{font-weight:inherit}
+.nav-mark{width:24px;height:24px;flex:none}
+.nav-inner .nav-a{flex-shrink:0;white-space:nowrap;font-size:16px;font-weight:600;color:var(--body);padding:10px 14px;border-radius:999px;text-decoration:none;transition:background var(--d-fast),color var(--d-fast),transform var(--d-fast) var(--spring)}
 .nav-inner .nav-a:hover{background:var(--soft);color:var(--ink)}
 .nav-inner .nav-a.active,.nav-inner .nav-dd-btn.active[aria-expanded="true"]{background:var(--blue-soft);color:var(--blue-h)}
-.nav-inner .nav-a.cta{background:#2A62F0;color:#fff;border-radius:12px;min-height:44px;padding:8px 18px;display:inline-flex;align-items:center;margin-left:6px}
+.nav-inner .nav-a.cta{background:#2A62F0;color:#fff;border-radius:12px;min-height:44px;padding:8px 18px;display:inline-flex;align-items:center;margin-left:6px;font-weight:700;flex-shrink:0}
 .nav-inner .nav-a.cta:hover{background:var(--blue-h);color:#fff}
 .nav-inner .nav-a.cta:active{transform:scale(.96)}
+.nav-dd{flex-shrink:0;display:inline-flex}
+.nav-dd-btn{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;font-family:inherit;line-height:inherit;cursor:pointer}
+.nav-dd-ic{width:12px;height:12px;transition:transform var(--d-fast)}
+.nav-dd-btn[aria-expanded="true"]{background:var(--soft);color:var(--ink)}
+.nav-dd-btn[aria-expanded="true"] .nav-dd-ic{transform:rotate(180deg)}
 /* 줄바꿈 묶음 — sr-v2.css 와 같은 부품(2026-11-15: 스킨 페이지에는 빠져 있어 guide · gift_guide 의 .nw 가 듣지 않았다) */
 .nw{white-space:nowrap}
 @media(max-width:768px){.nw{white-space:normal}}
 /* 「전세 데이터 ▾」 추가(2026-11-15)로 769~1000px 에서 내비가 넘친다 — 그 폭에서만 블로그 링크를 숨긴다(바닥글 · 휴대폰 메뉴에는 남음) */
 @media (min-width:769px) and (max-width:1000px){.nav-scroll>a.nav-a[href*="tistory"]{display:none}}
 @media (min-width:769px) and (max-width:900px){.nav-inner .nav-scroll>.nav-a,.nav-inner .nav-scroll .nav-dd-btn{padding-left:8px;padding-right:8px}}
-.nav-dd-menu{border:0;border-radius:16px;box-shadow:var(--sh);padding:8px}
-.nav-dd-menu a{border-radius:12px;font-size:16px}
-.nav-dd-menu a span{font-size:14px;color:var(--sub)}
+.nav-dd-menu{position:fixed;z-index:1000;min-width:240px;background:#fff;border:0;border-radius:16px;box-shadow:var(--sh);padding:8px}
+.nav-dd-menu[hidden]{display:none}
+.nav-dd-menu a{display:block;padding:10px 12px;border-radius:12px;color:var(--ink);font-size:16px;font-weight:700;text-decoration:none;line-height:1.4}
+.nav-dd-menu a span{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:2px}
+.nav-dd-menu a:hover,.nav-dd-menu a:focus-visible{background:var(--soft)}
+.nav-dd-menu a[aria-current="page"]{background:var(--blue-soft);color:var(--blue-h)}
 .nav-dd-menu:not([hidden]){animation:srv-drop var(--d-fast) var(--ease)}
 @keyframes srv-drop{from{opacity:0;transform:translateY(-6px)}}
-@media(max-width:768px){.nav-logo{font-size:16px}.nav-inner .nav-a{font-size:14px;padding:8px 10px}.nav-inner .nav-a.cta{padding:8px 14px}}
+.nav-burger{display:none}
+.nav-burger svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.nav-burger path{transition:transform var(--d-fast),opacity var(--d-fast);transform-origin:12px 12px}
+.nav-burger[aria-expanded="true"] .b1{transform:translateY(5px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] .b2{opacity:0}
+.nav-burger[aria-expanded="true"] .b3{transform:translateY(-5px) rotate(-45deg)}
+@media(max-width:768px){
+  .nav-logo{font-size:16px;margin-right:8px}
+  .nav-inner .nav-a{font-size:14px;padding:8px 10px}
+  .nav-inner .nav-a.cta{padding:8px 14px}
+  .js-mnav .nav-scroll>.nav-a,.js-mnav .nav-scroll>.nav-dd,.js-mnav .nav-inner>.nav-a.cta{display:none}
+  .js-mnav .nav-scroll{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .js-mnav .nav-burger{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;margin-left:auto;margin-right:-10px;border:0;background:transparent;border-radius:12px;color:var(--ink);cursor:pointer}
+}
 
 /* 누름 반응: 눌렀다는 응답 */
 :is(button,.btn,[role=button],a[class*=btn],a[class*=cta]){transition:background-color var(--d-fast),border-color var(--d-fast),color var(--d-fast),transform var(--d-fast) var(--spring)}
@@ -59,9 +87,10 @@ details[open]::details-content{block-size:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.srv-rv{opacity:1;transform:none}}
 
 /* 마무리 띠 · 바닥글: 진한 띠 대신 옅은 면, 주 행동은 파랑 하나 */
-.finish{background:var(--soft)}
+.finish{background:var(--soft);border-radius:var(--r-l,24px)}
 .finish h3{color:var(--ink)}
 .finish p{color:var(--body)}
+.finish-btns a,.next a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px}
 .finish-btns .p{background:#2A62F0;color:#fff}
 .finish-btns .p:hover{background:var(--blue-h)}
 .finish-btns .g{background:#fff;border-color:var(--line-strong);color:var(--ink)}
@@ -91,6 +120,7 @@ footer.sr-foot .sf-disc{max-width:560px;margin:0;font-size:12.5px;color:var(--su
 footer.sr-foot .sf-copy{margin-top:6px;font-size:12.5px;font-weight:600;color:var(--sub)}
 /* 모바일 햄버거 전체 덮개(스크롤 위치와 무관하게 닫기 버튼 항상 노출) */
 .mnav{position:fixed!important;inset:0!important;top:0!important;z-index:1001!important;background:#fff;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;border-top:0!important}
+.mnav[hidden]{display:none!important}
 .mnav-head{flex:none;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}
 .mnav-brand{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:var(--ink);text-decoration:none;min-height:44px}
 .mnav-brand b{color:#2A62F0;font-weight:inherit}
@@ -98,6 +128,19 @@ footer.sr-foot .sf-copy{margin-top:6px;font-size:12.5px;font-weight:600;color:va
 .mnav-x{width:44px;height:44px;margin-right:-10px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .mnav-x:hover{background:var(--soft)}
 .mnav-x svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+.mnav-list{flex:1;padding:4px 20px 20px}
+.mnav-a{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:16px;font-weight:700;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+.mnav-a svg{width:14px;height:14px;color:var(--body);transition:transform var(--d-fast)}
+.mnav-acc[aria-expanded="true"]{border-bottom-color:transparent}
+.mnav-acc[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mnav-sub{padding:2px 0 10px;border-bottom:1px solid var(--line)}
+.mnav-sub[hidden]{display:none}
+.mnav-sub a{display:block;padding:10px 12px;border-radius:12px;font-size:16px;font-weight:600;color:var(--body);text-decoration:none}
+.mnav-sub a span{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:2px}
+.mnav-sub a[aria-current="page"]{background:var(--blue-soft);color:var(--blue-h)}
+.mnav-cta{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fff}
+.mnav-cta a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;background:#2A62F0;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+html.mnav-open,html.mnav-open body{overflow:hidden}
 @media(max-width:768px){footer.sr-foot{padding:36px 0 calc(48px + env(safe-area-inset-bottom,0px))}body:has(.pvp) footer.sr-foot{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}}
 footer .foot-links a{display:inline-flex;align-items:center;min-height:44px}
 .presets button{min-height:44px}
@@ -140,10 +183,27 @@ a:not([class]):not([style*=color]){color:var(--blue-h)}
 /* 글 위주 페이지 A2(2026-11-16 사용자 확정): 머리는 흰색, 본문 바닥은 연회색, 흰 카드가 떠 보이게. 카드 제목 18 · 본문 16 으로 위계.
    대상 = .page-header 가 있는 페이지(calculator · cost · gift_guide · gift_tax · jeonse_check · joint · reject · stats) */
 html:has(.page-header),body:has(.page-header){background:var(--soft)}
-body:has(.page-header) .page-header{background:#fff;padding-bottom:40px}
-body:has(.page-header) .card{border:0;border-radius:var(--r-l,24px);padding:32px;margin-bottom:16px}
-body:has(.page-header) .step-num{background:var(--blue-soft);color:var(--blue-h)}
-body:has(.page-header) .ct{font-size:18px;color:var(--ink)}
+body:has(.page-header) .page-header{background:#fff;padding:44px 20px 36px;text-align:left;border-bottom:1px solid var(--line)}
+body:has(.page-header) .page-header-inner,body:has(.page-header) .calc-hero-in{max-width:1040px;margin:0 auto;text-align:left}
+body:has(.page-header) .page-eyebrow{border:0;background:var(--blue-soft);color:var(--blue-h);font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px}
+body:has(.page-header) .page-header h1{font-size:36px;line-height:1.28;letter-spacing:-.035em;color:var(--ink);margin-bottom:10px}
+body:has(.page-header) .page-header p{font-size:16px;line-height:1.65;color:var(--body);max-width:720px}
+body:has(.page-header) .card{border:0;border-radius:var(--r-l,24px);padding:32px;margin-bottom:16px;box-shadow:none}
+body:has(.page-header) .step-num{background:var(--blue-soft);color:var(--blue-h);border-radius:10px}
+body:has(.page-header) .ct{font-size:18px;color:var(--ink);letter-spacing:-.02em}
 body:has(.page-header) .ans{font-size:16px;line-height:1.7}
 body:has(.page-header) footer{border-top:1px solid var(--line)}
-@media(max-width:640px){body:has(.page-header) .card{padding:24px 16px;border-radius:var(--r-m,16px)}}
+/* 레거시 스킨 표·버튼·안내 상자 v2 리듬 단일화 (P2-10) */
+.tbl-wrap,.table-scroll,.st-scroll{border:1px solid var(--line);border-radius:var(--r-m,16px)}
+:is(.rate-table,.basis,.st-t,.tbl) th{background:var(--soft);color:var(--body);font-weight:700;border-color:var(--line)}
+:is(.rate-table,.basis,.st-t,.tbl) td{border-color:var(--line);font-variant-numeric:tabular-nums}
+.btn-primary,.tt-cta,.finish-cta,.vprev-cta,.next a.p,.cta-btn{border-radius:14px;min-height:50px;font-weight:700}
+.next a.s,.stp-cta{border-radius:12px;min-height:48px}
+.tt,.stp,.vault,article[id^="a"]{border-radius:var(--r-l,24px);box-shadow:none}
+@media(max-width:640px){
+  body:has(.page-header) .page-header{padding:28px 16px 24px}
+  body:has(.page-header) .page-header h1{font-size:28px}
+  body:has(.page-header) .page-header p{font-size:15px}
+  body:has(.page-header) .card{padding:22px 16px;border-radius:var(--r-m,16px)}
+  .tt,.stp,.vault,article[id^="a"]{border-radius:var(--r-m,16px)}
+}

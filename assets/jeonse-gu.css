@@ -77,7 +77,10 @@
 .g-tbl th,.g-tbl td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
 .g-tbl th:first-child,.g-tbl td:first-child{text-align:left}
 .g-more{margin-top:16px}
-.g-more summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-size:var(--t-14);font-weight:600;color:var(--sub)}
+.g-more summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:var(--t-14);font-weight:600;color:var(--sub);list-style:none}
+.g-more summary::-webkit-details-marker{display:none}
+.g-more summary::after{content:'▾';font-size:12px;transition:transform var(--d-fast)}
+.g-more[open] summary::after{transform:rotate(180deg)}
 @media (max-width:900px){.g-grid,.g-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:768px){.g-hero{padding-top:32px;padding-bottom:80px}.scene{padding:80px 0}.g-hero h1{font-size:var(--t-32)}.g-two h2,.g-sec h2{font-size:var(--t-24)}.g-map{gap:4px}.cell{font-size:var(--t-14)}}
 @media (prefers-reduced-motion:reduce){.js .g-map .cell{opacity:1;transform:none}}
@@ -115,4 +118,4 @@
 .legend{row-gap:4px}.legend span:last-child{white-space:nowrap}
 @media (max-width:768px){.g-cta{width:100%}}
 /* 320 · 큰 글자에서 표가 넘치지 않게 — 아래에 둬야 위 .h-tbl 여백 규칙을 이긴다(모바일 보강 2026-11-15) */
-@media (max-width:400px){.h-tbl thead th{white-space:normal}.h-tbl th,.h-tbl td{padding-left:4px;padding-right:4px}}
+@media (max-width:400px){.h-tbl{display:block;overflow-x:auto}.h-tbl thead th{white-space:normal}.h-tbl th,.h-tbl td{padding-left:3px;padding-right:3px}}

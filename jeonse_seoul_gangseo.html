@@ -39,8 +39,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "강서구 임차권등기명령은 몇 건인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 11월 기준 54건입니다. 1년 전 같은 달은 103건이었습니다. 최근 3개월(2026년 9월~2026년 11월) 확정일자 1,000건당으로는 15.2건으로 서울 평균 8.3건과 견줄 수 있습니다."}}, {"@type": "Question", "name": "임차권등기명령은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "임대차가 끝났는데 보증금을 돌려받지 못한 임차인이 법원의 명령을 받아 하는 등기입니다(주택임대차보호법 제3조의3). 이사를 가도 대항력과 우선변제권을 유지하려고 신청합니다."}}, {"@type": "Question", "name": "이 숫자가 높으면 위험한 동네인가요?", "acceptedAnswer": {"@type": "Answer", "text": "그렇게 판단할 수 없습니다. 건수는 그 구의 전세 계약 규모 · 건물 유형 · 시기에 따라 달라집니다. 계약하려는 집의 등기부를 직접 확인하는 것이 먼저입니다."}}, {"@type": "Question", "name": "「1,000건당」은 어떻게 계산했나요?", "acceptedAnswer": {"@type": "Answer", "text": "최근 3개월 임차권등기명령 건수를 같은 기간 확정일자 부여 건수로 나눈 값에 1,000을 곱했습니다. 같은 계약을 따라간 값이 아니라 구끼리 규모를 맞춰 보려는 참고 숫자입니다. 확정일자에는 전세와 월세 계약이 함께 들어가므로 월세 비중이 높은 구는 값이 낮게 나올 수 있습니다."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "서울 전세 신호", "item": "https://www.selfregi24.com/jeonse_signal.html"}, {"@type": "ListItem", "position": 2, "name": "강서구", "item": "https://www.selfregi24.com/jeonse_seoul_gangseo.html"}]}</script>
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
-<link rel="stylesheet" href="assets/sr-v2.css?v=1210">
-<link rel="stylesheet" href="assets/jeonse-gu.css?v=1115">
+<link rel="stylesheet" href="assets/sr-v2.css?v=1212">
+<link rel="stylesheet" href="assets/jeonse-gu.css?v=1212">
 <script>document.documentElement.className='js'</script>
 <style>
 /* 표준 내비(다른 페이지와 같은 마크업 · 스크립트) — 값은 토큰 */
@@ -71,8 +71,15 @@
 .nav-burger[aria-expanded=true] .b1{transform:translateY(5px) rotate(45deg)}
 .nav-burger[aria-expanded=true] .b2{opacity:0}
 .nav-burger[aria-expanded=true] .b3{transform:translateY(-5px) rotate(-45deg)}
-.mnav{position:fixed;left:0;right:0;bottom:0;z-index:999;background:var(--card);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
+.mnav{position:fixed;inset:0;top:0!important;z-index:1001;background:var(--card);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;border-top:0}
 .mnav[hidden]{display:none}
+.mnav-head{display:flex;align-items:center;justify-content:space-between;flex:none;height:64px;padding:0 var(--gutter);border-bottom:1px solid var(--line)}
+.mnav-brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t-18);font-weight:800;color:var(--ink);text-decoration:none}
+.mnav-brand b{color:var(--blue);font-weight:inherit}
+.mnav-brand svg{width:24px;height:24px;flex:none}
+.mnav-x{width:44px;height:44px;margin-right:-10px;border:0;border-radius:var(--r-s);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.mnav-x:hover{background:var(--soft)}
+.mnav-x svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
 .mnav-list{flex:1;padding:4px var(--gutter) 20px}
 .mnav-a{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:var(--t-16);font-weight:700;color:var(--ink);text-align:left}
 .mnav-a svg{width:14px;height:14px;color:var(--body);transition:transform var(--d-fast)}
@@ -117,7 +124,7 @@
   <p class="sub">강서구 임차권등기명령 · 경매 · 전세 보증금 현황 (2026년 11월)</p>
   <div class="g-grid">
     <div class="g-fig">
-      <p class="kick"><span class="nw">확정일자(전세 · 월세) 1,000건당</span> <span class="nw">임차권등기명령 · 최근 3개월</span></p>
+      <p class="kick"><span class="nw">확정일자(전세 · 월세) 1,000건당</span> <span class="nw">임차권등기명령(최근&nbsp;3개월)</span></p>
       <div><span class="num" id="big">15.2</span><span class="num-u">건</span></div>
       <p class="pos">많은 순으로 서울 25개 구 중 1번째 · <span class="nw">서울 평균 8.3보다 높습니다</span></p>
       <a class="btn g-cta" href="jeonse_check.html" data-cta="gu_check_top">이 동네 집 등기부 점검하기</a>
@@ -194,7 +201,7 @@
     <div class="scene-head"><h2>자주 묻는 질문</h2></div>
     <div class="g-faq narrow"><details><summary>강서구 임차권등기명령은 몇 건인가요?</summary><p class="ans">2026년 11월 기준 54건입니다. 1년 전 같은 달은 103건이었습니다. 최근 3개월(2026년 9월~2026년 11월) 확정일자 1,000건당으로는 15.2건으로 서울 평균 8.3건과 견줄 수 있습니다.</p></details><details><summary>임차권등기명령은 무엇인가요?</summary><p class="ans">임대차가 끝났는데 보증금을 돌려받지 못한 임차인이 법원의 명령을 받아 하는 등기입니다(주택임대차보호법 제3조의3). 이사를 가도 대항력과 우선변제권을 유지하려고 신청합니다.</p></details><details><summary>이 숫자가 높으면 위험한 동네인가요?</summary><p class="ans">그렇게 판단할 수 없습니다. 건수는 그 구의 전세 계약 규모 · 건물 유형 · 시기에 따라 달라집니다. 계약하려는 집의 등기부를 직접 확인하는 것이 먼저입니다.</p></details><details><summary>「1,000건당」은 어떻게 계산했나요?</summary><p class="ans">최근 3개월 임차권등기명령 건수를 같은 기간 확정일자 부여 건수로 나눈 값에 1,000을 곱했습니다. 같은 계약을 따라간 값이 아니라 구끼리 규모를 맞춰 보려는 참고 숫자입니다. 확정일자에는 전세와 월세 계약이 함께 들어가므로 월세 비중이 높은 구는 값이 낮게 나올 수 있습니다.</p></details></div>
     <p class="src">이 페이지는 공개 통계를 정리한 것으로 특정 지역이나 집의 안전을 판단하지 않습니다. 최종 판단은 공인중개사 · 법률 전문가와 함께 하세요.</p>
-    <p class="src">출처: 대법원 등기정보광장 Open API(임차권설정등기(임차권등기명령) · 임의/강제경매개시결정등기 · 확정일자 부여 · 전/월세 · 보증금 평균). 등기완료 사건 기준.</p>
+    <p class="src">출처: 대법원 등기정보광장 Open API(임차권설정등기·임차권등기명령, 임의·강제경매개시결정등기, 확정일자 부여, 전월세, 보증금 평균). 등기완료 사건 기준.</p>
   </div>
 </section>
 
@@ -233,11 +240,10 @@
 </div></footer>
 
 <script>
-/* 상단 메뉴 드롭다운(「셀프등기 가이드」·「부동산 계산기」): 클릭(모든 기기) + 마우스 올림(데스크톱).
-   2026-10-09 드롭다운이 둘이 되어 버튼마다 따로 묶는다. 하나를 열면 나머지는 닫힌다(navdd 이벤트). */
+/* 상단 메뉴 드롭다운(「셀프등기 가이드」·「부동산 계산기」·「전세 데이터」): 클릭(모든 기기) + 마우스 올림(데스크톱). 하나를 열면 나머지는 닫힌다(navdd 이벤트). */
 [].forEach.call(document.querySelectorAll('.nav-dd-btn'),function(b){
   var m=document.getElementById(b.getAttribute('aria-controls')); if(!m) return;
-  document.body.appendChild(m); /* 가로 스크롤 메뉴 안에서 잘리지 않게 body로 옮긴다 */
+  document.body.appendChild(m);
   var hover=window.matchMedia('(hover:hover) and (pointer:fine)'), t=null, via='';
   function place(){
     var r=b.getBoundingClientRect(), nb=b.closest('nav').getBoundingClientRect();

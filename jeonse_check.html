@@ -160,78 +160,8 @@ td b.tot{font-weight:800;color:var(--navy)}
 .finish-btns .g{border:1px solid rgba(255,255,255,.35);color:#fff}
 .finish-btns .g:hover{background:rgba(255,255,255,.08)}
 @media(max-width:560px){.card{padding:18px 16px}.page-header{padding:32px 20px 24px}.sum dd{font-size:24px}}
+/* 공통 내비·드롭다운·모바일 드로어·푸터는 assets/sr-v2-skin.css?v=1212 단일 원본 상속 */
 
-
-footer{background:var(--bg);border-top:1px solid var(--border);margin-top:48px;padding:32px 20px 28px}
-.foot-inner{max-width:1072px;margin:0 auto}
-.foot-brand{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:8px}
-.foot-links{display:flex;gap:6px 14px;margin-bottom:12px;flex-wrap:wrap}
-.foot-links a{color:var(--muted);font-size:14px;text-decoration:none;padding:2px 0}
-.foot-links a:hover{color:var(--navy)}
-.foot-biz{font-size:14px;color:#3D4350;font-weight:500;margin-bottom:10px}
-.foot-biz a{color:var(--blue);text-decoration:underline}
-
-.foot-copy{font-size:14px;color:var(--muted);line-height:1.9;word-break:keep-all}
-
-.nav-logo{display:inline-flex;align-items:center;gap:7px}.nav-mark{width:22px;height:22px;flex:none}.nav-logo b{color:#2A62F0;font-weight:inherit}.nav-wm{font-weight:inherit}
-
-/* ===== index.html 기준 양식 통일 (2026-10-05) ===== */
-.nav-a{padding:8px 12px;letter-spacing:-.16px}
-/* 상단 메뉴 「부동산 계산기」 드롭다운 — 클릭으로 열고, 데스크톱은 마우스를 올려도 열림 */
-.nav-a.active{background:#EAF0FF;color:#1F4FCC;font-weight:600}
-.nav-dd-btn{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;font-family:inherit;line-height:inherit;cursor:pointer;letter-spacing:-.16px}
-.nav-dd-ic{width:12px;height:12px;transition:transform .15s}
-.nav-dd-btn[aria-expanded="true"]{background:#F4F5F8;color:var(--navy)}
-.nav-dd-btn.active[aria-expanded="true"]{background:#EAF0FF;color:#1F4FCC}
-.nav-dd-btn[aria-expanded="true"] .nav-dd-ic{transform:rotate(180deg)}
-.nav-dd-menu{position:fixed;z-index:1000;min-width:240px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 20px 48px -20px rgba(23,23,28,.22);padding:6px}
-.nav-dd-menu[hidden]{display:none}
-.nav-dd-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--navy);font-size:14px;font-weight:700;text-decoration:none;line-height:1.4}
-.nav-dd-menu a span{display:block;font-size:14px;font-weight:500;color:#3D4350;margin-top:2px}
-.nav-dd-menu a:hover,.nav-dd-menu a:focus-visible{background:#F4F5F8}
-.nav-dd-menu a[aria-current="page"]{background:#EAF0FF;color:#1F4FCC}
-@media(prefers-reduced-motion:reduce){.nav-dd-ic{transition:none}}
-
-/* 상단 메뉴 반응형 보정 (2026-10-04): 좁은 화면에서 줄바꿈·겹침 방지 */
-.nav-dd{flex-shrink:0;display:inline-flex}
-.nav-dd-btn{white-space:nowrap}
-@media(max-width:768px){
-  .nav-scroll{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
-  .nav-scroll::-webkit-scrollbar{display:none}
-  .nav-logo{font-size:14px;margin-right:8px}.nav-mark{width:20px;height:20px}
-  .nav-a{font-size:14px;padding:8px 10px}
-  .nav-a.cta{padding:8px 12px;margin-left:6px}
-}
-@media(max-width:560px){.nav-a{font-size:14px;padding:7px 9px}.nav-a.cta{font-size:14px;padding:7px 11px}}
-
-/* 모바일 햄버거 메뉴 (768px 이하, 2026-10-04) — 상단 버튼은 숨기고 ≡ 메뉴 안으로 */
-.nav-burger{display:none}
-@media(max-width:768px){
-  .js-mnav .nav-scroll>.nav-a,.js-mnav .nav-scroll>.nav-dd,.js-mnav .nav-inner>.nav-a.cta{display:none}
-  .js-mnav .nav-scroll{overflow:visible;-webkit-mask-image:none;mask-image:none}
-  .js-mnav .nav-burger{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;margin-left:auto;margin-right:-10px;border:0;background:transparent;border-radius:8px;color:var(--navy);cursor:pointer}
-}
-.nav-burger svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
-.nav-burger path{transition:transform .2s,opacity .2s;transform-origin:12px 12px}
-.nav-burger[aria-expanded="true"] .b1{transform:translateY(5px) rotate(45deg)}
-.nav-burger[aria-expanded="true"] .b2{opacity:0}
-.nav-burger[aria-expanded="true"] .b3{transform:translateY(-5px) rotate(-45deg)}
-.mnav{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#fff;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--border)}
-.mnav[hidden]{display:none}
-.mnav-list{flex:1;padding:4px 20px 20px}
-.mnav-a{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0;border:0;border-bottom:1px solid var(--border);background:none;font-family:inherit;font-size:16px;font-weight:700;color:var(--navy);text-decoration:none;text-align:left;cursor:pointer;letter-spacing:-.02em}
-.mnav-a svg{width:14px;height:14px;transition:transform .2s;color:#3D4350}
-.mnav-acc[aria-expanded="true"]{border-bottom-color:transparent}
-.mnav-acc[aria-expanded="true"] svg{transform:rotate(180deg)}
-.mnav-sub{padding:2px 0 10px;border-bottom:1px solid var(--border)}
-.mnav-sub[hidden]{display:none}
-.mnav-sub a{display:block;padding:10px 12px;border-radius:8px;font-size:16px;font-weight:600;color:#3D4350;text-decoration:none}
-.mnav-sub a span{display:block;font-size:14px;font-weight:500;color:#3D4350;margin-top:2px}
-.mnav-sub a[aria-current="page"]{background:#EAF0FF;color:#1F4FCC}
-.mnav-cta{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);background:#fff}
-.mnav-cta a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--blue);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
-html.mnav-open,html.mnav-open body{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.nav-burger path,.mnav-a svg{transition:none}}
 
 /* 품질 기준 보강 (2026-10-04): 키보드 포커스 · 대비 · 최소 글씨 12px */
 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--blue,#2A62F0);outline-offset:2px}
@@ -280,7 +210,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
 .sev.mid{background:#EAF0FF;color:#1F4FCC}
 .sev.low{background:#F4F5F8;color:#3D4350}
 </style>
-<link rel="stylesheet" href="assets/sr-v2-skin.css?v=1210">
+<link rel="stylesheet" href="assets/sr-v2-skin.css?v=1212">
 <style>
 /* 전세 계약 전 등기부 점검(2026-11-14) — 값은 v2 토큰 값(#2A62F0 · #1F4FCC · #EAF0FF · #F4F5F8 · #A2410B · #FFF1E7 · #3D4350 · #667085)만 */
 .jc-drop{border:1.5px dashed #2A62F0;border-radius:16px;background:#EAF0FF;padding:24px 16px;text-align:center}
@@ -293,7 +223,10 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
 .jc-say{font-size:14px;color:#3D4350;margin-top:12px}
 .jc-say:empty{display:none}
 .jc-how{margin-top:12px;font-size:14px;color:#3D4350}
-.jc-how summary{cursor:pointer;font-weight:700;color:#17171C;min-height:44px;display:flex;align-items:center}
+.jc-how summary{cursor:pointer;font-weight:700;color:#17171C;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.jc-how summary::-webkit-details-marker{display:none}
+.jc-how summary::after{content:"▾";color:#667085;transition:transform .18s}
+.jc-how[open] summary::after{transform:rotate(180deg)}
 .jc-how ol{padding-left:20px;line-height:1.8;margin:4px 0 8px}
 .jc-how a{color:#1F4FCC;font-weight:700}
 .jc-res{margin-top:20px}
@@ -331,7 +264,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
 <nav><div class="nav-inner">
   <div class="nav-scroll">
     <a href="index.html" class="nav-logo"><svg class="nav-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#17171C"><rect x="9" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="41" width="14" height="14" rx="1.5"/><rect x="25" y="25" width="14" height="14" rx="1.5"/><rect x="41" y="41" width="14" height="14" rx="1.5"/><rect x="41" y="25" width="14" height="14" rx="1.5"/></g><rect x="41" y="9" width="14" height="14" rx="1.5" fill="#2A62F0"/></svg><strong class="nav-wm">셀프등기<b>24</b></strong></a>
-    <span class="nav-dd"><button type="button" class="nav-a nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-guide">셀프등기 가이드<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-guide" hidden><a href="guide.html">소유권이전등기 가이드<span>매매 절차·준비서류 전체</span></a><a href="sinchuk.html">신축 분양 아파트<span>신탁말소 서류 · 사전입력</span></a><a href="joint.html">공동명의 셀프등기<span>단독명의와 달라지는 점</span></a><a href="gift_guide.html">증여 셀프등기<span>가족 간 증여 절차·신고</span></a><a href="cancel_guide.html">근저당권 말소 가이드<span>대출을 다 갚았을 때</span></a><a href="reject.html" aria-current="page">반려·각하 점검<span>접수 전에 확인할 항목</span></a></span></span>
+    <span class="nav-dd"><button type="button" class="nav-a nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-guide">셀프등기 가이드<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-guide" hidden><a href="guide.html">소유권이전등기 가이드<span>매매 절차·준비서류 전체</span></a><a href="sinchuk.html">신축 분양 아파트<span>신탁말소 서류 · 사전입력</span></a><a href="joint.html">공동명의 셀프등기<span>단독명의와 달라지는 점</span></a><a href="gift_guide.html">증여 셀프등기<span>가족 간 증여 절차·신고</span></a><a href="cancel_guide.html">근저당권 말소 가이드<span>대출을 다 갚았을 때</span></a><a href="reject.html">반려·각하 점검<span>접수 전에 확인할 항목</span></a></span></span>
     <a href="cost.html" class="nav-a">등기비용 비교</a>
     <span class="nav-dd"><button type="button" class="nav-a nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-calc">부동산 계산기<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-calc" hidden><a href="calculator.html">취득세 계산기<span>매매로 취득할 때</span></a><a href="gift_tax.html">증여 취득세 계산기<span>증여로 취득할 때</span></a></span></span><span class="nav-dd"><button type="button" class="nav-a nav-dd-btn active" aria-expanded="false" aria-controls="nav-dd-data">전세 데이터<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="nav-dd-menu" id="nav-dd-data" hidden><a href="jeonse_signal.html">서울 전세 신호<span>구별 임차권등기명령 · 경매</span></a><a href="jeonse_check.html" aria-current="page">전세 계약 전 등기부 점검<span>근저당 · 압류 · 깡통전세 계산</span></a><a href="stats.html">셀프등기 통계<span>본인 신청 건수 · 비율</span></a></span></span>
     <a href="https://selfregi.tistory.com" class="nav-a" target="_blank" rel="noopener">블로그</a>
@@ -343,7 +276,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);margin-top:40px;p
 <div class="page-header">
   <div class="page-header-inner">
     <div class="page-eyebrow">전세사기 예방 · 앱 설치 없이 무료</div>
-    <h1>전세 계약 전 등기부등본 확인 · 근저당 · 압류 · 신탁 · 깡통전세 계산</h1>
+    <h1>전세 계약 전 등기부등본 확인<br><span class="nw">근저당·압류·신탁과 깡통전세&nbsp;계산</span></h1>
     <p>등기부등본(등기사항전부증명서) PDF를 올리면 소유자, 압류 · 가압류 · 가처분 · 경매, 신탁, 근저당 채권최고액을 찾아 계약 전에 확인할 것으로 정리합니다.</p>
   </div>
 </div>

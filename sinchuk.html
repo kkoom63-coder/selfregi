@@ -44,17 +44,17 @@
 ]}
 </script>
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
-<link rel="stylesheet" href="assets/sr-v2.css?v=1210">
-<link rel="stylesheet" href="assets/sr-page.css?v=1210">
+<link rel="stylesheet" href="assets/sr-v2.css?v=1212">
+<link rel="stylesheet" href="assets/sr-page.css?v=1212">
 <script>document.documentElement.className='js'</script>
 <style>
 /* sinchuk.html 고유 부품 — 공통 레이아웃·내비·토큰은 sr-v2.css + sr-page.css 상속 */
 .presale-card{background:var(--card);border-radius:var(--r-l);box-shadow:var(--sh);padding:32px}
 .pc-top{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .pc-lbl{font-size:var(--t-16);font-weight:700;color:var(--ink)}
-.case-rail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:var(--r-pill);padding:4px;width:min(480px,100%)}
+.case-rail{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:var(--r-pill);padding:4px;width:min(480px,100%)}
 .case-rail::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:var(--r-pill);background:var(--ink);translate:calc(var(--ci,0)*100%) 0;transition:translate var(--d) var(--spring)}
-.case-rail button{position:relative;min-height:44px;border:0;background:none;border-radius:var(--r-pill);font-size:var(--t-14);font-weight:700;color:var(--body);white-space:nowrap;padding:0 8px;transition:color var(--d-fast)}
+.case-rail button{position:relative;min-width:0;min-height:44px;border:0;background:none;border-radius:var(--r-pill);font-size:var(--t-14);font-weight:700;color:var(--body);white-space:nowrap;padding:0 6px;transition:color var(--d-fast)}
 .case-rail button[aria-pressed=true]{color:#fff}
 .pc-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;padding-top:24px;align-items:start}
 .doc-list{list-style:none;padding:0}
@@ -143,15 +143,15 @@
 <section class="hero-sec" id="topHero"><div class="wrap">
   <div class="hero-head">
     <h1>신축 아파트 셀프등기,<br><em>공급계약서의 매도인만</em> 확인하면 됩니다</h1>
-    <p class="sub">집단등기 대신 수분양자가 직접 소유권이전등기를 신청할 수 있습니다. 등기부(공급계약서)의 매도인이 신탁사인지, 시행사·시공사·조합인지 고르면 준비할 신청서와 위임장 구성을 바로 확인할 수 있습니다.</p>
+    <p class="sub">매도인이 신탁사인지, 시행·시공사인지 고르면 필요한 신청서와 위임장 구성이 바로 정리됩니다.</p>
   </div>
 
   <div class="presale-card" id="seller">
     <div class="pc-top">
       <span class="pc-lbl" id="caseLbl">우리 단지 매도인 · 등기 상태</span>
       <div class="case-rail" id="caseRail" role="group" aria-labelledby="caseLbl" style="--ci:0">
-        <button type="button" data-case="trust" data-i="0" aria-pressed="true">매도인이 신탁사</button>
-        <button type="button" data-case="builder" data-i="1" aria-pressed="false">시행사·시공사·조합</button>
+        <button type="button" data-case="trust" data-i="0" aria-pressed="true">신탁사 매도</button>
+        <button type="button" data-case="builder" data-i="1" aria-pressed="false">시행·시공사</button>
         <button type="button" data-case="noland" data-i="2" aria-pressed="false">대지 미등기</button>
       </div>
     </div>
@@ -194,18 +194,18 @@
 
       <div class="pc-side">
         <strong class="cr-h" id="crTitle">매도인이 신탁사면 서류 4종을 한 세트로 준비합니다</strong>
-        <p id="crBody">서류 작성 화면에 보존등기가 끝난 건물 등기부를 올리면 매도인이 신탁사인지 시행사·시공사인지 자동으로 확인해 필요한 서류 구성으로 맞추고, 신탁원부 번호와 대지권 비율까지 읽어 Word 파일로 채웁니다. 표제부에 토지 별도등기가 없으면 1·2번만으로 진행합니다. 부동산 1건 9,900원입니다.</p>
+        <p id="crBody">서류 작성 화면에 보존등기가 끝난 건물 등기부를 올리면 매도인이 신탁사인지 시행사·시공사인지 자동으로 확인해 필요한 서류 구성으로 맞추고, 신탁원부 번호와 대지권 비율까지 읽어 Word 파일로 채웁니다. 표제부에 토지 별도등기가 없으면 1·2번만으로 진행합니다. 이용료는 9,900원입니다.</p>
         <div class="pc-acts">
-          <a href="normal_form.html?case=presale" class="btn" id="crBtn" data-cta="hero_case">셀프등기 서류 작성하기</a>
+          <a href="normal_form.html?case=presale" class="btn" id="crBtn" data-cta="hero_case">신축 서류 작성하기</a>
           <a href="#preinput" class="link" id="crSubLink" hidden>매수자 사전입력 화면 먼저 보기 ↓</a>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="bridge-links">
-    <a class="link" href="cost.html?mode=presale">집단등기 법무사 보수와 내 등기비용 비교하기 →</a>
-    <a class="link" href="calculator.html">분양가·유상옵션 기준 취득세 계산하기 →</a>
+  <div class="sr-rel">
+    <a href="cost.html?mode=presale">집단등기 법무사 보수와 내 등기비용 비교하기</a>
+    <a href="calculator.html">분양가·유상옵션 기준 취득세 계산하기</a>
   </div>
   <p class="note src">근거: 부동산등기법 제23조 · 제60조 · 제61조, 부동산등기규칙 제144조(신탁등기 말소 일괄 신청)</p>
 </div></section>
@@ -213,8 +213,8 @@
 <!-- 장면 2: 인터넷등기소 매수자 사전입력 따라 하기 -->
 <section class="sec gray" id="preinput"><div class="wrap">
   <div class="sec-h" data-rv>
-    <h2>인터넷등기소 매수자 사전입력 따라 하기</h2>
-    <p>매도인이 법인이면 수분양자가 먼저 인터넷등기소에 매수자 정보를 등록해야 매도 법인이 부동산매도용 인감증명서를 발급받을 수 있습니다. 서류를 받을 날 기준 <b>한 달 안</b>에 입력해 두세요.</p>
+    <h2>인터넷등기소 매수자 사전입력 순서</h2>
+    <p>매도인이 법인이면 수분양자가 먼저 인터넷등기소에 매수자 정보를 등록해야 매도 법인이 부동산매도용 인감증명서를 발급받을 수 있습니다. 서류를 받을 날 기준 <b>한 달 안</b>에 미리 등록해&nbsp;두세요.</p>
   </div>
 
   <div class="stage-card" id="guideStage" data-rv>
@@ -329,14 +329,16 @@
     </div>
   </div>
 
-  <div class="ask-panel" data-rv>
-    <div class="ask-l">
-      <h3>분양사무실 서류 요청 문안</h3>
-      <p id="askBody">[단지명] [동 · 호] 수분양자 [이름]입니다. 소유권이전등기를 직접 신청하려고 합니다. 인터넷등기소에서 매수자 사전입력을 마쳤습니다(입력확인번호 [번호], 확인서 첨부). 위임장과 포기증서 등 소유권이전에 필요한 서류는 제가 모두 작성해 보내 드리겠습니다. 받으시면 법인인감 날인해 주시고, 부동산매도용 법인 인감증명서 · 법인 등기사항증명서 · 등기필정보 · 잔금완납 확인서 · 부동산거래계약 신고필증과 함께 [날짜]까지 받을 수 있는지 안내 부탁드립니다.</p>
-      <span class="note">단지마다 교부 서류 목록이 다를 수 있으니 입주지원센터 안내문과 함께 확인해 주세요.</span>
+  <details class="ask-panel ask-fold" data-rv style="display:block;border:0">
+    <summary style="list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:var(--t-18);font-weight:700;color:var(--ink)"><span>분양사무실 서류 요청 메시지 복사하기</span><i aria-hidden="true" style="font-style:normal;color:var(--sub)">▾</i></summary>
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div class="ask-l" style="flex:1;min-width:240px">
+        <p id="askBody">[단지명] [동 · 호] 수분양자 [이름]입니다. 소유권이전등기를 직접 신청하려고 합니다. 인터넷등기소에서 매수자 사전입력을 마쳤습니다(입력확인번호 [번호], 확인서 첨부). 위임장과 포기증서 등 소유권이전에 필요한 서류는 제가 모두 작성해 보내 드리겠습니다. 받으시면 법인인감 날인해 주시고, 부동산매도용 법인 인감증명서 · 법인 등기사항증명서 · 등기필정보 · 잔금완납 확인서 · 부동산거래계약 신고필증과 함께 [날짜]까지 받을 수 있는지 안내 부탁드립니다.</p>
+        <span class="note">단지마다 교부 서류 목록이 다를 수 있으니 입주지원센터 안내문과 함께 확인해 주세요.</span>
+      </div>
+      <button type="button" class="ask-copy" id="copyAsk">요청 문안 복사하기</button>
     </div>
-    <button type="button" class="ask-copy" id="copyAsk">요청 문안 복사하기</button>
-  </div>
+  </details>
 </div></section>
 
 <!-- 장면 3: 신축 셀프등기 준비 순서 점검 -->
@@ -379,7 +381,7 @@
       <li><b>매도인 서류</b> 법인 서류라 위 2번처럼 분양사무실에서 받습니다</li>
     </ul>
     <p>취득세 · 국민주택채권 · 수수료 · 주민등록등본 · 건축물대장 · 수입인지 · 신청서는 <span class="nw">일반 매매와 같습니다.</span> 매도인이 신탁사면 신탁등기 말소분(등록면허세 7,200원 · 수수료 3,000원 등)이 별도로 추가될 수 있습니다.</p>
-    <p><a class="sk-go" href="guide.html#check">공통 준비서류 보기 — 셀프등기 가이드 →</a></p>
+    <p><a class="sk-go" href="guide.html#check">셀프등기 가이드에서 공통 준비서류 보기 →</a></p>
   </div>
   <p class="warn-box"><b>잔금대출을 받는 경우</b> · 대출 은행 법무사와 별도로 소유권이전등기만 직접 신청할 수 있는지 대출 실행 전에 은행에 먼저 확인해 주세요.</p>
 </div></section>
@@ -405,7 +407,7 @@
       <p>등기부를 올리면 신탁사·시공사 여부를 자동으로 확인해 신청서·위임장·신탁재산 포기증서 Word 파일을 채웁니다. 공동명의 분양은 <a href="joint.html">공동명의 셀프등기</a> 안내를 함께 확인해 주세요.</p>
     </div>
     <div class="eb-acts">
-      <a href="normal_form.html?case=presale" class="btn" data-cta="go_card">셀프등기 서류 작성하기</a>
+      <a href="normal_form.html?case=presale" class="btn" data-cta="go_card">신축 서류 작성하기</a>
     </div>
   </div>
 </div></section>
@@ -448,9 +450,9 @@
   <p class="sf-copy">© 2026 셀프등기24</p>
 </div></footer>
 
-<div class="dock" id="dock"><a class="btn" href="normal_form.html?case=presale">셀프등기 서류 작성하기</a></div>
+<div class="dock" id="dock"><a class="btn" href="normal_form.html?case=presale">신축 서류 작성하기</a></div>
 
-<script src="assets/sr-v2.js?v=1210"></script>
+<script src="assets/sr-v2.js?v=1212"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -463,7 +465,7 @@
       dc2T: '소유권이전 및 신탁등기 말소 위임장 1부',
       dc2D: '매도인 겸 수탁자 법인으로부터 소유권이전과 신탁등기 말소 신청 권한을 위임받는 서류입니다.',
       title: '매도인이 신탁사면 서류 4종을 한 세트로 준비합니다',
-      body: '서류 작성 화면에 보존등기가 끝난 건물 등기부를 올리면 매도인이 신탁사인지 시행사·시공사인지 자동으로 확인해 필요한 서류 구성으로 맞추고, 신탁원부 번호와 대지권 비율까지 읽어 Word 파일로 채웁니다. 표제부에 토지 별도등기가 없으면 1·2번만으로 진행합니다. 부동산 1건 9,900원입니다.'
+      body: '서류 작성 화면에 보존등기가 끝난 건물 등기부를 올리면 매도인이 신탁사인지 시행사·시공사인지 자동으로 확인해 필요한 서류 구성으로 맞추고, 신탁원부 번호와 대지권 비율까지 읽어 Word 파일로 채웁니다. 표제부에 토지 별도등기가 없으면 1·2번만으로 진행합니다. 이용료는 9,900원입니다.'
     },
     builder: {
       idx: 1, extra: false, subLink: false,

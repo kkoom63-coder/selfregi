@@ -38,8 +38,8 @@
 {"@type":"Question","name":"직접 신청하는 방법 중 가장 저렴한 것은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"전자신청(수수료 10,000원)이 가장 저렴하지만, 신청하는 당사자 모두가 최초 1회 등기소에 출석해 사용자등록을 해야 하고 매도인의 전자서명도 필요합니다. 방문 제출 방식 중에서는 인터넷등기소 e-Form(수수료 15,000원)이 가장 적게 듭니다. 셀프등기24는 이용료 9,900원에 서면 수수료 18,000원이 듭니다."}}
 ]}
 </script>
-<link rel="stylesheet" href="assets/sr-v2.css?v=1210">
-<link rel="stylesheet" href="assets/sr-page.css?v=1210">
+<link rel="stylesheet" href="assets/sr-v2.css?v=1212">
+<link rel="stylesheet" href="assets/sr-page.css?v=1212">
 <script>document.documentElement.className='js'</script>
 <style>
 /* cost.html 고유 부품 — 공통 레이아웃·내비·토큰은 sr-v2.css + sr-page.css 상속 */
@@ -161,7 +161,7 @@
   .cmp-tbl tbody tr.us{border-bottom:0;border-radius:var(--r-s)}
   .cmp-tbl td{border:0;padding:0;border-radius:0}.cmp-tbl td.num{text-align:right;white-space:normal}
   .cmp-tbl td+td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding-top:8px}
-  .cmp-tbl td+td::before{content:attr(data-l) " · ";font-size:var(--t-14);font-weight:700;color:var(--sub);text-align:left;white-space:nowrap}
+  .cmp-tbl td+td::before{content:attr(data-l);font-size:var(--t-14);font-weight:700;color:var(--sub);text-align:left;white-space:nowrap}
   .cmp-tbl tr.us td+td::before{color:var(--body)}
   .cmp-tbl td.num small{flex-basis:100%;text-align:right;margin-top:2px}
   .cmp-tbl tr.grp{padding:0;border-bottom:0;border-radius:0}.cmp-tbl tr.grp th{padding:8px 10px;border-bottom:0;border-radius:var(--r-xs)}
@@ -263,10 +263,10 @@
     </div>
 
     <div class="card-foot">
-      <p class="cf-note" id="heroNote"><b>부동산 1건 9,900원</b> · 서류 칸이 채워진 결과를 확인한 뒤 결제할 수 있습니다.</p>
+      <p class="cf-note" id="heroNote"><b>이용료 9,900원</b> · 서류 칸이 채워진 결과를 먼저 확인한 뒤 결제합니다.</p>
       <div class="cf-acts">
         <button type="button" class="link" id="pcShareBtn" data-pcshare="normal_form.html">PC로 작성 링크 보내기 →</button>
-        <a href="normal_form.html" class="btn" id="heroCta" data-cta="cost_wb">셀프등기 서류 작성하기</a>
+        <a href="normal_form.html" class="btn" id="heroCta" data-cta="cost_wb">서류 작성 시작하기</a>
       </div>
     </div>
   </div>
@@ -337,14 +337,6 @@
         </tr>
       </tbody>
     </table>
-
-    <div class="same-bar" id="sameBar" data-rv>
-      <div class="sb-copy">
-        <strong>셀프등기24 이용료는 <span class="nw">모든 부동산에 대해서 9,900원</span></strong>
-        <span>셀프등기 직접 작성하고 <span class="nw">법무사 보수 아껴보세요!</span></span>
-      </div>
-      <a href="normal_form.html" class="btn same-cta" id="sameCta" data-cta="same_bar">셀프등기 서류 작성하기</a>
-    </div>
   </div>
 
   <p class="note sec-note">※ 고정 공과금은 1주택 · 전용 85㎡ 이하 · 서면 수수료(18,000원) 합산 기준이며 국민주택채권 즉시매도 할인비용은 매입일 시세에 따라 별도입니다. 신축 단지 집단등기 보수(보통 35~65만원대)는 <a href="#c1-h">위 계산기 ↑</a>에서 「신축 · 집단등기」나 「받은 견적 직접 입력」을 눌러 비교해 보세요.</p>
@@ -376,7 +368,7 @@
 <!-- 장면 4: 이용료 9,900원 포함 범위와 계산 근거 -->
 <section class="sec gray" id="included"><div class="wrap">
   <div class="sec-h" data-rv>
-    <h2>이용료 9,900원 포함 범위와 계산 근거</h2>
+    <h2>9,900원 포함 범위와 계산 근거</h2>
     <p>서식 용어를 옮겨 적는 수고를 줄이고, 평균가와 수수료 비교에 사용한 기준을 투명하게 안내합니다.</p>
   </div>
 
@@ -390,10 +382,10 @@
         <li><span class="k">4</span><div><b>공동명의 · 신축 신탁말소 서류 지원</b><span>2:2 공동명의 신청서 2부 작성과 신축 분양 신탁말소 서류 4종을 추가 비용 없이 만듭니다. <a href="joint.html">공동명의 안내</a></span></div></li>
         <li><span class="k">5</span><div><b>위임장 · 신청서 Word 파일 다운로드</b><span>편집 가능한 Word(.docx) 파일로 내려받아 바로 인쇄합니다.</span></div></li>
       </ol>
-      <div class="free-links">
-        <a class="link" href="guide.html">무료 소유권이전등기 가이드 →</a>
-        <a class="link" href="calculator.html">무료 취득세 계산기 →</a>
-        <a class="link" href="reject.html">등기소 접수 전 반려 점검 →</a>
+      <div class="sr-rel">
+        <a href="guide.html">무료 소유권이전등기 가이드</a>
+        <a href="calculator.html">무료 취득세 계산기</a>
+        <a href="reject.html">등기소 접수 전 반려 점검</a>
       </div>
     </div>
 
@@ -421,14 +413,16 @@
   </div>
 </div></section>
 
-<!-- 마무리 구역: 상자 중첩을 걷어낸 흰색 무대 + 주 행동 버튼 단일 노출 -->
-<section class="end-sec" id="endSec"><div class="wrap">
-  <div class="end-in" data-rv>
-    <h2 id="endTitle">등기부 한 장이면 <span class="nw">서류 작성부터 시작할 수 있습니다</span></h2>
-    <p id="endDesc">신청서와 위임장 칸이 자동으로 채워지는지 먼저 확인해 보세요. 결제는 Word 파일을 내려받을 때 한 번, 부동산 1건 9,900원입니다.</p>
-    <div class="end-acts">
-      <a href="normal_form.html" class="btn" id="endCta" data-cta="finish">셀프등기 서류 작성하기</a>
+<!-- 마무리 구역: 전 페이지 통일 왼쪽 정렬 마무리 바 (.sr-endbar) -->
+<section class="sec" id="endSec"><div class="wrap">
+  <div class="sr-endbar" data-rv style="margin-top:0">
+    <div class="sr-endbar-txt">
+      <h3 id="endTitle">등기부 한 장이면 <span class="nw">서류 작성부터 시작할 수 있습니다</span></h3>
+      <p id="endDesc">신청서와 위임장 칸이 자동으로 채워지는지 먼저 확인해 보세요. 결제는 Word 파일을 내려받을 때 한 번, 9,900원입니다.</p>
+    </div>
+    <div class="sr-endbar-acts">
       <a class="link" href="guide.html" id="endSubLink">소유권이전등기 가이드 먼저 보기 →</a>
+      <a href="normal_form.html" class="btn" id="endCta" data-cta="finish">서류 작성 시작하기</a>
     </div>
   </div>
 </div></section>
@@ -460,9 +454,9 @@
   <p class="sf-copy">© 2026 셀프등기24</p>
 </div></footer>
 
-<div class="dock" id="dock"><a class="btn" id="dockCta" href="normal_form.html" data-cta="dock">셀프등기 서류 작성하기</a></div>
+<div class="dock" id="dock"><a class="btn" id="dockCta" href="normal_form.html" data-cta="dock">서류 작성 시작하기</a></div>
 
-<script src="assets/sr-v2.js?v=1210"></script>
+<script src="assets/sr-v2.js?v=1212"></script>
 <script>
 (function(){
   /* 법무사 기본보수 상한 — calculator.html lawyerBaseFee 와 같은 산정식
@@ -583,7 +577,7 @@
 
     var targetHref = isPs ? 'normal_form.html?case=presale' : 'normal_form.html';
     heroCta.href = targetHref;
-    sameCta.href = targetHref;
+    if (sameCta) sameCta.href = targetHref;
     endCta.href = targetHref;
     dockCta.href = targetHref;
     pcShareBtn.setAttribute('data-pcshare', targetHref);
@@ -597,7 +591,7 @@
     } else {
       smUs.textContent = '위임장·신청서 Word 파일 · 부동산 1건';
       endTitle.innerHTML = '등기부 한 장이면 <span class="nw">서류 작성부터 시작할 수 있습니다</span>';
-      endDesc.textContent = '신청서와 위임장 칸이 자동으로 채워지는지 먼저 확인해 보세요. 결제는 Word 파일을 내려받을 때 한 번, 부동산 1건 9,900원입니다.';
+      endDesc.textContent = '신청서와 위임장 칸이 자동으로 채워지는지 먼저 확인해 보세요. 결제는 Word 파일을 내려받을 때 한 번, 9,900원입니다.';
       endSubLink.href = 'guide.html';
       endSubLink.textContent = '소유권이전등기 가이드 먼저 보기 →';
     }
@@ -626,7 +620,7 @@
     }
 
     var txt = fVal > 0 ? (prefix + won(fVal)) : '금액 확인';
-    var diffTxt = fVal > 0 ? ((prefix ? '약 ' : '') + won(Math.max(fVal - 9900, 0))) : '—';
+    var diffTxt = fVal > 0 ? ((prefix ? '약 ' : '') + won(Math.max(fVal - 9900, 0))) : '-';
     if (txt !== out.textContent || diffTxt !== diff.textContent) {
       outs.forEach(function(o){ o.textContent = txt; });
       diff.textContent = diffTxt;
@@ -660,6 +654,15 @@
     cIn.value = d ? (+d).toLocaleString('ko-KR') : '';
     render(true);
   });
+
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest && e.target.closest('a[href^="normal_form.html"]');
+    if (!a) return;
+    try {
+      var p = parseInt((input.value || '').replace(/[^0-9]/g, ''), 10) || 0;
+      sessionStorage.setItem('sr_prefill_v1', JSON.stringify({ from: 'cost', type: 'sale', presale: dm === 'presale', price: p >= 10000000 ? p : 0, ts: Date.now() }));
+    } catch (x) {}
+  }, true);
 
   input.addEventListener('input', function(){
     var digits = input.value.replace(/[^0-9]/g, '').slice(0, 13);
@@ -705,12 +708,12 @@
   });
 
   if (window.SRV && SRV.reveal) SRV.reveal();
-  var dock = $('dock'), sameBar = $('sameBar'), endSec = $('endSec');
+  var dock = $('dock'), endSec = $('endSec');
   function onScroll(){
     var vh = window.innerHeight;
-    var reachedSameBar = sameBar.getBoundingClientRect().top <= vh * 0.88 && heroCta.getBoundingClientRect().bottom < 0;
-    var endVisible = endCta.getBoundingClientRect().top < vh - 16 || endSec.getBoundingClientRect().top < vh * 0.65;
-    dock.classList.toggle('show', reachedSameBar && !endVisible);
+    var passedHero = heroCta.getBoundingClientRect().bottom < 0;
+    var endVisible = (endCta && endCta.getBoundingClientRect().top < vh - 16) || (endSec && endSec.getBoundingClientRect().top < vh * 0.65);
+    dock.classList.toggle('show', passedHero && !endVisible);
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll, { passive: true });

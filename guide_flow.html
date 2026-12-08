@@ -284,7 +284,7 @@ function viewWalk(st){
     +'<div class="shot-b"><h1 class="shot-t">'+esc(p.t)+'</h1><p class="shot-d">'+esc(firstLine(p.d))+'</p>'
     +'<button type="button" class="more" id="more">자세히 보기 ›</button><br>'
     +'<a class="site" href="'+t.site[1]+'" target="_blank" rel="noopener">'+t.site[0]+' 열기 ↗</a></div></div>'
-    +'<button type="button" class="skip" id="skipTo">이미 했어요 — 번호만 적기</button>';
+    +'<button type="button" class="skip" id="skipTo">이미 했어요 · 번호만 적기</button>';
   document.getElementById('more').onclick=function(){
     var tip=tipOf(p.d);
     sheet(true,p.t,'<p>'+esc(bodyOf(p.d))+'</p>'+(tip?'<div class="tip">'+esc(tip)+'</div>':''));
@@ -318,7 +318,7 @@ function viewEnter(st){
     html+='<div class="tiles"><button type="button" class="tile" data-v="printed" aria-pressed="'+(choice?'true':'false')+'"><b>출력했어요</b><span>신청서에 붙일 인지</span></button>'
       +'<button type="button" class="tile" data-v="exempt" aria-pressed="false"><b>매매가 1억원 이하</b><span>주택은 인지세가 없습니다</span></button></div>';
   }
-  if(t.key==='wetax')html='<div class="rcpt"><label class="btn rcpt-btn">납부확인서 PDF 올리기 — 자동으로 채우기<input type="file" accept="application/pdf,.pdf" hidden id="rcptIn"></label><p class="note" id="rcptMsg">위택스·이택스 납부내역에서 받은 납부확인서 PDF를 올리면 아래 칸이 채워집니다.</p></div>'+html;
+  if(t.key==='wetax')html='<div class="rcpt"><label class="btn rcpt-btn">납부확인서 PDF 올리기 · 자동으로 채우기<input type="file" accept="application/pdf,.pdf" hidden id="rcptIn"></label><p class="note" id="rcptMsg">위택스·이택스 납부내역에서 받은 납부확인서 PDF를 올리면 아래 칸이 채워집니다.</p></div>'+html;
   if(SHOT[t.key])html+='<button type="button" class="skip" id="rewalk">'+t.name+' 화면 설명 다시 보기</button>';
   html+='<p class="note">신청서 자동완성 때 그대로 쓰입니다.</p>';
   V.innerHTML=html;
@@ -329,7 +329,7 @@ function viewEnter(st){
     SRReceipt.parse(f).then(function(r){SR.track('receipt_ocr',{key:r.kind,from:'gflow'});
       if(r.kind!=='receipt'){msg.textContent=r.msg;return;}
       [['tax',r.tax],['edu',r.edu],['rural',r.rural||'0'],['siga',r.siga]].forEach(function(p){var el=document.getElementById('f-'+p[0]);if(el&&p[1])el.value=Number(p[1]).toLocaleString('ko-KR');});
-      msg.textContent=r.sumOk?'채웠습니다 — 세액 합계 '+Number(r.total).toLocaleString('ko-KR')+'원 일치. 「저장하고 다음」을 누르세요.':'채웠습니다. 세액 합계가 맞지 않아 납부확인서와 대조해 주세요.';
+      msg.textContent=r.sumOk?'채웠습니다. 세액 합계 '+Number(r.total).toLocaleString('ko-KR')+'원 일치. 「저장하고 다음」을 누르세요.':'채웠습니다. 세액 합계가 맞지 않아 납부확인서와 대조해 주세요.';
     });});
   V.querySelectorAll('.tile[data-v]').forEach(function(b){b.addEventListener('click',function(){
     choice=b.getAttribute('data-v');V.querySelectorAll('.tile[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});

@@ -113,7 +113,7 @@ footer{text-align:center;padding:18px;font-size:14px;color:#667085;max-width:720
 @media(max-width:520px){.fg,.fg.s3{grid-template-columns:1fr}}
 </style>
 
-<link rel="stylesheet" href="assets/sr-v2-skin.css?v=1111">
+<link rel="stylesheet" href="assets/sr-v2-skin.css?v=1211">
 <style id="sr-v2-skin">
 /* v2 표면(2026-11-11) — 이 페이지의 진한 띠 · 고유 부품. 구조 · 문구 · 동작은 그대로다. */
 header{background:#F4F5F8;color:#17171C}
@@ -306,7 +306,7 @@ header p[style]{color:#667085!important}
     </div>
   </button>
   <div class="ntc inf" style="margin-top:12px">
-    <strong>⚠️ 유의사항:</strong> 본 서비스는 법률 자문을 제공하지 않습니다. 개인정보 입력하지 않아 공란으로 발급된 부분은 직접 기재하시어 제출하시기<br>바랍니다.
+    <strong>⚠️ 유의사항:</strong> 본 서비스는 법률 자문을 제공하지 않습니다. 개인정보를 입력하지 않아 공란으로 발급된 부분은 직접 기재해 제출하시기&nbsp;바랍니다.
   </div>
 </div>
 
@@ -322,10 +322,31 @@ header p[style]{color:#667085!important}
 </div>
 
 </main>
-<footer>
-  셀프등기 서류 및 상세 절차 안내는 <a href="https://selfregi.tistory.com" target="_blank" rel="noopener" style="color:#667085;text-decoration:underline">블로그</a>를 참고하시기 바랍니다.<br>
-  셀프등기24 · 운영 원더빗스튜디오 · 대표 허민 · 사업자등록번호 164-20-02315 · 주소 서울특별시 중구 동호로 173 · 이메일 <a href="mailto:selfregi999@gmail.com" style="color:#2A62F0;text-decoration:none">selfregi999@gmail.com</a><br>© 2026 원더빗스튜디오 · 셀프등기24 서류 자동생성기 · 본 서비스는 법률 자문을 제공하지 않습니다
-</footer>
+<footer class="sr-foot"><div class="sf-in">
+  <div class="sf-links">
+    <a href="guide.html">셀프등기 가이드</a><span class="sf-dot" aria-hidden="true">·</span>
+    <a href="cost.html">등기비용 비교</a><span class="sf-dot" aria-hidden="true">·</span>
+    <a href="calculator.html">취득세 계산기</a><span class="sf-dot" aria-hidden="true">·</span>
+    <a href="https://selfregi.tistory.com" target="_blank" rel="noopener">블로그</a>
+  </div>
+  <div class="sf-links">
+    <a href="terms.html">이용약관</a><span class="sf-dot" aria-hidden="true">·</span>
+    <a href="privacy.html"><b>개인정보처리방침</b></a>
+  </div>
+  <details class="sf-biz">
+    <summary>사업자 정보 <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <div class="sf-biz-card"><dl>
+      <div><dt>상호</dt><dd>원더빗스튜디오 (셀프등기24)</dd></div>
+      <div><dt>대표자</dt><dd>허민</dd></div>
+      <div><dt>사업자등록번호</dt><dd>164-20-02315</dd></div>
+      <div><dt>주소</dt><dd>서울특별시 중구 동호로 173</dd></div>
+      <div><dt>이메일</dt><dd><a href="mailto:selfregi999@gmail.com">selfregi999@gmail.com</a></dd></div>
+      <div><dt>전화</dt><dd><span class="sf-tel">070-8019-0609</span></dd></div>
+    </dl></div>
+  </details>
+  <p class="sf-disc">개인정보를 별도로 저장하지 않으며, 법률 자문이나 등기 신청 대행을 제공하지 않습니다. 최종 확인은 관할 등기소 안내를 따라 주세요.</p>
+  <p class="sf-copy">© 2026 셀프등기24</p>
+</div></footer>
 <div class="toast" id="toast"></div>
 
 <script>

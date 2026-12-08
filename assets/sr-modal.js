@@ -300,7 +300,7 @@
     var isWetax = cur.key === 'wetax';
     var h = '<div class="srm-relay">'
       + '<div><div class="srm-relay-h">방금 확인한 번호 저장하기</div>'
-      + '<div class="srm-relay-sub">입력칸을 누르면 왼쪽 영수증에서 해당 위치가 표시됩니다.</div></div>';
+      + '<div class="srm-relay-sub">입력칸을 누르면 영수증 화면에 해당 위치가 표시됩니다.</div></div>';
     if (isWetax) {
       h += '<label class="srm-pdfbtn"><input type="file" id="srmPdfIn" accept=".pdf,application/pdf" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg>납부확인서 PDF 올리면 4칸 자동 입력</label>'
         + '<div class="srm-pdfmsg" id="srmPdfMsg" role="status"></div>';
@@ -329,7 +329,7 @@
         writeRelayField(k, v);
         row.classList.add('saved');
         btn.textContent = '수정';
-        notify('보관함에 저장했습니다 — 서류 작성 시 자동 반영됩니다');
+        notify('보관함에 저장했습니다 · 서류 작성 시 자동 반영됩니다');
         try { w.SR && w.SR.track('relay_save', { key: k, from: 'guide_modal' }); } catch (e) {}
       }
       btn.addEventListener('click', save);
@@ -409,7 +409,7 @@
     frame.style.width = '100%';
     var im = new Image();
     im.src = st.img;
-    im.alt = st.t + ' — 누르면 크게 확대됩니다';
+    im.alt = st.t + ' (누르면 크게 확대됩니다)';
     function fitFrame() {
       if (!frame.isConnected) return;
       var nw = im.naturalWidth || 780, nh = im.naturalHeight || 560;

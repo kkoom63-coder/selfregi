@@ -116,7 +116,7 @@
     function run() {
       timers.forEach(clearTimeout); timers = [];
       if (reduce) { set('done'); return; }
-      fields.forEach(function (f) { f.textContent = '—'; f.classList.remove('on'); });
+      fields.forEach(function (f) { f.textContent = '·'; f.classList.remove('on'); });
       set('idle');
       later(function () { set('reading'); }, opt.manual ? 50 : 700);
       fields.forEach(function (f, i) {
@@ -135,7 +135,7 @@
   function initSmartDock() {
     var dock = document.getElementById('dock');
     if (!dock || !('IntersectionObserver' in window)) return;
-    var targets = [].slice.call(document.querySelectorAll('main a.btn, footer'));
+    var targets = [].slice.call(document.querySelectorAll('main a.btn, main .end, main .sr-endbar, main .end-bar, main .end-sec, main .finish, footer'));
     if (!targets.length) return;
     var vis = new Set();
     var io = new IntersectionObserver(function (es) {

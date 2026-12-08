@@ -81,8 +81,8 @@
 }
 </script>
 <!-- KBLD:END -->
-<link rel="stylesheet" href="assets/sr-v2.css?v=1210">
-<link rel="stylesheet" href="assets/sr-page.css?v=1210">
+<link rel="stylesheet" href="assets/sr-v2.css?v=1212">
+<link rel="stylesheet" href="assets/sr-page.css?v=1212">
 <script>document.documentElement.className='js'</script>
 <style>
 /* reject.html 고유 부품 (2.2KB) — 공통 레이아웃·내비·토큰은 sr-v2.css + sr-page.css 상속 */
@@ -115,7 +115,19 @@
 .rj-jump{min-height:44px;padding:0;border:0;background:none;font-size:var(--t-14);font-weight:700;color:var(--blue-h);display:inline-flex;align-items:center}
 .rj-jump:hover{text-decoration:underline}
 .rj-none{font-size:var(--t-14);color:var(--sub)}
+.rj-item.is-folded{display:none}
+.rj-more{padding:14px 0 4px}
+.rj-more[hidden]{display:none}
+.rj-more-btn{width:100%;min-height:48px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:var(--soft);color:var(--ink);font:inherit;font-size:var(--t-16);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background var(--d-fast),border-color var(--d-fast)}
+.rj-more-btn:hover{background:var(--line)}
+.rj-statute{border:0}
+.rj-statute>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:16px 24px;font-size:var(--t-18);font-weight:700;color:var(--ink)}
+.rj-statute>summary::-webkit-details-marker{display:none}
+.rj-statute>summary i{font-style:normal;color:var(--sub);transition:transform var(--d-fast)}
+.rj-statute[open]>summary{border-bottom:1px solid var(--line)}
+.rj-statute[open]>summary i{transform:rotate(180deg)}
 @media(max-width:768px){
+  .rj-statute>summary{padding:14px 18px;font-size:var(--t-16)}
   .rj-bar{margin-top:14px;padding-top:14px}
   .rj-prog{padding:6px 12px;gap:8px}
   .rj-t{font-size:var(--t-16)}
@@ -143,7 +155,7 @@
 <section class="sr-hero" id="checks"><div class="wrap">
   <div class="sr-hero-head">
     <div class="sr-kicker">부동산등기법 제29조 · 2026-09-25 기준</div>
-    <h1>소유권이전등기 반려·각하,<br><em>접수 전 26개 항목</em>만 확인하세요</h1>
+    <h1>소유권이전등기 반려·각하,<br><em>접수 전 26개</em> 자가 점검</h1>
     <p class="sub">등기관이 신청을 각하하는 사유는 법에 11가지로 정해져 있습니다. 내 거래에 해당하는 항목을 골라 체크하고, 항목을 눌러 <b>왜 문제인지와 확인 방법</b>을 바로 대조하세요.</p>
   </div>
 
@@ -784,8 +796,12 @@
       </div>
     </div>
 
+    <div class="rj-more" id="rjMoreWrap">
+      <button type="button" class="rj-more-btn" id="rjMoreBtn" aria-expanded="false">나머지 18개 항목 더 보기 ▾</button>
+    </div>
+
     <div class="sr-stage-foot">
-      <div class="sr-stage-note"><b>부동산 1건 9,900원</b> · 등기부를 읽어 부동산 표시와 공동명의 부수를 규정에 맞게 자동완성합니다.</div>
+      <div class="sr-stage-note"><b>이용료 9,900원</b> · 등기부를 읽어 부동산 표시와 공동명의 부수를 <span class="nw">규정에 맞게 자동완성합니다.</span></div>
       <div class="sr-stage-acts">
         <a href="guide.html" class="link">전체 준비 절차 보기 →</a>
         <a href="normal_form.html" class="btn" data-cta="reject_top">서류 작성 시작하기</a>
@@ -798,7 +814,7 @@
 <section class="sr-sec gray" id="grounds"><div class="wrap">
   <div class="sr-sec-head" data-rv>
     <h2>보정명령 기한과 각하 사유 11가지</h2>
-    <p>부동산등기법 제29조 각 호 원문입니다. 항목을 누르면 위 점검기에서 해당 사유만 바로 모아 봅니다.</p>
+    <p>부동산등기법 제29조 각 호 원문입니다. 항목을 누르면 위 점검기에서 <span class="nw">해당 사유만 모아 봅니다.</span></p>
   </div>
 
   <div class="sr-callout warn" data-rv style="margin-top:0;margin-bottom:20px" id="cure">
@@ -806,7 +822,8 @@
     <span class="sr-src" style="display:block;margin-top:6px">근거: 부동산등기법 제29조 단서</span>
   </div>
 
-  <div class="sr-panel flush" data-rv>
+  <details class="sr-panel flush rj-statute" data-rv>
+    <summary><span>부동산등기법 제29조 각하 사유 11가지 원문 보기</span><i aria-hidden="true">▾</i></summary>
     <ol class="sr-numlist">
       <li>
         <span class="sr-num">1</span>
@@ -897,7 +914,7 @@
         </div>
       </li>
     </ol>
-  </div>
+  </details>
   <p class="sr-src">근거: 부동산등기법 제29조. 등기관은 신청정보·첨부정보·등기기록만으로 판단하므로(형식적 심사, 대법원 2017마6419), 각하는 대개 서류끼리 서로 맞지 않을 때 생깁니다.</p>
 </div></section>
 
@@ -916,19 +933,19 @@
   </div>
 
   <div class="sr-rel">
-    <a href="guide.html" class="link">소유권이전등기 가이드 →</a>
-    <a href="joint.html" class="link">공동명의 셀프등기 →</a>
-    <a href="cost.html" class="link">등기비용 비교 →</a>
+    <a href="guide.html">소유권이전등기 가이드</a>
+    <a href="joint.html">공동명의 셀프등기</a>
+    <a href="cost.html">등기비용 비교</a>
   </div>
 
   <div class="sr-endbar" data-rv>
     <div class="sr-endbar-txt">
       <h3>접수 전에 서류끼리 맞는지 대조하세요</h3>
-      <p>셀프등기24는 등기사항전부증명서를 읽어 부동산의 표시를 그대로 옮기고, 공동명의면 신청서·위임장을 규정에 맞게 나눠 Word 파일로 만듭니다. 최종 확인은 관할 등기소 안내를 따라 주세요.</p>
+      <p>셀프등기24는 등기사항전부증명서를 읽어 부동산의 표시를 그대로 옮기고, 공동명의면 신청서·위임장을 규정에 맞게 나눠 Word 파일로 만듭니다. 최종 확인은 관할 등기소 안내를 따라&nbsp;주세요.</p>
     </div>
     <div class="sr-endbar-acts">
       <a href="guide.html" class="link">셀프등기 가이드 →</a>
-      <a href="normal_form.html" class="btn" data-cta="reject">서류 작성하기</a>
+      <a href="normal_form.html" class="btn" data-cta="reject">서류 작성 시작하기</a>
     </div>
   </div>
 </div></section>
@@ -970,11 +987,12 @@
   var doneEl=document.getElementById('rjDone'), pctEl=document.getElementById('rjPct');
   var barEl=document.getElementById('rjBar'), shownEl=document.getElementById('rjShown');
   var filterBtns=[].slice.call(document.querySelectorAll('#rjFilters button'));
-  var curFilter='all', allOpen=false;
+  var moreWrap=document.getElementById('rjMoreWrap'), moreBtn=document.getElementById('rjMoreBtn');
+  var TOP_N=8, curFilter='all', allOpen=false, listExpanded=false;
 
   function sync(){
-    var done=0, shown=0;
-    items.forEach(function(it){
+    var done=0, shown=0, foldedCnt=0;
+    items.forEach(function(it, idx){
       var id=it.dataset.id, cb=it.querySelector('input');
       var on=!!state[id];
       if(cb) cb.checked=on;
@@ -982,8 +1000,18 @@
       if(on) done++;
       var vis=curFilter==='all' || (it.dataset.tags||'').split(' ').indexOf(curFilter)>=0;
       it.hidden=!vis;
+      var fold=vis && curFilter==='all' && !listExpanded && idx>=TOP_N && !on;
+      it.classList.toggle('is-folded', fold);
+      if(fold) foldedCnt++;
       if(vis) shown++;
     });
+    if(moreWrap){
+      moreWrap.hidden = curFilter!=='all' || (foldedCnt===0 && !listExpanded);
+      if(moreBtn){
+        moreBtn.setAttribute('aria-expanded', listExpanded?'true':'false');
+        moreBtn.textContent = listExpanded ? '기본 8개 항목만 보기 ▴' : ('나머지 '+foldedCnt+'개 항목 더 보기 ▾');
+      }
+    }
     if(doneEl) doneEl.textContent=done;
     var pct=items.length?Math.round((done/items.length)*100):0;
     if(pctEl) pctEl.textContent=pct+'%';
@@ -998,6 +1026,7 @@
     sync();
   }
 
+  if(moreBtn) moreBtn.addEventListener('click', function(){ listExpanded=!listExpanded; sync(); });
   items.forEach(function(it){
     var cb=it.querySelector('input');
     if(cb) cb.addEventListener('change', function(){ state[it.dataset.id]=cb.checked; sync(); });
@@ -1008,7 +1037,9 @@
   var tog=document.getElementById('rjToggleAll');
   if(tog) tog.addEventListener('click', function(){
     allOpen=!allOpen;
-    items.forEach(function(it){ if(!it.hidden){ var d=it.querySelector('details'); if(d) d.open=allOpen; } });
+    if(allOpen && curFilter==='all') listExpanded=true;
+    sync();
+    items.forEach(function(it){ if(!it.hidden && !it.classList.contains('is-folded')){ var d=it.querySelector('details'); if(d) d.open=allOpen; } });
     tog.textContent=allOpen?'모두 접기':'모두 펼치기';
   });
   [].forEach.call(document.querySelectorAll('[data-filter-jump]'), function(btn){

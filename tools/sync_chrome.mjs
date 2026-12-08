@@ -108,10 +108,21 @@ for (const fn of files) {
   } else {
     missingMnav.push(fn);
   }
-  // Cache-bust shared CSS so browsers pick up new footer & mnav rules immediately
+  // Desktop dropdown handler guard: any page with .nav-dd-btn must include the dropdown listener
+  if (txt.includes('nav-dd-btn') && !txt.includes("querySelectorAll('.nav-dd-btn')")) {
+    throw new Error(`MISSING .nav-dd-btn handler script on ${fn}`);
+  }
+  // Cache-bust shared CSS/JS so browsers pick up unified chrome & v2 rules immediately
   const busted = txt
-    .replace(/assets\/sr-v2\.css(?:\?v=\d+)?/g, 'assets/sr-v2.css?v=1210')
-    .replace(/assets\/sr-v2-skin\.css(?:\?v=\d+)?/g, 'assets/sr-v2-skin.css?v=1210');
+    .replace(/assets\/sr-v2\.css(?:\?v=\d+)?/g, 'assets/sr-v2.css?v=1212')
+    .replace(/assets\/sr-v2-skin\.css(?:\?v=\d+)?/g, 'assets/sr-v2-skin.css?v=1212')
+    .replace(/assets\/sr-page\.css(?:\?v=\d+)?/g, 'assets/sr-page.css?v=1212')
+    .replace(/assets\/sr-v2\.js(?:\?v=\d+)?/g, 'assets/sr-v2.js?v=1212')
+    .replace(/assets\/sr-modal\.css(?:\?v=\d+)?/g, 'assets/sr-modal.css?v=1212')
+    .replace(/assets\/sr-modal\.js(?:\?v=\d+)?/g, 'assets/sr-modal.js?v=1212')
+    .replace(/assets\/sr-calc\.css(?:\?v=\d+)?/g, 'assets/sr-calc.css?v=1212')
+    .replace(/assets\/sr-aff\.css(?:\?v=\d+)?/g, 'assets/sr-aff.css?v=1212')
+    .replace(/assets\/jeonse-gu\.css(?:\?v=\d+)?/g, 'assets/jeonse-gu.css?v=1212');
   if (busted !== txt) { txt = busted; changed = true; }
 
   if (changed) {

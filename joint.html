@@ -87,8 +87,8 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="assets/sr-v2.css?v=1210">
-<link rel="stylesheet" href="assets/sr-page.css?v=1210">
+<link rel="stylesheet" href="assets/sr-v2.css?v=1212">
+<link rel="stylesheet" href="assets/sr-page.css?v=1212">
 <script>document.documentElement.className='js'</script>
 <style>
 /* joint.html 고유 부품 — 공통 레이아웃·내비·토큰은 sr-v2.css + sr-page.css 상속 */
@@ -153,7 +153,7 @@
   .ref-tbl tbody tr.is-match{background:var(--blue-soft);border-bottom:0;border-radius:var(--r-s)}
   .ref-tbl tbody tr.is-match td{background:transparent}
   .ref-tbl td{border:0;padding:2px 0}
-  .ref-tbl td+td::before{content:attr(data-l) " · ";font-size:var(--t-14);font-weight:700;color:var(--sub)}
+  .ref-tbl td+td::before{content:attr(data-l) ": ";font-size:var(--t-14);font-weight:700;color:var(--sub)}
   .ref-tbl tbody tr.is-match td+td::before{color:var(--body)}
 }
 </style>
@@ -221,7 +221,7 @@
         </tr>
         <tr id="rowPoa">
           <th scope="row">위임장 · 등기소 방문<span class="chg-pill">변경됨</span></th>
-          <td><strong id="cvPoa">방문하는 매수인 1명이 대표로 대리 신청 · 위임장 1부</strong><span id="cdPoa">등기소에 가지 않는 공동매수인 1명과 매도인 1명이 위임장에 도장을 찍어 방문자에게 맡깁니다.</span></td>
+          <td><strong id="cvPoa">방문하는 매수인 1명이 대표로 대리 신청, 위임장 1부</strong><span id="cdPoa">등기소에 가지 않는 공동매수인 1명과 매도인 1명이 위임장에 도장을 찍어 방문자에게 맡깁니다.</span></td>
         </tr>
         <tr id="rowFee">
           <th scope="row">등기신청수수료 납부<span class="chg-pill">변경됨</span></th>
@@ -239,10 +239,10 @@
     </table>
 
     <div class="card-foot">
-      <p class="cf-note"><b>부동산 1건 9,900원</b> · 2:2 신청서 2부 작성과 매매목록까지 추가 요금 없이 자동완성합니다.</p>
+      <p class="cf-note"><b>이용료 9,900원</b> · 2:2 신청서 2부 작성과 매매목록까지 추가 요금 없이 자동완성합니다.</p>
       <div class="cf-acts">
         <button type="button" class="link" data-pcshare="normal_form.html">PC로 작성 링크 보내기 →</button>
-        <a href="normal_form.html" class="btn" data-cta="joint_wb">셀프등기 서류 작성하기</a>
+        <a href="normal_form.html" class="btn" data-cta="joint_wb">서류 작성 시작하기</a>
       </div>
     </div>
   </div>
@@ -259,7 +259,7 @@
       <li>
         <span class="rj-num">1</span>
         <div class="rj-body">
-          <h3>매도용 인감증명서에 <span class="nw">매수인 1명만 적힌 경우</span></h3>
+          <h3>매도용 인감증명서에 공동매수인이&nbsp;빠진&nbsp;경우</h3>
           <p>인감증명서의 매수자와 신청서의 등기권리자가 일치하지 않으면 각하 대상입니다(등기 제118호). 계약서에 대표 1명만 적었더라도 매도인이 인감증명서를 발급받기 전에 공동매수인 전원의 성명·주소·주민등록번호를 전달해 한 장에 모두 적혀야 합니다. 신축 분양 단지는 매수자 사전입력 때 「공동매수」로 두 사람을 함께 등록합니다.</p>
         </div>
       </li>
@@ -318,9 +318,9 @@
     </div>
   </div>
 
-  <div class="ref-sub" data-rv>
-    <h3>인원 조합별 기준 한눈에 보기</h3>
-    <div class="ref-wrap">
+  <details class="ref-sub ref-fold" data-rv>
+    <summary style="list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:12px 18px;border-radius:var(--r-m);background:var(--card);border:1px solid var(--line);font-size:var(--t-16);font-weight:700;color:var(--ink)"><span>네 가지 인원 조합(1:1 ~ 2:2) 한눈에 비교표로 보기</span><i aria-hidden="true" style="font-style:normal;color:var(--sub)">▾</i></summary>
+    <div class="ref-wrap" style="margin-top:12px">
       <table class="ref-tbl">
         <thead><tr><th>매도인 · 매수인</th><th>신청서 · 위임장</th><th>매매목록</th><th>서면 수수료</th><th>등기의 목적 · 이전 지분</th></tr></thead>
         <tbody>
@@ -331,7 +331,7 @@
         </tbody>
       </table>
     </div>
-  </div>
+  </details>
 </div></section>
 
 <!-- 장면 4: 자주 묻는 질문 & 마무리 -->
@@ -349,9 +349,9 @@
   </div>
 
   <div class="rel-links">
-    <a class="link" href="guide.html">소유권이전등기 전체 화면 가이드 보기 →</a>
-    <a class="link" href="calculator.html">매매 취득세 계산기 →</a>
-    <a class="link" href="reject.html">등기소 접수 전 반려 점검 →</a>
+    <a href="guide.html">소유권이전등기 전체 화면 가이드 보기</a>
+    <a href="calculator.html">매매 취득세 계산기</a>
+    <a href="reject.html">등기소 접수 전 반려 점검</a>
   </div>
 
   <div class="end-bar" data-rv>
@@ -360,7 +360,7 @@
       <p>매도인·매수인 각 2인까지 신청서·위임장·매매목록을 규정에 맞게 나누어 Word 파일로 만듭니다. 9,900원에 받을 수 있습니다.</p>
     </div>
     <div class="eb-acts">
-      <a href="normal_form.html" class="btn" data-cta="joint">셀프등기 서류 작성하기</a>
+      <a href="normal_form.html" class="btn" data-cta="joint">서류 작성 시작하기</a>
     </div>
   </div>
 </div></section>
@@ -392,9 +392,9 @@
   <p class="sf-copy">© 2026 셀프등기24</p>
 </div></footer>
 
-<div class="dock" id="dock"><a class="btn" href="normal_form.html">셀프등기 서류 작성하기</a></div>
+<div class="dock" id="dock"><a class="btn" href="normal_form.html">서류 작성 시작하기</a></div>
 
-<script src="assets/sr-v2.js?v=1210"></script>
+<script src="assets/sr-v2.js?v=1212"></script>
 <script>
 (function(){
   var sN = 1, bN = 2, visit = 'one';
@@ -443,19 +443,19 @@
 
     /* 3. 위임장 · 등기소 방문 */
     if (bN === 1) {
-      d.poaV = '매수인 본인이 직접 방문 · 매도인 위임장 1부';
+      d.poaV = '매수인 본인이 직접 방문, 매도인 위임장 1부';
       d.poaD = '매수인은 본인이 직접 가므로 매도인 ' + sN + '명의 인감도장만 위임장 1부에 받아 첨부합니다.';
     } else if (visit === 'all' && split) {
-      d.poaV = '매수인 2명 함께 방문 · 매도인 위임장 2부 작성';
+      d.poaV = '매수인 2명 함께 방문, 매도인 위임장 2부 작성';
       d.poaD = '매수인 두 사람이 모두 방문하므로 매수인 간 위임은 필요 없고, 신청서 2부 각각에 매도인 2명의 인감이 찍힌 위임장을 붙입니다.';
     } else if (visit === 'all') {
-      d.poaV = '매수인 2명 함께 방문 · 매도인 위임장 1부';
+      d.poaV = '매수인 2명 함께 방문, 매도인 위임장 1부';
       d.poaD = '매수인 두 사람이 신분증·도장을 지참해 함께 가므로 매수인 위임은 빠지고 매도인 1명의 인감만 위임장에 받습니다.';
     } else if (split) {
-      d.poaV = '방문하는 매수인 1명이 대표로 대리 신청 · 위임장 2부 작성';
+      d.poaV = '방문하는 매수인 1명이 대표로 대리 신청, 위임장 2부 작성';
       d.poaD = '방문하는 매수인 신청 건 위임장에는 매도인 2명이, 다른 공동매수인 신청 건 위임장에는 매도인 2명과 방문하지 않는 매수인이 도장을 찍습니다.';
     } else {
-      d.poaV = '방문하는 매수인 1명이 대표로 대리 신청 · 위임장 1부';
+      d.poaV = '방문하는 매수인 1명이 대표로 대리 신청, 위임장 1부';
       d.poaD = '등기소에 가지 않는 공동매수인 1명과 매도인 1명이 위임장에 도장을 찍어 방문자에게 맡깁니다.';
     }
 
@@ -578,6 +578,13 @@
   });
 
   if (window.SRV && SRV.reveal) SRV.reveal();
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest && e.target.closest('a[href^="normal_form.html"]');
+    if (!a) return;
+    try {
+      sessionStorage.setItem('sr_prefill_v1', JSON.stringify({ from: 'joint', type: 'sale', sellerCnt: sN, buyerCnt: bN, ts: Date.now() }));
+    } catch (x) {}
+  }, true);
   var dock = $('dock'), hero = $('topHero');
   function onScroll(){ dock.classList.toggle('show', hero.getBoundingClientRect().bottom < 0); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();

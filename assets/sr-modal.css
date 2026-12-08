@@ -131,6 +131,11 @@
   color: var(--srm-muted);
   line-height: 1.4;
 }
+.sr-portal-sub .sr-ext,
+.site-links .sr-ext {
+  min-height: 44px;
+  align-items: center;
+}
 .sr-portal-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
