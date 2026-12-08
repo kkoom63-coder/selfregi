@@ -110,8 +110,8 @@ for (const fn of files) {
   }
   // Cache-bust shared CSS so browsers pick up new footer & mnav rules immediately
   const busted = txt
-    .replace(/assets\/sr-v2\.css(?:\?v=\d+)?/g, 'assets/sr-v2.css?v=1209')
-    .replace(/assets\/sr-v2-skin\.css(?:\?v=\d+)?/g, 'assets/sr-v2-skin.css?v=1209');
+    .replace(/assets\/sr-v2\.css(?:\?v=\d+)?/g, 'assets/sr-v2.css?v=1210')
+    .replace(/assets\/sr-v2-skin\.css(?:\?v=\d+)?/g, 'assets/sr-v2-skin.css?v=1210');
   if (busted !== txt) { txt = busted; changed = true; }
 
   if (changed) {

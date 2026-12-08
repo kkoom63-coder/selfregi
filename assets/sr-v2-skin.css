@@ -10,7 +10,9 @@
   --bg:#fff;--card:#fff;--radius:16px;--shadow:none;
 }
 @media(max-width:768px){:root{--t-h1:32px;--t-h2:24px}}
+html,body{overflow-x:clip!important}
 body{letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
+.secbar{top:64px!important}
 h1,h2,h3{letter-spacing:-.035em;text-wrap:pretty}
 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #2A62F0;outline-offset:3px}
 
