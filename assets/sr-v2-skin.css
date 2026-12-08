@@ -65,27 +65,28 @@ details[open]::details-content{block-size:auto}
 .finish-btns .g{background:#fff;border-color:var(--line-strong);color:var(--ink)}
 .finish-btns .g:hover{background:var(--blue-soft)}
 footer{background:var(--soft);border-top:0}
-footer.sr-foot{background:var(--soft);border-top:1px solid var(--line);padding:44px 0 calc(56px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--sub);line-height:1.7;letter-spacing:-.01em}
-footer.sr-foot .sf-in{max-width:1080px;margin:0 auto;padding:0 24px;text-align:center}
-footer.sr-foot .sf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 4px}
-footer.sr-foot .sf-links+.sf-links{margin-top:2px}
-footer.sr-foot .sf-links a{color:var(--body);font-size:14px;font-weight:500;min-height:44px;padding:0 6px;display:inline-flex;align-items:center;text-decoration:none}
+footer.sr-foot{background:var(--soft);border-top:1px solid var(--line);padding:40px 0 calc(52px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub);line-height:1.65;letter-spacing:-.01em}
+footer.sr-foot .sf-in{max-width:1080px;margin:0 auto;padding:0 20px;text-align:left}
+footer.sr-foot .sf-links{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:0 7px}
+footer.sr-foot .sf-links+.sf-links{margin-top:0}
+footer.sr-foot .sf-links a{color:var(--body);font-size:13px;font-weight:500;min-height:36px;padding:0;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none}
 footer.sr-foot .sf-links a b{color:var(--ink);font-weight:700}
 footer.sr-foot .sf-links a:hover{color:var(--blue-h)}
-footer.sr-foot .sf-dot{color:var(--line-strong);user-select:none;font-size:12px}
-footer.sr-foot details.sf-biz{border:0;margin:4px auto 12px;max-width:520px;background:transparent}
-footer.sr-foot details.sf-biz>summary{display:inline-flex;min-height:44px;padding:6px 12px;justify-content:center;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--sub);list-style:none;cursor:pointer}
+footer.sr-foot .sf-dot{color:var(--line-strong);user-select:none;font-size:11px}
+footer.sr-foot details.sf-biz{border:0;margin:8px 0 12px;max-width:480px;background:transparent}
+footer.sr-foot details.sf-biz>summary{display:inline-flex;min-height:38px;padding:0;justify-content:flex-start;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--sub);list-style:none;cursor:pointer}
 footer.sr-foot details.sf-biz>summary::-webkit-details-marker{display:none}
 footer.sr-foot details.sf-biz>summary svg{width:12px;height:12px;transition:transform var(--d-fast);color:var(--sub)}
 footer.sr-foot details.sf-biz[open]>summary svg{transform:rotate(180deg)}
-footer.sr-foot details.sf-biz .sf-biz-card{margin-top:6px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left}
-footer.sr-foot details.sf-biz dl{display:grid;gap:6px;margin:0}
-footer.sr-foot details.sf-biz dl div{display:grid;grid-template-columns:98px 1fr;gap:8px;font-size:13px;line-height:1.55}
+footer.sr-foot details.sf-biz .sf-biz-card{margin-top:8px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left}
+footer.sr-foot details.sf-biz dl{display:grid;gap:5px;margin:0}
+footer.sr-foot details.sf-biz dl div{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:13px;line-height:1.5}
 footer.sr-foot details.sf-biz dt{color:var(--sub);font-weight:600}
 footer.sr-foot details.sf-biz dd{color:var(--body);margin:0;word-break:break-word}
 footer.sr-foot details.sf-biz dd a{color:var(--blue-h);text-decoration:underline;text-underline-offset:2px}
-footer.sr-foot .sf-disc{max-width:540px;margin:0 auto;font-size:13px;color:var(--sub);line-height:1.65}
-footer.sr-foot .sf-copy{margin-top:8px;font-size:13px;font-weight:600;color:var(--sub)}
+footer.sr-foot .sf-tel{white-space:nowrap}
+footer.sr-foot .sf-disc{max-width:560px;margin:0;font-size:12.5px;color:var(--sub);line-height:1.6}
+footer.sr-foot .sf-copy{margin-top:6px;font-size:12.5px;font-weight:600;color:var(--sub)}
 /* 모바일 햄버거 전체 덮개(스크롤 위치와 무관하게 닫기 버튼 항상 노출) */
 .mnav{position:fixed!important;inset:0!important;top:0!important;z-index:1001!important;background:#fff;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;border-top:0!important}
 .mnav-head{flex:none;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}
