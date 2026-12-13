@@ -38,7 +38,7 @@
   --d-fast:.2s;--d:.45s;--d-slow:.8s;
 
   /* 간격 */
-  --gutter:24px;--scene:120px;--frame:1080px;--read:680px;
+  --gutter:24px;--scene:80px;--frame:1080px;--read:680px;
 }
 
 /* ── 바탕 ── */
