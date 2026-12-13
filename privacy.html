@@ -64,7 +64,7 @@ nav{background:rgba(255,255,255,.86);backdrop-filter:saturate(140%) blur(8px);-w
 .toc{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:34px}
 .toc a{font-size:14px;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px;text-decoration:none;transition:all .15s}
 .toc a:hover{border-color:var(--blue);color:var(--blue)}
-article{scroll-margin-top:70px}
+article{scroll-margin-top:88px}
 h2{font-size:16px;font-weight:800;color:var(--navy);margin:34px 0 12px;padding-top:8px;word-break:keep-all}
 h2 .no{color:var(--blue);margin-right:8px}
 p,li{font-size:14px;color:var(--text);line-height:1.85;word-break:keep-all}
@@ -76,6 +76,8 @@ li{margin-bottom:6px}
 .tbl th{background:#F4F5F8;color:var(--navy);font-weight:700}
 .callout{background:#EAF0FF;border:1px solid #EAF0FF;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14px;color:#3D4350;line-height:1.8;word-break:keep-all}
 .callout b{color:#17171C;font-weight:800}
+.tbl-x{overflow-x:auto}.tbl-cd{min-width:560px}
+@media(max-width:640px){.tbl-cd{min-width:0}.tbl-cd,.tbl-cd tbody,.tbl-cd tr,.tbl-cd td{display:block;width:100%}.tbl-cd tr:first-child{display:none}.tbl-cd tr{border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden}.tbl-cd td{border:0;border-top:1px solid var(--border)}.tbl-cd td:first-child{border-top:0;background:#F4F5F8;font-weight:700;white-space:normal!important}.tbl-cd td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:2px}} /* 12/13 검수 C-3: 휴대폰은 국외 이전 표를 카드로 */
 @media(max-width:560px){.wrap{padding:28px 16px 60px}.tbl th,.tbl td{padding:8px 9px}.tbl th:first-child,.tbl td:first-child{white-space:nowrap}.tbl td+td{overflow-wrap:break-word}}
 /* 공통 내비·드롭다운·모바일 드로어·푸터는 assets/sr-v2-skin.css?v=1212 단일 원본 상속 */
 .toc>a{font-size:14px}
@@ -194,10 +196,10 @@ li{margin-bottom:6px}
     </table>
     <h3 style="font-size:14px;color:var(--navy);margin:22px 0 6px">개인정보의 국외 이전</h3>
     <p>서비스 제공에 필요한 처리위탁에 따라 아래와 같이 개인정보가 국외로 이전됩니다(「개인정보 보호법」 제28조의8).</p>
-    <div style="overflow-x:auto"><table class="tbl" style="min-width:560px">
+    <div class="tbl-x"><table class="tbl tbl-cd">
       <tr><th>이전받는 자(연락처)</th><th>이전 국가</th><th>이전 항목</th><th>이전 시기·방법</th><th>이용 목적·보유 기간</th></tr>
-      <tr><td>Google LLC · Firebase<br>(googlekrsupport@google.com)</td><td>미국<br>(사이트 파일은 Google의 세계 전송망, 결제 요청 처리 서버는 대한민국 서울)</td><td>접속 IP, 브라우저 정보, 요청 주소, 주문번호·서류 이용권</td><td>서비스 접속 시 네트워크를 통해 전송</td><td>서비스 제공 · 위탁 계약 종료 시까지</td></tr>
-      <tr><td>Google LLC · Google 애널리틱스<br>(googlekrsupport@google.com)</td><td>미국</td><td>쿠키 식별자, 방문 페이지, 접속 기기·브라우저 정보, 결제 시점의 통계용 구간 값</td><td>서비스 접속 시 네트워크를 통해 전송</td><td>이용 통계 분석 · 데이터 보관 설정 기간(최대 14개월)</td></tr>
+      <tr><td data-l="이전받는 자">Google LLC · Firebase<br>(googlekrsupport@google.com)</td><td data-l="이전 국가">미국<br>(사이트 파일은 Google의 세계 전송망, 결제 요청 처리 서버는 대한민국 서울)</td><td data-l="이전 항목">접속 IP, 브라우저 정보, 요청 주소, 주문번호·서류 이용권</td><td data-l="이전 시기·방법">서비스 접속 시 네트워크를 통해 전송</td><td data-l="이용 목적·보유 기간">서비스 제공 · 위탁 계약 종료 시까지</td></tr>
+      <tr><td data-l="이전받는 자">Google LLC · Google 애널리틱스<br>(googlekrsupport@google.com)</td><td data-l="이전 국가">미국</td><td data-l="이전 항목">쿠키 식별자, 방문 페이지, 접속 기기·브라우저 정보, 결제 시점의 통계용 구간 값</td><td data-l="이전 시기·방법">서비스 접속 시 네트워크를 통해 전송</td><td data-l="이용 목적·보유 기간">이용 통계 분석 · 데이터 보관 설정 기간(최대 14개월)</td></tr>
     </table></div>
     <p>이전을 원하지 않으시면: 이용 통계는 브라우저에서 쿠키를 차단하거나 Google 애널리틱스 차단 부가기능을 사용해 거부할 수 있으며, 이 경우에도 서비스 이용에는 제한이 없습니다. 호스팅은 서비스 제공에 필수적이어서 거부하시면 서비스를 이용하실 수 없습니다.</p>
     <h3 style="font-size:14px;color:var(--navy);margin:22px 0 6px">제휴 링크(링크프라이스)</h3>

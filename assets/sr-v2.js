@@ -57,6 +57,10 @@
       });
     }, opt || { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
     els.forEach(function (e) { io.observe(e); });
+    /* 12/13 검수 M-3: 앵커로 건너뛰어 화면 위로 지나간 것은 바로 보이게 */
+    var skipT = false;
+    window.addEventListener('scroll', function () { if (skipT) return; skipT = true; requestAnimationFrame(function () { skipT = false;
+      els = els.filter(function (e) { if (e.classList.contains('in')) return false; if (e.getBoundingClientRect().bottom < 0) { e.classList.add('in'); e.dispatchEvent(new CustomEvent('sr:in')); io.unobserve(e); return false; } return true; }); }); }, { passive: true });
     /* 숨은 탭 등에서 관찰이 안 돌 때의 안전장치 */
     setTimeout(function () { if (document.hidden) els.forEach(function (e) { e.classList.add('in'); }); }, 1500);
   };

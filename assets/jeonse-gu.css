@@ -115,7 +115,7 @@
 
 /* R7 반영(2026-11-15): 구 첫 화면 주 버튼 · 범례 줄바꿈 */
 .g-cta{margin-top:24px}
-.legend{row-gap:4px}.legend span:last-child{white-space:nowrap}
+.legend{row-gap:4px}.legend span:last-child{flex:1 1 120px;min-width:0} /* 12/13 검수 m-3: 「많음」이 색 칸 옆에 붙어 있게 */
 @media (max-width:768px){.g-cta{width:100%}}
 /* 320 · 큰 글자에서 표가 넘치지 않게 — 아래에 둬야 위 .h-tbl 여백 규칙을 이긴다(모바일 보강 2026-11-15) */
 @media (max-width:400px){.h-tbl{display:block;overflow-x:auto}.h-tbl thead th{white-space:normal}.h-tbl th,.h-tbl td{padding-left:3px;padding-right:3px}}

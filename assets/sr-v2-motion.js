@@ -27,6 +27,10 @@
   function flush() { pending.forEach(function (el) { io.unobserve(el); el.classList.remove('srv-rv', 'in'); }); pending = []; }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', arm); else arm();
   window.addEventListener('beforeprint', flush);
+  /* 12/13 검수 M-3: 앵커 · 버튼으로 건너뛰어 이미 화면 위로 지나간 것은 바로 보이게 */
+  var skipT = false;
+  window.addEventListener('scroll', function () { if (skipT) return; skipT = true; requestAnimationFrame(function () { skipT = false;
+    pending = pending.filter(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) { io.unobserve(el); done(el); return false; } return true; }); }); }, { passive: true });
   setTimeout(function () { if (d.hidden) flush(); }, 4000);   // 창이 숨겨져 관찰이 안 돌 때의 안전장치
 
   var popSel = s.getAttribute('data-pop');

@@ -138,7 +138,7 @@ footer.sr-foot .sf-copy{margin-top:6px;font-size:var(--t-14);font-weight:600;col
 .mnav-sub a{display:block;padding:10px 12px;border-radius:12px;font-size:16px;font-weight:600;color:var(--body);text-decoration:none}
 .mnav-sub a span{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:2px}
 .mnav-sub a[aria-current="page"]{background:var(--blue-soft);color:var(--blue-h)}
-.mnav-cta{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fff}
+.mnav-cta{position:sticky;bottom:0;margin-top:auto;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fff}
 .mnav-cta a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;background:#2A62F0;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
 html.mnav-open,html.mnav-open body{overflow:hidden}
 @media(max-width:768px){footer.sr-foot{padding:36px 0 calc(48px + env(safe-area-inset-bottom,0px))}body:has(.pvp) footer.sr-foot{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}}

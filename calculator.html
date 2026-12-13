@@ -360,14 +360,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
     <!-- 취득가액 (원 단위 직관적 입력) -->
     <div class="field-grid col2">
       <div class="field">
-        <label>취득가액 (매매가)</label>
+        <label for="priceStr">취득가액 (매매가)</label>
         <div class="inp-wrap">
           <input type="text" id="priceStr" inputmode="numeric" placeholder="예: 450,000,000" oninput="formatAndCalc(this)">
           <span class="inp-unit">원</span>
         </div>
       </div>
       <div class="field">
-        <label>전용면적</label>
+        <label for="area">전용면적</label>
         <div class="inp-wrap">
           <input type="number" id="area" inputmode="decimal" placeholder="예: 84" min="0" oninput="calc()">
           <span class="inp-unit">㎡</span>
