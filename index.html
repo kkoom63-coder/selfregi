@@ -48,14 +48,14 @@
 <style>
 /* 이 페이지에만 있는 배치. 값은 전부 sr-v2.css 의 토큰을 쓴다. */
 .hero{padding:48px 0 96px;overflow-anchor:none}
-.hero-g{display:grid;grid-template-columns:1fr minmax(0,520px);grid-template-areas:"l a" "n a";column-gap:64px;row-gap:24px;align-items:start}
+.hero-g{display:grid;grid-template-columns:1fr minmax(0,520px);grid-template-areas:"l a";column-gap:64px;row-gap:24px;align-items:start}
 .hero-g>*{min-width:0}
 .hero-l{grid-area:l;padding-top:44px}
 .hero-note{grid-area:n}
 .ask{grid-area:a}
 h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);letter-spacing:-.01em;margin-bottom:16px}
 .hero .checks{margin-top:28px}
-.rv-chip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:20px;padding:10px 16px;border-radius:var(--r-m);background:var(--soft);color:var(--ink);font-size:var(--t-14);line-height:1.4;transition:background var(--d-fast),transform var(--d-fast) var(--spring)}
+.rv-chip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:20px;min-height:44px;padding:10px 16px;border-radius:var(--r-m);background:var(--soft);color:var(--ink);font-size:var(--t-14);line-height:1.4;transition:background var(--d-fast),transform var(--d-fast) var(--spring)}
 .rv-chip:hover{background:var(--blue-soft);transform:translateY(-1px)}
 .rv-chip-st{color:var(--blue);letter-spacing:1px;font-size:var(--t-16);line-height:1}
 .rv-chip b{font-weight:700;color:var(--ink)}
@@ -68,6 +68,7 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 
 /* 질문 카드 */
 .ask{min-height:560px;display:flex;flex-direction:column}
+@media(min-width:901px){.ask{min-height:640px}.hero-g{align-items:center}.hero-l{padding-top:0}} /* 12/13: 카드 높이 640 고정 — 빈칸을 늘리지 않고 각 단계 내용을 620 안에 맞춘다(매매 결과 압축) */
 .ask-top{display:flex;align-items:center;gap:12px;min-height:56px}
 .pal{width:56px;height:56px;flex:none}
 .pal rect{fill:var(--line);transition:fill .3s var(--ease)}
@@ -77,7 +78,7 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .pal.hop{animation:hop .5s var(--spring)}
 @keyframes hop{35%{transform:translateY(-10px) rotate(-4deg)}70%{transform:translateY(2px)}}
-.count{font-size:var(--t-14);font-weight:700;color:var(--sub);margin-left:auto;font-variant-numeric:tabular-nums}
+
 .q{display:flex;flex-direction:column;flex:1;margin-top:16px}
 .q[hidden]{display:none}
 .js .q.enter{animation:enter var(--d) var(--ease)}
@@ -92,18 +93,18 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 .opt span{font-size:var(--t-14);color:var(--sub);grid-column:1}
 .opt i{grid-row:1/3;grid-column:2;font-style:normal;font-size:var(--t-16);font-weight:700;color:var(--blue)}
 .big-out{display:block;font-size:var(--t-48);font-weight:800;color:var(--ink);letter-spacing:-.04em;line-height:1.15;margin-top:20px;font-variant-numeric:tabular-nums}
-.q>p.hint{margin-top:20px;border-radius:var(--r-m);background:var(--blue-soft);padding:16px 20px;color:var(--ink);font-weight:600}
-.q>p.hint b{color:var(--blue-h);font-weight:800;font-variant-numeric:tabular-nums}
+.q>.hint{margin-top:20px;font-size:var(--t-16);border-radius:var(--r-m);background:var(--blue-soft);padding:16px 20px;color:var(--ink);font-weight:600}
+.q>.hint b{color:var(--blue-h);font-weight:800;font-variant-numeric:tabular-nums}
 .q input[type=date]{margin-top:24px}
 .q-foot{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:8px}
 .q-foot .btn{flex:1;padding-inline:12px}
 
 /* 결과: 계산 과정 → 아끼는 돈 → 기한 · 할 일 */
-.sum{margin-top:20px;border-radius:var(--r-m);background:var(--soft);padding:8px 20px}
-.sum div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0}
+.sum{margin-top:20px;border-radius:var(--r-m);background:var(--soft);padding:6px 20px}
+.sum div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0}
 .sum dt{font-size:var(--t-16);color:var(--body);font-weight:600}
 .sum dd{font-size:var(--t-18);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.sum .total{border-top:1px solid var(--line-strong);padding:16px 0 12px}
+.sum .total{border-top:1px solid var(--line-strong);padding:12px 0 10px}
 .sum .total dt{color:var(--ink);font-weight:700}
 .sum .total dd{font-size:var(--t-32);font-weight:800;color:var(--blue-h);letter-spacing:-.03em;line-height:1.2}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -112,6 +113,8 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 .facts dd{font-size:var(--t-18);font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .facts small{display:block;font-size:var(--t-14);font-weight:600;color:var(--body);letter-spacing:-.01em}
 .facts small.late{color:var(--warn-ink)}
+.facts.one{grid-template-columns:1fr}.facts.one>div{padding-block:12px}.facts.one div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}.facts.one dd{text-align:right}.facts.one small{display:inline;margin-left:8px}
+.sum dt .at{font-size:var(--t-14);font-weight:600;color:var(--sub);margin-left:6px}
 .rows{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
 .rows li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;background:var(--soft);border-radius:var(--r-m);padding:16px 20px}
 .rows span{font-size:var(--t-16);color:var(--body);font-weight:600;white-space:nowrap}
@@ -120,7 +123,11 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 .js .q [data-st]{opacity:0;transform:translateY(12px)}
 .js .q.enter [data-st],.js .q.shown [data-st]{opacity:1;transform:none;transition:opacity var(--d) var(--ease),transform var(--d) var(--spring);transition-delay:calc(var(--i)*110ms + 150ms)}
 .q .note{margin-top:14px}
-.more{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}
+.q .note.fn{margin-top:8px;font-size:var(--t-14)}
+.calc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:10px;min-height:52px;padding:11px 20px;border-radius:var(--r-m);background:var(--soft);color:var(--body);font-size:var(--t-14);font-weight:600;transition:background var(--d-fast)}.calc:hover{background:var(--blue-soft)}.calc b{flex:none;color:var(--blue-h);font-weight:700}.q .note:empty{display:none}
+.restart{margin-left:auto}.restart[hidden]{display:none}
+.r-foot .btn-q{flex:0 1 auto}.r-foot .btn-q[hidden]{display:none}
+@media(max-width:480px){.sum dt .at{display:block;margin-left:0}.sum .total dt{white-space:nowrap}.sum .total dd{font-size:var(--t-24)}.r-foot{flex-direction:column-reverse;align-items:stretch}.r-foot .btn-q{flex:1}}
 
 /* 장면 배치 */
 .duo{display:grid;grid-template-columns:1fr 360px;gap:72px;align-items:center}
@@ -167,6 +174,7 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 .plan-rv-q{color:var(--body);font-weight:500}
 .plan-rv-m{flex:none;color:var(--blue-h);font-weight:700;white-space:nowrap}
 .plan-rv-m b{color:var(--blue);font-weight:400;letter-spacing:1px;margin-right:4px}
+#plan .plan-rv[hidden],#plan .svc[hidden]{display:none} /* 12/13 검수 M-1: 무료(말소) 탭은 결제 후기·서비스 접기를 숨기고 조건 3줄을 말소용 사실로 바꿈 */
 .plan .svc{grid-column:1/-1;border-top:1px solid var(--line);border-bottom:0}
 .plan .svc summary{font-size:var(--t-16);min-height:60px}
 .plan .svc dl{display:grid;gap:12px;padding-bottom:16px}
@@ -190,7 +198,7 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
 .tools{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){
   .hero-g,.duo,.guide-g{grid-template-columns:1fr;gap:28px}
-  .hero-g{grid-template-areas:"l" "a" "n";row-gap:20px}
+  .hero-g{grid-template-areas:"l" "a";row-gap:20px}
   .duo>*{min-width:0}
   .guide-g{grid-template-areas:"l" "r" "k"}
   .hero-l{padding-top:0}
@@ -321,20 +329,21 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
   <div class="resume-bar" id="resumeBar" hidden><span id="resumeTxt"><b>작성 중이던 서류가 있습니다.</b> 이어서 진행할 수 있어요.</span><a id="resumeGo" href="normal_form.html" data-no-gg>이어서 작성 →</a></div>
   <div class="hero-g">
   <div class="hero-l">
-    <h1><span class="over">법무사 없이 하는 소유권이전등기 셀프등기</span>몇 가지만 답하면,<br><em>내 등기 계획</em>이 나와요</h1>
+    <h1><span class="over">법무사 없이 하는 부동산 셀프등기</span>몇 가지만 답하면,<br><em>내 등기 계획</em>이 나와요</h1>
     <p class="sub">내 집값이면 법무사 보수가 얼마인지, <span class="nw">신청 기한은 언제까지인지</span> <span class="nw">바로 확인할 수 있습니다.</span></p>
     <ul class="checks"><li>가입 없이 바로 확인</li><li>주민등록번호는 저장하지 않습니다</li><li>등기소는 단 한 번</li></ul>
-    <a class="rv-chip" href="#reviews"><span class="rv-chip-st" aria-hidden="true">★★★★★</span><b>결제 이용자 평점 4.7</b><span>실제 후기 3건 보기 →</span></a>
+    <a class="rv-chip" href="#reviews"><span class="rv-chip-st" aria-hidden="true">★★★★★</span><b>결제 이용자 평점 4.7</b><span>실제 후기 보기 →</span></a>
   </div>
 
   <div class="card ask" id="ask">
     <div class="ask-top">
       <svg class="pal" id="pal" viewBox="6 6 52 52" aria-hidden="true"><rect x="9" y="41" width="14" height="14" rx="3"/><rect x="25" y="41" width="14" height="14" rx="3"/><rect x="41" y="41" width="14" height="14" rx="3"/><rect x="25" y="25" width="14" height="14" rx="3"/><rect x="41" y="25" width="14" height="14" rx="3"/><rect class="top" x="41" y="9" width="14" height="14" rx="3"/><ellipse class="eye" cx="13.5" cy="47" rx="1.6" ry="2.4"/><ellipse class="eye" cx="18.5" cy="47" rx="1.6" ry="2.4"/></svg>
-      <span class="count" id="count">1 / 3</span>
+      <button type="button" class="txt restart" data-restart hidden>처음부터</button>
     </div>
 
     <div class="q" data-q="type">
       <h2 tabindex="-1">어떤 일로 오셨어요?</h2>
+      <p>고르면 바로 다음 질문으로 넘어가요.</p>
       <div class="opts">
         <button type="button" class="opt" data-type="sale"><b>집을 샀어요</b><span>매매 · 신축 분양 소유권이전등기</span><i aria-hidden="true">→</i></button>
         <button type="button" class="opt" data-type="gift"><b>가족에게 증여받아요</b><span>증여 소유권이전등기</span><i aria-hidden="true">→</i></button>
@@ -349,6 +358,7 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
       <input type="range" min="100000000" max="3000000000" step="50000000" value="1500000000" aria-label="매매가">
       <div class="presets" role="group" aria-label="매매가 빠른 선택"><button type="button" data-p="300000000">3억</button><button type="button" data-p="600000000">6억</button><button type="button" data-p="900000000">9억</button><button type="button" data-p="1500000000">15억</button><button type="button" data-p="2000000000">20억</button></div>
       <p class="hint">법무사에게 맡기면 보수가 약 <b><span data-o="fee">1,200,000</span>원</b>이에요.</p>
+      <p class="note fn">※ 법무사 보수는 기본보수 상한(대한법무사협회 보수기준 별표 2026. 8. 20. 개정 기준, 실비·부가세 별도)으로 계산합니다. <span class="nw">실제 견적은 법무사마다 다릅니다.</span></p>
       <div class="q-foot"><button type="button" class="txt" data-back>이전</button><button type="button" class="btn" data-next>다음</button></div>
     </div>
 
@@ -356,6 +366,7 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
       <h2 tabindex="-1">잔금일은 언제예요?</h2>
       <p>잔금일부터 60일 안에 신청해야 해요.</p>
       <input type="date" id="day" aria-label="잔금일">
+      <div class="hint" id="due-hint" aria-live="polite">잔금일을 고르면 신청 기한이 나와요.</div>
       <div class="q-foot"><button type="button" class="txt" data-back>이전</button><button type="button" class="btn btn-q" data-next data-skip>아직 몰라요</button><button type="button" class="btn" data-next>계획 보기</button></div>
     </div>
 
@@ -363,11 +374,10 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
       <h2 tabindex="-1" id="r-title">내 등기 계획이에요</h2>
       <div id="r-body"></div>
       <p class="note" id="r-note"></p>
-      <div class="q-foot"><button type="button" class="txt" data-restart>처음부터</button><a class="btn" href="normal_form.html" id="r-cta" data-no-gg>등기부 올리고 시작하기</a></div>
-      <div class="more" id="r-more"></div>
+      <p class="note fn" id="r-fn" hidden>※ 법무사 보수는 기본보수 상한(대한법무사협회 보수기준 별표 2026. 8. 20. 개정 기준, 실비·부가세 별도)으로 계산합니다. <span class="nw">실제 견적은 법무사마다 다릅니다.</span></p>
+      <div class="q-foot r-foot"><a class="btn btn-q" href="guide.html" id="r-sub">셀프등기 가이드 보기</a><a class="btn" href="normal_form.html" id="r-cta" data-no-gg>등기부 올리고 시작하기</a></div>
     </div>
   </div>
-  <p class="note hero-note">※ 법무사 보수는 기본보수 상한(대한법무사협회 보수기준 별표 2026. 8. 20. 개정 기준, 실비·부가세 별도)으로 계산합니다. <span class="nw">실제 견적은 법무사마다 다릅니다.</span></p>
 </div></div></section>
 
 <!-- ② 도구: 등기부 한 장으로 칸이 채워진다 -->
@@ -465,7 +475,7 @@ h1 .over{display:block;font-size:var(--t-16);font-weight:600;color:var(--sub);le
       <div class="pl-acts"><a class="btn" href="normal_form.html" id="pl-cta">매매 서류 작성하기</a><a class="btn btn-q" href="guide.html" id="pl-guide">소유권이전등기 가이드 보기</a></div>
     </div>
     <ul class="terms">
-      <li>같은 부동산·같은 매수인은 결제일부터 30일 이상 재발급 무료</li>
+      <li id="pl-re">같은 부동산·같은 매수인은 결제일부터 30일 이상 재발급 무료</li>
       <li>문서 오류 등 회사 귀책이면 <span class="nw">전액 환불(이용약관 제6조)</span></li>
       <li>추가 요금 없음 · 토스페이·네이버페이 결제</li>
     </ul>
@@ -628,7 +638,7 @@ window.SR=window.SR||(function(){
   var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
 
   /* ── ① 질문 카드 ── */
-  var ask=$('#ask'),pal=$('#pal'),blocks=$$('#pal rect'),count=$('#count'),qs={};
+  var ask=$('#ask'),pal=$('#pal'),blocks=$$('#pal rect'),qs={};
   $$('.q',ask).forEach(function(q){qs[q.dataset.q]=q;});
   var state={type:null,price:1500000000,date:''},path=['type'],at=0;
   var DAYS=['일','월','화','수','목','금','토'];
@@ -642,14 +652,21 @@ window.SR=window.SR||(function(){
     if(key==='result'){renderResult();ev('plan_result',{key:state.type});}
     if(SRV.reduce)q.classList.add('shown');else{void q.offsetWidth;q.classList.add('enter');}
     var total=path.length-1,last=key==='result';
-    count.textContent=last?'완료':(i+1)+' / '+(state.type?total:3);
+    $('[data-restart]',ask).hidden=!last;
     var lit=last?6:Math.max(1,Math.round(i/total*5)+1);
     blocks.forEach(function(b,k){b.classList.toggle('on',k<lit);});
     if(!SRV.reduce){pal.classList.remove('hop');void pal.getBoundingClientRect();pal.classList.add('hop');}
     if(i>0||back){var h=$('h2',q);if(h)h.focus({preventScroll:true});}
   }
+  function dueInfo(v){var x=new Date(v+'T00:00:00');x.setDate(x.getDate()+60);var td=new Date();td.setHours(0,0,0,0);var left=Math.round((x-td)/86400000);
+    return {left:left,late:left<0,due:x.getFullYear()+'. '+(x.getMonth()+1)+'. '+x.getDate()+'. ('+DAYS[x.getDay()]+')'};}
+  /* 12/13: 잔금일을 고르는 즉시 신청 기한 미리 보기(집값 단계의 보수 안내와 같은 자리 · 같은 모양) */
+  (function(){var day=$('#day'),h=$('#due-hint');if(!day||!h)return;function upd(){
+    if(!day.value){h.textContent='잔금일을 고르면 신청 기한이 나와요.';return;}var d=dueInfo(day.value);
+    h.innerHTML=d.late?'신청 기한이 <b>'+(-d.left)+'일</b> 지났어요. 과태료가 부과될 수 있어요.':'신청 기한은 <b>'+d.due+'</b>, 등기까지 <b>'+d.left+'일</b> 남았어요.';}
+    day.addEventListener('input',upd);day.addEventListener('change',upd);})();
+  function calcRow(href,txt,go){return '<a class="calc" href="'+href+'" data-st style="--i:5"><span>'+txt+'</span><b>'+go+'</b></a>';}
   function rows(list){return '<ul class="rows">'+list.map(function(r,i){return '<li'+(i?'':' class="hi"')+' data-st style="--i:'+i+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></li>';}).join('')+'</ul>';}
-  function link(href,text){return '<a class="link" href="'+href+'">'+text+' →</a>';}
   /* 재방문자 이어하기 배너: 이 기기에 작성·결제 기록이 있으면 상단에 노출 */
   (function(){
     var bar=$('#resumeBar'),txt=$('#resumeTxt'),goBtn=$('#resumeGo');
@@ -673,36 +690,34 @@ window.SR=window.SR||(function(){
   function renderResult(){
     var t=state.type,body,note,cta,href,more,title='내 등기 계획이에요';
     if(t==='sale'){
-      var fee=SRV.fee(state.price),d=Math.max(fee-SRV.PRICE,0),due='잔금일부터 60일',sub='잔금일을 넣으면 날짜가 나와요',late=false;
+      var fee=SRV.fee(state.price),d=Math.max(fee-SRV.PRICE,0),due='잔금일부터 60일',sub='',late=false;
       if(state.date){
-        var x=new Date(state.date+'T00:00:00');x.setDate(x.getDate()+60);
-        var td=new Date();td.setHours(0,0,0,0);var left=Math.round((x-td)/86400000);late=left<0;
-        due=x.getFullYear()+'. '+(x.getMonth()+1)+'. '+x.getDate()+'. ('+DAYS[x.getDay()]+')';
-        sub=late?'기한이 '+(-left)+'일 지났어요 · 과태료가 부과될 수 있어요':'오늘부터 '+left+'일 남았어요';
+        var di=dueInfo(state.date);late=di.late;due=di.due;
+        sub=late?(-di.left)+'일 지남 · 과태료 주의':'등기까지 '+di.left+'일';
       }
       body='<dl class="sum">'+
-        '<div data-st style="--i:0"><dt>법무사 예상 보수</dt><dd>'+SRV.num(fee)+'원</dd></div>'+
-        '<div data-st style="--i:1"><dt>셀프등기24 서류 자동완성</dt><dd>− 9,900원</dd></div>'+
+        '<div data-st style="--i:0"><dt>법무사 예상 보수<span class="at">'+SRV.eok(state.price)+' 기준</span></dt><dd>'+SRV.num(fee)+'원</dd></div>'+
+        '<div data-st style="--i:1"><dt>서류 자동완성 비용</dt><dd>− 9,900원</dd></div>'+
         '<div class="total" data-st style="--i:2"><dt>아끼는 돈</dt><dd>약 <span id="r-diff">'+SRV.num(d)+'</span>원</dd></div></dl>'+
-        '<dl class="facts"><div data-st style="--i:3"><dt>신청 기한</dt><dd>'+due+'<small'+(late?' class="late"':'')+'>'+sub+'</small></dd></div>'+
-        '<div data-st style="--i:4"><dt>할 일</dt><dd>4단계<small>등기소는 단 한 번</small></dd></div></dl>';
-      note='매매가 '+SRV.eok(state.price)+' 기준 계산이에요. 취득세·채권·수수료는 어느 쪽이든 똑같이 내고, 기한은 참고용이에요.';
+        '<dl class="facts one"><div data-st style="--i:3"><dt>등기 신청 기한</dt><dd>'+due+(sub?'<small'+(late?' class="late"':'')+'>'+sub+'</small>':'')+'</dd></div></dl>'+
+        calcRow('calculator.html','공과금(취득세·채권·수수료)은 법무사에 맡겨도 똑같이 내요','취득세 계산해 보기 →');
+      note='';
       cta='등기부 올리고 시작하기';href='normal_form.html'+(state.date?'?bal='+state.date:''); /* 11/14 A2: 잔금일만 이어서(집값은 거래가액과 달라 넘기지 않음) */
-      more=link('calculator.html','취득세도 계산해 보기')+link('guide.html','네 단계 가이드 보기');
+      more=['guide.html','셀프등기 가이드 보기'];
     }else if(t==='gift'){
       title='증여 등기, 이렇게 준비해요';
-      body=rows([['서류 자동완성','9,900원'],['받는 서류','계약서 · 위임장 · 신청서'],['인쇄 방법','PC에서 열어 바로 출력']]);
-      note='대가 없는 단순 증여만 작성해요(부담부증여·미성년 수증인 제외). 휴대폰으로 입력·결제해도 카톡으로 링크를 보내 PC에서 바로 인쇄할 수 있어요. 증여세 신고는 수증인이 홈택스 또는 세무서에 직접 해요.';
+      body=rows([['서류 자동완성 비용','9,900원'],['제공 서류','계약서 · 위임장 · 신청서'],['인쇄 방법','PC에서 열어 바로 출력']])+calcRow('gift_tax.html','증여 취득세는 미리 확인해 두세요','계산해 보기 →');
+      note='대가 없는 단순 증여만 작성해요(부담부증여·미성년 수증인 제외). 증여세 신고는 수증인이 홈택스 또는 세무서에 직접 해요.';
       cta='증여 서류 작성하기';href='normal_form.html?type=gift';
-      more=link('gift_tax.html','증여 취득세 계산해 보기')+link('gift_guide.html','증여 등기 절차 보기');
+      more=['gift_guide.html','증여 셀프등기 가이드 보기'];
     }else{
       title='근저당권 말소, 직접 할 수 있어요';
-      body=rows([['서류','무료'],['공과금 실비','11,200원'],['받는 서류','신청서 · 위임장 · 해지증서']]);
-      note='실비는 등기 대상 1건 · 서면 접수 기준이에요(등록면허세 6,000원 + 지방교육세 1,200원 + 등기신청수수료 4,000원). 위임장과 해지증서에는 금융기관의 날인을 받아요.';
-      cta='말소 가이드 보기';href='cancel_guide.html';more='';
+      body=rows([['등기 서류','무료'],['등기 공과금','11,200원'],['제공 서류','신청서 · 위임장 · 해지증서']]);
+      note='서류는 셀프등기24에서 무료로 받고, 등기 공과금만 내면 돼요. 공과금은 등록면허세 6,000원 + 지방교육세 1,200원 + 등기신청수수료 4,000원(부동산 1건 · 서면 접수)이에요. 위임장과 해지증서에는 금융기관의 날인을 받아요.';
+      cta='말소 가이드 보기';href='cancel_guide.html';more=null;
     }
-    $('#r-title').textContent=title;$('#r-body').innerHTML=body;$('#r-note').textContent=note;
-    var c=$('#r-cta');c.textContent=cta;c.setAttribute('href',href);$('#r-more').innerHTML=more;
+    $('#r-title').textContent=title;$('#r-body').innerHTML=body;$('#r-note').textContent=note;$('#r-fn').hidden=t!=='sale';
+    var c=$('#r-cta');c.textContent=cta;c.setAttribute('href',href);var sb=$('#r-sub');sb.hidden=!more;if(more){sb.setAttribute('href',more[0]);sb.textContent=more[1];}
     var df=$('#r-diff');if(df&&!SRV.reduce){df.dataset.val=0;df.textContent='0';setTimeout(function(){SRV.tween(df,d,550);},180);}
   }
   $$('.opt',ask).forEach(function(b){b.addEventListener('click',function(){state.type=b.dataset.type;ev('case_select',{key:b.dataset.type==='sale'?'general':b.dataset.type,from:'ask'});path=pathFor(state.type);go(1);});});
@@ -736,8 +751,9 @@ window.SR=window.SR||(function(){
   var PLANS={
     sale:{tag:'매매 소유권이전등기 · 부동산 1건 · 부가세 포함',price:9900,desc:'위임장 · 소유권이전등기신청서 · 매매목록(해당 시) Word 자동완성. 공동명의(각 2인까지)도 한 번 결제로 모두 받습니다.',cta:'매매 서류 작성하기',href:'normal_form.html',guide:'소유권이전등기 가이드 보기',ghref:'guide.html'},
     gift:{tag:'증여 소유권이전등기 · 부동산 1건 · 부가세 포함',price:9900,desc:'증여계약서(구청 검인용) · 위임장 · 소유권이전등기신청서(증여) 자동완성 (Word 파일). 휴대폰에서 준비하고 PC에서 바로 인쇄해 도장만 찍으면 됩니다.',cta:'증여 서류 작성하기',href:'normal_form.html?type=gift',guide:'증여 셀프등기 가이드 보기',ghref:'gift_guide.html'},
-    cancel:{tag:'근저당권 말소 · 서류 무료',price:0,desc:'신청서·위임장·해지증서를 무료로 내려받습니다. 직접 신청 시 공과금 실비는 1건 기준 11,200원입니다.',cta:'근저당권 말소 가이드 보기',href:'cancel_guide.html'}
+    cancel:{tag:'근저당권 말소 · 서류 무료',price:0,desc:'신청서·위임장·해지증서를 무료로 내려받습니다.',cta:'근저당권 말소 가이드 보기',href:'cancel_guide.html'}
   };
+  var TL=$$('#plan .terms li'),T0=TL.map(function(l){return l.innerHTML;}),TC=['결제 없이 가이드 화면에서 바로 Word 다운로드','등기소에 내는 공과금 실비만 <span class="nw">1건 11,200원</span>','은행 자체 양식이 있는지 상환할 때 먼저 확인'];
   var seg=$('#seg'),tabs=$$('#seg button'),plan=$('#plan'),pp=$('#pl-price'),pu=$('#pl-unit'),pt;
   pp.dataset.val=9900;
   function pick(i){
@@ -745,7 +761,7 @@ window.SR=window.SR||(function(){
     seg.style.setProperty('--i',i);plan.setAttribute('aria-labelledby',tabs[i].id);
     tabs.forEach(function(b,k){b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1;});
     clearTimeout(pt);plan.classList.add('out');
-    pt=setTimeout(function(){$('#pl-tag').textContent=p.tag;$('#pl-desc').textContent=p.desc;var c=$('#pl-cta');c.textContent=p.cta;c.setAttribute('href',p.href);var gd=$('#pl-guide');gd.hidden=!p.guide;if(p.guide){gd.textContent=p.guide;gd.setAttribute('href',p.ghref);}plan.classList.remove('out');},SRV.reduce?0:160);
+    pt=setTimeout(function(){$('#pl-tag').textContent=p.tag;$('#pl-desc').textContent=p.desc;var c=$('#pl-cta');c.textContent=p.cta;c.setAttribute('href',p.href);var gd=$('#pl-guide');gd.hidden=!p.guide;var k=tabs[i].dataset.k;TL.forEach(function(l,j){l.innerHTML=k==='cancel'?TC[j]:j===0&&k==='gift'?T0[0].replace('매수인','수증인'):T0[j];});$$('#plan .plan-rv,#plan .svc').forEach(function(x){x.hidden=k==='cancel';});if(p.guide){gd.textContent=p.guide;gd.setAttribute('href',p.ghref);}plan.classList.remove('out');},SRV.reduce?0:160);
     pu.hidden=!p.price;
     SRV.tween(pp,p.price,500,function(n){return !p.price&&n<1?'무료':SRV.num(n);});
   }
@@ -758,7 +774,7 @@ window.SR=window.SR||(function(){
   });
 
   SRV.reveal();
-  var cnt=$('#cnt');$('#pn').addEventListener('sr:in',function(){cnt.dataset.val=0;SRV.tween(cnt,+cnt.dataset.count,1400);});
+  var cnt=$('#cnt');$('#pn').addEventListener('sr:in',function(){cnt.dataset.val=0;SRV.tween(cnt,+cnt.dataset.count,800);});
 
   var dock=$('#dock');
   dock.addEventListener('click',function(){ev('dock_cta',{from:'index'});});
