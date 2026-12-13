@@ -156,19 +156,15 @@ button{font-family:inherit;cursor:pointer}
 .pay-p b{font-size:24px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
 .pay-p span{font-size:14px;color:var(--muted)}
 .panel .pay-d{font-size:14px;color:var(--sub2);margin:0 0 10px}
-/* 결제 카드 — 내 정보로 채운 위임장 미리보기(B안: 부동산 표시만 선명, 아래는 흐림 · 사용자 10/26) */
+/* 결제 후 「내가 입력한 값으로 위임장 미리보기」 창 */
 .wpv{position:relative;margin:0 0 14px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff}
-.wpv-tag{position:absolute;left:10px;top:10px;z-index:2;font-size:14px;font-weight:700;color:#fff;background:var(--navy);border-radius:999px;padding:2px 10px}
 .wpv-doc{padding:40px 16px 0;font-size:14px;line-height:1.7;color:#17171C}
 .wpv-h{border:1px solid #3D4350;border-bottom:0;padding:6px 0;text-align:center;font-size:16px;font-weight:700;letter-spacing:.8em;text-indent:.8em}
 .wpv-top{display:grid;grid-template-columns:26px minmax(0,1fr);border:1px solid #3D4350}
 .wpv-l{display:flex;align-items:center;justify-content:center;border-right:1px solid #3D4350;writing-mode:vertical-rl;letter-spacing:.3em;font-size:14px}
 .wpv-sec{padding:6px 10px;overflow-wrap:anywhere}.wpv-sec b{font-weight:700}
-.wpv-blur{max-height:112px;overflow:hidden;filter:blur(3.5px);user-select:none;-webkit-user-select:none}
 .wpv-r{display:grid;grid-template-columns:120px minmax(0,1fr);border:1px solid #3D4350;border-top:0}
 .wpv-r>span{padding:5px 10px}.wpv-r>span:first-child{border-right:1px solid #3D4350;text-align:center}
-.wpv-fade{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 10px 10px;text-align:center;font-size:14px;font-weight:700;color:var(--blue);background:linear-gradient(rgba(255,255,255,0),#fff 55%)}
-.wpv-cut{border-top:2px dashed var(--blue);margin-top:-1px}
 .pay-re{margin:10px 0 0;padding:9px 12px;border-radius:8px;background:#EAF0FF;border:1px solid #EAF0FF;font-size:14px;color:var(--sub)}.pay-re b{color:var(--blue)}
 .wpv.full{margin:0}.wpv.full .wpv-doc{padding:16px}
 .svc{margin-top:10px;border:1px solid var(--border);border-radius:12px;padding:0 12px}
@@ -1821,7 +1817,7 @@ function fieldsHtml(k){
 function ckList(list,store,cls){var c=S.hub[store]||{};
   return list.map(function(x){return '<label class="ck'+(c[x.id]?' on':'')+(cls?' '+cls:'')+'"><input type="checkbox" id="ck-'+x.id+'" data-ck="'+x.id+'" data-store="'+store+'"'+(c[x.id]?' checked':'')+'><span>'+x.t+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span></label>';}).join('');}
 /* 결제 전 위임장 미리보기 — 문서 반영 미리보기와 같은 값으로 위쪽(부동산의 표시)만 선명하게, 나머지는 흐리게(결제 후 Word 원본) */
-function wimiPv(full){var p=prop();if(!has(p.jibun))return ''; /* full: 결제 후 「내 입력값으로 미리보기」 — 흐림 없이 전체 */
+function wimiPv(){var p=prop();if(!has(p.jibun))return ''; /* 결제 후 「내 입력값으로 미리보기」 — 전체 */
   var P=party(),cd=causeIso(),c=cd?cd.split('-'):null,ag=P.b[Math.min(+P.agent||0,P.b.length-1)]||{};
   var dn=has(p.dong)?(/동$/.test(p.dong)?p.dong:p.dong+'동'):'';
   function row(k,v){return '<div class="wpv-r"><span>'+k+'</span><span>'+esc(v||'')+'</span></div>';}
@@ -1833,11 +1829,8 @@ function wimiPv(full){var p=prop();if(!has(p.jibun))return ''; /* full: 결제 �
   var rest=(has(p.total)&&has(p.unit)?row('대지권의 비율',p.total+' 분의 '+p.unit):'')+row('등기원인과 그 연월일',c?c[0]+'년 '+(+c[1])+'월 '+(+c[2])+'일 '+(isTrustPs()?'매매 및 신탁재산의 처분':'매매'):'')+row('등기의 목적',isTrustPs()?'소유권이전 및 신탁등기의 말소':'소유권이전')+row('이전할 지분',shareTxt())+(psMTxt?row('말소할 사항',psMTxt):'')
     +row('대리인',[ag.name,ag.addr].filter(has).join(' '))+row('위임인(매도인)',P.s.map(function(q){return [q.name,q.addr].filter(has).join(' ');}).join(' / '))
     +row('위임인(매수인)',P.b.map(function(q){return [q.name,q.addr].filter(has).join(' ');}).join(' / '));
-  if(full)return '<div class="wpv full"><div class="wpv-doc"><div class="wpv-h">위임장</div><div class="wpv-top"><div class="wpv-l">부동산의 표시</div><div class="wpv-sec">'+top+'</div></div>'+rest+'</div>'
-    +'<p class="sm" style="padding:0 16px 14px">입력한 값으로 만든 미리보기입니다. 실제 서식·줄바꿈은 내려받는 Word 파일과 다를 수 있고, 빈칸은 공란으로 인쇄됩니다.</p></div>';
-  return '<div class="wpv" role="img" aria-label="내 정보로 채운 위임장 미리보기 · 부동산의 표시만 보이고 나머지는 결제 후 Word 파일로 받습니다"><span class="wpv-tag">내 정보로 채운 위임장</span>'
-    +'<div class="wpv-doc" aria-hidden="true"><div class="wpv-h">위임장</div><div class="wpv-top"><div class="wpv-l">부동산의 표시</div><div class="wpv-sec">'+top+'</div></div>'
-    +'<div class="wpv-cut"></div><div class="wpv-blur">'+rest+'</div></div><div class="wpv-fade">이하 결제 후 Word 원본으로 받습니다</div></div>';}
+  return '<div class="wpv full"><div class="wpv-doc"><div class="wpv-h">위임장</div><div class="wpv-top"><div class="wpv-l">부동산의 표시</div><div class="wpv-sec">'+top+'</div></div>'+rest+'</div>'
+    +'<p class="sm" style="padding:0 16px 14px">입력한 값으로 만든 미리보기입니다. 실제 서식·줄바꿈은 내려받는 Word 파일과 다를 수 있고, 빈칸은 공란으로 인쇄됩니다.</p></div>';} /* 결제 전 흐림 미리보기는 12/13 제거 */
 function panel(k,d){
   switch(k){
   case 'docs':
@@ -2601,7 +2594,7 @@ function bind(){
   A.querySelectorAll('[data-dm]').forEach(function(x){x.onclick=openDocs;});
   A.querySelectorAll('[data-why]').forEach(function(x){x.onclick=function(){track('hub_why',{key:x.getAttribute('data-why')});track('hub_noreg');};}); /* 12/1 시안 A: 열람 버튼(새 창) — hub_noreg 는 종전 지표와 잇기 위해 함께 */
   A.querySelectorAll('[data-manual]').forEach(function(x){x.onclick=function(){track('hub_manual');OPEN.manual=1;A.classList.remove('nf-bare');var w=A.querySelector('.wz');scrollToEl(w);var f=w&&w.querySelector('input,select,textarea');if(f)setTimeout(function(){f.focus({preventScroll:true});},450);};});
-  A.querySelectorAll('[data-wpv]').forEach(function(x){x.onclick=function(){if(window.SRBundle&&SRBundle.openHtml){SRBundle.openHtml(wimiPv(true),'내가 입력한 값으로 채운 위임장');track('hub_wpv',{});}};});
+  A.querySelectorAll('[data-wpv]').forEach(function(x){x.onclick=function(){if(window.SRBundle&&SRBundle.openHtml){SRBundle.openHtml(wimiPv(),'내가 입력한 값으로 채운 위임장');track('hub_wpv',{});}};});
   /* 후기 넘기기(미리보기 아래) — 버튼·좌우 밀기 */
   A.querySelectorAll('.rvl-car').forEach(function(box){var ps=box.querySelectorAll('.rvl-sl p'),lab=box.querySelector('.rvl-n'),n=ps.length;if(n<2)return;
     function go(d){OPEN.rvi=(((OPEN.rvi||0)+d)%n+n)%n;ps.forEach(function(p,k){var on=k===OPEN.rvi;p.classList.toggle('on',on);if(on)p.removeAttribute('aria-hidden');else p.setAttribute('aria-hidden','true');});
