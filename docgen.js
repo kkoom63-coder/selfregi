@@ -541,7 +541,7 @@
     return { blob: blob, name: '증여계약서_' + (donor.name || '') + '_' + (f.dong ? f.dong + '동' : '') + (f.ho || '') + '호.docx' };
   }
 
-  /* 신축·신탁 분양 매도인(신탁사) 단독 날인 서류 2종 — ③ 신탁등기변경(일부포기)증서 · ④ 토지 신탁등기변경(일부말소) 위임장
+  /* 신축·신탁 분양 토지 서류 3종 — ③ 포기증서 · ④ 토지 신탁등기변경 위임장(③④ 신탁사 날인) · ⑤ 토지 신탁등기변경 신청서(대리인 날인)
      근거(2026-12-01 원문 대조): 부동산등기법 제87조①(신탁재산에서 빠지면 말소를 이전등기와 동시에) · ③(신탁등기 말소는 수탁자 단독),
      「신탁등기사무처리에 관한 예규」(제1799호) 5.가.(1)(2)(신탁재산 일부 처분 → 신탁등기 변경을 함께).
      서면 이름 「신탁등기변경(일부포기)증서」 · 원인 「신탁재산의 일부처분」 · 목적 「신탁등기변경(일부말소)」은 예규에 없고 사용자 실무 샘플이 근거
@@ -564,7 +564,7 @@
       + '</Types>');
     zip.folder('_rels').file('.rels',
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-      + '<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+      + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
       + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
       + '</Relationships>');
     zip.folder('word').file('document.xml', documentXml);
@@ -611,9 +611,13 @@
       ? ((ps.landTrustDate || '      년   월   일') + ' 접수 ' + (ps.landTrustNo || '제        호'))
       : '      년   월   일 접수 제        호';
     var courtLabel = opt.court || '관할 등기소';
-    // 실물 신탁 분양 샘플 기준: 토지 신탁등기변경 원인일자와 포기증서 작성일은 분양계약일이 아니라 잔금·처분 연월
-    var yr = String(f.settleYear || '').trim() || '    ';
-    var mo = String(f.settleMonth || '').trim() || '  ';
+    // 원인일자 = 분양(매매)계약일(2026-12-16 변경, 종전 잔금 연월). 예규 제1799호 5.가.(2) 일부 처분은 건물 「매매 및 신탁재산의 처분」과 한 몸 →
+    // 건물 신청서 원인일(f.causeYr/Mo/Dy)과 같게. 신축 경험담(docs/ops/research/sinchuk_blogs_2026-12-16.md) 건물은 최초 공급계약일로 일치, 토지도 계약일 다수.
+    var cy = String(f.causeYr || '').trim() || '    ';
+    var cm = String(f.causeMo || '').trim() || '  ';
+    var cd = String(f.causeDy || '').trim() || '  ';
+    var causeDate = cy + '년  ' + cm + '월  ' + cd + '일';
+    var CAUSE = '신탁재산의 (일부)처분', PURPOSE = '신탁등기변경(일부말소)';
     var corpName = s0.name || f.sellerName || '(수탁자 상호)';
     var corpAddr = s0.addr || f.sellerAddr || '(수탁자 본점 소재지)';
     var ceoLine = f.sellerCeo ? '대표이사 ' + f.sellerCeo + '   (인)' : '대표이사                (인)';
@@ -622,45 +626,72 @@
 
     // ③ 신탁재산처분에 따른 포기증서 (신탁등기변경 · 지분일부포기)
     var pogiBody =
-      mmPara('신탁재산처분에 따른 포기증서', { align: 'center', bold: true, size: 34, after: 100 })
+      mmPara('신탁재산 (일부)처분에 따른 포기증서', { align: 'center', bold: true, size: 34, after: 100 })
       + mmPara('(신탁등기변경 · 대지지분 일부포기)', { align: 'center', size: 22, after: 240 })
       + tbl2Col([
         ['부동산의 표시\n(토지)', landDesc.concat([ratioTxt + ' 지분포기' + (ownerTag ? ' (' + ownerTag + ')' : '')])],
         ['해당 구분건물', [bldgRef || ((f.jibun || '') + ' 구분건물')]],
         ['대상 신탁등기', landTrust],
         ['포기 내용', [
-          '위 부동산에 대하여 위탁자 (                    )와 수탁자 ' + corpName + ' 간 신탁체결하고 ' + landRegPhrase + '로 ' + courtLabel + '에 접수하였던바 신탁재산처분으로 인하여 위 호수 세대의 토지지분(' + ratioTxt + ')을 포기합니다.',
+          '위 부동산에 대하여 위탁자 (                    )와 수탁자 ' + corpName + ' 간 신탁체결하고 ' + landRegPhrase + '로 ' + courtLabel + '에 접수하였던바 ' + CAUSE + '으로 인하여 위 호수 세대의 토지지분(' + ratioTxt + ')을 포기합니다.',
           '나머지 신탁재산에 관한 기존 신탁계약의 조건은 동일성을 유지합니다.'
         ]]
       ])
       + mmPara('', { before: 240 })
-      + mmPara(yr + '년   ' + mo + '월      일', { align: 'center', size: 22, after: 240 })
+      + mmPara(causeDate, { align: 'center', size: 22, after: 240 })
       + mmPara('신청인 겸 수탁자', { bold: true, size: 22, after: 80 })
       + mmPara('상    호 : ' + corpName + (f.sellerCorpReg ? ' (' + f.sellerCorpReg + ')' : ''), { size: 22, after: 60 })
       + mmPara('본    점 : ' + corpAddr, { size: 22, after: 60 })
       + mmPara('           ' + ceoLine, { size: 22, after: 120 });
 
-    // ④ 위임장(토지 신탁등기변경 — 신탁사 단독 신청용, 잔금·처분 연월 및 대리인 자동 기재)
+    // 변경할 사항(④⑤ 공통): 신탁등기 중 수탁자 지분에서 이 호수 대지권 지분을 뺀 나머지로 변경(블로그 서식 andonebyone · evakim96과 같은 뜻)
+    var changeTxt = landRegPhrase + ' 신탁등기' + ((ps.landTrustBook || ps.trustBook) ? '(신탁원부 ' + (ps.landTrustBook || ps.trustBook) + ')' : '(신탁원부 제        호)')
+      + ' 사항 중 수탁자 ' + corpName + ' 지분에서 ' + (unitLabel ? unitLabel + ' ' : '') + '대지권 지분(' + ratioTxt + ')을 제외한 나머지로 변경';
+
+    // ④ 위임장(토지 신탁등기변경 — 신탁사 단독 신청용, 원인일 = 계약일 · 대리인 자동 기재)
     var landWimiBody =
       mmPara('위     임     장 (토지 신탁등기변경)', { align: 'center', bold: true, size: 30, after: 240 })
       + tbl2Col([
         ['부동산의 표시\n(토지)', landDesc.concat(bldgRef ? ['(관련 전유부분: ' + bldgRef + ')'] : [])],
-        ['등기원인과 그 연월일', [yr + '년  ' + mo + '월     일  신탁재산의 처분']],
-        ['등 기 의 목 적', ['신탁등기변경']],
-        ['변경할 신탁사항', landTrust.concat(['신탁재산의 처분(' + (unitLabel ? unitLabel + ' ' : '') + '지분 ' + ratioTxt + ')을 원인으로 한 신탁재산의 변경(지분일부포기)'])],
+        ['등기원인과 그 연월일', [causeDate + '  ' + CAUSE]],
+        ['등 기 의 목 적', [PURPOSE]],
+        ['변경할 사항', [changeTxt]],
         ['대   리   인', [agentNameLine, agentAddrLine]]
       ])
       + mmPara('', { before: 180 })
       + mmPara('위 사람을 대리인으로 정하고 위 부동산의 신탁등기변경 신청 및 취하에 관한 모든 권한을 위임합니다. 또한 복대리인 선임을 허락합니다.', { size: 21, after: 200 })
-      + mmPara(yr + '년   ' + mo + '월      일', { align: 'center', size: 22, after: 220 })
+      + mmPara('      년      월      일', { align: 'center', size: 22, after: 220 })
       + mmPara('위임인(신청인 겸 수탁자)', { bold: true, size: 22, after: 80 })
       + mmPara('상    호 : ' + corpName + (f.sellerCorpReg ? ' (' + f.sellerCorpReg + ')' : ''), { size: 22, after: 60 })
       + mmPara('본    점 : ' + corpAddr, { size: 22, after: 60 })
       + mmPara('           ' + ceoLine, { size: 22, after: 120 });
 
+    // ⑤ 토지 신탁등기변경 신청서 — 신청인 = 수탁자(신탁사) 단독(부동산등기법 제23조⑦), 대리인(수분양자)이 ④ 위임장으로 접수.
+    // 인터넷등기소 양식 없음 → 06-5(신탁원부기록사항의 변경) 틀 + 부동산등기규칙 제43조① 필수 정보. 세금 · 수수료는 필지마다(지방세법 시행령 제41조3호 · 수수료규칙 제5조의2④).
+    var applyBody =
+      mmPara('신탁등기변경 신청', { align: 'center', bold: true, size: 34, after: 100 })
+      + mmPara('(토지 · 신탁등기 일부말소)', { align: 'center', size: 22, after: 240 })
+      + tbl2Col([
+        ['부동산의 표시\n(토지)', landDesc.concat(['필지가 여럿이면 1. 2. 번호를 붙여 모두 적습니다'])],
+        ['등기원인과 그 연월일', [causeDate + '  ' + CAUSE]],
+        ['등 기 의 목 적', [PURPOSE]],
+        ['변경할 사항', [changeTxt]],
+        ['신 청 인\n(수탁자)', ['상호 : ' + corpName + (f.sellerCorpReg ? ' (' + f.sellerCorpReg + ')' : ''), '본점 : ' + corpAddr, (f.sellerCeo ? '대표이사 ' + f.sellerCeo : '대표이사')]],
+        ['대 리 인', [agentNameLine, agentAddrLine]],
+        ['세    액', ['등록면허세  금              원  (필지당 6,000원)', '지방교육세  금              원  (필지당 1,200원)', '합       계  금              원']],
+        ['등기신청수수료', ['금              원  (필지당 4,000원)     납부번호 :']],
+        ['등기필정보\n(받은 경우)', ['부동산고유번호 :', '일련번호 :                       비밀번호 :']],
+        ['첨 부 서 면', ['신탁재산 (일부)처분에 따른 포기증서 1통 · 위임장 1통', '등록면허세 영수필확인서 1통 · 등기신청수수료 영수필확인서 1통', '법인등기사항증명서 1통']]
+      ])
+      + mmPara('      년      월      일', { align: 'center', size: 22, before: 200, after: 160 })
+      + mmPara('위 신청인   ' + corpName, { size: 22, after: 60 })
+      + mmPara('(또는) 위 대리인   ' + (agent.name || '                ') + '   (인)   (전화 :                )', { size: 22, after: 200 })
+      + mmPara(courtLabel + '   귀중', { align: 'center', size: 22 });
+
     return [
       { blob: await wrapDocx(pogiBody), name: '신탁재산처분포기증서(대지지분포기)_' + suffix + '.docx' },
-      { blob: await wrapDocx(landWimiBody), name: '위임장(토지신탁등기변경)_' + suffix + '.docx' }
+      { blob: await wrapDocx(landWimiBody), name: '위임장(토지신탁등기변경)_' + suffix + '.docx' },
+      { blob: await wrapDocx(applyBody), name: '신청서(토지신탁등기변경)_' + suffix + '.docx' }
     ];
   }
 
