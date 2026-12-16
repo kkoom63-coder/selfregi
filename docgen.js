@@ -582,9 +582,10 @@
         + lines.map(function (l) { return mmPara(l, { before: 40, after: 40, size: 21 }); }).join('') + '</w:tc>';
       return mmRow(mmCell(r[0], W1, { align: 'center', bold: true, before: 60, after: 60, size: 21 }) + c2);
     }).join('');
+    // 바깥 굵은 선 · 안쪽 가는 선 = 위임장 템플릿(WIMI_B64)과 같은 선 굵기(2026-12-17)
     return '<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>'
       + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
-        .map(function (s) { return '<w:' + s + ' w:val="single" w:sz="6" w:space="0" w:color="000000"/>'; }).join('')
+        .map(function (s) { return '<w:' + s + ' w:val="single" w:sz="' + (/^inside/.test(s) ? 3 : 12) + '" w:space="0" w:color="000000"/>'; }).join('')
       + '</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="' + W1 + '"/><w:gridCol w:w="' + W2 + '"/></w:tblGrid>'
       + trs + '</w:tbl>';
   }
@@ -623,8 +624,6 @@
     var corpName = s0.name || f.sellerName || '(수탁자 상호)';
     var corpAddr = s0.addr || f.sellerAddr || '(수탁자 본점 소재지)';
     var ceoLine = f.sellerCeo ? '대표이사 ' + f.sellerCeo + '   (인)' : '대표이사                (인)';
-    var agentNameLine = '성  명 : ' + (agent.name || '                                 ');
-    var agentAddrLine = '주  소 : ' + (agent.addr || '                                 ');
 
     // ③ 신탁재산처분에 따른 포기증서 (신탁등기변경 · 지분일부포기)
     var pogiBody =
@@ -651,51 +650,57 @@
     var changeTxt = landRegPhrase + '로 등기된 신탁등기' + (ps.landTrustBook ? '(신탁원부 ' + ps.landTrustBook + ')' : '(신탁원부 제        호)')
       + ' 중 지분 ' + ratioTxt + (unitLabel ? '(' + unitLabel + ')' : '') + ' 일부말소(포기)';
 
-    // ④ 위임장(토지 신탁등기변경 — 신탁사 단독 신청용, 원인일 = 계약일 · 대리인 자동 기재)
-    var landWimiBody =
-      mmPara('위     임     장 (토지 신탁등기변경)', { align: 'center', bold: true, size: 30, after: 240 })
-      + tbl2Col([
-        ['부동산의 표시\n(토지)', landDesc.concat(bldgRef ? ['(관련 전유부분: ' + bldgRef + ')'] : [])],
-        ['등기원인과 그 연월일', [causeDate + '  ' + CAUSE]],
-        ['등 기 의 목 적', [PURPOSE]],
-        ['변경할 사항', [changeTxt]],
-        ['대   리   인', [agentNameLine, agentAddrLine]]
-      ])
-      + mmPara('', { before: 180 })
-      + mmPara('위 사람을 대리인으로 정하고 위 부동산의 신탁등기변경 신청 및 취하에 관한 모든 권한을 위임합니다. 또한 복대리인 선임을 허락합니다.', { size: 21, after: 200 })
-      + mmPara('      년      월      일', { align: 'center', size: 22, after: 220 })
-      + mmPara('위임인(신청인 겸 수탁자)', { bold: true, size: 22, after: 80 })
-      + mmPara('상    호 : ' + corpName + (f.sellerCorpReg ? ' (' + f.sellerCorpReg + ')' : ''), { size: 22, after: 60 })
-      + mmPara('본    점 : ' + corpAddr, { size: 22, after: 60 })
-      + mmPara('           ' + ceoLine, { size: 22, after: 120 });
+    // 토지 부동산의 표시(④⑤ 공통) — 매매 서류처럼 굴림 칸 안에 줄 단위로. 지목 · 면적은 토지 등기부대로 손으로 채운다.
+    var landLines = ['토지의 표시', '   1. ' + (f.jibun || ''), '      지목 :              면적 :              ㎡'];
+    var corpWithCeo = corpName + (f.sellerCeo ? ' (대표이사 ' + f.sellerCeo + ')' : '');
+
+    // ④ 위임장 — 1 · 2번과 같은 위임장 틀(WIMI_B64)에 토지 칸만 바꿔 넣는다(2026-12-17 사용자 지적: 서류 모양 통일).
+    // 위임인 = 신탁사(신청인 겸 수탁자) 1인, 대리인 = 등기소에 가는 수분양자. 작성일은 신탁사가 날인할 때 적는다.
+    var wimiTokens = Object.assign(wimiReps({}), {
+      YEAR: cy, MONTH: cm, DAY: cd, CAUSE: CAUSE, TRANSFER_SHARE: changeTxt,
+      AGENT_NAME: agent.name || '', AGENT_ADDR: agent.addr || '',
+      P1_ROLE: '신청인겸수탁자', P1_NAME: corpWithCeo, P1_ADDR: corpAddr,
+      P2_ROLE: '', P2_NAME: '', P2_ADDR: '', P3_ROLE: '', P3_NAME: '', P3_ADDR: ''
+    });
+    var landWimiProps = landLines.concat(bldgRef ? ['관련 전유부분 : ' + bldgRef, '대지권의 비율 : ' + ratioTxt] : []);
+    var landWimiHook = function (zip) {
+      return zip.file('word/document.xml').async('string').then(function (xml) {
+        var GL = '<w:rPr><w:rFonts w:ascii="굴림" w:eastAsia="굴림" w:hAnsi="굴림"/><w:sz w:val="22"/></w:rPr>';
+        var paras = landWimiProps.map(function (l) {
+          return '<w:p><w:pPr><w:pStyle w:val="a3"/><w:spacing w:line="240" w:lineRule="auto"/>' + GL + '</w:pPr>'
+            + '<w:r>' + GL + '<w:t xml:space="preserve">' + xe(l) + '</w:t></w:r></w:p>';
+        }).join('');
+        var k = xml.indexOf('1동의 건물의 표시');
+        if (k < 0) throw new Error('위임장 템플릿의 부동산 표시 칸을 찾지 못했습니다');
+        var cs = xml.lastIndexOf('<w:tc>', k), pe = xml.indexOf('</w:tcPr>', cs) + 9, ce = xml.indexOf('</w:tc>', k);
+        xml = xml.slice(0, pe) + paras + xml.slice(ce);
+        xml = xml.replace('<w:t>소유권이전</w:t>', '<w:t>' + xe(PURPOSE) + '</w:t>')
+          .replace('> 이 전 할 지 분<', '> 변 경 할 사 항<');
+        zip.file('word/document.xml', xml);
+      });
+    };
 
     // ⑤ 토지 신탁등기변경 신청서 — 신청인 = 수탁자(신탁사) 단독(부동산등기법 제23조⑦), 대리인(수분양자)이 ④ 위임장으로 접수.
-    // 인터넷등기소 양식 없음 → 06-5(신탁원부기록사항의 변경) 틀 + 부동산등기규칙 제43조① 필수 정보. 세금 · 수수료는 필지마다(지방세법 시행령 제41조3호 · 수수료규칙 제5조의2④).
-    var applyBody =
-      mmPara('신탁등기변경 신청', { align: 'center', bold: true, size: 34, after: 100 })
-      + mmPara('(토지 · 신탁등기 일부말소)', { align: 'center', size: 22, after: 240 })
-      + tbl2Col([
-        ['부동산의 표시\n(토지)', landDesc.concat(['필지가 여럿이면 1. 2. 번호를 붙여 모두 적습니다'])],
-        ['등기원인과 그 연월일', [causeDate + '  ' + CAUSE]],
-        ['등 기 의 목 적', [PURPOSE]],
-        ['변경할 사항', [changeTxt]],
-        ['신 청 인\n(수탁자)', ['상호 : ' + corpName + (f.sellerCorpReg ? ' (' + f.sellerCorpReg + ')' : ''), '본점 : ' + corpAddr, (f.sellerCeo ? '대표이사 ' + f.sellerCeo : '대표이사')]],
-        ['대 리 인', [agentNameLine, agentAddrLine]],
-        ['세    액', ['등록면허세  금              원  (필지당 6,000원)', '지방교육세  금              원  (필지당 1,200원)', '합       계  금              원']],
-        ['등기신청수수료', ['금              원  (필지당 4,000원)     납부번호 :']],
-        // 등기필정보 칸 없음: 수탁자 단독신청이라 토지 등기필정보를 내지 않는다(조사 문서 Q7, 규칙 제43조①7호는 공동신청 때만)
-        ['첨 부 서 면', ['신탁재산 처분에 따른 포기증서 1통 · 위임장 1통', '등록면허세 영수필확인서 1통 · 등기신청수수료 영수필확인서 1통', '법인등기사항증명서 1통 (동시 접수 소유권이전등기 첨부본 원용)']]
-      ])
-      + mmPara('      년      월      일', { align: 'center', size: 22, before: 200, after: 160 })
-      + mmPara('위 신청인   ' + corpName, { size: 22, after: 60 })
-      + mmPara('(또는) 위 대리인   ' + (agent.name || '                ') + '   (인)   (전화 :                )', { size: 22, after: 200 })
-      + mmPara(courtLabel + '   귀중', { align: 'center', size: 22 });
+    // 인터넷등기소 전용 양식 없음 → 배포 중인 매매 신청서 틀을 06-5(신탁원부기록변경) 칸 구성으로 바꾼 TRUST_APPLY_B64
+    // (docs/ops/research/forms/mk_trust_apply_tpl.py). 세금 · 수수료는 필지마다(지방세법 시행령 제41조3호 · 수수료규칙 제5조의2④) → 금액은 비워 둔다.
+    // 등기필정보 칸 없음: 수탁자 단독신청이라 토지 등기필정보를 내지 않는다(조사 문서 Q7). 법인등기사항증명서는 동시 접수 건 첨부본 원용.
+    var applyTokens = {
+      LAND_DESC: landLines.join(NL), CAUSE_Y: cy, CAUSE_M: cm, CAUSE_D: cd, CAUSE: CAUSE,
+      REG_PURPOSE: PURPOSE, CHANGE: changeTxt,
+      APPL_NAME: corpWithCeo, APPL_REGNO: f.sellerCorpReg || '', APPL_ADDR: corpAddr,
+      TAX: '              ', EDU_TAX: '', TAX_TOTAL: '', FEE_AMT: '', FEE_NO: '',
+      APPL_SIGN: corpName, AGENT_SIGN: agent.name || '', COURT_NAME: opt.court || ''
+    };
 
     return [
-      { blob: await wrapDocx(pogiBody), name: '신탁재산처분포기증서(대지지분포기)_' + suffix + '.docx' },
-      { blob: await wrapDocx(landWimiBody), name: '위임장(토지신탁등기변경)_' + suffix + '.docx' },
-      { blob: await wrapDocx(applyBody), name: '신청서(토지신탁등기변경)_' + suffix + '.docx' }
+      { blob: await wrapDocx(gulim(pogiBody)), name: '신탁재산처분포기증서(대지지분포기)_' + suffix + '.docx' },
+      { blob: await fill(WIMI_B64, wimiTokens, landWimiHook), name: '위임장(토지신탁등기변경)_' + suffix + '.docx' },
+      { blob: await fill(TRUST_APPLY_B64, applyTokens), name: '신청서(토지신탁등기변경)_' + suffix + '.docx' }
     ];
+  }
+  /* ③ 포기증서는 법정 양식이 없어 직접 짠 표를 쓰되, 글꼴을 위임장 · 신청서 템플릿과 같은 굴림으로 */
+  function gulim(body) {
+    return body.replace(/<w:rPr>/g, '<w:rPr><w:rFonts w:ascii="굴림" w:eastAsia="굴림" w:hAnsi="굴림"/>');
   }
 
   root.SRDoc = {

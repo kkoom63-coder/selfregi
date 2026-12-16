@@ -1,13 +1,34 @@
 /* 신축 신탁 단지 토지 서류 ③④⑤ 시험 — node tests/presale_test.js (2026-12-16). 값은 합성 */
 var fail = 0;
 function ok(tag, cond, got) { if (!cond) { fail++; console.log('  ✗ ' + tag + (got !== undefined ? '\n      got ' + JSON.stringify(got) : '')); } else console.log('  ✓ ' + tag); }
-// JSZip 대역: document.xml 을 글자로 돌려준다
+// JSZip 대역: document.xml 을 글자로 돌려준다. loadAsync 는 템플릿(base64 docx)을 zlib 로 실제로 푼다(12/17 ④⑤ 템플릿화)
+var zlib = require('zlib'), fs = require('fs'), path = require('path');
+function unzip(buf) {
+  var out = {}, eocd = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  var n = buf.readUInt16LE(eocd + 10), p = buf.readUInt32LE(eocd + 16);
+  for (var i = 0; i < n; i++) {
+    var method = buf.readUInt16LE(p + 10), csize = buf.readUInt32LE(p + 20), nl = buf.readUInt16LE(p + 28);
+    var el = buf.readUInt16LE(p + 30), cl = buf.readUInt16LE(p + 32), lo = buf.readUInt32LE(p + 42);
+    var name = buf.slice(p + 46, p + 46 + nl).toString('utf8');
+    var ds = lo + 30 + buf.readUInt16LE(lo + 26) + buf.readUInt16LE(lo + 28), raw = buf.slice(ds, ds + csize);
+    out[name] = (method === 8 ? zlib.inflateRawSync(raw) : raw).toString('utf8');
+    p += 46 + nl + el + cl;
+  }
+  return out;
+}
 var LAST = {};
-global.JSZip = function () { var files = LAST = {}; var self = {
-  file: function (n, c) { files[n] = c; return self; },
+function fakeZip(files) { LAST = files; var self = {
+  file: function (n, c) { if (c === undefined) return files[n] == null ? null : { async: function () { return Promise.resolve(files[n]); } }; files[n] = c; return self; },
   folder: function (d) { return { file: function (n, c) { files[d + '/' + n] = c; return this; }, folder: function (e) { return self.folder(d + '/' + e); } }; },
-  generateAsync: function () { return Promise.resolve(files['word/document.xml']); } }; return self; };
+  generateAsync: function () { return Promise.resolve(files['word/document.xml']); } }; return self; }
+global.JSZip = function () { return fakeZip({}); };
+global.JSZip.loadAsync = function (bytes) { return Promise.resolve(fakeZip(unzip(Buffer.from(bytes)))); };
 global.window = global;
+global.atob = global.atob || function (s) { return Buffer.from(s, 'base64').toString('binary'); };
+['tpl_wimi.js', 'tpl_apply.js'].forEach(function (fn) {
+  var src = fs.readFileSync(path.join(__dirname, '..', fn), 'utf8'), re = /const (\w+_B64) = "([^"]+)"/g, m;
+  while ((m = re.exec(src))) global[m[1]] = m[2];
+});
 require('../docgen.js');
 var D = global.SRDoc;
 function text(xml) { return String(xml).replace(/<[^>]+>/g, ''); }
@@ -28,19 +49,23 @@ var f = {
   ok('③ 제목 = 신탁재산 처분', t3.indexOf('신탁재산 처분에 따른 포기증서') >= 0);
   ok('③ 날짜 = 계약일', t3.indexOf('2023년  8월  17일') >= 0 && t3.indexOf('2026년') < 0);
   [['④', t4], ['⑤', t5]].forEach(function (p) {
-    ok(p[0] + ' 원인 = 계약일 + 신탁재산의 처분(기록례 7)', p[1].indexOf('2023년  8월  17일  신탁재산의 처분') >= 0);
+    ok(p[0] + ' 원인 = 계약일 + 신탁재산의 처분(기록례 7)', /2023년\s+8월\s+17일\s*신탁재산의 처분/.test(p[1]), p[1].slice(0, 400));
     ok(p[0] + ' 목적 = 신탁등기변경(괄호 없음)', p[1].indexOf('신탁등기변경') >= 0 && p[1].indexOf('(일부말소)') < 0 && p[1].indexOf('일부처분') < 0 && p[1].indexOf('(일부)') < 0);
     ok(p[0] + ' 변경할 사항', p[1].indexOf('2024년 3월 5일 접수 제12345호로 등기된 신탁등기(신탁원부 제2024-100호) 중 지분 30000분의 45.5(제101동 제1001호) 일부말소(포기)') >= 0);
     ok(p[0] + ' 잔금 연월 안 씀', p[1].indexOf('2026년') < 0);
   });
-  ok('⑤ 신청인 = 신탁사', t5.indexOf('상호 : 예시자산신탁 주식회사') >= 0);
-  ok('⑤ 대리인 = 수분양자', t5.indexOf('성  명 : 김예시') >= 0 && t5.indexOf('위 대리인   김예시') >= 0);
-  ok('⑤ 필지당 금액 안내', t5.indexOf('필지당 6,000원') >= 0 && t5.indexOf('필지당 1,200원') >= 0 && t5.indexOf('필지당 4,000원') >= 0);
-  ok('⑤ 등기소', t5.indexOf('예시지방법원 예시등기소   귀중') >= 0);
+  ok('⑤ 신청인 = 신탁사', t5.indexOf('예시자산신탁 주식회사 (대표이사 홍길동)') >= 0 && t5.indexOf('위 신청인     예시자산신탁 주식회사') >= 0);
+  ok('⑤ 대리인 = 수분양자', t5.indexOf('위 대리인   김예시') >= 0);
+  ok('④ 위임인 = 신탁사 · 대리인 = 수분양자', t4.indexOf('신청인겸수탁자') >= 0 && t4.indexOf('예시자산신탁 주식회사 (대표이사 홍길동)') >= 0 && t4.indexOf('김예시') >= 0);
+  ok('④⑤ 기존 양식 틀(매매 · 건물 문구 남지 않음)', ['1동의 건물', '소유권이전', '이 전 할 지 분', '{{'].every(function (k) { return t4.indexOf(k) < 0 && t5.replace('소유권이전등기 첨부본', '').indexOf(k) < 0; }));
+  ok('④ 칸 이름 = 변경할 사항', t4.indexOf('변 경 할 사 항') >= 0);
+  ok('⑤ 양식 제목 · 접수 칸', t5.indexOf('신탁등기변경등기신청') >= 0 && t5.indexOf('즉시접수') >= 0);
+  ok('④⑤ 토지 표시', t4.indexOf('1. 경기도 예시시 예시동 100') >= 0 && t5.indexOf('1. 경기도 예시시 예시동 100') >= 0);
+  ok('⑤ 등기소', t5.indexOf('예시지방법원 예시등기소    귀중') >= 0);
   ok('⑤ 매수인을 등기권리자로 적지 않음', t5.indexOf('등기권리자') < 0);
   ok('⑤ 잔여 지분 계산 문구 없음', t5.indexOf('제외한 나머지') < 0);
   ok('⑤ 토지 등기필정보 칸 없음(단독신청)', t5.indexOf('등기필정보') < 0);
-  ok('⑤ 법인등기사항증명서 원용', t5.indexOf('법인등기사항증명서 1통 (동시 접수 소유권이전등기 첨부본 원용)') >= 0);
+  ok('⑤ 법인등기사항증명서 원용', t5.indexOf('법인등기사항증명서   1통') >= 0 && t5.indexOf('(동시 접수 소유권이전등기 첨부본 원용)') >= 0);
   ok('Word가 여는 패키지 — .rels 네임스페이스', /xmlns="http:\/\/schemas\.openxmlformats\.org\/package\/2006\/relationships"/.test(LAST['_rels/.rels'] || ''), LAST['_rels/.rels']);
   // 토지 신탁원부를 모를 때 건물 신탁원부(trustBook)로 채우지 않는다(12/16 샘플 — 토지 신탁은 원부 번호가 따로)
   var f2 = Object.assign({}, f, { presale: { on: true, trust: true, trustBook: '제2025-999호' } });
