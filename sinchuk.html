@@ -196,8 +196,8 @@
         <strong class="cr-h" id="crTitle">매도인이 신탁사면 서류 4종을 한 세트로 준비합니다</strong>
         <p id="crBody">서류 작성 화면에 보존등기가 끝난 건물 등기부를 올리면 매도인이 신탁사인지 시행사·시공사인지 자동으로 확인해 필요한 서류 구성으로 맞추고, 신탁원부 번호와 대지권 비율까지 읽어 Word 파일로 채웁니다. 표제부에 토지 별도등기가 없으면 1·2번만으로 진행합니다. 이용료는 9,900원입니다.</p>
         <div class="pc-acts">
-          <a href="normal_form.html?case=presale" class="btn" id="crBtn" data-cta="hero_case">신축 서류 작성하기</a>
-          <a href="#preinput" class="link" id="crSubLink" hidden>매수자 사전입력 화면 먼저 보기 ↓</a>
+          <a href="normal_form.html?case=presale" class="btn" id="crBtn" data-cta="hero_case">신축 셀프등기 시작하기</a>
+          <a href="#preinput" class="link" id="crSubLink">매수자 사전입력 화면 먼저 보기 ↓</a>
         </div>
       </div>
     </div>
@@ -379,8 +379,10 @@
       <li><b>매매계약서 대신</b> 공급계약서 원본 · 분양 잔금 · 유상옵션 완납 확인서</li>
       <li><b>접수 기한</b> 보존등기일·잔금일 중 늦은 날부터 60일 이내</li>
       <li><b>매도인 서류</b> 법인 서류라 위 2번처럼 분양사무실에서 받습니다</li>
+      <li><b>신탁 단지</b> 신탁등기 말소분(등록면허세 7,200원 · 수수료 4,000원 등)이 별도로 추가될 수 있습니다</li>
+      <li><b>수입인지</b> 분양계약 때 낸 인지를 그대로 냅니다 · 낸 기록이 없을 때만 새로 구매</li>
     </ul>
-    <p>취득세 · 국민주택채권 · 수수료 · 주민등록등본 · 건축물대장 · 수입인지 · 신청서는 <span class="nw">일반 매매와 같습니다.</span> 매도인이 신탁사면 신탁등기 말소분(등록면허세 7,200원 · 수수료 3,000원 등)이 별도로 추가될 수 있습니다.</p>
+    <p>취득세 · 국민주택채권 · 수수료 · 주민등록등본 · 건축물대장 · 신청서는 <span class="nw">일반 매매와 같습니다.</span></p>
     <p><a class="sk-go" href="guide.html#check">셀프등기 가이드에서 공통 준비서류 보기 →</a></p>
   </div>
   <p class="warn-box"><b>잔금대출을 받는 경우</b> · 대출 은행 법무사와 별도로 소유권이전등기만 직접 신청할 수 있는지 대출 실행 전에 은행에 먼저 확인해 주세요.</p>
@@ -407,7 +409,7 @@
       <p>등기부를 올리면 신탁사·시공사 여부를 자동으로 확인해 신청서·위임장·신탁재산 포기증서 Word 파일을 채웁니다. 공동명의 분양은 <a href="joint.html">공동명의 셀프등기</a> 안내를 함께 확인해 주세요.</p>
     </div>
     <div class="eb-acts">
-      <a href="normal_form.html?case=presale" class="btn" data-cta="go_card">신축 서류 작성하기</a>
+      <a href="normal_form.html?case=presale" class="btn" data-cta="go_card">신축 셀프등기 시작하기</a>
     </div>
   </div>
 </div></section>
@@ -450,7 +452,7 @@
   <p class="sf-copy">© 2026 셀프등기24</p>
 </div></footer>
 
-<div class="dock" id="dock"><a class="btn" href="normal_form.html?case=presale">신축 서류 작성하기</a></div>
+<div class="dock" id="dock"><a class="btn" href="normal_form.html?case=presale">신축 셀프등기 시작하기</a></div>
 
 <script src="assets/sr-v2.js?v=1212"></script>
 <script>
@@ -459,7 +461,7 @@
 
   var CASES = {
     trust: {
-      idx: 0, extra: true, subLink: false,
+      idx: 0, extra: true,
       dc1T: '소유권이전 및 신탁등기 말소 신청서 1부',
       dc1D: '건물에 설정된 보존신탁 말소와 수분양자 소유권이전을 한 장의 신청서로 함께 신청합니다.',
       dc2T: '소유권이전 및 신탁등기 말소 위임장 1부',
@@ -468,7 +470,7 @@
       body: '서류 작성 화면에 보존등기가 끝난 건물 등기부를 올리면 매도인이 신탁사인지 시행사·시공사인지 자동으로 확인해 필요한 서류 구성으로 맞추고, 신탁원부 번호와 대지권 비율까지 읽어 Word 파일로 채웁니다. 표제부에 토지 별도등기가 없으면 1·2번만으로 진행합니다. 이용료는 9,900원입니다.'
     },
     builder: {
-      idx: 1, extra: false, subLink: false,
+      idx: 1, extra: false,
       dc1T: '매매 소유권이전등기 신청서 1부',
       dc1D: '매도인이 신탁사가 아닌 일반 법인(시행사·시공사·조합)이므로 신탁등기 없이 일반 매매와 같이 소유권이전(원인: 매매)만 신청합니다.',
       dc2T: '매도 법인 소유권이전 위임장 1부',
@@ -477,7 +479,7 @@
       body: '신탁등기가 없으므로 신탁재산 포기증서와 토지 신탁등기변경 위임장은 필요 없습니다. 다만 매도인이 법인이므로 인터넷등기소 매수자 사전입력과 법인 서류 수령은 똑같이 진행합니다.'
     },
     noland: {
-      idx: 2, extra: false, subLink: true,
+      idx: 2, extra: false,
       dc1T: '건물 전유부분 소유권이전 신청서 1부',
       dc1D: '대지권 표시가 아직 없으면 건물 전유부분만 먼저 이전합니다. 건물에 보존신탁이 함께 잡혀 있다면 건물 신탁등기 말소를 함께 신청합니다.',
       dc2T: '건물 소유권이전 위임장 1부',
@@ -494,7 +496,6 @@
     $('dc2Title').textContent = c.dc2T; $('dc2Desc').textContent = c.dc2D;
     $('dr3').hidden = !c.extra;
     $('dr4').hidden = !c.extra;
-    $('crSubLink').hidden = !c.subLink;
     if (anim && (!window.SRV || !SRV.reduce)) {
       ['dr1', 'dr2', 'dr3', 'dr4'].forEach(function(id){
         var el = $(id); if (el.hidden) return;
