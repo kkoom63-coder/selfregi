@@ -25,11 +25,11 @@ var f = {
   ok('3종 생성', files.length === 3, files.map(function (x) { return x.name; }));
   ok('⑤ 파일 이름', /^신청서\(토지신탁등기변경\)_101동1001호\.docx$/.test(files[2].name), files[2].name);
   var t3 = text(files[0].blob), t4 = text(files[1].blob), t5 = text(files[2].blob);
-  ok('③ 제목 (일부)처분', t3.indexOf('신탁재산 (일부)처분에 따른 포기증서') >= 0);
+  ok('③ 제목 = 신탁재산 처분', t3.indexOf('신탁재산 처분에 따른 포기증서') >= 0);
   ok('③ 날짜 = 계약일', t3.indexOf('2023년  8월  17일') >= 0 && t3.indexOf('2026년') < 0);
   [['④', t4], ['⑤', t5]].forEach(function (p) {
-    ok(p[0] + ' 원인 = 계약일 + (일부)처분', p[1].indexOf('2023년  8월  17일  신탁재산의 (일부)처분') >= 0);
-    ok(p[0] + ' 목적 (일부말소)', p[1].indexOf('신탁등기변경(일부말소)') >= 0);
+    ok(p[0] + ' 원인 = 계약일 + 신탁재산의 처분(기록례 7)', p[1].indexOf('2023년  8월  17일  신탁재산의 처분') >= 0);
+    ok(p[0] + ' 목적 = 신탁등기변경(괄호 없음)', p[1].indexOf('신탁등기변경') >= 0 && p[1].indexOf('(일부말소)') < 0 && p[1].indexOf('일부처분') < 0 && p[1].indexOf('(일부)') < 0);
     ok(p[0] + ' 변경할 사항', p[1].indexOf('2024년 3월 5일 접수 제12345호로 등기된 신탁등기(신탁원부 제2024-100호) 중 지분 30000분의 45.5(제101동 제1001호) 일부말소(포기)') >= 0);
     ok(p[0] + ' 잔금 연월 안 씀', p[1].indexOf('2026년') < 0);
   });
@@ -46,6 +46,9 @@ var f = {
   var f2 = Object.assign({}, f, { presale: { on: true, trust: true, trustBook: '제2025-999호' } });
   var w = await D.presaleTrustFiles(f2, {});
   ok('건물 신탁원부를 토지 서류에 쓰지 않음', w.every(function (x) { return text(x.blob).indexOf('제2025-999호') < 0; }));
+  var f3 = Object.assign({}, f, { presale: Object.assign({}, f.presale, { landTrustRank: '1' }) });
+  var r3 = await D.presaleTrustFiles(f3, {});
+  ok('갑구 순위를 알면 목적 「갑구 1번 신탁등기변경」', text(r3[2].blob).indexOf('갑구 1번 신탁등기변경') >= 0);
   var none = await D.presaleTrustFiles({ presale: { on: true, trust: false } });
   ok('신탁 아님 → 0종', none.length === 0);
   console.log(fail ? fail + '건 실패' : '모두 통과'); process.exit(fail ? 1 : 0);
