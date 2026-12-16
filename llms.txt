@@ -24,7 +24,7 @@
 - [근저당권 말소 셀프 안내](https://www.selfregi24.com/cancel_guide.html)
 - [증여 등기 셀프 안내](https://www.selfregi24.com/gift_guide.html) · [증여 취득세 계산기](https://www.selfregi24.com/gift_tax.html)
 - [전세 계약 전 등기부 점검](https://www.selfregi24.com/jeonse_check.html): 등기부 PDF에서 소유자·압류·가압류·신탁·근저당 채권최고액을 찾아 계약 전 확인할 것으로 정리(무료, 파일은 브라우저 안에서만 읽음)
-- [셀프등기 통계](https://www.selfregi24.com/stats.html): 대법원 등기정보광장 기준 당사자(셀프) 직접 신청 건수·비중 월별 추이(2026년 1~8월 45,978건, 전체의 1.31%, 전년 같은 기간 대비 +39.3%)
+- [셀프등기 통계](https://www.selfregi24.com/stats.html): 대법원 등기정보광장 기준 당사자(셀프) 직접 신청 건수·비중 월별 추이(2026년 1~11월 65,912건, 전체의 1.40%, 전년 같은 기간 대비 +37.8%)
 - [서울 전세 신호](https://www.selfregi24.com/jeonse_signal.html): 대법원 등기정보광장 Open API 기준 서울 25개 구별 임차권등기명령 · 경매개시 · 확정일자 전세 비중 · 전세 보증금 평균, 매달 갱신
 - 최근 달(2026년 11월): 서울 임차권등기명령 492건(1년 전 대비 -32%), 확정일자 1,000건당 8.3건(최근 3개월), 상위 3개 구 강서구 15.2건 · 동작구 14.6건 · 관악구 13.9건
 - 구별 페이지(25개): 주소 형식 https://www.selfregi24.com/jeonse_seoul_<구 영문>.html (예: jeonse_seoul_gangseo.html) — 구마다 임차권등기명령 월별 건수 · 확정일자 1,000건당 비율 · 서울 내 순위 · 경매개시 · 전세 보증금 평균
