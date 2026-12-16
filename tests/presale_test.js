@@ -39,6 +39,10 @@ var f = {
   ok('⑤ 등기소', t5.indexOf('예시지방법원 예시등기소   귀중') >= 0);
   ok('⑤ 매수인을 등기권리자로 적지 않음', t5.indexOf('등기권리자') < 0);
   ok('Word가 여는 패키지 — .rels 네임스페이스', /xmlns="http:\/\/schemas\.openxmlformats\.org\/package\/2006\/relationships"/.test(LAST['_rels/.rels'] || ''), LAST['_rels/.rels']);
+  // 토지 신탁원부를 모를 때 건물 신탁원부(trustBook)로 채우지 않는다(12/16 샘플 — 토지 신탁은 원부 번호가 따로)
+  var f2 = Object.assign({}, f, { presale: { on: true, trust: true, trustBook: '제2025-999호' } });
+  var w = await D.presaleTrustFiles(f2, {});
+  ok('건물 신탁원부를 토지 서류에 쓰지 않음', w.every(function (x) { return text(x.blob).indexOf('제2025-999호') < 0; }));
   var none = await D.presaleTrustFiles({ presale: { on: true, trust: false } });
   ok('신탁 아님 → 0종', none.length === 0);
   console.log(fail ? fail + '건 실패' : '모두 통과'); process.exit(fail ? 1 : 0);

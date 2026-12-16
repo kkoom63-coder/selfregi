@@ -605,7 +605,7 @@
     var landTrust = [];
     if (ps.landTrustRank) landTrust.push('토지 갑구 ' + ps.landTrustRank + '번 신탁등기');
     if (ps.landTrustDate || ps.landTrustNo) landTrust.push((ps.landTrustDate || '    년  월  일') + ' 접수 ' + (ps.landTrustNo || '제        호'));
-    if (ps.landTrustBook || ps.trustBook) landTrust.push('신탁원부 ' + (ps.landTrustBook || ps.trustBook));
+    if (ps.landTrustBook) landTrust.push('신탁원부 ' + ps.landTrustBook); // 12/16: 건물 신탁원부(ps.trustBook)로 대신 채우지 않는다 — 토지 신탁은 원부 번호가 따로다
     if (!landTrust.length) landTrust.push('토지 등기부 갑구 신탁등기 (접수일 · 접수번호 · 신탁원부 번호는 신탁사에서 확인·기재)');
     var landRegPhrase = (ps.landTrustDate || ps.landTrustNo)
       ? ((ps.landTrustDate || '      년   월   일') + ' 접수 ' + (ps.landTrustNo || '제        호'))
@@ -645,7 +645,7 @@
       + mmPara('           ' + ceoLine, { size: 22, after: 120 });
 
     // 변경할 사항(④⑤ 공통): 신탁등기 중 수탁자 지분에서 이 호수 대지권 지분을 뺀 나머지로 변경(블로그 서식 andonebyone · evakim96과 같은 뜻)
-    var changeTxt = landRegPhrase + ' 신탁등기' + ((ps.landTrustBook || ps.trustBook) ? '(신탁원부 ' + (ps.landTrustBook || ps.trustBook) + ')' : '(신탁원부 제        호)')
+    var changeTxt = landRegPhrase + ' 신탁등기' + (ps.landTrustBook ? '(신탁원부 ' + ps.landTrustBook + ')' : '(신탁원부 제        호)')
       + ' 사항 중 수탁자 ' + corpName + ' 지분에서 ' + (unitLabel ? unitLabel + ' ' : '') + '대지권 지분(' + ratioTxt + ')을 제외한 나머지로 변경';
 
     // ④ 위임장(토지 신탁등기변경 — 신탁사 단독 신청용, 원인일 = 계약일 · 대리인 자동 기재)

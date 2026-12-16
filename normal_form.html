@@ -277,6 +277,7 @@ p.sm,.sm{font-size:14px;color:var(--muted);margin:10px 0 0}
 .dg-ck small{color:var(--warn-tx)}
 #dgOk:disabled{opacity:.45;cursor:default}
 .toast.on{opacity:1}
+.toast.on.tap{pointer-events:auto;cursor:pointer}.toast.tap::after{content:' · 닫기';font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* 화면 가이드 — guide.html 팝업과 같은 자료(guide_shots.js), 이 화면 안에서 연다 */
 .gm{position:fixed;inset:0;z-index:200;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
@@ -1117,6 +1118,12 @@ var REQ=[
   {id:'q1',t:'매도인 주민등록초본 미리 받기',s:'위임장에 들어갈 매도인 현재 주소 · 등기부 주소와 다르면 이어지는 이력까지'},
   {id:'q2',t:'매수인 인적사항을 매도인에게 전달',s:'매도용 인감증명서에 적힐 이름·주소·주민번호 · 틀리면 각하 · 공동명의면 전원'}
 ];
+/* 12/16 신축(법인 매도인): 초본 · 인적사항 전달 대신 인터넷등기소 매수자 사전입력(사용자 지시). id는 준비서류 체크리스트와 같게 */
+var PS_REQ=[
+  {id:'ps_pre',t:'인터넷등기소 매수자 사전입력',s:'등본상 현재 주소 그대로 · 공동명의면 「공동매수」로 전원 · 확인서를 분양사무실에 전달'},
+  {id:'ps_ask',t:'분양사무실 서류 교부 일정 확인',s:'사전입력일로부터 한 달 안에 법인 인감증명서를 발급받아야 유효'}
+];
+function reqItems(){return isPresale()?PS_REQ:REQ;}
 var SELLER=[
   {id:'s1',t:'등기필정보(구 등기필증·등기권리증) 원본',s:'사본·사진은 안 됩니다'},
   {id:'s2',t:'부동산 매도용 인감증명서 원본',s:'미리 전달한 매수인 인적사항과 같은지 확인'},
@@ -1190,10 +1197,10 @@ function regScan(){
   blkRow(g,row);
   if(isTrustPs()&&g.isTrust)row(true,'신축 신탁','신탁사 분양 단지 · 소유권이전 및 신탁등기 말소를 1건으로 함께 신청합니다',g.presale&&g.presale.trustBook?'신탁원부 '+g.presale.trustBook:'');
   else row(!g.isTrust,g.isTrust?'확인 필요':'아님','신탁(현재 소유자가 수탁자)','');
-  if(g.sepReg){if(isTrustPs())row(true,'안내','표제부 「별도등기 있음」 · 신탁사 날인용 대지지분포기증서·토지신탁말소 위임장을 함께 만듭니다','');else row(false,'확인 필요','표제부 「별도등기 있음」','');}
+  if(g.sepReg){if(isTrustPs())row(true,'안내','표제부 「별도등기 있음」 · 신탁사 날인용 포기증서 · 토지 위임장과 토지 신탁등기변경 신청서를 함께 만듭니다','');else row(false,'확인 필요','표제부 「별도등기 있음」','');}
   var co=coOwnerSale();if(co)row(false,'확인 필요','공유 · 소유자 '+g.owners.length+'명 중 '+esc(co.name)+' 님 지분만 이전','신청서 「등기의 목적」은 갑구 순위번호를 보고 직접 적습니다');
   var cp=coPartial();if(cp)row(false,'확인 필요','공유 · 소유자 '+cp.total+'명 중 '+cp.sel+'명만 매도인','빠진 공유자: '+cp.missing.join(', ')+' · 「등기의 목적」은 공란으로 두고 갑구 순위번호를 보고 직접 적습니다');
-  g.owners.forEach(function(o){if(o.regAddr)row(false,'대조','매도인 등기부 주소 · 초본의 현재 주소와 이어지는지',o.regAddr);});
+  g.owners.forEach(function(o){if(!o.regAddr)return;if(g.presale)row(true,'자동','매도 법인 본점 주소 · 등기부 갑구 주소를 그대로 씁니다',o.regAddr);else row(false,'대조','매도인 등기부 주소 · 초본의 현재 주소와 이어지는지',o.regAddr);});
   return '<div class="ck-g"><h4>등기부 자동 점검</h4><ul class="rs">'+li.join('')+'</ul></div>';
 }
 
@@ -1215,6 +1222,8 @@ function addr(){var p=prop();if(!has(p.jibun))return '';
   return p.jibun+(has(p.apt)?' '+p.apt:'')+(has(p.ho)?' '+(has(p.dong)?p.dong+'동 ':'')+p.ho+'호':'');}
 /* 매도인·매수인 — 처음에는 서류 작성 화면 값(공동명의 포함)이나 등기부 소유자로 채우고, 그 뒤로는 허브 값(hub.party)이 기준.
    주민등록번호는 hub에 두지 않는다 — selfregi_form_v1(30일 만료)에만 둔다(서류 작성 화면과 같은 규칙) */
+/* 12/16 신축: 법인 매도인(신탁사·시행사)은 초본이 없고 등기부 갑구 본점 주소를 그대로 쓴다(사용자 지시) — 최신 등기부 전제 */
+function corpRegAddr(g,o){return g&&g.presale&&has(o.regAddr)?o.regAddr:'';}
 function partyInit(){
   if(S.hub.party)return S.hub.party;
   var x=S.form||{},g=reg();
@@ -1222,7 +1231,7 @@ function partyInit(){
   /* 단독 매도인: 서류 작성 화면(relayForm)은 sellerName에 신탁사명(개인 매매는 빈 값)을 넣고 실제 매도인은 sellers[0]에 둔다 → 배열을 먼저 본다 */
   function one(a,nm,ad){var p=a&&a[0]&&has(a[0].name)?a[0]:null;return p?[{name:p.name,addr:p.addr||'',sd:'',sn:''}]:(has(nm)?[{name:nm,addr:ad||'',sd:'',sn:''}]:[]);}
   var s=x.sellerJoint&&x.sellers&&x.sellers.length>1?cp(x.sellers):one(x.sellers,x.sellerName,x.sellerAddr);
-  if(!s.some(function(p){return has(p.name);})&&g&&g.owners.length)s=g.owners.slice(0,2).map(function(o){return {name:o.name,addr:'',sd:g.owners.length>1?o.sd:'',sn:g.owners.length>1?o.sn:''};});
+  if(!s.some(function(p){return has(p.name);})&&g&&g.owners.length)s=g.owners.slice(0,2).map(function(o){return {name:o.name,addr:corpRegAddr(g,o),sd:g.owners.length>1?o.sd:'',sn:g.owners.length>1?o.sn:''};});
   var b=x.buyerJoint&&x.buyers&&x.buyers.length>1?cp(x.buyers):one(x.buyers,x.buyerName,x.buyerAddr);
   if(!s.length&&!b.length)return null;
   S.hub.party={s:s.length?s:[{name:'',addr:'',sd:'',sn:''}],b:b.length?b:[{name:'',addr:'',sd:'',sn:''}],agent:+x.agentIdx||0};
@@ -1303,7 +1312,7 @@ var PHASES=[
 ];
 var T={
   docs:{t:'준비서류부터 확인하세요',shot:'gov24',done:function(){return cnt(DOC_ITEMS)===DOC_ITEMS.length;},note:function(d){return d?'모두 준비함':cnt(DOC_ITEMS)+' / '+DOC_ITEMS.length+' 준비 · 눌러서 하나씩 체크';}},
-  req:{t:'매도인에게 미리 받을 것',done:function(){return cnt(REQ)===REQ.length;},note:function(d){return d?'모두 받음':'위임장을 받기 전에 · '+cnt(REQ)+' / '+REQ.length;}},
+  req:{get t(){return isPresale()?'매수자 사전입력 · 분양사무실 연락':'매도인에게 미리 받을 것';},done:function(){var R=reqItems();return cnt(R)===R.length;},note:function(d){var R=reqItems();return d?(isPresale()?'모두 마침':'모두 받음'):'위임장을 받기 전에 · '+cnt(R)+' / '+R.length;}},
   bond:{t:'국민주택채권 매입',shot:'bondonline',pay:1,done:function(){return f('bond');},
     note:function(d){return d?'발행번호 '+S.relay.bond:(pre('bond')?'납부완료 · 영수증 번호만 적기':'공시가격으로 금액이 정해집니다');}},
   stamp:{t:'전자수입인지 구매',shot:'stamp',pay:1,done:function(){return !!S.fin.stamp;},
@@ -1315,7 +1324,7 @@ var T={
   seller:{t:'매도인 날인·서류 받기',done:function(){return cnt(SELLER)===SELLER.length;},note:function(){return cnt(SELLER)+' / '+SELLER.length+' 받음';}},
   wetax:{t:'취득세 납부',shot:'wetax',pay:1,done:function(){return f('tax');},
     note:function(d){return d?'취득세 '+won(S.relay.tax):(pre('wetax')?'납부완료 · 영수증 번호만 적기':'위택스 · 납부확인서');}},
-  apply:{t:'소유권이전등기 신청서 받기',shot:'app',done:function(){return !!S.hub.apply;},
+  apply:{get t(){return isTrustPs()?'건물 · 토지 신청서 받기':'소유권이전등기 신청서 받기';},shot:'app',done:function(){return !!S.hub.apply;},
     note:function(d){if(d)return '받음 · 납부 번호 반영';if(!S.pass)return '위임장 결제 후';var n=payLeftFor();return n?'납부 번호 '+n+'건 남음':(!f('tax')?'취득세 칸은 비워 둡니다 · 납부 후 다시 받거나 직접 적기':'납부 번호가 자동으로 들어갑니다');}},
   rj:{t:'자주 반려되는 사유 최종 점검',done:function(){return !!S.hub.rjok;},
     note:function(d){if(d)return '확인함';var g=S.hub.reg;if(!g)return '등기부를 올리면 자동 점검';var n=(g.liens.length?1:0)+(blkOn(g)?1:0)+((g.isTrust&&!isTrustPs())?1:0)+((g.sepReg&&!isTrustPs())?1:0);return '등기부 자동 점검 · '+(n?'확인 필요 '+n+'건':'특이사항 없음');}},
@@ -1397,9 +1406,9 @@ function missingOf(k){
   case 'wetax':return '취득세액을 적고 「저장」';
   case 'stamp':return '인지를 출력한 뒤 「출력했어요」 누르기';
   case 'pass':return '9,900원 결제 후 Word 파일 받기';
-  case 'req':return '체크하지 않은 항목 '+(REQ.length-cnt(REQ))+'개';
+  case 'req':return '체크하지 않은 항목 '+(reqItems().length-cnt(reqItems()))+'개';
   case 'seller':return '체크하지 않은 항목 '+(SELLER.length-cnt(SELLER))+'개';
-  case 'apply':return '신청서 Word 파일 다운로드';
+  case 'apply':return isTrustPs()?'신청서 2종 받기':'신청서 Word 파일 다운로드';
   case 'rj':return '점검 후 「확인했어요」 누르기';
   case 'visit':return '접수 후 「접수했어요」 누르기';
   case 'kum':return '검인 후 「검인 받았어요」 누르기';}
@@ -1443,7 +1452,7 @@ function presaleBox(){
     +'<div class="ps-seg" role="group" aria-label="매도인 법인 구분">'
     +'<button type="button" data-ps-trust="1" aria-pressed="'+tr+'">매도인이 신탁사</button>'
     +'<button type="button" data-ps-trust="0" aria-pressed="'+(!tr)+'">시행사·시공사·조합</button></div>'
-    +'<p class="sm" style="margin:0 0 12px">'+(tr?'매도인이 신탁사(수탁자)인 단지입니다. 소유권이전·신탁말소 신청서와 위임장, 그리고 신탁사가 날인할 신탁재산 포기증서·토지 신탁등기변경 위임장까지 총 4종을 만듭니다. 건물 등기부 표제부에 토지 별도등기가 없으면 3·4번 서류는 생략할 수 있습니다.':'매도인이 신탁사 외 법인(시행사·시공사·조합)인 단지입니다. 등기목적은 소유권이전, 등기원인은 매매로 일반 매매와 같고, 매도 법인의 대표이사·법인등록번호를 서류에 함께 적습니다.')+'</p>'
+    +'<p class="sm" style="margin:0 0 12px">'+(tr?'매도인이 신탁사(수탁자)인 단지입니다. 소유권이전·신탁말소 신청서와 위임장, 신탁사가 날인할 신탁재산 포기증서·토지 신탁등기변경 위임장, 토지 신탁등기변경 신청서까지 총 5종을 만듭니다. 건물 등기부 표제부에 토지 별도등기가 없으면 토지 서류 3종은 생략할 수 있습니다.':'매도인이 신탁사 외 법인(시행사·시공사·조합)인 단지입니다. 등기목적은 소유권이전, 등기원인은 매매로 일반 매매와 같고, 매도 법인의 대표이사·법인등록번호를 서류에 함께 적습니다.')+'</p>'
     +'<div class="ps-grid">'
     +'<div class="fld"><label for="dl-ceo">매도 법인 대표이사 성명 <small>법인 등기부·인감증명서 확인</small></label><input id="dl-ceo" data-deal="ceo" autocomplete="off" placeholder="예: 홍길동 (비우면 공란 인쇄)" value="'+esc(ceo)+'"></div>'
     +'<div class="fld"><label for="dl-corpreg">매도 법인등록번호 <small>등기부 갑구 소유자 옆 13자리</small></label><input id="dl-corpreg" data-deal="corpReg" autocomplete="off" placeholder="예: 110111-0000000" value="'+esc(cr)+'"></div>'
@@ -1846,7 +1855,7 @@ function panel(k,d){
       +(k==='wetax'&&GIFT?'<p class="sm">증여세는 홈택스(세무서)에 따로 신고합니다. 등기 서류에는 들어가지 않습니다.</p>':'')
       +(k==='wetax'?(S.hub.rcpt&&f('tax')?'<p class="rc-ok'+(S.hub.rcpt===2?' bad':'')+'">'+(S.hub.rcpt===2?'납부확인서에서 읽었지만 세액 합계가 맞지 않습니다 · 원본과 대조해 주세요':'납부확인서에서 읽은 값입니다 · 원본과 대조해 주세요')+'</p>'
         :'<p class="sm">위택스·이택스 <b>납부확인서 PDF</b>를 맨 위 「서류 올리기」에 올리면 세액이 자동으로 채워집니다. <button type="button" class="link" data-toreg="1">서류 올리기로 이동 ↑</button></p>'):'')
-      +(k==='efee'&&isTrustPs()?'<p class="sm">매도인이 신탁사면 소유권이전(18,000원) 외에 <b>신탁등기 말소분(등기신청수수료 3,000원 · 등록면허세 7,200원 등)</b>이 추가될 수 있으니 관할 등기소·위택스 안내를 함께 확인해 주세요.</p>':'')
+      +(k==='efee'&&isTrustPs()?'<p class="sm">매도인이 신탁사면 소유권이전(18,000원) 외에 <b>신탁등기 말소분(등기신청수수료 4,000원 · 등록면허세 7,200원 등)</b>이 추가될 수 있으니 관할 등기소·위택스 안내를 함께 확인해 주세요.</p>':'')
       +'<div style="margin-top:12px">'+fieldsHtml(k)+'</div><button type="button" class="btn'+(p?'':' line')+'" data-save="'+k+'">저장</button>'
       +(p?shotBtn(k):'');
   case 'stamp':
@@ -1858,7 +1867,7 @@ function panel(k,d){
       return '<p>'+(isTrustPs()?'위임장 · 신탁재산 포기증서 · 토지 신탁등기변경 위임장 3종을 인쇄해 신탁사(분양사무실) 법인인감 날인을 받고, 2장 이상이면 간인합니다.':'위임장을 인쇄해 매도인 인감도장으로 날인받고, 2장 이상이면 간인합니다.')+'</p><button type="button" class="btn" data-dl="wimi">'+(isTrustPs()?'신탁사 날인 서류 3종 받기':'위임장 Word 파일 다운로드')+'</button>'
         +(ru?'<p class="sm">재발급 링크: <a href="'+esc(ru)+'" style="word-break:break-all">'+esc(ru.replace(/^https?:\/\//,'').slice(0,40))+'…</a> · 다른 기기에서도 다시 받을 수 있습니다.</p>':'')+'<button type="button" class="btn line" data-wpv="1">내가 입력한 값으로 위임장 미리보기</button>';} /* 날인 방법 안내는 뻔해서 빼고 입력값 확인으로(사용자 10/26) */
     return '<div class="pay-p"><b>9,900원</b><span>부동산 1건 · 부가세 포함</span></div>'
-      +'<p class="pay-d">'+(isTrustPs()?'위임장 · 소유권이전 및 신탁등기 말소 신청서 · 신탁재산 포기증서 · 토지 신탁등기변경 위임장':'위임장 · 소유권이전등기신청서 · 매매목록(해당 시)')+'</p>'
+      +'<p class="pay-d">'+(isTrustPs()?'위임장 · 소유권이전 및 신탁등기 말소 신청서 · 토지 신탁등기변경 신청서 · 신탁재산 포기증서 · 토지 신탁등기변경 위임장':'위임장 · 소유권이전등기신청서 · 매매목록(해당 시)')+'</p>'
       +'<p class="pay-re"><b>결제일부터 30일 또는 잔금일부터 14일 중 늦은 날까지</b> 고쳐서 몇 번이든 다시 받을 수 있습니다</p>' /* 서비스 제공 방식 「재발급」·약관 제5조와 같은 문구(사용자 10/26) */ /* 사용자 10/26: 재발급 기간을 카드 안에서 강조(법무사 보수 비교 줄은 빼기) */
       +'<button type="button" class="btn" data-pay="1">9,900원 결제하고 서류 받기</button>'
       +'<p class="sm">토스페이 · 네이버페이</p>'
@@ -1874,17 +1883,17 @@ function panel(k,d){
       +'<p class="sm">취득세 신고 때 검인받은 계약서를 냅니다. 근거: 부동산등기 특별조치법 제3조</p>'
       +(!d?'<button type="button" class="btn" data-mark="kum">검인 받았어요</button>':'<button type="button" class="link" data-unmark="kum">검인 전으로 되돌리기</button>');
   case 'req':
-    return '<div class="ck-g">'+ckList(REQ,'checks')+'</div>';
+    return '<div class="ck-g">'+ckList(reqItems(),'checks')+'</div>'+(isPresale()?'<p class="sm"><a class="ps-link" href="sinchuk.html#preinput" target="_blank" rel="noopener">매수자 사전입력 7단계 화면 보기 ↗</a></p>':'');
   case 'seller':
     return '<div class="ck-g">'+ckList(SELLER,'checks')+'</div>';
   case 'apply':
     var w2=blocked('apply');
     var mk=window.SRDoc&&S.form&&SRDoc.mokrokNeeded(S.form);
     var co=coOwnerSale();
-    return '<p>위임장에 쓴 정보와 납부 번호가 들어간 신청서를 Word 파일로 받습니다.'+(mk?' 매도인·매수인이 모두 2인이라 신청서 2건과 매매목록을 함께 받습니다.':'')+'</p>'
-      +(co?'<div class="warn">공유자 '+esc(co.name)+' 님 지분만 이전 · 「등기의 목적」은 공란, 등기부 갑구를 보고 직접 적습니다</div>':'')
+    return '<p>'+(isTrustPs()?'건물 소유권이전 및 신탁등기말소 신청서와 토지 신탁등기변경 신청서 2종을 Word 파일로 받습니다. 둘 다 내가 대리인으로 서명해 같은 날 함께 접수합니다.':'위임장에 쓴 정보와 납부 번호가 들어간 신청서를 Word 파일로 받습니다.')+(mk?' 매도인·매수인이 모두 2인이라 신청서 2건과 매매목록을 함께 받습니다.':'')+'</p>'
+      +(isTrustPs()?'<p class="sm">토지 신청서의 세금 · 수수료 칸은 토지 필지 수만큼 곱해 적습니다. 필지당 등록면허세 6,000원 · 지방교육세 1,200원 · 수수료 4,000원</p>':'')+(co?'<div class="warn">공유자 '+esc(co.name)+' 님 지분만 이전 · 「등기의 목적」은 공란, 등기부 갑구를 보고 직접 적습니다</div>':'')
       +(!w2&&!GIFT&&!f('tax')?'<p class="sm">취득세를 아직 내지 않았다면 취득세 칸은 비워 둡니다. 납부 후 다시 받거나 직접 적으세요.</p>':'')
-      +(w2?'<div class="warn">'+(!S.pass?'위임장 결제 후 받을 수 있습니다.':'아래를 마치면 받을 수 있습니다'+payDue().map(function(q){return '<br>· '+stepOf(q)+'단계 '+T[q].t+': '+esc(missingOf(q));}).join(''))+'</div>':'<button type="button" class="btn" data-dl="apply">신청서 Word 파일 다운로드</button><div class="rv-slot" hidden></div>')
+      +(w2?'<div class="warn">'+(!S.pass?'위임장 결제 후 받을 수 있습니다.':'아래를 마치면 받을 수 있습니다'+payDue().map(function(q){return '<br>· '+stepOf(q)+'단계 '+T[q].t+': '+esc(missingOf(q));}).join(''))+'</div>':'<button type="button" class="btn" data-dl="apply">'+(isTrustPs()?'신청서 2종 받기':'신청서 Word 파일 다운로드')+'</button><div class="rv-slot" hidden></div>')
       +shotBtn('apply');
   case 'rj':
     return regScan()
@@ -2135,7 +2144,7 @@ function readReg(files,skipRcpt,extraDocs){
     /* 새 등기부를 올리면 부동산 칸을 고친 값은 버리고, 매도인은 새 등기부 소유자로 바꾼다(같은 이름이면 적어 둔 주소 유지) */
     var E=S.hub.edit=S.hub.edit||{};['addr','jibun','apt','dong','floor','ho','struct','area','land','uid'].forEach(function(k){delete E[k];});S.hub.court='';
     if(S.hub.party&&g.owners.length){var old=S.hub.party.s;S.hub.party.s=g.owners.slice(0,2).map(function(o){
-      var m=old.filter(function(q){return q.name===o.name;})[0];return {name:o.name,addr:m?m.addr:'',sd:g.owners.length>1?o.sd:'',sn:g.owners.length>1?o.sn:''};});}
+      var m=old.filter(function(q){return q.name===o.name;})[0];return {name:o.name,addr:m&&has(m.addr)?m.addr:corpRegAddr(g,o),sd:g.owners.length>1?o.sd:'',sn:g.owners.length>1?o.sn:''};});}
     if(!GIFT&&g.presale){S.hub.presale=Object.assign({},S.hub.presale||{},g.presale,{on:true,auto:true});
       var cReg=g.owners[0]&&g.owners[0].regNo&&!/\*/.test(g.owners[0].regNo)?g.owners[0].regNo:'';
       if(cReg&&!has(E.corpReg))E.corpReg=cReg;}
@@ -2383,14 +2392,15 @@ async function dlDoc(kind){
       var out=await SRDoc.wimiFiles(SRDoc.formData(f),window.SRResume?function(zip){return SRResume.embed(zip,resumePayload(f),(SRPay.pass()||{}).token);}:null,plan);
       files=out.files;
       if(GIFT){files=[await SRDoc.giftContract(f)].concat(files);msg='증여계약서와 위임장을 내려받았습니다. 받은 파일은 보관해 두세요.';}
-      else if(isTrustPs()&&SRDoc.presaleTrustFiles){var psEx=await SRDoc.presaleTrustFiles(f,{court:courtName()});files=files.concat(psEx);msg='위임장과 신탁 말소 서류(총 '+files.length+'종)를 내려받았습니다. 신탁사 법인인감 날인을 받으세요.';}
+      else if(isTrustPs()&&SRDoc.presaleTrustFiles){var psEx=(await SRDoc.presaleTrustFiles(f,{court:courtName()})).filter(function(x){return !/^신청서/.test(x.name);});files=files.concat(psEx);msg='신탁사 날인 서류(총 '+files.length+'종)를 내려받았습니다. 분양사무실에서 법인인감 날인을 받으세요.';} /* 12/16 B안: 토지 신청서(⑤)는 내가 서명 → 신청서 단계로 */
       else msg=out.jointBoth?'위임장 '+out.filings+'장을 내려받았습니다. 신청서가 매수인별로 갈려 위임장도 건별로 냅니다.':'위임장을 내려받았습니다. 받은 파일은 보관해 두세요.';
       if(!plan&&out.jointBoth)msg+=' (등기의 목적·이전 지분을 원본과 꼭 대조해 주세요)';
       if(out.overflow.length)msg='위임인이 4명 이상이라 앞 3명만 인쇄됩니다. 나머지('+out.overflow.join(', ')+')는 손으로 적어 주세요.';
     }else{
       var ap=await SRDoc.applyFiles(f,relayFull(f),{gift:GIFT,court:courtName()});
       files=ap.files;var mk=GIFT?null:await SRDoc.mokrokFile(f);if(mk)files.push(mk);
-      msg=ap.jointBoth?'신청서 2건'+(mk?'과 매매목록':'')+'을 내려받았습니다. 매수인별로 나눠 접수합니다(등기예규 제1363호).':(isTrustPs()?'소유권이전 및 신탁등기말소 신청서를 내려받았습니다.':'신청서를 내려받았습니다.');
+      var lp=isTrustPs()&&SRDoc.presaleTrustFiles?(await SRDoc.presaleTrustFiles(f,{court:courtName()})).filter(function(x){return /^신청서/.test(x.name);}):[];files=files.concat(lp);
+      msg=ap.jointBoth?'신청서 2건'+(mk?'과 매매목록':'')+'을 내려받았습니다. 매수인별로 나눠 접수합니다(등기예규 제1363호).':(isTrustPs()?(lp.length?'건물 · 토지 신청서 2종을 내려받았습니다. 같은 날 함께 접수합니다.':'소유권이전 및 신탁등기말소 신청서를 내려받았습니다.'):'신청서를 내려받았습니다.');
       if(ap.partialGap)msg='공유자 중 일부의 지분 이전이라 「등기의 목적」을 공란으로 두었습니다. 등기부 갑구 순위번호를 보고 직접 적어 주세요.';
       else if(ap.coOwnerGap)msg='공유자 1명의 지분 이전이라 「등기의 목적」을 공란으로 두었습니다. 등기부 갑구 순위번호를 보고 직접 적어 주세요.';
       else if(ap.purposeGap)msg='지분이 비어 있어 「등기의 목적」을 공란으로 두었습니다. 지분을 채우고 다시 받거나 직접 적어 주세요.';
@@ -2413,14 +2423,11 @@ function prepGroups(){
         {id:'c_reg',t:'등기사항전부증명서(등기부등본)',s:'보존등기 완료 후 최신본'}
       ]};
     });
-    var prePs=[
-      {id:'ps_pre',t:'인터넷등기소 매수자 사전입력 확인서',s:'서류 수령 1달 안에 등록 후 분양사무실에 전달'},
-      {id:'ps_ask',t:'분양사무실 서류 교부 일정 확인',s:'보존등기 완료 후 위임장 날인 및 법인서류 수령 일정'}
-    ];
+    var prePs=PS_REQ;
     var selPs=[
       {id:'ps_seal',t:'부동산매도용 법인 인감증명서',s:'내 이름·주민등록번호·등본상 현재 주소가 맞는지 확인'},
       {id:'ps_wimi',t:'법인인감 날인 위임장',s:'매도 법인 인감도장 날인(2장 이상이면 간인)'},
-      {id:'ps_corp',t:'법인 등기사항증명서 · 등기필정보',s:'분양사무실(매도 법인)에서 수령'},
+      {id:'ps_corp',t:'법인 등기사항증명서 · 등기필정보',s:'등기필정보는 분양사무실에서 수령 · 법인 등기사항증명서는 인터넷등기소에서 직접 발급할 수도 있음'},
       {id:'ps_pay',t:'잔금완납 확인서 · 부동산거래계약 신고필증',s:'분양 잔금 · 유상옵션 완납 확인서 포함'}
     ];
     if(isTrustPs())selPs.push({id:'ps_trust',t:'신탁재산 포기증서 · 토지 신탁등기변경 위임장',s:'건물 등기부 표제부에 토지 별도등기가 있는 경우 신탁사 법인인감 날인'});
@@ -2515,7 +2522,8 @@ window.addEventListener('srpay:change',function(){if(demoOn())return;var was=S.p
 
 /* ---------- 동작 ---------- */
 function toast(m,err,long){var t=document.getElementById('toast');t.textContent=W(m);t.classList.toggle('err',!!err);t.classList.add('on');clearTimeout(t._t);
-  t._t=setTimeout(function(){t.classList.remove('on');},long?Math.max(3000,String(m).length*70):2200);}
+  t.classList.toggle('tap',!!long);t._t=setTimeout(function(){t.classList.remove('on','tap');},long?Math.max(5000,String(m).length*70+2000):2200);} /* 12/16 긴 알림 +2초 · 눌러서 닫기(사용자) */
+document.addEventListener('click',function(e){var t=document.getElementById('toast');if(t&&t.classList.contains('tap')&&t.contains(e.target)){clearTimeout(t._t);t.classList.remove('on','tap');}});
 function scrollToEl(el){if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-70,behavior:'smooth'});}
 function goStep(to){OPEN.ph=to;track('hub_step',{key:String(to)});render();var w=A.querySelector('.wz');if(w)scrollToEl(w);}
 function nextDlg(ms,to){
