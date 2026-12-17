@@ -1870,14 +1870,33 @@ function blobDL(blob, name) {
   setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
 }
 
-/* ── 신청서 입력값 로컬 저장 (번호 보관함과 별개 키) ── */
+/* ── 신청서 입력값 로컬 저장 (번호 보관함과 별개 키 · P1-3 민감정보 sessionStorage 격리 + 30일 TTL) ── */
 var AF_LK = 'selfregi_cancelform_v1';
+var AF_SK = 'selfregi_cancelsens_s1';
+var AF_SENS = ['orrn','pserial'];
 var AF_KEYS = ['jibun','court','dong','ho','floor','apt','struct','area','road','landtotal','landunit',
   'reg-y','reg-m','reg-d','receipt-no','rank-no','court-name','court-branch',
-  'cy','cm','cd','bname','breg','baddr','uid','pname','pserial','oname','orrn','oaddr',
+  'cy','cm','cd','bname','breg','baddr','uid','pname','oname','oaddr',
   'lictax','edutax','feeamt','feeno'];
-function afRead(){ try{return JSON.parse(localStorage.getItem(AF_LK)||'{}')||{};}catch(e){return{};} }
-function afWrite(o){ try{localStorage.setItem(AF_LK, JSON.stringify(o));}catch(e){} }
+function afRead(){
+  try{
+    var o = JSON.parse(localStorage.getItem(AF_LK)||'{}')||{};
+    if(o._ts && Date.now() - Number(o._ts) > 30*24*3600*1000){ localStorage.removeItem(AF_LK); return {}; }
+    var dirty = false;
+    AF_SENS.forEach(function(k){ if(o[k]){ delete o[k]; dirty = true; } });
+    if(dirty){ o._ts = o._ts || Date.now(); localStorage.setItem(AF_LK, JSON.stringify(o)); }
+    return o;
+  }catch(e){return{};}
+}
+function afWrite(o){
+  try{
+    var copy = Object.assign({}, o, { _ts: Date.now() });
+    AF_SENS.forEach(function(k){ delete copy[k]; });
+    localStorage.setItem(AF_LK, JSON.stringify(copy));
+  }catch(e){}
+}
+function afReadSens(){ try{return JSON.parse(sessionStorage.getItem(AF_SK)||'{}')||{};}catch(e){return{};} }
+function afWriteSens(o){ try{sessionStorage.setItem(AF_SK, JSON.stringify(o));}catch(e){} }
 function afToggle(){
   var el = document.getElementById('appform');
   var open = el.classList.toggle('open');
@@ -1893,18 +1912,27 @@ function afRecalcTotal(){
   document.getElementById('af-total').value = (lic+edu).toLocaleString('ko-KR');
 }
 function afSaveAll(){
-  var o = {};
+  var o = {}, s = {};
   AF_KEYS.forEach(function(k){
     var el = document.getElementById('af-'+k);
     if(el) o[k] = el.value || '';
   });
+  AF_SENS.forEach(function(k){
+    var el = document.getElementById('af-'+k);
+    if(el && el.value) s[k] = el.value;
+  });
   afWrite(o);
+  afWriteSens(s);
 }
 function afRestore(){
-  var o = afRead();
+  var o = afRead(), s = afReadSens();
   AF_KEYS.forEach(function(k){
     var el = document.getElementById('af-'+k);
     if(el && o[k]) el.value = o[k];
+  });
+  AF_SENS.forEach(function(k){
+    var el = document.getElementById('af-'+k);
+    if(el && s[k]) el.value = s[k];
   });
   // 등기신청수수료 납부번호는 번호 보관함(CG_LK)과 자동 연동 — 아직 직접 입력이 없을 때만
   if(!document.getElementById('af-feeno').value){

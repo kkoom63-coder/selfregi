@@ -354,7 +354,7 @@
       SELLER_SHARE: joinLines(sellerArr.map(function (p) { return _shareOf(p); })),
       /* 취득세는 공동명의라도 신고 1건·고지서 1장이므로 양쪽 신청서에 같은 금액을 적는다. */
       TAX: fmtWon(RELAY.tax), EDU_TAX: fmtWon(RELAY.edu), RURAL_TAX: fmtWon(RELAY.rural), TAX_TOTAL: fmtWon(total),
-      FEE_AMT: '18,000',
+      FEE_AMT: isTrustPresale ? '22,000' : '18,000',
       PROPERTY_UID: f.propertyUid || '',
       COURT_NAME: opt.court || '',
       PROP_BLDG_TITLE: bldgTitle,

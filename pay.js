@@ -102,7 +102,7 @@
     try { var dr = window.SRResumeDraft && window.SRResumeDraft(); if (dr) localStorage.setItem('sr_resume_draft', JSON.stringify({ at: Date.now(), p: dr })); } catch (e) {}
     var m = opts && opts.method;
     if (!m) { openSheet('choose'); return; }   // 결제수단 선택(새 클릭에서 창을 열어야 팝업이 막히지 않는다)
-    if (m === 'payapp') { startPayapp(); return; }
+    if (m === 'payapp' || m === 'card' || m === 'naverpay') { startPayapp(m === 'payapp' ? 'card,naverpay' : m); return; }
     busy = true;
     track('begin_checkout', { value: P().price, currency: 'KRW', product: cur });
     // 팝업 차단을 피하려면 클릭 직후 동기적으로 창을 먼저 연다.
@@ -142,14 +142,15 @@
     });
     return paJs;
   }
-  function startPayapp() {
+  function startPayapp(paytype) {
     busy = true;
-    track('begin_checkout', { value: P().price, currency: 'KRW', payment_type: 'payapp', product: cur });
+    var pt = paytype || 'card,naverpay';
+    track('begin_checkout', { value: P().price, currency: 'KRW', payment_type: pt === 'card' ? 'payapp_card' : 'payapp', product: cur });
     var w = null;
     try { w = window.open('', 'PayAppWindow', 'width=480,height=780'); } catch (e) { w = null; }
-    if (w) { try { w.document.title = '네이버페이 결제'; w.document.body.innerHTML = '<p style="font:16px sans-serif;padding:24px;color:#3D4350">결제창을 여는 중입니다…</p>'; } catch (e) {} }
+    if (w) { try { w.document.title = pt === 'card' ? '신용·체크카드 결제' : '네이버페이 결제'; w.document.body.innerHTML = '<p style="font:16px sans-serif;padding:24px;color:#3D4350">결제창을 여는 중입니다…</p>'; } catch (e) {} }
     Promise.all([
-      fetch('/api/pay/payapp-create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: cur }) }).then(asJson),
+      fetch('/api/pay/payapp-create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: cur, paytype: pt }) }).then(asJson),
       loadPa(),
     ]).then(function (res) {
       var d = res[0];
@@ -183,6 +184,13 @@
   function normAddr(v) {
     return String(v || '').replace(/특별자치시|특별자치도|특별시|광역시/g, '').replace(/[\s,.\-·()（）]|제(?=\d)/g, '');
   }
+  function normUnit(v) { return String(v || '').replace(/제|동|호|\s/g, '').toLowerCase(); }
+  function addrKey(vals) {
+    var base = normAddr(vals && vals.addr);
+    if (!base) return '';
+    var d = normUnit(vals && vals.dong), h = normUnit(vals && vals.ho);
+    return (d || h) ? (base + '|' + d + '|' + h) : base;
+  }
   async function sha(v) {
     if (!v || !(window.crypto && crypto.subtle)) return '';
     var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
@@ -191,14 +199,13 @@
   async function bind(vals) {
     var p = pass(); if (!p) return true;
     var u = '', a = '';
-    try { u = await sha(normUid(vals && vals.uid)); a = await sha(normAddr(vals && vals.addr)); } catch (e) {}
-    if (!u && !a) return true;
+    try { u = await sha(normUid(vals && vals.uid)); a = await sha(addrKey(vals)); } catch (e) {}
     try {
       var r = await fetch('/api/pay/bind', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: p.token, u: u, a: a }) });
-      if (r.status === 403) {
+      if (r.status === 400 || r.status === 403) {
         var d = await r.json().catch(function () { return {}; });
         notify(d.msg || '이 결제는 처음 서류를 받은 부동산용입니다.', true);
-        track('bind_block', {});
+        track('bind_block', { mode: r.status === 400 ? 'empty' : 'other' });
         return false;
       }
       var j = await r.json().catch(function () { return {}; });
@@ -253,6 +260,7 @@
   // 결제 전 다운로드를 누르면 결제 안내창을 띄운다. 다운로드 함수 첫 줄에서 호출.
   function requirePaid() {
     if (has()) return true;
+    if (guardFn) { try { if (!guardFn()) return false; } catch (e) {} }
     openSheet();
     return false;
   }
@@ -275,8 +283,9 @@
         '<li>등기소 보정 요구에 따른 재작성도 재발급으로 처리</li>' +
         '<li>문서 오류 등 회사 귀책은 전액 환불 (<a href="terms.html#a6" target="_blank" rel="noopener">이용약관 제6조</a>)</li></ul>' +
         '<div class="srp-k">결제 수단을 고르세요</div>' +
-        '<button type="button" class="srp-go" data-m="toss">토스페이 <small>토스 앱 · PC는 QR</small></button>' +
-        '<button type="button" class="srp-go srp-pa" data-m="payapp">네이버페이</button>' +
+        '<button type="button" class="srp-go" data-m="card">신용·체크카드 <small>앱카드 · 간편결제</small></button>' +
+        '<button type="button" class="srp-go srp-toss" data-m="toss">토스페이 <small>토스 앱 · PC는 QR</small></button>' +
+        '<button type="button" class="srp-go srp-pa" data-m="naverpay">네이버페이</button>' +
         '<button type="button" class="srp-x" data-close>닫기</button>' +
         '</div>';
       var css = document.createElement('style');
@@ -292,6 +301,7 @@
         '#srpay-sheet .srp-k{font-size:14px;font-weight:700;color:#17171C;margin:0 0 8px}' +
         '#srpay-sheet .srp-go{width:100%;min-height:50px;border:0;border-radius:12px;background:#0064FF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}' +
         '#srpay-sheet .srp-go small{font-size:14px;font-weight:600;opacity:.85}' +
+        '#srpay-sheet .srp-toss{margin-top:8px;background:#1B64DA}' +
         '#srpay-sheet .srp-pa{margin-top:8px;background:#17171C}' +
         '#srpay-sheet .srp-x{width:100%;min-height:44px;border:0;background:none;color:#667085;font-size:14px;margin-top:6px;cursor:pointer;font-family:inherit}';
       document.head.appendChild(css);

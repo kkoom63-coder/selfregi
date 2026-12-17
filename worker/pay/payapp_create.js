@@ -8,7 +8,10 @@ export async function onRequestPost({ request, env }) {
 
   const origin = new URL(request.url).origin;
   const orderNo = makeOrderNo();
-  const product = productKey((await readJson(request)).product);
+  const body = await readJson(request);
+  const product = productKey(body.product);
+  const ALLOW_PT = new Set(['card', 'naverpay', 'card,naverpay']);
+  const openpaytype = ALLOW_PT.has(String(body.paytype || '')) ? String(body.paytype) : PAYAPP_TYPES;
   const pr = PRODUCTS[product];
   try {
     await env.paStore.create(orderNo, { st: 'created', price: pr.price, product, at: Date.now() });
@@ -26,7 +29,7 @@ export async function onRequestPost({ request, env }) {
       shopname: PAYAPP_SHOP,
       goodname: pr.name,
       price: String(pr.price),
-      openpaytype: PAYAPP_TYPES,
+      openpaytype,
       var1: orderNo,
       feedbackurl: origin + '/api/pay/payapp-notify',
       returnurl: origin + '/pay_return.html?pa=1&orderNo=' + orderNo,

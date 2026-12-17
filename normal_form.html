@@ -965,9 +965,22 @@ var PDF_WORKER=window.HUB_PDF_WORKER||'https://cdnjs.cloudflare.com/ajax/libs/pd
 try{if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc=PDF_WORKER;}catch(e){}
 
 /* ---------- 저장값 ---------- */
-var K={form:'selfregi_form_v1',pass:'selfregi_pass_v1',passG:'selfregi_pass_gift_v1',relay:'selfregi_relay_v1',relayM:'selfregi_relay_multi_v1',relayTs:'selfregi_relay_ts_v1',flow:'selfregi_gflow_v1',hub:GIFT?'selfregi_hub_gift_v1':'selfregi_hub_v1'};
+var K={form:'selfregi_form_v1',rrn:GIFT?'selfregi_rrn_gift_s1':'selfregi_rrn_s1',pass:'selfregi_pass_v1',passG:'selfregi_pass_gift_v1',relay:'selfregi_relay_v1',relayM:'selfregi_relay_multi_v1',relayTs:'selfregi_relay_ts_v1',flow:'selfregi_gflow_v1',hub:GIFT?'selfregi_hub_gift_v1':'selfregi_hub_v1'};
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+/* P1-3 Zero-PII: 주민등록번호는 localStorage(영구) 대신 sessionStorage(탭 종료 즉시 삭제)에만 보관 */
+function rdRrn(){try{var a=JSON.parse(sessionStorage.getItem(K.rrn)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function wrRrn(a){try{if(a&&a.some(Boolean))sessionStorage.setItem(K.rrn,JSON.stringify(a));else sessionStorage.removeItem(K.rrn);}catch(e){}}
+function stripRrn(o){
+  if(!o||typeof o!=='object')return o;
+  var c=clone(o);delete c.buyerRrn;delete c.sellerRrn;
+  ['buyers','sellers'].forEach(function(k){if(Array.isArray(c[k]))c[k].forEach(function(p){if(p&&typeof p==='object')delete p.rrn;});});
+  return c;
+}
+/* 기존 localStorage에 남아있던 구버전 주민번호는 sessionStorage로 이관 후 디스크에서 즉시 삭제 */
+(function(){var f=rd(K.form);if(!f||typeof f!=='object')return;
+  var legacy=[f.buyerRrn||(f.buyers&&f.buyers[0]&&f.buyers[0].rrn)||'',(f.buyers&&f.buyers[1]&&f.buyers[1].rrn)||''];
+  if(legacy.some(Boolean)){if(!rdRrn().some(Boolean))wrRrn(legacy);wr(K.form,stripRrn(f));}})();
 function has(v){return v!=null&&String(v).trim()!=='';}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function digits(v){return String(v||'').replace(/[^\d]/g,'');}
@@ -1238,7 +1251,7 @@ function partyInit(){
   return S.hub.party;
 }
 function party(){return partyInit()||{s:[{name:'',addr:'',sd:'',sn:''}],b:[{name:'',addr:'',sd:'',sn:''}],agent:0};}
-function rrnOf(i){var x=S.form||{},a=x.buyers||[];if(a[i]&&has(a[i].rrn))return a[i].rrn;return i===0&&has(x.buyerRrn)?x.buyerRrn:'';}
+function rrnOf(i){var sr=rdRrn();if(sr[i]&&has(sr[i]))return sr[i];var x=S.form||{},a=x.buyers||[];if(a[i]&&has(a[i].rrn))return a[i].rrn;return i===0&&has(x.buyerRrn)?x.buyerRrn:'';}
 function sellerName(){return party().s.map(function(p){return p.name;}).filter(has).join(', ');}
 function buyerName(){return party().b.map(function(p){return p.name;}).filter(has).join(', ');}
 function shareTxt(){var v=ed('share')||(S.form&&S.form.transferShare)||'전부';return v;}
@@ -1294,9 +1307,9 @@ function syncForm(atLoad){
   if(atLoad){var cur=rd(K.form);if(cur&&(cur.dealType==='gift')!==GIFT)return;}
   if(!addr()&&!sellerName()&&!buyerName())return;
   var o=hubForm();
-  /* 화면을 열기만 했을 때는 만료 기준 시각(ts)을 늘리지 않는다 — 주민등록번호 30일 보관 약속(개인정보처리방침 제4조) */
+  /* 화면을 열기만 했을 때는 만료 기준 시각(ts)을 늘리지 않는다 — localStorage에는 주민등록번호를 제외하고 저장(P1-3) */
   if(atLoad&&S.form&&S.form.ts)o.ts=S.form.ts;
-  S.form=o;wr(K.form,o);
+  S.form=o;wr(K.form,stripRrn(o));
 }
 var PAY=GIFT?['bond','efee','wetax']:['bond','stamp','efee','wetax']; /* 순수 증여는 인지세가 없다(domain.md Case G) */
 function paid(k){return k==='stamp'?!!S.fin.stamp:f({bond:'bond',efee:'fee',wetax:'tax'}[k]);}
@@ -1318,7 +1331,7 @@ var T={
   stamp:{t:'전자수입인지 구매',shot:'stamp',pay:1,done:function(){return !!S.fin.stamp;},
     note:function(d){return d?'출력함':(pre('stamp')?'납부완료 · 출력 확인':'신청서에 붙일 인지');}},
   efee:{t:'등기신청수수료 납부',shot:'efee',pay:1,done:function(){return f('fee');},
-    note:function(d){return d?'납부번호 '+S.relay.fee:(pre('efee')?'납부완료 · 영수증 번호만 적기':'인터넷등기소 · 18,000원');}},
+    note:function(d){return d?'납부번호 '+S.relay.fee:(pre('efee')?'납부완료 · 영수증 번호만 적기':(isTrustPs()?'인터넷등기소 · 22,000원(이전 18,000 + 말소 4,000)':'인터넷등기소 · 18,000원'));}},
   pass:{t:'위임장 Word 파일 다운로드',shot:'seal',done:function(){return S.pass;},
     note:function(d){return d?'결제 완료 · 다시 받기 가능':'잔금 전날까지 출력 · 매도인 인감 날인용';}},
   seller:{t:'매도인 날인·서류 받기',done:function(){return cnt(SELLER)===SELLER.length;},note:function(){return cnt(SELLER)+' / '+SELLER.length+' 받음';}},
@@ -1471,10 +1484,11 @@ function dealScreen(){
     +'<div class="fld"><label for="dl-cause">계약일 <small>등기원인 · 잔금일이 아니라 '+(isPresale()?'분양계약서':'계약서')+' 작성일</small></label><input type="date" id="dl-cause" data-deal="cause" value="'+esc(causeIso())+'"></div>'
     +'<div class="fld"><label for="dl-price">거래가액 <small>'+(isPresale()?'분양계약서·신고필증 금액':'매매계약서·신고필증 금액')+'</small></label><input id="dl-price" data-deal="price" data-num="1" inputmode="numeric" placeholder="숫자만" value="'+esc(pr?Number(pr).toLocaleString('ko-KR'):'')+'"></div>'
     +'<div class="fld"><label for="dl-report">거래신고관리번호 <small>부동산거래계약 신고필증</small></label><input id="dl-report" data-deal="report" autocomplete="off" placeholder="예: 12345-2026-10-1234567" value="'+esc(rp)+'"></div>'
-    +'<div class="fld"><label for="dl-share">이전할 지분 <small>매도인 지분을 모두 사면 「전부」</small></label><select id="dl-share" data-deal="share">'+SHARE.map(function(o){return '<option'+(o===sh?' selected':'')+'>'+o+'</option>';}).join('')+'</select></div>'
+    +'<div class="fld"><label for="dl-share">이전할 지분 <small>매도인 지분을 모두 사면 「전부」</small></label><select id="dl-share" data-deal="share">'+(SHARE.indexOf(sh)<0?[sh].concat(SHARE):SHARE).map(function(o){return '<option'+(o===sh?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select></div>'
     +'</div>'
     +'<div class="wz-card">'+partyEd()+'</div>'
-    +'<p class="hero-note">입력과 단계 안내는 무료입니다. <b>위임장·신청서 Word 파일은 4단계에서 9,900원 결제 후</b> 받습니다.</p>';
+    +'<p class="hero-note">입력과 단계 안내는 무료입니다. <b>위임장·신청서 Word 파일은 4단계에서 9,900원 결제 후</b> 받습니다.</p>'
+    +(!S.pass?'<p class="sm" style="margin:8px 0 0">잔금일 전이라 <b>위임장만 먼저</b> 뽑으시나요? 세금·채권 번호 없이 바로 받을 수 있습니다. <button type="button" class="link" data-ph="4">4단계 위임장 먼저 받기 →</button></p>':'');
 }
 /* ① 증여정보 — 증여계약일(등기원인)·이전할 지분 · 증여인 1명 · 수증인 최대 2명 */
 function giftScreen(){
@@ -1482,7 +1496,7 @@ function giftScreen(){
   return '<p class="hero-note">대가 없는 단순 증여만 작성합니다 (부담부증여·미성년 수증인 제외)</p>'
     +'<div class="wz-card" id="p-deal"><div class="wz-ct"><b>증여 정보</b><span class="pill">증여계약서</span></div>'
     +'<div class="fld"><label for="dl-cause">증여계약일 <small>등기원인 · 증여계약서 작성일</small></label><input type="date" id="dl-cause" data-deal="cause" value="'+esc(causeIso())+'"></div>'
-    +'<div class="fld"><label for="dl-share">이전할 지분 <small>증여인 지분을 모두 주면 「전부」</small></label><select id="dl-share" data-deal="share">'+SHARE.map(function(o){return '<option'+(o===sh?' selected':'')+'>'+o+'</option>';}).join('')+'</select></div>'
+    +'<div class="fld"><label for="dl-share">이전할 지분 <small>증여인 지분을 모두 주면 「전부」</small></label><select id="dl-share" data-deal="share">'+(SHARE.indexOf(sh)<0?[sh].concat(SHARE):SHARE).map(function(o){return '<option'+(o===sh?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select></div>'
     +'</div>'
     +'<div class="wz-card">'+partyEd()+'</div>'
     +'<p class="hero-note">입력과 단계 안내는 무료입니다. <b>증여계약서·위임장·신청서 Word 파일은 2단계에서 9,900원 결제 후</b> 받습니다.</p>';
@@ -1653,7 +1667,8 @@ function peSave(){
   if(!js)s[0]=Object.assign({},s[0],{sd:'',sn:''});if(!jb)b[0]=Object.assign({},b[0],{sd:'',sn:''});
   S.hub.party={s:s,b:b,agent:jb?Math.min(+P.agent||0,1):0};S.hub.partyOk=1;
   function fr(v){var d=digits(v);return d.length===13?d.slice(0,6)+'-'+d.slice(6):'';}
-  /* 주민등록번호는 selfregi_form_v1에만 — hubForm이 rrnOf로 읽어 그대로 저장한다 */
+  /* P1-3 Zero-PII: 주민등록번호는 sessionStorage에만 저장(브라우저 탭 닫힘 시 즉시 소멸) */
+  wrRrn([fr(r[0]),jb?fr(r[1]):'']);
   S.form=Object.assign({},S.form||{},{buyers:b.map(function(q,i){return {name:q.name,addr:q.addr,rrn:fr(r[i])};}),buyerRrn:fr(r[0])});
   OPEN.ed_party=false;OPEN.pdraft=OPEN.prrn=OPEN.pjs=OPEN.pjb=null;saveHub();track('hub_party',{key:s.length+':'+b.length});
   var bad=(js&&shareOk(s)===false)||(jb&&shareOk(b)===false);
@@ -1855,7 +1870,7 @@ function panel(k,d){
       +(k==='wetax'&&GIFT?'<p class="sm">증여세는 홈택스(세무서)에 따로 신고합니다. 등기 서류에는 들어가지 않습니다.</p>':'')
       +(k==='wetax'?(S.hub.rcpt&&f('tax')?'<p class="rc-ok'+(S.hub.rcpt===2?' bad':'')+'">'+(S.hub.rcpt===2?'납부확인서에서 읽었지만 세액 합계가 맞지 않습니다 · 원본과 대조해 주세요':'납부확인서에서 읽은 값입니다 · 원본과 대조해 주세요')+'</p>'
         :'<p class="sm">위택스·이택스 <b>납부확인서 PDF</b>를 맨 위 「서류 올리기」에 올리면 세액이 자동으로 채워집니다. <button type="button" class="link" data-toreg="1">서류 올리기로 이동 ↑</button></p>'):'')
-      +(k==='efee'&&isTrustPs()?'<p class="sm">매도인이 신탁사면 소유권이전(18,000원) 외에 <b>신탁등기 말소분(등기신청수수료 4,000원 · 등록면허세 7,200원 등)</b>이 추가될 수 있으니 관할 등기소·위택스 안내를 함께 확인해 주세요.</p>':'')
+      +(k==='efee'&&isTrustPs()?'<p class="sm">매도인이 신탁사면 건물 소유권이전(18,000원)과 <b>신탁등기 말소(4,000원)</b>를 합산해 <b>총 22,000원</b>을 납부하며, 말소 등록면허세·지방교육세 <b>7,200원</b>은 위택스에서 별도 납부합니다.</p>':'')
       +'<div style="margin-top:12px">'+fieldsHtml(k)+'</div><button type="button" class="btn'+(p?'':' line')+'" data-save="'+k+'">저장</button>'
       +(p?shotBtn(k):'');
   case 'stamp':
@@ -1870,7 +1885,7 @@ function panel(k,d){
       +'<p class="pay-d">'+(isTrustPs()?'위임장 · 소유권이전 및 신탁등기 말소 신청서 · 토지 신탁등기변경 신청서 · 신탁재산 포기증서 · 토지 신탁등기변경 위임장':'위임장 · 소유권이전등기신청서 · 매매목록(해당 시)')+'</p>'
       +'<p class="pay-re"><b>결제일부터 30일 또는 잔금일부터 14일 중 늦은 날까지</b> 고쳐서 몇 번이든 다시 받을 수 있습니다</p>' /* 서비스 제공 방식 「재발급」·약관 제5조와 같은 문구(사용자 10/26) */ /* 사용자 10/26: 재발급 기간을 카드 안에서 강조(법무사 보수 비교 줄은 빼기) */
       +'<button type="button" class="btn" data-pay="1">9,900원 결제하고 서류 받기</button>'
-      +'<p class="sm">토스페이 · 네이버페이</p>'
+      +'<p class="sm">신용·체크카드 · 토스페이 · 네이버페이</p>'
       +'<details class="svc"><summary>서비스 제공 방식과 시점</summary><dl>'
       +'<dt>제공 방식</dt><dd>브라우저에서 Word(.docx) 파일로 내려받습니다. 별도 배송이나 승인 대기가 없습니다.</dd>'
       +'<dt>제공 시점</dt><dd>위임장은 결제 승인 직후, 신청서는 제세공과금 납부 후 번호를 입력하는 즉시 내려받습니다.</dd>'
@@ -1919,7 +1934,7 @@ function giftPass(d){
   return '<div class="pay-p"><b>9,900원</b><span>부동산 1건 · 부가세 포함</span></div>'
     +'<p class="pay-d">증여계약서 · 위임장 · 소유권이전등기신청서(증여)</p>'
     +'<button type="button" class="btn" data-pay="1">9,900원 결제하고 서류 받기</button>'
-    +'<p class="sm">토스페이 · 네이버페이 · 받은 증여계약서·위임장에 증여인 인감 날인을 받으세요.</p>'
+    +'<p class="sm">신용·체크카드 · 토스페이 · 네이버페이 · 받은 증여계약서·위임장에 증여인 인감 날인을 받으세요.</p>'
     +'<details class="svc"><summary>서비스 제공 방식과 시점</summary><dl>'
     +'<dt>제공 방식</dt><dd>브라우저에서 Word(.docx) 파일로 내려받습니다. 별도 배송이나 승인 대기가 없습니다.</dd>'
     +'<dt>제공 시점</dt><dd>증여계약서·위임장은 결제 승인 직후, 신청서는 제세공과금 납부 후 번호를 입력하는 즉시 내려받습니다.</dd>'
@@ -2140,7 +2155,7 @@ function readReg(files,skipRcpt,extraDocs){
     }
     var g=summarize(res);
     /* 소재지번을 못 읽었으면 등기부가 아니거나 거의 읽지 못한 것 — 빈 미리보기를 「정확도 높음」으로 보여주지 않는다 */
-    if(!has(g.addr))throw new Error('등기부를 제대로 읽지 못했습니다. <a href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a>에서 등기사항전부증명서를 새로 발급받아 PDF로 올리면 정확하게 읽힙니다.');
+    if(!has(g.addr)){var eAddr=new Error('등기부를 제대로 읽지 못했습니다. 인터넷등기소에서 등기사항전부증명서를 새로 발급받아 PDF로 올리면 정확하게 읽힙니다.');eAddr.irosLink=true;throw eAddr;}
     /* 새 등기부를 올리면 부동산 칸을 고친 값은 버리고, 매도인은 새 등기부 소유자로 바꾼다(같은 이름이면 적어 둔 주소 유지) */
     var E=S.hub.edit=S.hub.edit||{};['addr','jibun','apt','dong','floor','ho','struct','area','land','uid'].forEach(function(k){delete E[k];});S.hub.court='';
     if(S.hub.party&&g.owners.length){var old=S.hub.party.s;S.hub.party.s=g.owners.slice(0,2).map(function(o){
@@ -2170,7 +2185,9 @@ function readReg(files,skipRcpt,extraDocs){
       if(extraDocs.rcpt)applyReceipt(extraDocs.rcpt);
       return;
     }
-    var m=e&&e.message?e.message:String(e);setOcr({busy:false,say:'',err:'<b>읽지 못했습니다.</b> '+(/<a /.test(m)?m:esc(m))});
+    var m=e&&e.message?e.message:String(e);
+    var lnk=(e&&e.irosLink)?' <a href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소 바로가기 ↗</a>':'';
+    setOcr({busy:false,say:'',err:'<b>읽지 못했습니다.</b> '+esc(m)+lnk});
   });
 }
 /* 납부확인서 → 취득세·교육세·농특세(단독명의면 시가표준액까지) 저장 → 취득세 카드로 이동해 「납부확인서에서 읽은 값」 표시 */
@@ -2368,7 +2385,7 @@ function nfSnap(f){
   var fr=f.transferMode==='part'?frac(f.transferShare):null;if(fr){v('transfer-denom',fr.d);v('transfer-num',fr.n);}
   return o;
 }
-function resumePayload(f){return {f:nfSnap(f),t:f.transferMode==='part'?'part':'all',r:f};}
+function resumePayload(f){return {f:nfSnap(f),t:f.transferMode==='part'?'part':'all',r:f,rl:S.relay||{},stp:!!(S.fin&&S.fin.stamp),ct:S.hub.court||''};}
 /* 결제를 시작할 때 pay.js가 불러 재발급 링크(#r=)에 담는다 */
 window.SRResumeDraft=function(){try{var f=S.form||hubForm();return window.SRResume?SRResume.scrub(resumePayload(f)):null;}catch(e){return null;}};
 
@@ -2383,13 +2400,14 @@ async function dlDoc(kind){
   syncForm();var f=S.form;
   if(!f)return toast('등기부를 먼저 올려 주세요.',1);
   if(!(await gate(kind,blanks(kind,f))))return track('hub_gate_back',{doc:kind});
-  if(!(await SRPay.bind({uid:f.propertyUid,addr:f.jibun})))return;
+  if(!(await SRPay.bind({uid:f.propertyUid,addr:f.jibun,dong:f.dong,ho:f.ho})))return;
   dlBusy=true;
   try{
     var files,msg;
     if(kind==='wimi'){
       var plan=null;try{plan=(await SRDoc.applyFiles(f,relayFull(f),{gift:GIFT,court:courtName()})).plan;}catch(e){if(window.console)console.warn('wimi plan build failed:',e);} /* 12/2 위임장의 등기의 목적 · 이전할 지분 = 그 신청서 값 */
-      var out=await SRDoc.wimiFiles(SRDoc.formData(f),window.SRResume?function(zip){return SRResume.embed(zip,resumePayload(f),(SRPay.pass()||{}).token);}:null,plan);
+      /* P1-3: 위임장 .docx는 매도인·분양사무실·중개사에 전달되므로 활성 결제 토큰(k)은 내장하지 않고 입력값(주민번호 제외)만 담는다 */
+      var out=await SRDoc.wimiFiles(SRDoc.formData(f),window.SRResume?function(zip){return SRResume.embed(zip,resumePayload(f),null);}:null,plan);
       files=out.files;
       if(GIFT){files=[await SRDoc.giftContract(f)].concat(files);msg='증여계약서와 위임장을 내려받았습니다. 받은 파일은 보관해 두세요.';}
       else if(isTrustPs()&&SRDoc.presaleTrustFiles){var psEx=(await SRDoc.presaleTrustFiles(f,{court:courtName()})).filter(function(x){return !/^신청서/.test(x.name);});files=files.concat(psEx);msg='신탁사 날인 서류(총 '+files.length+'종)를 내려받았습니다. 분양사무실에서 법인인감 날인을 받으세요.';} /* 12/16 B안: 토지 신청서(⑤)는 내가 서명 → 신청서 단계로 */
@@ -2490,6 +2508,9 @@ function importPayload(d){
   /* 다른 집의 등기부 판독 결과가 남아 있으면 점검 결과가 섞이지 않게 비운다 */
   if(S.hub.reg&&has(r.jibun)&&S.hub.reg.addr!==r.jibun)S.hub.reg=null;
   var ex={dealType:GIFT?'gift':'sale'};if(!has(r.settleYear)&&has(fv('settle-year'))){ex.settleYear=fv('settle-year');ex.settleMonth=fv('settle-month');} /* 10/20 이전 파일은 r에 잔금 연·월이 없다 */
+  if(d&&d.rl&&typeof d.rl==='object'&&Object.keys(d.rl).length)saveRelay(d.rl);
+  if(d&&d.stp)saveFin('stamp');
+  if(d&&has(d.ct))S.hub.court=String(d.ct);
   S.form=Object.assign({},S.form||{},r,ex);S.hub.party=null;partyInit();
   saveHub();return 'ok';
 }

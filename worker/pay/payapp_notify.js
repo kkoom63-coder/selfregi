@@ -39,10 +39,11 @@ export async function onRequestPost({ request, env }) {
     }
     const base = { mul_no: g('mul_no'), pay_type: g('pay_type'), pay_state: state, at: Date.now() };
     if (state === PA_PAID) {
-      if (doc.st !== 'paid') await env.paStore.update(orderNo, { ...base, st: 'paid', paidAt: Date.now(), pay_date: g('pay_date') });
+      // P1-1: 이미 취소(cancel)된 주문은 지연 재전송된 paid 웹훅으로 부활시키지 않는다.
+      if (doc.st !== 'paid' && doc.st !== 'cancel') await env.paStore.update(orderNo, { ...base, st: 'paid', paidAt: Date.now(), pay_date: g('pay_date') });
     } else if (PA_CANCEL.includes(state)) {
       await env.paStore.update(orderNo, { ...base, st: 'cancel', canceldate: g('canceldate') });
-    } else if (doc.st !== 'paid') {
+    } else if (doc.st !== 'paid' && doc.st !== 'cancel') {
       await env.paStore.update(orderNo, { ...base, st: state === '1' ? 'requested' : 'state' + state });
     }
   } catch (e) {

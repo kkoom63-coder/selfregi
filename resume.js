@@ -24,8 +24,10 @@
   var CT_CUSTOM = 'application/vnd.openxmlformats-officedocument.custom-properties+xml';
   var REL_CUSTOM = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties';
 
-  /* 주민등록번호가 들어갈 수 있는 키는 이름으로 걸러낸다(rrn). 값 모양으로도 한 번 더 막는다. */
+  /* 주민등록번호가 들어갈 수 있는 키는 이름으로 걸러낸다(rrn). 값 모양으로도 한 번 더 막는다.
+     단, 법인등록번호(corpReg)는 상업등기 공시 정보(예: 110111-1348237)로 RRN_VAL 모양과 겹치므로 예외로 둔다. */
   var RRN_KEY = /rrn/i;
+  var CORP_KEY = /corpReg/i;
   var RRN_VAL = /\d{6}\s*-?\s*[1-8]\d{6}/;
 
   function b64encode(str) {
@@ -45,6 +47,7 @@
   /* 객체 안의 주민등록번호를 지운다(깊이 우선). 원본은 건드리지 않는다. */
   function scrub(v, key) {
     if (key && RRN_KEY.test(key)) return undefined;
+    if (key && CORP_KEY.test(key)) return v;
     if (Array.isArray(v)) return v.map(function (x) { return scrub(x); });
     if (v && typeof v === 'object') {
       var o = {};

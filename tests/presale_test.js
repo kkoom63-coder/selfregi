@@ -76,5 +76,25 @@ var f = {
   ok('갑구 순위를 알면 목적 「갑구 1번 신탁등기변경」', text(r3[2].blob).indexOf('갑구 1번 신탁등기변경') >= 0);
   var none = await D.presaleTrustFiles({ presale: { on: true, trust: false } });
   ok('신탁 아님 → 0종', none.length === 0);
+
+  // P0-5: 신축 신탁 일괄신청 건물 신청서 수수료 22,000원(18,000+4,000), 비신탁 18,000원
+  var bTrust = await D.applyFiles(f, {}, { court: '예시지방법원 예시등기소' });
+  ok('P0-5 신탁 건물 신청서 수수료 22,000원', text(bTrust.files[0].blob).indexOf('22,000') >= 0);
+  var fPlain = Object.assign({}, f, { presale: { on: true, trust: false } });
+  var bPlain = await D.applyFiles(fPlain, {}, { court: '예시지방법원 예시등기소' });
+  ok('P0-5 비신탁 건물 신청서 수수료 18,000원', text(bPlain.files[0].blob).indexOf('18,000') >= 0);
+
+  // P0-6: SRResume.scrub이 법인등록번호(110111-XXXXXXX)를 보존하고 개인 주민번호만 삭제
+  global.self = global;
+  require('../resume.js');
+  var sc = global.SRResume.scrub({
+    sellerCorpReg: '110111-1348237',
+    sellers: [{ name: '한국토지신탁', corpReg: '110111-1348237', rrn: '800101-1234567' }],
+    buyerRrn: '900101-2345678',
+    memo: '참고 900101-1234567'
+  });
+  ok('P0-6 법인등록번호 보존', sc.sellerCorpReg === '110111-1348237' && sc.sellers[0].corpReg === '110111-1348237', sc);
+  ok('P0-6 개인 주민번호 삭제', !sc.buyerRrn && !sc.sellers[0].rrn && !sc.memo, sc);
+
   console.log(fail ? fail + '건 실패' : '모두 통과'); process.exit(fail ? 1 : 0);
 })();

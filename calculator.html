@@ -727,8 +727,8 @@ function calc(){
   }
   let finalAcq = acq - reduction;
 
-  /* 부가세 산출 */
-  let edu = heavy ? Math.floor(price * 0.004) : Math.floor(price * rate * 0.1); 
+  /* 부가세 산출 (지방세법 제151조①1호 다목: 취득세 감면 시 지방교육세 연동 감면 · 농어촌특별세법 제5조①1호: 85㎡ 초과 감면분 20% 과세) */
+  let edu = heavy ? Math.floor(price * 0.004) : Math.floor(finalAcq * 0.1);
   
   let agr = 0;
   let agrRateStr = '';
@@ -738,8 +738,10 @@ function calc(){
       agrRateStr = (agrRate * 100).toFixed(1) + '%';
       agr = Math.floor(price * agrRate);
     } else {
-      agrRateStr = '0.20%';
-      agr = Math.floor(price * 0.002);
+      const baseAgr = Math.floor(price * 0.002);
+      const redAgr = reduction > 0 ? Math.floor(reduction * 0.2) : 0;
+      agrRateStr = redAgr > 0 ? '0.20% + 감면분 20%' : '0.20%';
+      agr = baseAgr + redAgr;
     }
   }
 
@@ -780,7 +782,7 @@ function calc(){
   }
 
   const eduRate = heavy ? 0.004 : rate*0.1;
-  document.getElementById('r-edu-l').textContent = `지방교육세 (${pct(eduRate)})`;
+  document.getElementById('r-edu-l').textContent = (!heavy && reduction > 0) ? '지방교육세 (감면 연동)' : `지방교육세 (${pct(eduRate)})`;
   document.getElementById('r-edu-v').textContent = fmt(edu);
 
   const agrRow = document.getElementById('r-agr-row');
@@ -825,7 +827,7 @@ window.SR=window.SR||(function(){
   var LK='selfregi_events_v1',MAX=500;
   function readLog(){try{return JSON.parse(localStorage.getItem(LK)||'[]')||[];}catch(e){return[];}}
   function writeLog(a){try{localStorage.setItem(LK,JSON.stringify(a.slice(-MAX)));}catch(e){}}
-  var ALLOW=['key','from','doc','track','step'];           /* 허용된 키만 통과 */
+  var ALLOW=['key','from','doc','track','step','mode','to']; /* 허용된 키만 통과 */
   var DENY=/\d{6}\s*-\s*\d{7}|\d{10,}|@/;                  /* 주민번호·긴 숫자열·이메일 차단 */
   function sane(d){ /* 개인정보 차단 + 키 2개 제한(Vercel Pro 상한) */
     var out={},n=0;
@@ -978,7 +980,7 @@ window.SR=window.SR||(function(){
   var STEPS=[
     [-30,'D-30','잔금대출이 있다면 은행에 셀프등기 되는지 먼저 묻기','은행이 지정 법무사에게 이전등기까지 맡기도록 하는 경우가 많습니다. 셀프로 해도 된다고 하면 법무사 보수를 아낄 수 있습니다. 대출이 없으면 건너뜁니다.',1], /* 사용자 10/26: 핵심 단계라 강조 */
     [-14,'D-14','매도인에게 서류 부탁하기','부동산 매도용 인감증명서 · 매수인 이름·주소가 정확히 들어가야 합니다.'],
-    [-7,'D-7','내 서류 준비','주민등록초본(주소 전체 이력)·건축물대장 등. 위임장·신청서는 셀프등기 서류 자동완성으로.'],
+    [-7,'D-7','내 서류 준비','주민등록등본(주민번호 뒷자리 포함)·건축물대장 등. 위임장·신청서는 셀프등기 서류 자동완성으로.'],
     [0,'잔금일','잔금 · 취득세 납부 · 등기소 접수','매도인 서류(등기필증·인감증명서)와 위임장 인감을 받고, 위택스 취득세 등{T} → 국민주택채권·수수료 → 관할 등기소 접수까지 같은 날 마칩니다.']]; /* 사용자 10/26: 셀프등기는 잔금일 당일 접수가 일반적(다음 평일 단계 삭제) */
   function base(){return /^\d{4}-\d{2}-\d{2}$/.test(inp.value)?new Date(inp.value+'T00:00:00'):null;}
   function add(b,n){var d=new Date(b);d.setDate(d.getDate()+n);return d;}

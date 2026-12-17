@@ -43,33 +43,39 @@ async function saveReview(orderNo, doc) {
   catch (e) { if (e && (e.code === 6 || /ALREADY_EXISTS/.test(String(e.message)))) return 'exists'; throw e; }
 }
 
-// create 가 결제창 복귀 주소(retUrl)를 요청 도메인으로 만든다. 헤더는 위조될 수 있으므로 허용 목록만 쓴다.
-const HOSTS = /^(www\.selfregi24\.com|[a-z0-9-]+\.(web\.app|firebaseapp\.com)|(localhost|127\.0\.0\.1)(:\d+)?)$/;
+// create 가 결제창 복귀 주소(retUrl)를 요청 도메인으로 만든다. 헤더는 위조될 수 있으므로 selfregi24 도메인만 허용한다(P1-1).
+const HOSTS = /^(www\.selfregi24\.com|selfregi24(--[a-z0-9-]+)?\.(web\.app|firebaseapp\.com))$/;
+const LOCAL_HOSTS = /^(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 // 페이앱 주문 기록: Firestore payapp/{주문번호}. 결제통보가 상태를 바꾸고 confirm 이 읽는다.
+const TTL_185D = 185 * 86400 * 1000; // 이용권 최대 유효기간(180일) + 여유 5일(P0-2·P1-1)
 const paStore = {
-  async create(orderNo, doc) { await (await fs()).collection('payapp').doc(orderNo).create(doc); },
+  async create(orderNo, doc) {
+    const p = { ...doc, expireAt: new Date(Date.now() + TTL_185D) };
+    await (await fs()).collection('payapp').doc(orderNo).create(p);
+  },
   async get(orderNo) { const s = await (await fs()).collection('payapp').doc(orderNo).get(); return s.exists ? s.data() : null; },
   async update(orderNo, patch) { await (await fs()).collection('payapp').doc(orderNo).set(patch, { merge: true }); },
 };
 
-// 부동산 확인: Firestore binds/{주문번호} = { u, a(HMAC 값), swaps, first, at } — 이용권을 처음 쓴 부동산에 묶는다.
+// 부동산 확인: Firestore binds/{주문번호} = { u, a(HMAC 값), swaps, first, paidAt, bal, at } — 이용권을 처음 쓴 부동산에 묶는다.
 const bindStore = {
   async get(orderNo) { const s = await (await fs()).collection('binds').doc(orderNo).get(); return s.exists ? s.data() : null; },
   async set(orderNo, patch) {
-    const p = patch.first ? { ...patch, expireAt: new Date(patch.first + 89 * 86400 * 1000) } : patch; // 개인정보처리방침 제4조: 90일 이내 파기 — TTL 삭제가 만료 후 최대 24시간 늦어 89일로 둔다
+    const p = patch.first ? { ...patch, expireAt: new Date(patch.first + TTL_185D) } : patch; // 이용권 최대 180일 한도 + 5일 여유(P0-2)
     await (await fs()).collection('binds').doc(orderNo).set(p, { merge: true });
   },
 };
 
 function originOf(req) {
   const h = String(req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim().toLowerCase();
-  if (!HOSTS.test(h)) return 'https://www.selfregi24.com';
-  return (/^(localhost|127\.)/.test(h) ? 'http://' : 'https://') + h;
+  if (HOSTS.test(h)) return 'https://' + h;
+  if (process.env.PAY_ALLOW_TEST === '1' && LOCAL_HOSTS.test(h)) return 'http://' + h;
+  return 'https://www.selfregi24.com';
 }
 
 export const pay = onRequest(
-  { region: 'asia-northeast3', secrets: [TOSSPAY_API_KEY, PAY_TOKEN_SECRET, PAYAPP_LINKKEY, PAYAPP_LINKVAL], maxInstances: 5, memory: '256MiB', timeoutSeconds: 30 },
+  { region: 'asia-northeast3', secrets: [TOSSPAY_API_KEY, PAY_TOKEN_SECRET, PAYAPP_LINKKEY, PAYAPP_LINKVAL], maxInstances: 20, memory: '256MiB', timeoutSeconds: 30 },
   async (req, res) => {
     const route = ROUTES[req.path];
     let out;
