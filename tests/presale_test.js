@@ -47,7 +47,7 @@ var f = {
   ok('⑤ 파일 이름', /^신청서\(토지신탁등기변경\)_101동1001호\.docx$/.test(files[2].name), files[2].name);
   var t3 = text(files[0].blob), t4 = text(files[1].blob), t5 = text(files[2].blob);
   ok('③ 제목 = 신탁재산 처분', t3.indexOf('신탁재산 처분에 따른 포기증서') >= 0);
-  ok('③ 날짜 = 계약일', t3.indexOf('2023년  8월  17일') >= 0 && t3.indexOf('2026년') < 0);
+  ok('③ 작성일 공란(신탁사 날인 시 기재)', t3.indexOf('년     월     일') >= 0 && t3.indexOf('2023년') < 0 && t3.indexOf('2026년') < 0);
   [['④', t4], ['⑤', t5]].forEach(function (p) {
     ok(p[0] + ' 원인 = 계약일 + 신탁재산의 처분(기록례 7)', /2023년\s+8월\s+17일\s*신탁재산의 처분/.test(p[1]), p[1].slice(0, 400));
     ok(p[0] + ' 목적 = 신탁등기변경(괄호 없음)', p[1].indexOf('신탁등기변경') >= 0 && p[1].indexOf('(일부말소)') < 0 && p[1].indexOf('일부처분') < 0 && p[1].indexOf('(일부)') < 0);

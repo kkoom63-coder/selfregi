@@ -618,7 +618,6 @@
     var cy = String(f.causeYr || '').trim() || '    ';
     var cm = String(f.causeMo || '').trim() || '  ';
     var cd = String(f.causeDy || '').trim() || '  ';
-    var causeDate = cy + '년  ' + cm + '월  ' + cd + '일';
     // 예규 제1799호 별지 등기기록례 7: 일부 처분도 목적 「5번신탁등기변경」 · 원인 「신탁재산의 처분」 — ③④⑤ 세 장을 같은 문구로
     var CAUSE = '신탁재산의 처분', PURPOSE = (ps.landTrustRank ? '갑구 ' + ps.landTrustRank + '번 ' : '') + '신탁등기변경';
     var corpName = s0.name || f.sellerName || '(수탁자 상호)';
@@ -639,7 +638,8 @@
         ]]
       ])
       + mmPara('', { before: 240 })
-      + mmPara(causeDate, { align: 'center', size: 22, after: 240 })
+      // 작성일(신탁사 날인일)은 ④ 위임장과 동일하게 공란 — 날인 시 수기 기재(2026-12-17 사용자 결정)
+      + mmPara('      년     월     일', { align: 'center', size: 22, after: 240 })
       + mmPara('신청인 겸 수탁자', { bold: true, size: 22, after: 80 })
       + mmPara('상    호 : ' + corpName + (f.sellerCorpReg ? ' (' + f.sellerCorpReg + ')' : ''), { size: 22, after: 60 })
       + mmPara('본    점 : ' + corpAddr, { size: 22, after: 60 })
