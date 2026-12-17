@@ -32,3 +32,6 @@ dist/
 
 # 셸 충돌 기록
 *.stackdump
+
+# 토스 미니앱 (별도 비공개 프로젝트 — 공개 저장소 커밋 금지)
+selfregi-tossmini/
