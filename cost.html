@@ -62,7 +62,8 @@
 .calc-in input:focus,.quote-field input:focus{outline:0}
 .calc-in span,.quote-field span{font-size:var(--t-16);font-weight:700;color:var(--body)}
 .quote-in{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-.quote-in[hidden],.ps-tip[hidden]{display:none}
+.quote-in[hidden],.ps-tip[hidden],.ps-share[hidden]{display:none}
+.ps-share{margin-top:12px;background:none;border:0;padding:0;color:var(--blue-h)}
 .quote-row{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
 .quote-row label{font-size:var(--t-16);font-weight:700;color:var(--ink)}
 .quote-field{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:2px solid var(--blue);border-radius:var(--r-s);padding:0 14px;min-height:48px;max-width:100%}
@@ -258,8 +259,10 @@
       </div>
     </dl>
 
+    <button type="button" class="link ps-share" id="psShare" hidden>입주자 단톡방에 3줄 비교 복사하기</button>
+
     <div class="ps-tip" id="psTip" hidden>
-      <b>신축 분양 아파트 안내</b> · 분양가와 발코니 확장·유상옵션 합계가 취득세 과세표준이 됩니다. 예상 취득세는 <a href="calculator.html">취득세 계산기 →</a>에서, 위택스·채권·수수료 화면 순서는 <a href="guide.html">소유권이전등기 가이드 →</a>에서 확인할 수 있습니다.
+      <b>신축 분양 아파트 안내</b> · 분양가와 발코니 확장·유상옵션 합계가 취득세 과세표준이 됩니다. 예상 취득세는 <a href="calculator.html">취득세 계산기 →</a>에서, 서류 5종과 매수자 사전입력 순서는 <a href="sinchuk.html">신축 셀프등기 안내 →</a>에서 확인할 수 있습니다.
     </div>
 
     <div class="card-foot">
@@ -379,7 +382,7 @@
         <li><span class="k">1</span><div><b>등기부 사진 · PDF 자동 판독</b><span>등기사항전부증명서에서 소재지·전유면적·대지권 비율을 읽어 신청서 칸을 채웁니다.</span></div></li>
         <li><span class="k">2</span><div><b>등기의 목적 · 지분 문구 자동완성</b><span>공유자전원지분전부이전처럼 등기예규에 맞춰 적어야 하는 문구를 거래 조건대로 기입합니다.</span></div></li>
         <li><span class="k">3</span><div><b>세금 · 채권 · 수수료 번호 반영</b><span>위택스·은행·인터넷등기소에서 납부한 뒤 적어 둔 번호가 신청서 해당 칸에 들어갑니다.</span></div></li>
-        <li><span class="k">4</span><div><b>공동명의 · 신축 신탁말소 서류 지원</b><span>2:2 공동명의 신청서 2부 작성과 신축 분양 신탁말소 서류 4종을 추가 비용 없이 만듭니다. <a href="joint.html">공동명의 안내</a></span></div></li>
+        <li><span class="k">4</span><div><b>공동명의 · 신축 신탁말소 서류 지원</b><span>2:2 공동명의 신청서 2부 작성과 신축 분양 신탁말소 서류 5종을 추가 비용 없이 만듭니다. <a href="joint.html">공동명의 안내</a> · <a href="sinchuk.html">신축 안내</a></span></div></li>
         <li><span class="k">5</span><div><b>위임장 · 신청서 Word 파일 다운로드</b><span>편집 가능한 Word(.docx) 파일로 내려받아 바로 인쇄합니다.</span></div></li>
       </ol>
       <div class="sr-rel">
@@ -520,7 +523,7 @@
   var input = $('price'), priceLbl = $('priceLbl'), priceKor = $('priceKor');
   var cIn = $('customFee'), cBox = $('customBox'), qCmp = $('quoteCmp'), qcMain = $('qcMain'), qcSub = $('qcSub');
   var out = $('r-fee'), outs = document.querySelectorAll('.js-fee'), diff = $('r-diff');
-  var dtFee = $('dt-fee'), smFee = $('sm-fee'), smUs = $('sm-us'), psTip = $('psTip');
+  var dtFee = $('dt-fee'), smFee = $('sm-fee'), smUs = $('sm-us'), psTip = $('psTip'), psShare = $('psShare');
   var btns = document.querySelectorAll('.presets button');
   var totRows = document.querySelectorAll('#totals tbody tr[data-p]');
   var heroCta = $('heroCta'), sameCta = $('sameCta'), endCta = $('endCta'), dockCta = $('dockCta'), pcShareBtn = $('pcShareBtn');
@@ -570,6 +573,7 @@
     var validP = p >= 10000000;
     var isPs = dm === 'presale';
     psTip.hidden = !isPs;
+    psShare.hidden = !isPs || fb === 'custom' || !validP;
     cBox.hidden = fb !== 'custom';
     priceLbl.textContent = isPs ? '분양가 + 유상옵션 합계 (원 단위)' : '매매가 입력 (원 단위)';
     priceKor.textContent = formatKorWon(p);
@@ -586,8 +590,8 @@
       smUs.textContent = '신축 분양 신청서·위임장 Word 파일 · 부동산 1건';
       endTitle.innerHTML = '신축 분양 아파트도 <span class="nw">9,900원으로 준비할 수 있습니다</span>';
       endDesc.textContent = '보존등기가 난 등기부 한 장으로 소유권이전 신청서·위임장을 자동완성합니다. 결제는 Word 파일을 내려받을 때 한 번뿐입니다.';
-      endSubLink.href = 'guide.html';
-      endSubLink.textContent = '소유권이전등기 가이드 먼저 보기 →';
+      endSubLink.href = 'sinchuk.html';
+      endSubLink.textContent = '신축 셀프등기 안내 먼저 보기 →';
     } else {
       smUs.textContent = '위임장·신청서 Word 파일 · 부동산 1건';
       endTitle.innerHTML = '등기부 한 장이면 <span class="nw">서류 작성부터 시작할 수 있습니다</span>';
@@ -692,6 +696,17 @@
     [].forEach.call(dmBox.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-dm')==='presale'));});
   }
   render(false);
+
+  /* 신축: 입주자 단톡방용 3줄 비교 복사(참고 평균만 · 받은 견적 입력 모드에서는 숨김) */
+  psShare.addEventListener('click', function(){
+    var p = parseInt(input.value.replace(/[^0-9]/g, ''), 10) || 0; if (p < 10000000) return;
+    var t = '[신축 등기비용 비교 · 분양가 ' + formatKorWon(p) + ' 기준]\n'
+      + '① 집단등기 보수 참고 평균: 약 ' + fmtMan(marketFee(p, true)) + '(단지 협약가는 단지마다 다릅니다)\n'
+      + '② 직접 신청: 서류 자동완성 9,900원 · 취득세 · 채권 · 수수료 실비는 양쪽이 같습니다\n'
+      + '③ 서류 5종 · 순서: https://www.selfregi24.com/sinchuk.html?utm_source=share&utm_medium=copy&utm_campaign=presale_cost (최종 확인은 관할 등기소)';
+    if (window.gtag) gtag('event', 'cost_share_copy', { v: p });
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ var o = psShare.textContent; psShare.textContent = '3줄을 복사했습니다'; setTimeout(function(){ psShare.textContent = o; }, 2200); });
+  });
 
   /* PC 링크 공유 브릿지 */
   pcShareBtn.addEventListener('click', function(){

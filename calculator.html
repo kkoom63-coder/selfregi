@@ -169,6 +169,7 @@ main{max-width:1072px;margin:0 auto;padding:20px 20px 60px}
 .field-grid.col2{grid-template-columns:1fr 1fr}
 .field label{display:block;font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
 .inp-wrap{position:relative}
+.f-note{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.5}.f-note a{color:var(--blue-h);font-weight:700}
 /* 모바일 줌인 방지 16px 강제 */
 .inp-wrap input[type=text], .inp-wrap input[type=number]{
   width:100%;padding:11px 40px 11px 13px;border:1.5px solid var(--border);
@@ -365,6 +366,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
           <input type="text" id="priceStr" inputmode="numeric" placeholder="예: 450,000,000" oninput="formatAndCalc(this)">
           <span class="inp-unit">원</span>
         </div>
+        <p class="f-note">분양 아파트는 분양가 + 발코니 확장 · 유상옵션 합계를 넣습니다 · <a href="sinchuk.html" onclick="window.SR&&SR.track('calc_cta',{key:'presale_link'})">신축 등기 서류 안내 →</a></p>
       </div>
       <div class="field">
         <label for="area">전용면적</label>
