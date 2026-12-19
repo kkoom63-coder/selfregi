@@ -19,41 +19,56 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>대지지분 별도등기 서류 자동생성 | 셀프등기24</title>
-<meta name="description" content="대지지분 별도등기 신청서와 위임장을 입력값에 맞춰 자동으로 완성합니다. 개인정보를 기재하지 않아도 서류를 자동완성할 수 있습니다.">
+<meta name="description" content="신축 아파트 대지지분 별도등기(대지권 사후등기) 위임장 · 신청서 · 대지권표시 변경등기 신청서를 Word 파일로 자동완성합니다. 신탁사 단지는 토지 신탁등기변경 서류까지 6종을 함께 만듭니다.">
 <link rel="canonical" href="https://www.selfregi24.com/land_form.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="셀프등기24">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://www.selfregi24.com/land_form.html">
 <meta property="og:title" content="대지지분 별도등기 서류 자동생성 | 셀프등기24">
-<meta property="og:description" content="대지지분 별도등기 신청서와 위임장을 입력값에 맞춰 자동으로 완성합니다.">
+<meta property="og:description" content="대지지분 이전 위임장 · 신청서와 대지권표시 변경등기 신청서를 3~6종 한 번에 자동완성합니다.">
 <meta property="og:image" content="https://www.selfregi24.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
 <link rel="stylesheet" href="assets/sr-v2.css?v=1212">
 <link rel="stylesheet" href="assets/sr-page.css?v=1212">
 <style>
-/* land_form 고유 부품만 — 내비 · 바닥글 · 히어로 · 체크리스트는 sr-v2 / sr-page 상속 (2026-12-18) */
-.lf-grp{padding:24px 0;border-top:1px solid var(--line)}.lf-grp:first-child{border-top:0;padding-top:0}
+/* land_form 고유 부품만 — 내비 · 바닥글 · 히어로 · 체크리스트는 sr-v2 / sr-page 상속 (2026-12-20 유료화 개편) */
+.lf [hidden]{display:none!important}
+.lf-grp{padding:24px 0;border-top:1px solid var(--line)}.lf-up+.lf-grp{border-top:0;padding-top:0}
 .lf-grp h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--t-18);margin:0 0 4px}
-.lf-grp h2 small{font-size:var(--t-14);font-weight:500;color:var(--sub)}
-.lf-f{margin-top:16px}.lf-f label{display:block;font-size:var(--t-14);font-weight:600;color:var(--ink);margin-bottom:6px}
-.lf-f label i{color:var(--blue-h);font-style:normal}.lf-f label small{font-size:var(--t-14);font-weight:500;color:var(--sub)}
+.lf-grp h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:var(--t-16);margin:24px 0 0}
+.lf-grp small{font-size:var(--t-14);font-weight:500;color:var(--sub)}
+.lf-f{margin-top:16px;min-width:0}.lf-f label,.lf-lb{display:block;font-size:var(--t-14);font-weight:600;color:var(--ink);margin-bottom:6px}
+.lf-f label i{color:var(--blue-h);font-style:normal}
 .lf-f input,.lf-f select{width:100%;height:52px;border:1px solid var(--line-strong);border-radius:var(--r-m);padding:0 16px;font:inherit;font-size:var(--t-16);color:var(--ink);background:var(--card)}
 .lf-f input:focus,.lf-f select:focus{outline:3px solid var(--blue);outline-offset:0;border-color:var(--blue)}
 .lf-f input::placeholder{color:var(--sub)}
+.lf-f [aria-invalid=true]{border-color:var(--warn-ink);background:var(--warn-soft)}
 .lf-hp{font-size:var(--t-14);color:var(--sub);margin-top:6px;line-height:1.5}
-.lf-2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.lf-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
-.lf-tp{display:none;margin-top:12px;border-radius:var(--r-m);background:var(--blue-soft);padding:16px 20px;font-size:var(--t-14);color:var(--body);line-height:1.7}
-.lf-tp strong{display:block;font-size:var(--t-16);color:var(--ink)}.lf-tp .a{color:var(--blue-h)}
-#custom-fields{display:none}#custom-fields.open{display:block}
-.lf-dl{border-top:1px solid var(--line);padding-top:24px;margin-top:8px}
-.lf-dl .btn{width:100%}.lf-dl .note{font-size:var(--t-14);color:var(--sub);margin-top:12px;line-height:1.6}
+.lf-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.lf-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+.lf-sw{margin-top:16px}
+.lf-up{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:24px;padding:16px 20px;border:1px dashed var(--line-strong);border-radius:var(--r-m)}
+.lf-file{position:relative}.lf-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.lf-file:focus-within{outline:3px solid var(--blue)}
+.lf-up .btn{margin:0;cursor:pointer}
+.lf-up p{flex:1 1 240px;margin:0;font-size:var(--t-14);color:var(--body);line-height:1.5}
+.lf-row{margin-top:12px;padding:4px 16px 16px;border:1px solid var(--line);border-radius:var(--r-m)}
+.lf-rh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;font-size:var(--t-14);font-weight:700;color:var(--ink)}
+.lf-add{margin-top:12px}
+.lf-more{margin-top:20px;border-top:1px solid var(--line)}
+.lf-more summary{display:flex;align-items:center;min-height:44px;font-size:var(--t-16);font-weight:700;color:var(--ink);cursor:pointer}
+.lf-docs{margin:12px 0 0;padding-left:22px;font-size:var(--t-16);line-height:1.8;color:var(--body)}
+.lf-dl .btn{width:100%;margin-top:16px;white-space:normal}.lf-dl .btn[disabled]{opacity:.6}
+.lf-dl .note{font-size:var(--t-14);color:var(--sub);margin-top:12px;line-height:1.6}
+.lf-files{margin:8px 0 0;padding:0;list-style:none}
+.lf-files .link{background:none;border:0;padding:0;color:var(--blue-h);text-align:left;white-space:normal;word-break:break-all}
+.lf-cp{display:flex;gap:8px}.lf-cp input{flex:1}
 .lf-acts{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.lf-acts .btn{flex:1 1 280px}
+.lf-dl .lf-acts .btn{flex:1 1 280px;width:auto;margin-top:0}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--card);padding:12px 20px;border-radius:var(--r-s);font-size:var(--t-14);font-weight:600;transition:transform .3s var(--ease);z-index:1200;max-width:calc(100vw - 32px);visibility:hidden}
 .toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
-@media(max-width:520px){.lf-2{grid-template-columns:1fr 1fr}.lf-acts .btn{flex-basis:100%}}
+@media(max-width:520px){.lf-3{grid-template-columns:1fr 1fr}.lf-3>.lf-f:first-child{grid-column:1/-1}.lf-dl .lf-acts .btn{flex-basis:100%}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
@@ -76,39 +91,29 @@
 <main id="main">
 <section class="sr-hero"><div class="wrap">
   <div class="sr-hero-head">
-    <div class="sr-kicker">신축 아파트 대지권 정리 뒤 · 대지지분 별도등기</div>
-    <h1>대지지분 별도등기 서류,<br><em>네 가지 정보</em>로 자동완성합니다</h1>
-    <p class="sub">건물만 먼저 이전한 신축 단지에서 대지권이 정리되면, 신탁사에서 대지지분을 넘겨받는 등기를 <span class="nw">따로 합니다.</span></p>
-    <p class="sub">본 서비스는 개인정보를 별도로 저장하고 있지 않으며, 개인정보를 기재하지 않아도 <span class="nw">서류를 자동완성할 수 있습니다.</span></p>
+    <div class="sr-kicker">신축 아파트 대지지분 별도등기 · 대지권 사후등기</div>
+    <h1>대지지분 이전 서류,<br><em>3~6종을 한 번에</em> 자동완성합니다</h1>
+    <p class="sub">건물만 먼저 넘겨받은 신축 단지에서 대지권이 정리되면, 대지지분 이전과 대지권표시 변경을 <span class="nw">함께 신청합니다.</span></p>
+    <p class="sub">주민등록번호는 입력받지 않습니다. 서류를 출력한 뒤 <span class="nw">직접 적습니다.</span></p>
   </div>
-  <div class="sr-stage">
+  <div class="sr-stage lf">
 
-  <div class="lf-grp"><h2><span class="sr-num">1</span>소유자 정보 <small>등기 신청인(매수인)의 기본 정보</small></h2>
-    <div class="lf-f"><label for="owner-name">성명 <i aria-hidden="true">*</i></label><input type="text" id="owner-name" placeholder="홍길동"><p class="lf-hp">주민등록번호는 서류 출력 후 <span class=nw>본인이 직접 기재합니다</span></p></div>
-    <div class="lf-f"><label for="owner-address">소유자 주소 <small>(도로명 주소)</small> <i aria-hidden="true">*</i></label><input type="text" id="owner-address" placeholder="예: 경기도 화성시 동탄순환대로1길 64 2720동 203호"></div>
+  <div class="lf-up">
+    <label class="btn btn-q btn-s lf-file">등기부 PDF로 채우기<input type="file" id="reg-pdf" accept="application/pdf,.pdf" aria-describedby="pdf-st"></label>
+    <p id="pdf-st" aria-live="polite">집합건물 등기부 PDF를 올리면 주소 · 동호 · 면적이 채워집니다. 없으면 <span class="nw">직접 입력합니다.</span></p>
   </div>
-  <div class="lf-grp"><h2><span class="sr-num">2</span>부동산 정보 <small>취득하는 부동산의 주소 정보</small></h2>
-    <div class="lf-f"><label for="jibun-address">지번 주소 <i aria-hidden="true">*</i></label><input type="text" id="jibun-address" placeholder="예: 경기도 화성시 반월동 974"></div>
-    <div class="sr-callout"><b>등기사항전부증명서(등기부등본)의 표제부 기재 지번</b>을 입력해 주세요. 위임장·신청서의 부동산 표시는 등기부 기준으로 작성해야 합니다(부동산등기규칙 제43조). 매매계약서 주소와 다를 수 있으니 반드시 등기부등본을 먼저 확인하세요. 또한 <b>시·군까지 반드시 포함</b>해 입력해 주세요. (예: '분당구' ✕ → '성남시 분당구' ○)</div>
-    <div class="lf-2"><div class="lf-f"><label for="dong">동 <i aria-hidden="true">*</i></label><input type="number" id="dong" placeholder="107"></div><div class="lf-f"><label for="ho">호 <i aria-hidden="true">*</i></label><input type="number" id="ho" placeholder="1204"></div></div>
-    <div class="lf-3"><div class="lf-f"><label for="year">취득 연도 <small>(선택)</small></label><input type="number" id="year" placeholder="2025" min="2000" max="2100"></div><div class="lf-f"><label for="month">월</label><input type="number" id="month" placeholder="3" min="1" max="12"></div><div class="lf-f"><label for="day">일</label><input type="number" id="day" placeholder="15" min="1" max="31"></div></div>
-  </div>
-  <div class="lf-grp"><h2><span class="sr-num">3</span>대지지분 정보 <small>등기부등본 또는 분양계약서에서 확인</small></h2>
-    <div class="lf-2"><div class="lf-f"><label for="total-land">단지 전체 대지지분 (㎡) <i aria-hidden="true">*</i></label><input type="text" id="total-land" placeholder="예: 63066.9"><p class="lf-hp">분모에 들어가는 <span class=nw>전체 면적</span></p></div><div class="lf-f"><label for="unit-land">동호수 대지지분 (㎡) <i aria-hidden="true">*</i></label><input type="text" id="unit-land" placeholder="예: 39.4783"><p class="lf-hp">분자에 들어가는 <span class=nw>귀하의 지분</span></p></div></div>
-    <div class="sr-callout"><b>대지지분을 모르는 경우:</b> 분양계약서 또는 등기부등본 표제부에서 확인하세요.</div>
-  </div>
-<input type="hidden" id="trust-year"><input type="hidden" id="trust-month">
-<input type="hidden" id="trust-day"><input type="hidden" id="receipt-no">
-<input type="hidden" id="trust-book-no"><input type="hidden" id="trust-book-sub">
-  <div class="lf-grp"><h2><span class="sr-num">4</span>매도인(신탁사) 정보 <small>분양계약서의 매도인 정보를 선택하세요</small></h2>
-    <div class="sr-callout warn"><b>분양계약서를 확인하세요.</b> 대지지분 별도등기의 매도인은 부동산신탁회사입니다.</div>
-    <div class="lf-f"><label for="trust-select">매도인 선택 <i aria-hidden="true">*</i></label>
-    <select id="trust-select" onchange="onTrustSelect()">
-      <option value="">-- 직접 입력하거나 신탁사를 선택하세요 --</option>
-      <optgroup label="직접 입력">
-        <option value="custom">매도인 직접입력</option>
-      </optgroup>
-      <optgroup label="부동산신탁회사 (분양계약서 매도인 확인)">
+
+  <div class="lf-grp"><h2><span class="sr-num">1</span>매도인 <small>분양계약서의 매도인</small></h2>
+    <input type="hidden" id="seller-kind" value="trust">
+    <div class="sr-sw lf-sw" id="kind-sw" role="group" aria-label="매도인 유형" style="--cols:2;--si:0">
+      <button type="button" data-k="trust" aria-pressed="true">부동산신탁사</button>
+      <button type="button" data-k="public" aria-pressed="false">LH · SH · 시행사</button>
+    </div>
+    <p class="lf-hp" id="kind-hp-trust">토지 신탁등기변경 서류 3종을 더해 모두 <span class="nw">6종을 만듭니다.</span></p>
+    <p class="lf-hp" id="kind-hp-public" hidden>LH · SH · GH 같은 공공기관이나 시행사 · 건설사가 매도인이면 <span class="nw">3종을 만듭니다.</span></p>
+    <div class="lf-f" id="pick-trust"><label for="trust-pick">신탁사 선택</label>
+      <select id="trust-pick">
+        <option value="">신탁사를 고릅니다</option>
         <option value="kb">케이비부동산신탁 주식회사</option>
         <option value="daehan">대한토지신탁 주식회사</option>
         <option value="shinhan">신한자산신탁 주식회사</option>
@@ -123,26 +128,96 @@
         <option value="shinyoung">신영부동산신탁 주식회사</option>
         <option value="korit">한국자산신탁 주식회사</option>
         <option value="koreit">주식회사 한국토지신탁</option>
-      </optgroup>
-    </select></div>
-    <div class="lf-tp" id="trust-preview"><strong id="tp-name"></strong><span class="a" id="tp-addr"></span><br>대표이사: <span id="tp-ceo"></span> · 법인번호: <span id="tp-reg"></span></div>
-    <div id="custom-fields">
-      <div class="lf-f"><label for="c-name">매도인 상호(법인명) <i aria-hidden="true">*</i></label><input type="text" id="c-name" placeholder="예: 주식회사○○신탁"></div>
-      <div class="lf-f"><label for="c-addr">매도인 주소 <i aria-hidden="true">*</i></label><input type="text" id="c-addr" placeholder="예: 서울특별시 강남구 테헤란로 000, 0층"></div>
-      <div class="lf-2"><div class="lf-f"><label for="c-ceo">대표이사 성명 <i aria-hidden="true">*</i></label><input type="text" id="c-ceo" placeholder="예: 홍 길 동"></div><div class="lf-f"><label for="c-reg">법인등록번호 <i aria-hidden="true">*</i></label><input type="text" id="c-reg" placeholder="예: 110111-0000000"></div></div>
+        <option value="custom">목록에 없음 · 직접 입력</option>
+      </select></div>
+    <div class="lf-f" id="pick-public" hidden><span class="lf-lb">빠른 선택</span>
+      <div class="sr-chips" id="pub-chips">
+        <button type="button" class="sr-chip" data-p="lh" aria-pressed="false">LH</button>
+        <button type="button" class="sr-chip" data-p="sh" aria-pressed="false">SH</button>
+        <button type="button" class="sr-chip" data-p="gh" aria-pressed="false">GH</button>
+        <button type="button" class="sr-chip" data-p="" aria-pressed="false">직접 입력</button>
+      </div></div>
+    <div class="lf-f"><label for="s-name">상호 <i aria-hidden="true">*</i></label><input type="text" id="s-name" autocomplete="off" placeholder="예: 주식회사 ○○자산신탁"></div>
+    <div class="lf-f"><label for="s-addr">본점 주소 <i aria-hidden="true">*</i></label><input type="text" id="s-addr" autocomplete="off" placeholder="예: 서울특별시 강남구 테헤란로 000"></div>
+    <div class="lf-2"><div class="lf-f"><label for="s-reg">법인등록번호 <small>선택</small></label><input type="text" id="s-reg" inputmode="numeric" autocomplete="off" placeholder="110111-0000000"></div><div class="lf-f"><label for="s-ceo">대표이사 <small>선택</small></label><input type="text" id="s-ceo" autocomplete="off" placeholder="비워 두면 빈칸"></div></div>
+    <p class="lf-hp">대표이사는 자주 바뀌어 미리 채우지 않습니다. 법인 등기사항증명서로 확인해 적거나 비워 둡니다.</p>
+    <div id="trust-land">
+      <h3>토지 신탁등기 <small>토지 등기부 갑구에서 확인 · 모르면 비워 둡니다</small></h3>
+      <div class="lf-2"><div class="lf-f"><label for="lt-rank">갑구 순위번호</label><input type="text" id="lt-rank" inputmode="numeric" autocomplete="off" placeholder="예: 5"></div><div class="lf-f"><label for="lt-book">신탁원부 번호</label><input type="text" id="lt-book" autocomplete="off" placeholder="예: 제2021-1234호"></div></div>
+      <div class="lf-2"><div class="lf-f"><label for="lt-date">접수일자</label><input type="text" id="lt-date" autocomplete="off" placeholder="예: 2021년 3월 15일"></div><div class="lf-f"><label for="lt-no">접수번호</label><input type="text" id="lt-no" autocomplete="off" placeholder="예: 제45678호"></div></div>
+      <p class="lf-hp">비워 둔 칸은 서류에 빈칸으로 남고, 신탁사가 날인할 때 확인해 적습니다.</p>
     </div>
   </div>
-  <div class="lf-dl">
-    <div class="sr-callout warn"><b>서류 다운로드는 검증을 마친 뒤 엽니다.</b> 지금은 입력 내용 확인과 준비물 점검까지 할 수 있습니다.</div>
-    <div class="lf-acts"><button type="button" id="btn-roadmap" class="btn btn-q" onclick="goRoadmap()">준비서류 · 동선 로드맵 보기</button><a href="sinchuk.html" class="link">신축 셀프등기 안내 →</a></div>
+
+  <div class="lf-grp"><h2><span class="sr-num">2</span>소유자 <small>건물 등기부의 현재 소유자</small></h2>
+    <div id="buyers"></div>
+    <button type="button" class="sr-reset lf-add" id="add-buyer">공동명의 소유자 추가</button>
+    <div class="lf-f" id="agent-wrap" hidden><label for="agent">등기소에 가는 사람</label><select id="agent"></select><p class="lf-hp">나머지 소유자는 위임장에 위임인으로 들어갑니다.</p></div>
+    <p class="lf-hp">주소는 주민등록초본의 현주소를 적습니다. 주민등록번호는 출력한 뒤 직접 적습니다.</p>
+  </div>
+
+  <div class="lf-grp"><h2><span class="sr-num">3</span>부동산 · 대지지분 <small>건물 등기부 표제부 기준</small></h2>
+    <div class="lf-f"><label for="jibun">지번 주소 <i aria-hidden="true">*</i></label><input type="text" id="jibun" autocomplete="off" placeholder="예: 경기도 화성시 반월동 974"><p class="lf-hp" id="court-hp" aria-live="polite">지번을 적으면 관할 등기소를 찾습니다.</p></div>
+    <div class="lf-f" id="court-wrap" hidden><label for="court-pick">관할 등기소 선택</label><select id="court-pick"></select></div>
+    <div class="lf-f"><label for="apt">단지명</label><input type="text" id="apt" autocomplete="off" placeholder="예: ○○푸르지오"></div>
+    <div class="lf-3"><div class="lf-f"><label for="dong">동 <i aria-hidden="true">*</i></label><input type="text" id="dong" autocomplete="off" placeholder="107"></div><div class="lf-f"><label for="floor">층</label><input type="text" id="floor" inputmode="numeric" autocomplete="off" placeholder="12"></div><div class="lf-f"><label for="ho">호 <i aria-hidden="true">*</i></label><input type="text" id="ho" inputmode="numeric" autocomplete="off" placeholder="1204"></div></div>
+    <div class="lf-3"><div class="lf-f"><label for="cy">전유부분 취득 연도</label><input type="text" id="cy" inputmode="numeric" autocomplete="off" placeholder="2025"></div><div class="lf-f"><label for="cm">월</label><input type="text" id="cm" inputmode="numeric" autocomplete="off" placeholder="6"></div><div class="lf-f"><label for="cd">일</label><input type="text" id="cd" inputmode="numeric" autocomplete="off" placeholder="30"></div></div>
+    <p class="lf-hp">건물 등기부 갑구 소유권이전 칸의 등기원인 <span class="nw">날짜를 적습니다.</span></p>
+    <h3>대지권의 목적인 토지 <small>필지가 여러 개면 모두 적습니다</small></h3>
+    <div id="parcels"></div>
+    <button type="button" class="sr-reset lf-add" id="add-parcel">필지 추가</button>
+    <p class="lf-hp">필지를 비워 두면 위 지번 주소와 전체 대지면적으로 1필지를 적습니다.</p>
+    <div class="lf-2"><div class="lf-f"><label for="total">전체 대지면적 ㎡ <i aria-hidden="true">*</i></label><input type="text" id="total" inputmode="decimal" autocomplete="off" placeholder="63066.9"></div><div class="lf-f"><label for="unit">세대 대지지분 ㎡ <i aria-hidden="true">*</i></label><input type="text" id="unit" inputmode="decimal" autocomplete="off" placeholder="45.12"></div></div>
+    <p class="lf-hp">대지권 비율은 전체 대지면적분의 세대 <span class="nw">대지지분으로 적힙니다.</span> 분양계약서나 대지권 정리 <span class="nw">안내문에서 확인합니다.</span></p>
+    <details class="lf-more"><summary>선택 입력 · 구조 · 면적 · 고유번호 · 납부번호</summary>
+      <div class="lf-2"><div class="lf-f"><label for="p-struct">건물 구조</label><input type="text" id="p-struct" autocomplete="off" placeholder="철근콘크리트구조"></div><div class="lf-f"><label for="p-area">전유면적 ㎡</label><input type="text" id="p-area" inputmode="decimal" autocomplete="off" placeholder="84.97"></div></div>
+      <div class="lf-f"><label for="p-road">도로명주소</label><input type="text" id="p-road" autocomplete="off" placeholder="예: 경기도 화성시 동탄순환대로1길 64"></div>
+      <div class="lf-f"><label for="p-uid">부동산 고유번호</label><input type="text" id="p-uid" inputmode="numeric" autocomplete="off" placeholder="1234-2025-000000"></div>
+      <div class="lf-2"><div class="lf-f"><label for="fee-tr">수수료 납부번호 · 대지지분 이전</label><input type="text" id="fee-tr" inputmode="numeric" autocomplete="off"></div><div class="lf-f"><label for="fee-ch">수수료 납부번호 · 대지권표시 변경</label><input type="text" id="fee-ch" inputmode="numeric" autocomplete="off"></div></div>
+      <p class="lf-hp">납부번호는 인터넷등기소에서 수수료를 낸 뒤 받습니다. 비워 두면 서류에 빈칸으로 남습니다.</p>
+    </details>
+  </div>
+
+  <div class="lf-grp lf-dl" id="dl"><h2><span class="sr-num">4</span>서류 받기 <small>부동산 1건 9,900원</small></h2>
+    <ol class="lf-docs" id="doc-list" aria-live="polite"></ol>
+    <div class="sr-callout" id="pass-box" hidden></div>
+    <p class="lf-hp" id="dl-err" role="alert" hidden></p>
+    <button type="button" class="btn" id="btn-dl">서류 6종 자동완성 · 9,900원</button>
+    <p class="lf-hp" id="dl-hp">결제일부터 30일 동안 같은 부동산 · 같은 소유자 서류를 다시 받을 수 있습니다.</p>
+    <div id="files" hidden><h3>내려받은 서류 <small>받지 못한 파일은 눌러서 다시 받습니다</small></h3><ul class="lf-files" id="file-list"></ul></div>
+    <div class="lf-f" id="reissue" hidden><label for="reissue-url">재발급 링크 <small>다른 기기에서 다시 받을 때</small></label><div class="lf-cp"><input type="text" id="reissue-url" readonly><button type="button" class="sr-reset" id="btn-copy">복사</button></div></div>
+    <div class="lf-acts"><button type="button" id="btn-roadmap" class="btn btn-q">준비서류 · 동선 로드맵 보기</button><a href="sinchuk.html" class="link">신축 셀프등기 안내 →</a></div>
     <p class="note">본 서비스는 법률 자문을 제공하지 않습니다. 최종 확인은 관할 등기소 안내를 따라 주세요.</p>
   </div>
+
   </div>
 </div></section>
 
 <section class="sr-sec gray" id="checklist"><div class="wrap">
-  <div class="sr-sec-head"><h2>등기소 방문 전 체크리스트</h2><p>대지지분 별도등기 준비 항목입니다.</p></div>
-  <div class="sr-ck-grid"><div class="sr-ck-col"><h3>서류 출력 및 날인</h3><label for="p1"><input type="checkbox" id="p1"><span>위임장 출력 → 주민등록번호 자필 기재 → 인감 날인</span></label><label for="p2"><input type="checkbox" id="p2"><span>신탁일부해지증서(대지지분 포기) 출력 → 내용 확인</span></label></div><div class="sr-ck-col"><h3>본인 준비 서류</h3><label for="p3"><input type="checkbox" id="p3"><span>주민등록증 또는 운전면허증 (신분증)</span></label><label for="p4"><input type="checkbox" id="p4"><span>주민등록초본 1통 (주소 이력 포함)</span></label><label for="p5"><input type="checkbox" id="p5"><span>인감증명서 1통 (일반용)</span></label></div><div class="sr-ck-col"><h3>납부 항목</h3><label for="p6"><input type="checkbox" id="p6"><span>취득세 납부 (위택스 또는 구청)</span></label><label for="p7"><input type="checkbox" id="p7"><span>국민주택채권 매입 (은행 방문 또는 인터넷)</span></label><label for="p8"><input type="checkbox" id="p8"><span>등기신청수수료 납부 (인터넷등기소)</span></label></div><div class="sr-ck-col"><h3>등기소 방문</h3><label for="p9"><input type="checkbox" id="p9"><span>등기신청서 작성 (인터넷등기소 양식)</span></label><label for="p10"><input type="checkbox" id="p10"><span>관할 등기소 방문 → 서류 제출</span></label></div></div>
+  <div class="sr-sec-head"><h2>등기소 방문 전 체크리스트</h2><p>대지지분 이전과 대지권표시 변경을 함께 접수할 때 챙길 항목입니다.</p></div>
+  <div class="sr-ck-grid">
+    <div class="sr-ck-col"><h3>서류 출력 · 날인</h3>
+      <label for="ck1"><input type="checkbox" id="ck1"><span><b>자동완성 서류 출력</b><small>Word 파일을 PC에서 열어 출력하고 주민등록번호를 직접 적습니다</small></span></label>
+      <label for="ck2"><input type="checkbox" id="ck2"><span><b>매도인 법인인감 날인</b><small>위임장과 포기증서에 매도인 법인인감을 받습니다</small></span></label>
+      <label for="ck3"><input type="checkbox" id="ck3"><span><b>법인인감증명서 · 등기필정보 수령</b><small>매도인에게서 함께 받습니다</small></span></label>
+    </div>
+    <div class="sr-ck-col"><h3>본인 준비 서류</h3>
+      <label for="ck4"><input type="checkbox" id="ck4"><span><b>신분증</b></span></label>
+      <label for="ck5"><input type="checkbox" id="ck5"><span><b>주민등록초본 1통</b><small>주소 이력이 나오게 발급합니다</small></span></label>
+      <label for="ck6"><input type="checkbox" id="ck6"><span><b>집합건축물대장 전유부 1통</b></span></label>
+      <label for="ck7"><input type="checkbox" id="ck7"><span><b>토지대장 1통</b><small>대지권등록부를 포함합니다</small></span></label>
+    </div>
+    <div class="sr-ck-col"><h3>세금 · 수수료 납부</h3>
+      <label for="ck8"><input type="checkbox" id="ck8"><span><b>대지지분 이전 수수료 18,000원</b><small>인터넷등기소에서 냅니다. 건물을 넘겨받을 때 토지분 취득세 · 채권까지 냈다면 따로 내지 않고 그때의 납부확인서를 챙깁니다. 토지대금을 추가로 냈다면 따로 확인합니다</small></span></label>
+      <label for="ck9"><input type="checkbox" id="ck9"><span><b>대지권표시 변경 등록면허세 · 지방교육세 7,200원</b><small>위택스에서 냅니다</small></span></label>
+      <label for="ck10"><input type="checkbox" id="ck10"><span><b>대지권표시 변경 수수료 4,000원</b><small>대지지분 이전 수수료와 따로 냅니다</small></span></label>
+      <label for="ck11"><input type="checkbox" id="ck11"><span><b>신탁사 단지라면 토지 신탁등기변경 비용</b><small>등록면허세 · 지방교육세 7,200원과 수수료 4,000원을 필지마다 냅니다</small></span></label>
+    </div>
+    <div class="sr-ck-col"><h3>등기소 접수</h3>
+      <label for="ck12"><input type="checkbox" id="ck12"><span><b>관할 등기소에 한 묶음으로 동시 접수</b><small>대지지분 이전과 대지권표시 변경을 함께 신청합니다 · 부동산등기법 제60조</small></span></label>
+      <label for="ck13"><input type="checkbox" id="ck13"><span><b>보정 요구가 오면 서류 다시 받기</b><small>결제일부터 30일 동안 재발급 링크로 고친 서류를 받습니다</small></span></label>
+    </div>
+  </div>
   <div class="sr-endbar">
     <div class="sr-endbar-txt"><h3>건물 소유권이전부터 하실 차례라면</h3><p>신탁 단지 서류 5종과 매수자 사전입력 순서를 신축 안내에서 확인합니다.</p></div>
     <div class="sr-endbar-acts"><a href="guide.html" class="link">셀프등기 가이드 →</a><a href="sinchuk.html" class="btn">신축 셀프등기 안내</a></div>
@@ -176,219 +251,419 @@
 </div></footer>
 <div class="toast" id="toast"></div>
 
-<script>
-// ==========================================
-// 1. 병합된 Word 파일의 Base64 텍스트
-// 대표님이 변환하신 Base64 코드를 아래 쌍따옴표 안에 넣어주세요!
-// ==========================================
-const MERGED_B64 = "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"; 
-
-// ==========================================
-// 신탁사 데이터베이스
-// ==========================================
-const TRUST_DB = {
-  kb:      { name:'케이비부동산신탁 주식회사', addr:'서울특별시 강남구 테헤란로 129, (역삼동)', ceo:'성 채 현', reg:'110111-1348237' },
-  daehan:  { name:'대한토지신탁 주식회사', addr:'서울특별시 강남구 영동대로 517, 26층, 33층 (삼성동, 아셈타워)', ceo:'박 종 철', reg:'110111-1492513' },
-  shinhan: { name:'신한자산신탁 주식회사', addr:'서울특별시 강남구 영동대로 416, 13층 (대치동, 케이티앤지타워)', ceo:'이 승 수', reg:'110111-3543801' },
-  hana:    { name:'주식회사 하나자산신탁', addr:'서울특별시 강남구 테헤란로 127, 15층 (역삼동, 하나금융그룹 강남사옥)', ceo:'민 관 식', reg:'110111-1714818' },
-  korea:   { name:'코리아신탁 주식회사', addr:'서울특별시 강남구 테헤란로 508, 10층 (대치동, 해성2빌딩)', ceo:'백 영 기', reg:'110111-2937831' },
-  mudong:  { name:'주식회사 무궁화신탁', addr:'서울특별시 강남구 테헤란로 134, 22층 (역삼동, 포스코피앤에스타워)', ceo:'권 준 명', reg:'110111-2867418' },
-  koramco: { name:'주식회사 코람코자산신탁', addr:'서울특별시 강남구 삼성로 511, 4층 (삼성동, 아이콘 삼성)', ceo:'정 준 호', reg:'110111-2359837' },
-  kyobo:   { name:'교보자산신탁 주식회사', addr:'서울특별시 서초구 강남대로 465 (서초동, 강남교보타워)', ceo:'조 휘 성', reg:'110111-1617434' },
-  woori:   { name:'우리자산신탁 주식회사', addr:'서울특별시 강남구 테헤란로 301, 13층 (역삼동)', ceo:'이 종 근', reg:'110111-2003236' },
-  kic:     { name:'한국투자부동산신탁 주식회사', addr:'서울특별시 강남구 테헤란로 518, 섬유센터 7층 (대치동)', ceo:'이 국 형', reg:'110111-7125720' },
-  daeshin: { name:'대신자산신탁 주식회사', addr:'서울특별시 중구 삼일대로 343 (저동1가, 대신파이낸스센터)', ceo:'김 철 종', reg:'110111-7124665' },
-  shinyoung:{ name:'신영부동산신탁 주식회사', addr:'서울특별시 영등포구 국제금융로8길 16, 8층 (여의도동, 신영증권빌딩)', ceo:'박 순 문', reg:'110111-7126835' },
-  korit:   { name:'한국자산신탁 주식회사', addr:'서울특별시 강남구 테헤란로 306 (역삼동, 카이트타워)', ceo:'김 규 철', reg:'110111-2196304' },
-  koreit:  { name:'주식회사 한국토지신탁', addr:'서울특별시 강남구 테헤란로 137 (역삼동)', ceo:'최 윤 성', reg:'110111-1258220' },
-};
-
-function onTrustSelect() {
-  const val = document.getElementById('trust-select').value;
-  const preview = document.getElementById('trust-preview');
-  const customFields = document.getElementById('custom-fields');
-
-  if (val === 'custom') {
-    preview.style.display = 'none';
-    customFields.classList.add('open');
-  } else if (val && TRUST_DB[val]) {
-    customFields.classList.remove('open');
-    const t = TRUST_DB[val];
-    document.getElementById('tp-name').textContent = t.name;
-    document.getElementById('tp-addr').textContent = t.addr;
-    document.getElementById('tp-ceo').textContent = t.ceo;
-    document.getElementById('tp-reg').textContent = t.reg;
-    preview.style.display = 'block';
-  } else {
-    preview.style.display = 'none';
-    customFields.classList.remove('open');
-  }
-}
-
-function getTrust() {
-  const val = document.getElementById('trust-select').value;
-  if (val === 'custom') {
-    return {
-      name: document.getElementById('c-name').value.trim(),
-      addr: document.getElementById('c-addr').value.trim(),
-      ceo:  document.getElementById('c-ceo').value.trim(),
-      reg:  document.getElementById('c-reg').value.trim(),
-    };
-  } else if (val && TRUST_DB[val]) {
-    return TRUST_DB[val];
-  }
-  return null;
-}
-
-// ==========================================
-// 유틸리티 함수
-// ==========================================
-const gv = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
-
-function showToast(msg, bg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.style.background = bg || '#047857';
-  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000);
-}
-
-function blobDL(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = name;
-  document.body.appendChild(a); a.click();
-  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
-}
-
-function validate() {
-  return true;
-}
-
-function getData() {
-  const t = getTrust() || {};
-  const now = new Date();
-  return {
-    ownerName: gv('owner-name'), ownerAddr: gv('owner-address'),
-    jibun: gv('jibun-address'), dong: gv('dong'), ho: gv('ho'),
-    yr: gv('year')||'     ', mo: gv('month')||'  ', dy: gv('day')||'  ',
-    total: gv('total-land'), unit: gv('unit-land'),
-    tyr: gv('trust-year')||'    ', tmo: gv('trust-month')||'  ', tdy: gv('trust-day')||'  ',
-    receiptNo: gv('receipt-no'), bkNo: gv('trust-book-no'), bkSub: gv('trust-book-sub'),
-    tName: t.name||'', tAddr: t.addr||'', tCEO: t.ceo||'', tReg: t.reg||'',
-    todayY: String(now.getFullYear()),
-    todayM: String(now.getMonth() + 1),
-    todayD: String(now.getDate()),
-  };
-}
-
-// ==========================================
-// 단일 통합 Word 다운로드 로직
-// ==========================================
-// Word XML 이스케이프 — 「A&B개발」처럼 & · < 가 들어가도 파일이 깨지지 않게(2026-12-18, 감사 P1-2)
-function xe(v) {
-  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
-}
-async function fillTemplate(b64, data) {
-  const zip = new JSZip();
-  await zip.loadAsync(b64, {base64: true});
-  let xml = await zip.file("word/document.xml").async("string");
-
-  // 긴 키부터 치환 → 부분문자열 충돌 방지 (TRUST_YEAR 먼저, YEAR 나중)
-  const keys = Object.keys(data).sort((a, b) => b.length - a.length);
-
-  for (const key of keys) {
-    // 토큰이 여러 run(<w:r>)으로 쪼개져도 매칭되도록,
-    // 글자 사이에 끼어든 XML 태그를 건너뛰며 매칭
-    const pattern = key.split('').map(ch =>
-      ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    ).join('(?:<[^>]*>)*');
-
-    // 치환값은 함수로 넘겨 값 안의 $ 같은 특수문자 오작동 방지
-    xml = xml.replace(new RegExp(pattern, 'g'), () => xe(data[key]));
-  }
-
-  zip.file("word/document.xml", xml);
-  return zip.generateAsync({type: "blob"});
-}
-
-async function downloadAll() {
-  if (window.SRPay && !SRPay.requirePaid()) return;
-  if (!validate()) return;
-  if (!MERGED_B64) {
-    alert("개발자 모드: MERGED_B64 변수에 Word 파일 Base64를 등록해주세요.");
-    return;
-  }
-  if (typeof JSZip === 'undefined') { 
-    showToast('❌ 라이브러리 로딩 중, 잠시 후 다시 시도해주세요', '#DC2626'); 
-    return; 
-  }
-
-  try {
-    const d = getData();
-    
-    // 💡 핵심: 미입력 시 '공란(Space)' 처리 함수 (밑줄 유지용)
-    const f = (val, fallback = '          ') => (val && val !== '') ? val : fallback;
-
-    // 통합 템플릿 매핑
-   const templateData = {
-  JIBUN_ADDR: f(d.jibun, '                         '),
-  DONG: f(d.dong, '   '),
-  HO: f(d.ho, '   '),
-  TOTAL: f(d.total),
-  UNIT: f(d.unit),
-  YEAR: f(d.yr, '    '),
-  MONTH: f(d.mo, '  '),
-  DAY: f(d.dy, '  '),
-  TRUST_YEAR: f(d.tyr, '    '),
-  TRUST_MONTH: f(d.tmo, '  '),
-  TRUST_DAY: f(d.tdy, '  '),
-  RECEIPT_NO: f(d.receiptNo),
-  BK_NO: f(d.bkNo, '    '),
-  BK_SUB: f(d.bkSub),
-  TRUST_NAME: f(d.tName),
-  TRUST_ADDR: f(d.tAddr, '                         '),
-  TRUST_CEO: f(d.tCEO),
-  OWNER_NAME: f(d.ownerName),
-  OWNER_ADDR: f(d.ownerAddr, '                         '),
-  TODAY_Y: f(d.todayY),
-  TODAY_M: f(d.todayM),
-  TODAY_D: f(d.todayD),
-};
-
-    const blob = await fillTemplate(MERGED_B64, templateData);
-    const filename = `셀프등기_대지지분_통합서류_${f(d.ownerName, '매수인').trim()}.docx`;
-    blobDL(blob, filename);
-
-    showToast('✅ 통합 서류 다운로드가 완료되었습니다!');
-
-  } catch (e) {
-    showToast('❌ 서류 생성 중 오류가 발생했습니다.', '#DC2626');
-    console.error(e);
-  }
-}
-
-// =============================================
-// 로드맵 네비게이션
-// 로드맵(절차 안내)은 무료 — 버튼은 항상 활성. 서류 다운로드만 SRPay 이용권으로 잠근다.
-// =============================================
-function goRoadmap() {
-  const jibun = gv('jibun-address');
-  const dong = gv('dong');
-  const ho = gv('ho');
-  let fullAddr = jibun;
-  if (dong && ho) fullAddr += ` ${dong}동 ${ho}호`;
-
-  const params = new URLSearchParams();
-  if (fullAddr.trim()) params.set('addr', fullAddr.trim());
-
-  const qs = params.toString();
-  window.location.href = 'roadmap.html' + (qs ? '?' + qs : '');
-}
-
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>try{if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}catch(e){}</script>
+<script src="tpl_wimi.js"></script>
+<script src="tpl_apply.js"></script>
+<script src="docgen.js"></script>
+<script src="court.js"></script>
+<script src="regparse.js"></script>
 <script src="pay.js"></script>
 <script>
-/* 대지지분 별도등기 서류는 검증 전이라 결제를 받지 않는다(2026-09-26). 검증을 마치면 이 블록을 지운다. */
-if (window.SRPay && SRPay.setGuard) SRPay.setGuard(function () { showToast('⚠️ 대지지분 별도등기 서류는 검증을 마치는 대로 제공합니다. 지금은 결제를 받지 않습니다.', '#B45309'); return false; });
+/* 대지권 사후등기 서류 3~6종(2026-12-20 유료화) — 입력 → SRDoc.landRightFiles → 결제(SRPay 'land') 확인 뒤 내려받기.
+   사용자 입력은 모두 value · textContent 로만 화면에 넣는다. 행 마크업에는 숫자 색인만 들어간다. */
+(function () {
+  'use strict';
+  /* 신탁사 프리셋 — 상호 · 본점 · 법인등록번호만. 대표이사는 자주 바뀌어 채우지 않는다 */
+  var TRUSTS = {
+    kb: ['케이비부동산신탁 주식회사', '서울특별시 강남구 테헤란로 129, (역삼동)', '110111-1348237'],
+    daehan: ['대한토지신탁 주식회사', '서울특별시 강남구 영동대로 517, 26층, 33층 (삼성동, 아셈타워)', '110111-1492513'],
+    shinhan: ['신한자산신탁 주식회사', '서울특별시 강남구 영동대로 416, 13층 (대치동, 케이티앤지타워)', '110111-3543801'],
+    hana: ['주식회사 하나자산신탁', '서울특별시 강남구 테헤란로 127, 15층 (역삼동, 하나금융그룹 강남사옥)', '110111-1714818'],
+    korea: ['코리아신탁 주식회사', '서울특별시 강남구 테헤란로 508, 10층 (대치동, 해성2빌딩)', '110111-2937831'],
+    mudong: ['주식회사 무궁화신탁', '서울특별시 강남구 테헤란로 134, 22층 (역삼동, 포스코피앤에스타워)', '110111-2867418'],
+    koramco: ['주식회사 코람코자산신탁', '서울특별시 강남구 삼성로 511, 4층 (삼성동, 아이콘 삼성)', '110111-2359837'],
+    kyobo: ['교보자산신탁 주식회사', '서울특별시 서초구 강남대로 465 (서초동, 강남교보타워)', '110111-1617434'],
+    woori: ['우리자산신탁 주식회사', '서울특별시 강남구 테헤란로 301, 13층 (역삼동)', '110111-2003236'],
+    kic: ['한국투자부동산신탁 주식회사', '서울특별시 강남구 테헤란로 518, 섬유센터 7층 (대치동)', '110111-7125720'],
+    daeshin: ['대신자산신탁 주식회사', '서울특별시 중구 삼일대로 343 (저동1가, 대신파이낸스센터)', '110111-7124665'],
+    shinyoung: ['신영부동산신탁 주식회사', '서울특별시 영등포구 국제금융로8길 16, 8층 (여의도동, 신영증권빌딩)', '110111-7126835'],
+    korit: ['한국자산신탁 주식회사', '서울특별시 강남구 테헤란로 306 (역삼동, 카이트타워)', '110111-2196304'],
+    koreit: ['주식회사 한국토지신탁', '서울특별시 강남구 테헤란로 137 (역삼동)', '110111-1258220']
+  };
+  /* 공공 매도인은 상호만 채운다 — 본점 · 법인등록번호는 분양계약서나 법인 등기사항증명서로 확인 */
+  var PUBS = { lh: '한국토지주택공사', sh: '서울주택도시공사', gh: '경기주택도시공사' };
+  var DOCS = ['위임장 · 대지지분 소유권일부이전', '신청서 · 대지지분 소유권일부이전', '신청서 · 대지권표시 변경등기'];
+  var DOCS_T = ['포기증서 · 신탁재산 처분', '위임장 · 토지 신탁등기변경', '신청서 · 토지 신탁등기변경'];
+  var MAXB = 4, MAXP = 20, ROWS_KEY = 'sr_land_rows';
+  var CORP = /주식회사|㈜|\(주\)|공사|신탁|건설|개발|조합|법인/;
+  var PDF_ERR = {
+    NOT_REGISTRY: '등기사항증명서 PDF가 아닌 것 같습니다. 인터넷등기소에서 받은 PDF를 올리거나 직접 입력합니다.',
+    NO_TEXT_LAYER: '사진으로 만든 PDF라 글자를 읽지 못했습니다. 인터넷등기소에서 받은 PDF를 올리거나 직접 입력합니다.',
+    PDF_OPEN_FAILED: 'PDF를 열지 못했습니다. 파일을 확인하거나 직접 입력합니다.'
+  };
+
+  var kind = 'trust', busy = false, lastFiles = [], courtRes = null, courtT = null;
+  function $(id) { return document.getElementById(id); }
+  function v(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
+  function setv(id, val) {
+    var e = $(id), s = String(val == null ? '' : val).trim();
+    if (!e || !s) return 0;
+    e.value = s; e.removeAttribute('aria-invalid'); return 1;
+  }
+  function track(n, d) {
+    try { if (window.SR && SR.track) SR.track(n, d || {}); else if (window.gtag) gtag('event', n, d || {}); } catch (e) {}
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function price() { try { return SRPay.PRODUCTS.land.label; } catch (e) { return '9,900원'; } }
+
+  window.showToast = function (msg, bg) {
+    var t = $('toast'); if (!t) return;
+    t.setAttribute('role', 'status');
+    t.textContent = msg; t.style.background = bg || '#047857';
+    t.classList.add('show'); clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('show'); }, 3600);
+  };
+  function blobDL(blob, name) {
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 4000);
+  }
+
+  /* ── 행 개수 기억(같은 창 결제 이동 뒤 pay.js 복원이 칸을 찾을 수 있게) ── */
+  function saveRows() {
+    try { sessionStorage.setItem(ROWS_KEY, JSON.stringify({ b: readBuyers().length, p: readParcels().length })); } catch (e) {}
+  }
+  function loadRows() {
+    try { var r = JSON.parse(sessionStorage.getItem(ROWS_KEY) || 'null'); if (r) return r; } catch (e) {}
+    return { b: 1, p: 1 };
+  }
+  function blanks(n, max) { var a = []; n = Math.min(Math.max(+n || 1, 1), max); while (a.length < n) a.push({}); return a; }
+
+  /* ── 소유자 ── */
+  function buyerHtml(i, n) {
+    return '<div class="lf-row"><div class="lf-rh"><span>' + (n > 1 ? '소유자 ' + (i + 1) : '소유자') + '</span>'
+      + (i > 0 ? '<button type="button" class="sr-util" data-del-b="' + i + '">삭제</button>' : '') + '</div>'
+      + '<div class="lf-f"><label for="b-name-' + i + '">성명 <i aria-hidden="true">*</i></label><input type="text" id="b-name-' + i + '" autocomplete="off" placeholder="홍길동"></div>'
+      + '<div class="lf-f"><label for="b-addr-' + i + '">주소 <i aria-hidden="true">*</i></label><input type="text" id="b-addr-' + i + '" autocomplete="off" placeholder="예: 경기도 화성시 동탄순환대로1길 64"></div>'
+      + (n > 1 ? '<div class="lf-2"><div class="lf-f"><label for="b-sd-' + i + '">지분 분모</label><input type="text" id="b-sd-' + i + '" inputmode="numeric" autocomplete="off" placeholder="2"></div>'
+        + '<div class="lf-f"><label for="b-sn-' + i + '">지분 분자</label><input type="text" id="b-sn-' + i + '" inputmode="numeric" autocomplete="off" placeholder="1"></div></div>' : '')
+      + '</div>';
+  }
+  function readBuyers() {
+    var a = [];
+    for (var i = 0; $('b-name-' + i); i++) a.push({ name: v('b-name-' + i), addr: v('b-addr-' + i), sd: v('b-sd-' + i), sn: v('b-sn-' + i) });
+    return a;
+  }
+  function drawBuyers(list) {
+    var box = $('buyers'); box.textContent = '';
+    list.forEach(function (b, i) {
+      box.insertAdjacentHTML('beforeend', buyerHtml(i, list.length));
+      $('b-name-' + i).value = b.name || ''; $('b-addr-' + i).value = b.addr || '';
+      if ($('b-sd-' + i)) { $('b-sd-' + i).value = b.sd || ''; $('b-sn-' + i).value = b.sn || ''; }
+    });
+    $('add-buyer').hidden = list.length >= MAXB;
+    syncAgent(); saveRows();
+  }
+  function syncAgent() {
+    var bs = readBuyers(), sel = $('agent'), cur = +sel.value || 0;
+    $('agent-wrap').hidden = bs.length < 2;
+    sel.textContent = '';
+    bs.forEach(function (b, i) {
+      var o = document.createElement('option'); o.value = String(i);
+      o.textContent = b.name || ('소유자 ' + (i + 1)); sel.appendChild(o);
+    });
+    sel.value = String(Math.min(cur, Math.max(bs.length - 1, 0)));
+  }
+
+  /* ── 필지 ── */
+  function parcelHtml(i) {
+    return '<div class="lf-row"><div class="lf-rh"><span>필지 ' + (i + 1) + '</span>'
+      + (i > 0 ? '<button type="button" class="sr-util" data-del-p="' + i + '">삭제</button>' : '') + '</div>'
+      + '<div class="lf-f"><label for="p-jibun-' + i + '">지번</label><input type="text" id="p-jibun-' + i + '" autocomplete="off" placeholder="예: 경기도 화성시 반월동 974"></div>'
+      + '<div class="lf-2"><div class="lf-f"><label for="p-cat-' + i + '">지목</label><input type="text" id="p-cat-' + i + '" autocomplete="off" placeholder="대"></div>'
+      + '<div class="lf-f"><label for="p-area-' + i + '">면적 ㎡</label><input type="text" id="p-area-' + i + '" inputmode="decimal" autocomplete="off" placeholder="12345.6"></div></div></div>';
+  }
+  function readParcels() {
+    var a = [];
+    for (var i = 0; $('p-jibun-' + i); i++) a.push({ jibun: v('p-jibun-' + i), cat: v('p-cat-' + i), area: v('p-area-' + i) });
+    return a;
+  }
+  function drawParcels(list) {
+    var box = $('parcels'); box.textContent = '';
+    list.forEach(function (p, i) {
+      box.insertAdjacentHTML('beforeend', parcelHtml(i));
+      $('p-jibun-' + i).value = p.jibun || ''; $('p-cat-' + i).value = p.cat || ''; $('p-area-' + i).value = p.area || '';
+    });
+    $('add-parcel').hidden = list.length >= MAXP;
+    saveRows();
+  }
+
+  /* ── 매도인 유형 ── */
+  function presetName(s) {
+    if (!s) return false;
+    for (var k in TRUSTS) if (TRUSTS[k][0] === s) return true;
+    for (var p in PUBS) if (PUBS[p] === s) return true;
+    return false;
+  }
+  function setKind(k, byUser) {
+    var next = k === 'public' ? 'public' : 'trust', changed = next !== kind;
+    kind = next; $('seller-kind').value = kind;
+    var sw = $('kind-sw');
+    sw.style.setProperty('--si', kind === 'trust' ? 0 : 1);
+    [].forEach.call(sw.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === kind)); });
+    $('pick-trust').hidden = kind !== 'trust';
+    $('pick-public').hidden = kind !== 'public';
+    $('trust-land').hidden = kind !== 'trust';
+    $('kind-hp-trust').hidden = kind !== 'trust';
+    $('kind-hp-public').hidden = kind !== 'public';
+    $('s-name').placeholder = kind === 'trust' ? '예: 주식회사 ○○자산신탁' : '예: 서울주택도시공사';
+    if (byUser && changed) {
+      if (presetName(v('s-name'))) { $('s-name').value = ''; $('s-addr').value = ''; $('s-reg').value = ''; }
+      $('trust-pick').value = '';
+      pressChip(null);
+      track('land_seller_kind', { type: kind });
+    }
+    render();
+  }
+  function pressChip(p) {
+    [].forEach.call($('pub-chips').querySelectorAll('.sr-chip'), function (c) { c.setAttribute('aria-pressed', String(p !== null && c.getAttribute('data-p') === p)); });
+  }
+
+  /* ── 관할 등기소 ── */
+  function findCourt() {
+    var j = v('jibun'), hp = $('court-hp'), wrap = $('court-wrap'), sel = $('court-pick');
+    courtRes = null;
+    if (j.length < 6 || !window.SRCourt) { hp.textContent = '지번을 적으면 관할 등기소를 찾습니다.'; wrap.hidden = true; return; }
+    var r = null; try { r = SRCourt.find(j); } catch (e) {}
+    courtRes = r;
+    if (r && r.ambiguous && r.opts && r.opts.length) {
+      var prev = sel.value; sel.textContent = '';
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '관할 등기소를 고릅니다'; sel.appendChild(o0);
+      r.opts.forEach(function (c) { var o = document.createElement('option'); o.value = c.n; o.textContent = c.n; sel.appendChild(o); });
+      if (prev && r.opts.some(function (c) { return c.n === prev; })) sel.value = prev;
+      wrap.hidden = false;
+      hp.textContent = '관할 등기소 후보가 둘 이상입니다. 아래에서 고릅니다.';
+    } else if (r && r.n) {
+      wrap.hidden = true; hp.textContent = '관할 등기소 · ' + r.n;
+    } else {
+      wrap.hidden = true; hp.textContent = '관할 등기소를 찾지 못했습니다. 서류의 등기소 칸은 비워 둡니다.';
+    }
+  }
+  function courtName() { return courtRes && courtRes.ambiguous ? v('court-pick') : ((courtRes && courtRes.n) || ''); }
+
+  /* ── 등기부 PDF 자동 채우기 (normal_form 과 같은 판독기) ── */
+  function splitJibun(j) {
+    var o = { addr: j || '', apt: '', dong: '' }; if (!j) return o;
+    var m = j.match(/^(.*?)\s*([가-힣A-Za-z0-9·\.]+)\s*제\s*([0-9가-힣]+)\s*동\s*$/);
+    if (m) return { addr: m[1].trim(), apt: m[2].trim(), dong: m[3] };
+    m = j.match(/^(.*?\d+(?:-\d+)?)\s+(.+)$/); if (m) { o.addr = m[1].trim(); o.apt = m[2].trim(); }
+    return o;
+  }
+  function splitExcl(e) { var m = String(e || '').match(/제\s*(\d+)\s*층\s*제\s*([0-9가-힣]+)\s*호/); return m ? { floor: m[1], ho: m[2] } : { floor: '', ho: '' }; }
+  async function readPdf(file) {
+    var st = $('pdf-st');
+    st.textContent = '등기부를 읽는 중입니다…';
+    if (!window.pdfjsLib || !window.RegParse) {
+      st.textContent = 'PDF 도구를 불러오지 못했습니다. 새로고침하거나 직접 입력합니다.';
+      track('land_pdf_parse', { mode: 'nolib' }); return;
+    }
+    var r;
+    try { r = await RegParse.parseRegistry(pdfjsLib, new Uint8Array(await file.arrayBuffer())); }
+    catch (e) { r = { ok: false, reason: 'ERROR' }; }
+    if (!r || !r.ok) {
+      st.textContent = PDF_ERR[r && r.reason] || '등기부를 읽지 못했습니다. 직접 입력합니다.';
+      track('land_pdf_parse', { mode: (r && r.reason) || 'error' }); return;
+    }
+    var P = r.property || {}, jb = splitJibun(P.jibunAddress), ex = splitExcl(P.exclusiveNo), n = 0;
+    n += setv('jibun', jb.addr) + setv('apt', jb.apt) + setv('dong', jb.dong) + setv('floor', ex.floor) + setv('ho', ex.ho);
+    n += setv('p-struct', String(P.exclusiveStruct || '').replace(/[\d.,]+\s*(?:㎡|m2|m²).*$/, ''));
+    n += setv('p-area', P.exclusiveArea) + setv('p-road', P.roadAddress) + setv('p-uid', r.uid);
+    var lr = P.landRightRatio;
+    if (lr && lr.denom && lr.num && !lr.sole) n += setv('total', lr.denom) + setv('unit', lr.num);
+    if (Array.isArray(P.landParcels) && P.landParcels.length) {
+      drawParcels(P.landParcels.slice(0, MAXP).map(function (p) { return { jibun: p.jibun || '', cat: p.category || '', area: p.area || '' }; }));
+      n += Math.min(P.landParcels.length, MAXP);
+    }
+    var ow = (r.owners || []).filter(function (o) { return o && o.name && !CORP.test(o.name); }).slice(0, MAXB);
+    if (ow.length) {
+      var cur = readBuyers();
+      drawBuyers(ow.map(function (o, i) {
+        var sh = o.share && !o.share.sole ? o.share : {}, c = cur[i] || {};
+        return { name: o.name, addr: c.addr || '', sd: ow.length > 1 && sh.denom ? String(sh.denom) : '', sn: ow.length > 1 && sh.num ? String(sh.num) : '' };
+      }));
+      n += ow.length;
+    }
+    if (r.presale && r.presale.landTrustRank) { setKind('trust'); n += setv('lt-rank', r.presale.landTrustRank); }
+    findCourt();
+    if (r.docType && r.docType !== '집합건물') st.textContent = '집합건물 등기부가 아닌 것 같습니다. 채운 칸을 등기부와 대조합니다.';
+    else if (n) st.textContent = '등기부에서 ' + n + '개 칸을 채웠습니다. 소유자 주소와 대지지분은 직접 확인해 적습니다.';
+    else st.textContent = '등기부는 읽었지만 채울 칸을 찾지 못했습니다. 직접 입력합니다.';
+    track('land_pdf_parse', { mode: 'ok', type: String(n) });
+  }
+
+  /* ── 입력값 → SRDoc.landRightFiles(f, { court }) ── */
+  function unitNo(s, suf) { return String(s || '').replace(/^제\s*/, '').replace(new RegExp('\\s*' + suf + '$'), '').trim(); }
+  function num(s) { return String(s || '').replace(/[,\s]/g, '').replace(/㎡$/, ''); }
+  function collect() {
+    var bs = readBuyers();
+    var parcels = readParcels().filter(function (p) { return p.jibun; })
+      .map(function (p, i) { return { no: i + 1, jibun: p.jibun, category: p.cat || null, area: p.area ? num(p.area) : null }; });
+    var f = {
+      sellerKind: kind,
+      sellers: [{ name: v('s-name'), addr: v('s-addr') }],
+      sellerName: v('s-name'), sellerAddr: v('s-addr'),
+      sellerCeo: v('s-ceo'), sellerCorpReg: v('s-reg'),
+      buyers: bs.map(function (b) {
+        return { name: b.name, addr: b.addr, rrn: '', shareDenom: bs.length > 1 ? b.sd : '', shareNum: bs.length > 1 ? b.sn : '' };
+      }),
+      agentIdx: bs.length > 1 ? (+v('agent') || 0) : 0,
+      jibun: v('jibun'), aptName: v('apt'),
+      dong: unitNo(v('dong'), '동'), floor: unitNo(v('floor'), '층'), ho: unitNo(v('ho'), '호'),
+      causeYr: v('cy'), causeMo: v('cm'), causeDy: v('cd'),
+      total: num(v('total')), unit: num(v('unit')),
+      landParcels: parcels,
+      propStruct: v('p-struct'), propArea: num(v('p-area')), propRoadAddr: v('p-road'),
+      propertyUid: v('p-uid'), feeNoTransfer: v('fee-tr'), feeNoChange: v('fee-ch')
+    };
+    if (kind === 'trust') {
+      f.landTrustRank = v('lt-rank').replace(/번$/, ''); f.landTrustDate = v('lt-date');
+      f.landTrustNo = v('lt-no'); f.landTrustBook = v('lt-book');
+    }
+    return f;
+  }
+  function validate() {
+    var miss = [];
+    function need(id, label, bad) {
+      var e = $(id); if (!e) return;
+      bad = bad || !v(id);
+      if (bad) { e.setAttribute('aria-invalid', 'true'); miss.push({ id: id, label: label }); } else e.removeAttribute('aria-invalid');
+    }
+    var area = function (id) { return v(id) && !/^\d[\d,]*(\.\d+)?$/.test(num(v(id))); };
+    need('s-name', '매도인 상호'); need('s-addr', '매도인 본점 주소');
+    readBuyers().forEach(function (b, i) { need('b-name-' + i, '소유자 성명'); need('b-addr-' + i, '소유자 주소'); });
+    need('jibun', '지번 주소'); need('dong', '동'); need('ho', '호');
+    need('total', area('total') ? '전체 대지면적 숫자' : '전체 대지면적', area('total'));
+    need('unit', area('unit') ? '세대 대지지분 숫자' : '세대 대지지분', area('unit'));
+    return miss;
+  }
+
+  /* ── 결제 상태 반영 ── */
+  function fmtDate(ms) { var d = new Date(ms); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; }
+  function render() {
+    var docs = DOCS.concat(kind === 'trust' ? DOCS_T : []), ol = $('doc-list');
+    ol.textContent = '';
+    docs.forEach(function (d) { var li = document.createElement('li'); li.textContent = d; ol.appendChild(li); });
+    var p = null; try { p = window.SRPay && SRPay.pass(); } catch (e) {}
+    if (!busy) $('btn-dl').textContent = p ? ('서류 ' + docs.length + '종 모두 내려받기') : ('서류 ' + docs.length + '종 자동완성 · ' + price());
+    var box = $('pass-box'); box.hidden = !p; box.textContent = '';
+    if (p) {
+      var b = document.createElement('b'); b.textContent = '이용권 확인';
+      box.appendChild(b); box.appendChild(document.createTextNode(' ' + fmtDate(p.exp) + '까지 같은 부동산 서류를 다시 받을 수 있습니다.'));
+    }
+    $('dl-hp').hidden = !!p;
+    $('reissue').hidden = !p;
+    $('reissue-url').value = p ? (SRPay.reissueUrl(p) || '') : '';
+  }
+  function renderFiles() {
+    var ul = $('file-list'); ul.textContent = '';
+    lastFiles.forEach(function (x) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.className = 'link'; b.textContent = x.name;
+      b.addEventListener('click', function () { blobDL(x.blob, x.name); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    $('files').hidden = !lastFiles.length;
+  }
+
+  /* ── 내려받기: 검증 → 결제 확인 → 부동산 확인(1건 1결제) → 생성 → 순차 저장 ── */
+  async function download() {
+    if (busy) return;
+    var miss = validate(), err = $('dl-err');
+    if (miss.length) {
+      err.textContent = '빠진 칸 · ' + miss.map(function (m) { return m.label; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ');
+      err.hidden = false;
+      var first = $(miss[0].id); if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); first.focus({ preventScroll: true }); }
+      track('land_download', { type: kind, mode: 'invalid' });
+      return;
+    }
+    err.hidden = true;
+    if (!window.SRPay || !window.SRDoc || !window.JSZip) { showToast('서류 도구를 불러오지 못했습니다. 새로고침한 뒤 다시 시도합니다.', '#DC2626'); return; }
+    if (!SRPay.requirePaid()) return;
+    var f = collect();
+    if (!(await SRPay.bind({ uid: f.propertyUid, addr: f.jibun, dong: f.dong, ho: f.ho }))) return;
+    var btn = $('btn-dl');
+    busy = true; btn.disabled = true; btn.textContent = '서류를 만드는 중입니다…';
+    try {
+      var files = await SRDoc.landRightFiles(f, { court: courtName() });
+      lastFiles = files; renderFiles();
+      for (var i = 0; i < files.length; i++) { if (i) await wait(400); blobDL(files[i].blob, files[i].name); }
+      showToast('서류 ' + files.length + '종을 내려받았습니다. 받지 못한 파일은 목록에서 다시 받습니다.');
+      track('land_download', { type: f.sellerKind, mode: String(files.length) });
+    } catch (e) {
+      console.error(e);
+      showToast('서류를 만들지 못했습니다. 입력값을 확인한 뒤 다시 시도합니다.', '#DC2626');
+      track('land_download', { type: kind, mode: 'error' });
+    } finally {
+      busy = false; btn.disabled = false; render();
+    }
+  }
+
+  function goRoadmap() {
+    var addr = v('jibun'), d = unitNo(v('dong'), '동'), h = unitNo(v('ho'), '호');
+    if (addr && d && h) addr += ' ' + d + '동 ' + h + '호';
+    location.href = 'roadmap.html' + (addr ? '?' + new URLSearchParams({ addr: addr }) : '');
+  }
+  function copyReissue() {
+    var u = v('reissue-url'); if (!u) return;
+    var done = function () { showToast('재발급 링크를 복사했습니다.'); };
+    var fallback = function () {
+      var e = $('reissue-url'); e.focus(); e.select();
+      try { if (document.execCommand('copy')) { done(); return; } } catch (x) {}
+      showToast('링크를 길게 눌러 복사합니다.', '#B45309');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, fallback); else fallback();
+  }
+
+  /* ── 연결 ── */
+  var rc = loadRows();
+  drawBuyers(blanks(rc.b, MAXB));
+  drawParcels(blanks(rc.p, MAXP));
+
+  $('kind-sw').addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (b) setKind(b.getAttribute('data-k'), true); });
+  $('seller-kind').addEventListener('change', function () { setKind(this.value, false); });
+  $('trust-pick').addEventListener('change', function (e) {
+    var t = TRUSTS[this.value];
+    if (t) { setv('s-name', t[0]); setv('s-addr', t[1]); setv('s-reg', t[2]); }
+    else if (this.value === 'custom' && e.isTrusted) { $('s-name').value = ''; $('s-addr').value = ''; $('s-reg').value = ''; $('s-name').focus(); }
+  });
+  $('pub-chips').addEventListener('click', function (e) {
+    var c = e.target.closest('.sr-chip'); if (!c) return;
+    var p = c.getAttribute('data-p'); pressChip(p);
+    $('s-name').value = PUBS[p] || ''; $('s-addr').value = ''; $('s-reg').value = ''; $('s-ceo').value = '';
+    $(p ? 's-addr' : 's-name').focus();
+  });
+  $('add-buyer').addEventListener('click', function () {
+    var bs = readBuyers(); if (bs.length >= MAXB) return;
+    bs.push({}); drawBuyers(bs); $('b-name-' + (bs.length - 1)).focus();
+  });
+  $('buyers').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-del-b]'); if (!b) return;
+    var bs = readBuyers(); bs.splice(+b.getAttribute('data-del-b'), 1); drawBuyers(bs);
+  });
+  $('buyers').addEventListener('input', function (e) { if (/^b-name-/.test(e.target.id)) syncAgent(); });
+  $('add-parcel').addEventListener('click', function () {
+    var ps = readParcels(); if (ps.length >= MAXP) return;
+    ps.push({}); drawParcels(ps); $('p-jibun-' + (ps.length - 1)).focus();
+  });
+  $('parcels').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-del-p]'); if (!b) return;
+    var ps = readParcels(); ps.splice(+b.getAttribute('data-del-p'), 1); drawParcels(ps);
+  });
+  $('jibun').addEventListener('input', function () { clearTimeout(courtT); courtT = setTimeout(findCourt, 300); });
+  $('reg-pdf').addEventListener('change', function () { var file = this.files && this.files[0]; this.value = ''; if (file) readPdf(file); });
+  document.querySelector('.sr-stage.lf').addEventListener('input', function (e) {
+    if (e.target.getAttribute('aria-invalid') === 'true' && String(e.target.value || '').trim()) e.target.removeAttribute('aria-invalid');
+  });
+  $('btn-dl').addEventListener('click', download);
+  $('btn-roadmap').addEventListener('click', goRoadmap);
+  $('btn-copy').addEventListener('click', copyReissue);
+
+  window.addEventListener('srpay:change', render);
+  if (window.SRPay) SRPay.setProduct('land');
+  setKind(v('seller-kind') || 'trust', false);
+})();
 </script>
 <script src="assets/sr-v2.js?v=1212"></script>
 <script>

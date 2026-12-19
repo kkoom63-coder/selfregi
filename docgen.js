@@ -634,8 +634,8 @@
       ? ((ps.landTrustDate || '      년   월   일') + ' 접수 ' + (ps.landTrustNo || '제        호'))
       : '      년   월   일 접수 제        호';
     var courtLabel = opt.court || '관할 등기소';
-    // 원인일자 = 분양(매매)계약일(2026-12-16 변경, 종전 잔금 연월). 예규 제1799호 5.가.(2) 일부 처분은 건물 「매매 및 신탁재산의 처분」과 한 몸 →
-    // 건물 신청서 원인일(f.causeYr/Mo/Dy)과 같게. 신축 경험담(docs/ops/research/sinchuk_blogs_2026-12-16.md) 건물은 최초 공급계약일로 일치, 토지도 계약일 다수.
+    // 원인일자 = 분양(매매)계약일 (2026-12-19 대법원 인터넷등기소 민원 회신으로 공식 확정: 토지 신청서·위임장 원인일자 = 분양계약서 계약일 기준).
+    // 예규 제1799호 5.가.(2) 일부 처분과 건물 신청서 원인일(f.causeYr/Mo/Dy)을 일치시킨다.
     var cy = String(f.causeYr || '').trim() || '    ';
     var cm = String(f.causeMo || '').trim() || '  ';
     var cd = String(f.causeDy || '').trim() || '  ';
@@ -721,6 +721,170 @@
       { blob: await fill(TRUST_APPLY_B64, applyTokens), name: '신청서(토지신탁등기변경)_' + suffix + '.docx' }
     ];
   }
+  /* 대지권 사후등기 서류 세트(3~6종, 2026-12-19) — 부동산등기법 제60조(대지사용권 이전등기 + 대지권표시 변경등기 동시신청)
+     공통 3종(LH·SH·시행사·신탁사): ① 위임장(대지지분 소유권일부이전) · ② 신청서(대지지분 소유권일부이전) · ③ 신청서(대지권표시 변경등기, 단독신청)
+     신탁사 선택(f.sellerKind === 'trust') 시 기존 검증된 presaleTrustFiles 3종(④ 포기증서 · ⑤ 토지신탁변경 위임장 · ⑥ 토지신탁변경 신청서) 자동 추가 */
+  async function landRightFiles(f, opt) {
+    opt = opt || {};
+    f = f || {};
+    var isTrust = f.sellerKind === 'trust';
+    var s0 = (f.sellers && f.sellers[0]) || { name: f.sellerName || '', addr: f.sellerAddr || '' };
+    var buyers = (f.buyers && f.buyers.length) ? f.buyers : [{ name: f.buyerName || '', addr: f.buyerAddr || '', rrn: f.buyerRrn || '' }];
+    var ai = Math.min(+f.agentIdx || 0, Math.max(buyers.length - 1, 0));
+    var agent = buyers[ai] || buyers[0] || {};
+    var suffix = (f.dong ? f.dong + '동' : '') + (f.ho || '') + '호';
+    var unitLabel = [f.dong ? '제' + f.dong + '동' : '', f.ho ? '제' + f.ho + '호' : ''].filter(Boolean).join(' ');
+    var bldgTitle = [f.jibun, f.aptName, f.dong ? '제' + f.dong + '동' : ''].filter(Boolean).join(' ');
+    var exclNo = [f.floor ? '제' + String(f.floor).replace(/층$/, '') + '층' : '', f.ho ? '제' + f.ho + '호' : ''].filter(Boolean).join(' ');
+    var ratioTxt = (f.total && f.unit) ? (f.total + '분의 ' + f.unit) : '        분의     ';
+    var parcels = formatLandParcels(f, true);
+    var landLines = ['토지의 표시'].concat(
+      parcels.length
+        ? parcels.map(function (l) { return '   ' + l; })
+        : ['   1. ' + (f.jibun || '') + (f.total ? ' 대 ' + f.total + '㎡' : '')]
+    );
+    var cy = String(f.causeYr || '').trim() || '    ';
+    var cm = String(f.causeMo || '').trim() || '  ';
+    var cd = String(f.causeDy || '').trim() || '  ';
+    var CAUSE_TRANSFER = '전유부분' + (unitLabel ? '(' + unitLabel + ')' : '') + '의 취득';
+    var PURPOSE_TRANSFER = '소유권일부이전';
+    var corpName = s0.name || '(매도인 법인 상호)';
+    var corpAddr = s0.addr || '';
+    var corpWithCeo = corpName + (f.sellerCeo ? ' (대표이사 ' + f.sellerCeo + ')' : '');
+    var shareLabel = corpName + ' 지분 중 ' + ratioTxt;
+    var courtLabel = opt.court || '';
+
+    // ① 위임장(대지지분 소유권일부이전) — WIMI_B64 기반, 작성일 공란(매도인 날인 시 기재)
+    // 위임인 = 등기의무자(매도인 법인) + 등기소에 방문하지 않는 나머지 공동소유자(자기위임 방지 · 3인 이상 누락 방지)
+    var otherBuyers = buyers.filter(function (p, idx) { return idx !== ai && p && p.name; });
+    var ob1 = otherBuyers[0] || {};
+    var obRest = otherBuyers.slice(1);
+    var ob2Name = obRest.map(function (p) { return p.name; }).filter(Boolean).join(NL);
+    var ob2Addr = obRest.map(function (p) { return p.addr || ''; }).filter(Boolean).join(NL);
+    var wimiTokens = Object.assign(wimiReps({}), {
+      YEAR: cy, MONTH: cm, DAY: cd, CAUSE: CAUSE_TRANSFER, TRANSFER_SHARE: shareLabel,
+      AGENT_NAME: agent.name || '', AGENT_ADDR: agent.addr || '',
+      P1_ROLE: '등기의무자', P1_NAME: corpWithCeo, P1_ADDR: corpAddr,
+      P2_ROLE: ob1.name ? '등기권리자' : '', P2_NAME: ob1.name || '', P2_ADDR: ob1.addr || '',
+      P3_ROLE: ob2Name ? '등기권리자' : '', P3_NAME: ob2Name, P3_ADDR: ob2Addr
+    });
+    var wimiProps = landLines.concat([
+      '관련 전유부분 : ' + [f.aptName, unitLabel].filter(Boolean).join(' '),
+      '이전할 대지지분 : ' + ratioTxt
+    ]);
+    var wimiHook = function (zip) {
+      return zip.file('word/document.xml').async('string').then(function (xml) {
+        var GL = '<w:rPr><w:rFonts w:ascii="굴림" w:eastAsia="굴림" w:hAnsi="굴림"/><w:sz w:val="22"/></w:rPr>';
+        var paras = wimiProps.map(function (l) {
+          return '<w:p><w:pPr><w:pStyle w:val="a3"/><w:spacing w:line="240" w:lineRule="auto"/>' + GL + '</w:pPr>'
+            + '<w:r>' + GL + '<w:t xml:space="preserve">' + xe(l) + '</w:t></w:r></w:p>';
+        }).join('');
+        var k = xml.indexOf('1동의 건물의 표시');
+        if (k < 0) throw new Error('위임장 템플릿의 부동산 표시 칸을 찾지 못했습니다');
+        var cs = xml.lastIndexOf('<w:tc>', k), pe = xml.indexOf('</w:tcPr>', cs) + 9, ce = xml.indexOf('</w:tc>', k);
+        xml = xml.slice(0, pe) + paras + xml.slice(ce);
+        xml = xml.replace('<w:t>소유권이전</w:t>', '<w:t>' + xe(PURPOSE_TRANSFER) + '</w:t>');
+        zip.file('word/document.xml', xml);
+      });
+    };
+
+    // ② 신청서(대지지분 소유권일부이전) — APPLY_B64 기반, 부동산등기법 제60조 공동신청(대리인=수분양자)
+    var _bShare = function (p) { return (p && p.shareDenom && p.shareNum) ? (p.shareDenom + '분의 ' + p.shareNum) : ''; };
+    var transferTokens = {
+      DEAL_REPORT_NO: '', DEAL_PRICE: '',
+      CAUSE_Y: cy, CAUSE_M: cm, CAUSE_D: cd, CAUSE_DATE: '',
+      REG_PURPOSE: PURPOSE_TRANSFER, TRANSFER_SHARE: shareLabel,
+      SELLER_NAME: corpName + (f.sellerCeo ? NL + '대표이사 ' + f.sellerCeo : ''),
+      SELLER_ADDR: corpAddr, APPL_SELLER: corpName, SELLER_SHARE: '',
+      BUYER_NAME: joinLines(buyers.map(function (p) { return p.name; })),
+      BUYER_RRN: joinLines(buyers.map(function (p) { return p.rrn || ''; })),
+      BUYER_ADDR: joinLines(buyers.map(function (p) { return p.addr || ''; })),
+      BUYER_SHARE: joinLines(buyers.map(function (p) { return buyers.length > 1 ? _bShare(p) : ''; })),
+      APPL_BUYER: buyers.map(function (p) { return p.name; }).filter(Boolean).join(', '),
+      SIGA: '', BOND_AMT: '', BOND_TOTAL: '', BOND_NO: '',
+      TAX: '', EDU_TAX: '', RURAL_TAX: '', TAX_TOTAL: '',
+      FEE_AMT: '18,000', FEE_NO: f.feeNoTransfer || '',
+      PROPERTY_UID: f.propertyUid || '', COURT_NAME: courtLabel,
+      PROP_BLDG_TITLE: bldgTitle, PROP_ROAD_ADDR: f.propRoadAddr || '',
+      PROP_EXCL_NO: exclNo, PROP_STRUCT: f.propStruct || '', PROP_AREA: f.propArea || '',
+      PROP_LAND_DESC: parcels.length ? parcels.join(NL) : ((f.jibun || '') + (f.total ? ' 대 ' + f.total + '㎡' : '')),
+      LAND_RATIO: ratioTxt, PROP_KIND: f.propKind || ''
+    };
+    var transferHook = function (zip) {
+      return zip.file('word/document.xml').async('string').then(function (xml) {
+        if (f.sellerCorpReg) {
+          xml = xml.replace(/(w14:paraId="5DEA4555"[\s\S]*?<\/w:pPr>)(<\/w:p>)/,
+            '$1<w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t>' + xe(f.sellerCorpReg) + '</w:t></w:r>$2');
+        }
+        xml = xml.replace('소유권이전등기신청(매매)', '소유권일부이전등기신청(대지사용권 사후취득)');
+        xml = xml.replace('일 매매</w:t>', '일 ' + xe(CAUSE_TRANSFER) + '</w:t>');
+        zip.file('word/document.xml', xml);
+      });
+    };
+
+    // ③ 신청서(대지권표시 변경등기) — 부동산등기법 제60조③ 동시신청, 현재 구분건물 소유자 단독신청
+    // 등록면허세 6,000원 + 지방교육세 1,200원 = 7,200원 · 등기신청수수료 서면 4,000원(2025.8.1 개정)
+    var ownerInfo = buyers.map(function (p) {
+      return (p.name || '') + (p.rrn ? ' (' + p.rrn + ')' : ' (주민등록번호 자필 기재)') + (p.addr ? ' / ' + p.addr : '');
+    });
+    var changeBody =
+      mmPara('부동산표시변경등기신청 (대지권표시)', { align: 'center', bold: true, size: 32, after: 80 })
+      + mmPara('※ 부동산등기법 제60조 제3항 — 대지사용권 이전등기와 동시신청(소유자 단독)', { align: 'center', size: 19, after: 200 })
+      + tbl2Col([
+        ['부동산의 표시\n(구분건물)', [
+          '1동의 건물의 표시 : ' + (bldgTitle || '(등기부 표제부대로)'),
+          f.propRoadAddr ? '[도로명주소] ' + f.propRoadAddr : '',
+          '전유부분의 건물의 표시 : ' + (exclNo || '(층·호수)') + (f.propStruct ? ' / ' + f.propStruct : '') + (f.propArea ? ' / ' + _m2(f.propArea) : ''),
+          f.propertyUid ? '[부동산 고유번호] ' + f.propertyUid : ''
+        ].filter(Boolean)],
+        ['등기원인과\n그 연월일', [cy + '년  ' + cm + '월  ' + cd + '일   대지권']],
+        ['등기의 목적', ['대지권표시 변경등기 (대지권 설정)']],
+        ['변경할 사항\n(대지권의 표시)', [
+          '1. 대지권의 목적인 토지의 표시',
+        ].concat(parcels.length ? parcels.map(function (l) { return '   ' + l; }) : ['   1. ' + (f.jibun || '') + (f.total ? ' 대 ' + f.total + '㎡' : '')]).concat([
+          '2. 대지권의 종류 : 소유권대지권',
+          '3. 대지권의 비율 : ' + ratioTxt
+        ])],
+        ['신 청 인\n(구분건물 소유자)', ownerInfo],
+        ['등록면허세 ·\n지방교육세', ['등록면허세 금 6,000원 / 지방교육세 금 1,200원 (합계 금 7,200원)']],
+        ['등기신청수수료', ['금 4,000원 (서면방문 기준, 2025.8.1 개정)' + (f.feeNoChange ? ' · 납부번호 ' + f.feeNoChange : ' · 납부번호 :                    ')]],
+        ['첨부서면', [
+          '1. 등록면허세 영수필확인서   1통 (위택스 납부)',
+          '2. 등기신청수수료 영수필확인서   1통 (인터넷등기소 · 소유권이전 18,000원과 별도 분리 납부)',
+          '3. 집합건축물대장(전유부)   1통 · 토지대장(대지권등록부 포함)   1통',
+          '4. 주민등록초본(또는 등본)   1통 (동시 접수 대지사용권 이전등기 첨부본 원용)'
+        ]]
+      ])
+      + mmPara('', { before: 220 })
+      + mmPara('      년     월     일', { align: 'center', size: 22, after: 180 })
+      + mmPara('위 신청인 : ' + buyers.map(function (p) { return p.name; }).filter(Boolean).join(', ') + '   (인)', { size: 22, after: 180 })
+      + mmPara((courtLabel || '관할 등기소') + '    귀중', { align: 'center', bold: true, size: 24, after: 80 });
+
+    var files = [
+      { blob: await fill(WIMI_B64, wimiTokens, wimiHook), name: '1_위임장(대지지분_소유권일부이전)_' + suffix + '.docx' },
+      { blob: await fill(SINCHUNGSEO_B64, transferTokens, transferHook), name: '2_신청서(대지지분_소유권일부이전)_' + suffix + '.docx' },
+      { blob: await wrapDocx(gulim(changeBody)), name: '3_신청서(대지권표시_변경등기)_' + suffix + '.docx' }
+    ];
+
+    // 신탁사 매도 단지: 검증 완료된 토지 신탁등기변경 3종(포기증서·토지위임장·토지신청서) 자동 추가 → 총 6종
+    if (isTrust) {
+      var psF = Object.assign({}, f, {
+        presale: {
+          on: true, trust: true,
+          landTrustRank: f.landTrustRank || '',
+          landTrustDate: f.landTrustDate || '',
+          landTrustNo: f.landTrustNo || '',
+          landTrustBook: f.landTrustBook || ''
+        }
+      });
+      var trustExtra = await presaleTrustFiles(psF, { court: courtLabel });
+      trustExtra.forEach(function (item, idx) {
+        files.push({ blob: item.blob, name: (idx + 4) + '_' + item.name });
+      });
+    }
+    return files;
+  }
+
   /* ③ 포기증서는 법정 양식이 없어 직접 짠 표를 쓰되, 글꼴을 위임장 · 신청서 템플릿과 같은 굴림으로 */
   function gulim(body) {
     return body.replace(/<w:rPr>/g, '<w:rPr><w:rFonts w:ascii="굴림" w:eastAsia="굴림" w:hAnsi="굴림"/>');
@@ -731,6 +895,6 @@
     fill: fill, wimiPlan: wimiPlan, wimiReps: wimiReps, wimiFiles: wimiFiles, formData: formData,
     partiesOf: partiesOf, applyFiles: applyFiles, buildMaemaeMokrok: buildMaemaeMokrok,
     mokrokNeeded: mokrokNeeded, mokrokFile: mokrokFile, giftContract: giftContract,
-    presaleTrustFiles: presaleTrustFiles, SLOT_MAX: SLOT_MAX
+    presaleTrustFiles: presaleTrustFiles, landRightFiles: landRightFiles, SLOT_MAX: SLOT_MAX
   };
 })(window);

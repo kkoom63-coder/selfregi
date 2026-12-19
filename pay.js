@@ -21,10 +21,11 @@
      페이지가 setProduct('gift')로 지금 작성 중인 상품을 알려 준다(기본 매매). */
   var PRODUCTS = {
     sale: { key: 'selfregi_pass_v1', price: 9900, label: '9,900원', name: '서류 자동완성' },
-    gift: { key: 'selfregi_pass_gift_v1', price: 9900, label: '9,900원', name: '증여 서류 자동완성' }
+    gift: { key: 'selfregi_pass_gift_v1', price: 9900, label: '9,900원', name: '증여 서류 자동완성' },
+    land: { key: 'selfregi_pass_land_v1', price: 9900, label: '9,900원', name: '대지권 사후등기 서류 자동완성' }
   };
   var cur = 'sale';
-  function prodOf(v) { return v === 'gift' ? 'gift' : 'sale'; }
+  function prodOf(v) { return v === 'gift' ? 'gift' : v === 'land' ? 'land' : 'sale'; }
   function P() { return PRODUCTS[cur]; }
   var PRICE_LABEL = PRODUCTS.sale.label;
 
@@ -47,7 +48,9 @@
 
   function reissueUrl(p) {
     p = p || pass();
-    return p ? location.origin + '/normal_form.html?pass=' + encodeURIComponent(p.token) + (cur === 'gift' ? '&type=gift' : '') : '';
+    if (!p) return '';
+    if (cur === 'land') return location.origin + '/land_form.html?pass=' + encodeURIComponent(p.token);
+    return location.origin + '/normal_form.html?pass=' + encodeURIComponent(p.token) + (cur === 'gift' ? '&type=gift' : '');
   }
 
   function fire() {
@@ -313,12 +316,14 @@
       });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
     }
-    var gift = cur === 'gift';
+    var gift = cur === 'gift', land = cur === 'land';
     el.querySelector('#srpay-h').textContent = P().name + ' · 부동산 1건 ' + P().label;
-    el.querySelector('#srpay-d').innerHTML = gift
+    el.querySelector('#srpay-d').innerHTML = land
+      ? '결제 직후 <b>대지지분 소유권일부이전 위임장·신청서</b>와 <b>대지권표시 변경등기 신청서</b>(신탁사 단지는 토지 신탁서류 3종 포함 총 6종)를 Word 파일로 바로 내려받습니다. 한 번 결제로 모든 서류가 포함되며, 부가세 포함·추가 요금은 없습니다.'
+      : gift
       ? '결제 후 서류는 두 번에 나눠 받습니다. <b>증여계약서·위임장</b>은 결제 직후 바로, <b>소유권이전등기신청서(증여)</b>는 구청 검인과 취득세 등 제세공과금을 납부한 뒤 번호를 입력하면 완성됩니다. 한 번 결제로 세 서류가 모두 포함되며, 부가세 포함·추가 요금은 없습니다.'
       : '결제 후 서류는 두 번에 나눠 받습니다. <b>위임장</b>은 결제 직후 바로, <b>소유권이전등기신청서</b>는 취득세·국민주택채권·등기신청수수료 등 제세공과금을 납부한 뒤 납부하면서 받은 번호를 입력하면 완성됩니다. 한 번 결제로 두 서류가 모두 포함되며, 부가세 포함·추가 요금은 없습니다.';
-    el.querySelector('#srpay-r').textContent = (gift ? '결제일부터 30일' : '결제일부터 30일 또는 잔금일부터 14일 중 늦은 날까지') + ', 동일 부동산·동일 ' + (gift ? '수증인' : '매수인') + '은 횟수 제한 없이 재발급';
+    el.querySelector('#srpay-r').textContent = (gift || land ? '결제일부터 30일' : '결제일부터 30일 또는 잔금일부터 14일 중 늦은 날까지') + ', 동일 부동산·동일 ' + (gift ? '수증인' : land ? '소유자' : '매수인') + '은 횟수 제한 없이 재발급';
     el.classList.add('open');
     track('pay_sheet', { mode: from === 'choose' ? 'choose' : 'download' }); // choose = 결제 버튼, download = 결제 전 다운로드
     var go = el.querySelector('.srp-go'); if (go) go.focus();
@@ -326,7 +331,7 @@
   function closeSheet() { var el = document.getElementById('srpay-sheet'); if (el) el.classList.remove('open'); }
 
   /* ── 다른 창(결제 완료 창)에서 이용권이 저장되면 이 창도 즉시 반영 ── */
-  window.addEventListener('storage', function (e) { if (e.key === PRODUCTS.sale.key || e.key === PRODUCTS.gift.key) fire(); });
+  window.addEventListener('storage', function (e) { if (e.key === PRODUCTS.sale.key || e.key === PRODUCTS.gift.key || e.key === PRODUCTS.land.key) fire(); });
   window.addEventListener('message', function (e) {
     if (e.origin === location.origin && e.data && e.data.type === 'srpay:paid') fire();
   });

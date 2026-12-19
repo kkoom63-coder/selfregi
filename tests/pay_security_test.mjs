@@ -1,9 +1,10 @@
 /* 결제·보안 회귀 시험 (P0-1 bind · P0-2 confirm · P1-1 payapp_notify · P1-11 card) — node tests/pay_security_test.mjs */
-import { signPass, makeOrderNo, PAYAPP_USERID } from '../lib/paycore.js';
+import { signPass, verifyPass, makeOrderNo, productOfOrder, PAYAPP_USERID, LAND_MARK, GIFT_MARK } from '../lib/paycore.js';
 import { onRequestPost as bindPost } from '../worker/pay/bind.js';
 import { onRequestPost as confirmPost } from '../worker/pay/confirm.js';
 import { onRequestPost as notifyPost } from '../worker/pay/payapp_notify.js';
 import { onRequestPost as paCreatePost } from '../worker/pay/payapp_create.js';
+import { onRequestPost as paConfirmPost } from '../worker/pay/payapp_confirm.js';
 
 let fail = 0;
 function ok(tag, cond, got) {
@@ -118,6 +119,27 @@ function reqJson(url, body) {
   const prBad = await paCreatePost({ request: reqJson('https://www.selfregi24.com/api/pay/payapp-create', { product: 'sale', paytype: 'hack' }), env: paEnv });
   const jBad = await prBad.json();
   ok('비허용 paytype -> card,naverpay 폴백', prBad.status === 200 && jBad.param.openpaytype === 'card,naverpay');
+
+  console.log('[대지권 사후등기 상품(land 9,900원 · LAND_MARK=0) 분리 검증]');
+  const oSale = makeOrderNo('sale'), oGift = makeOrderNo('gift'), oLand = makeOrderNo('land');
+  ok('주문번호 끝자리 표식 무충돌', !oSale.endsWith(GIFT_MARK) && !oSale.endsWith(LAND_MARK) && oGift.endsWith(GIFT_MARK) && oLand.endsWith(LAND_MARK), { oSale, oGift, oLand });
+  ok('productOfOrder 3종 정확 판별', productOfOrder(oSale, 9900) === 'sale' && productOfOrder(oGift, 9900) === 'gift' && productOfOrder(oLand, 9900) === 'land');
+  const pLand = await signPass(env, oLand, Date.now(), 'land', '2099-12-31');
+  const vLand = await verifyPass(env, pLand.token);
+  ok('land 이용권 서명/검증 + p=land + 잔금일 연장 미적용(30일)', vLand && vLand.p === 'land' && (vLand.exp - vLand.iat) === 30 * 86400 * 1000);
+  const prLand = await paCreatePost({ request: reqJson('https://www.selfregi24.com/api/pay/payapp-create', { product: 'land', paytype: 'card' }), env: paEnv });
+  const jLand = await prLand.json();
+  ok('payapp_create land 9,900원 생성', prLand.status === 200 && jLand.product === 'land' && jLand.amount === 9900);
+
+  console.log('[payapp_confirm.js — land 발급 및 만료 주문 410 차단]');
+  await paStore.update(jLand.orderNo, { st: 'paid', paidAt: Date.now() });
+  const pcOk = await paConfirmPost({ request: reqJson('https://www.selfregi24.com/api/pay/payapp-confirm', { orderNo: jLand.orderNo, bal: '' }), env: paEnv });
+  const pcOkJ = await pcOk.json();
+  ok('payapp_confirm land 정상 200 + product=land', pcOk.status === 200 && pcOkJ.ok && pcOkJ.product === 'land');
+  const oldPa = makeOrderNo('land');
+  await paStore.create(oldPa, { st: 'paid', price: 9900, product: 'land', paidAt: Date.now() - 45 * 86400 * 1000, at: Date.now() });
+  const pcExp = await paConfirmPost({ request: reqJson('https://www.selfregi24.com/api/pay/payapp-confirm', { orderNo: oldPa, bal: '2099-12-31' }), env: paEnv });
+  ok('payapp_confirm 만료 주문 410 차단', pcExp.status === 410, pcExp.status);
 
   console.log(fail ? fail + '건 실패' : '전부 통과');
   process.exit(fail ? 1 : 0);

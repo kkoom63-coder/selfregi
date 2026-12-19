@@ -16,6 +16,9 @@ export async function onRequestPost({ request, env }) {
     if (doc.st !== 'paid') return json(202, { ok: false, pending: true, msg: '결제 확인을 기다리는 중입니다.' });
     const product = productKey(doc.product);
     const pass = await signPass(env, orderNo, doc.paidAt || Date.now(), product, bal);
+    if (!(pass.exp > Date.now())) {
+      return json(410, { ok: false, msg: '이용권 재발급 기한이 지났습니다.' });
+    }
     return json(200, { ok: true, orderNo, token: pass.token, exp: pass.exp, amount: PRODUCTS[product].price, product });
   } catch (e) {
     console.error('payapp confirm error', orderNo, e && e.message);
