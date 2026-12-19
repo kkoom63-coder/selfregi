@@ -1025,6 +1025,9 @@
           P.landCategory = (/^([가-힣]{1,4})/.exec(P.landCategory) || [])[1] || P.landCategory;
           P.landCategory = snapJimok(P.landCategory) || P.landCategory;
         }
+        if (P.jibunAddress) {
+          P.landParcels = [{ no: 1, jibun: P.jibunAddress, category: P.landCategory || null, area: P.landArea || null }];
+        }
       }
     } else if (out.docType === '건물') {
       var bw = latestOf(parseSection(sec.BLDG, COLS.BLDG));
@@ -1108,9 +1111,76 @@
     var _lineTexts = lines.map(function (L) { return L.text; });
     out._gapguFound = _lineTexts.some(function (s) { var sq = squash(s); return /갑구/.test(sq) && /소유권에관한사항/.test(sq); });
     out.presale = detectPresale(_lineTexts);
+    if (out.docType === '토지') out.landTrust = parseLandTrust(_lineTexts, out.owners);
     validate(out);
     if (opt && opt.ocr) { ocrConfidence(out); crossCheck(out, lines); }
     return out;
+  }
+
+  /* [토지] 등기부 갑구 신탁등기 추출 (2026-12-20, 감사 P2-3)
+     토지 등기부 갑구에서 전부 말소되지 않은 최신 신탁등기(순위번호 · 접수일자 · 접수번호 · 신탁원부 번호 · 수탁자)를 읽는다.
+     신탁등기변경(일부말소)은 잔여 신탁이 살아 있으므로 유지하고, N번 신탁등기말소 · 신탁재산의귀속으로 전부 말소된 순위만 제외한다. */
+  function parseLandTrust(texts, owners) {
+    if (!Array.isArray(texts) || !texts.length) return null;
+    var ga = -1, gz = texts.length;
+    for (var i = 0; i < texts.length; i++) {
+      var sq = squash(texts[i]);
+      if (ga < 0 && /갑구/.test(sq) && /소유권에관한사항/.test(sq)) ga = i + 1;
+      else if (ga >= 0 && (/을구/.test(sq) || /주요등기사항요약/.test(sq))) { gz = i; break; }
+    }
+    if (ga < 0) return null;
+    var blocks = [], cur = null;
+    for (var j = ga; j < gz; j++) {
+      var raw = nz(texts[j]).trim();
+      if (!raw || /^순위번호/.test(squash(raw))) continue;
+      var m = /^(\d+(?:-\d+)?)\s+(.+)$/.exec(raw);
+      if (m && /^(소유권|신탁|\d+번)/.test(squash(m[2]))) {
+        cur = { rank: m[1], lines: [m[2]] };
+        blocks.push(cur);
+      } else if (cur) {
+        cur.lines.push(raw);
+      }
+    }
+    if (!blocks.length) return null;
+    var cancelled = {};
+    blocks.forEach(function (b) {
+      var s = squash(b.lines.join(' '));
+      var cm = /(\d+(?:-\d+)?)번(?:소유권)?신탁등기말소/.exec(s) || /(\d+(?:-\d+)?)번신탁말소/.exec(s);
+      if (cm) cancelled[cm[1]] = true;
+      if (/신탁재산의귀속|신탁해지/.test(s) && !/신탁등기변경|일부말소/.test(s)) {
+        // 해당 순위 이전 신탁이 귀속·해지된 경우 대상 순위번호 표기가 있으면 말소 처리
+        var rm = /(\d+(?:-\d+)?)번/.exec(s);
+        if (rm) cancelled[rm[1]] = true;
+      }
+    });
+    var picked = null;
+    blocks.forEach(function (b) {
+      if (cancelled[b.rank]) return;
+      var joined = b.lines.join('\n');
+      var s = squash(joined);
+      if (/신탁등기변경|신탁등기말소/.test(s)) return;
+      if (!/신탁원부/.test(s) && !/수탁자/.test(s)) return;
+      var dm = /(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일\s*제\s*(\d+)\s*호/.exec(joined);
+      var bm = /신탁원부\s*제\s*(\d{4}-\d+)\s*호/.exec(joined);
+      var tm = /수탁자\s+([^\d\n]+?)(?:\s+(\d{6}-\d{7}))?(?:\n|$)/.exec(joined);
+      picked = {
+        rank: b.rank,
+        date: dm ? (dm[1] + '년 ' + Number(dm[2]) + '월 ' + Number(dm[3]) + '일') : null,
+        no: dm ? ('제' + dm[4] + '호') : null,
+        book: bm ? ('제' + bm[1] + '호') : null,
+        trustee: tm ? tidy(tm[1]) : null,
+        corpReg: (tm && tm[2]) ? tm[2] : null,
+        addr: null
+      };
+    });
+    if (!picked) return null;
+    var trustOwner = (owners || []).find(function (o) { return o && (o.role === '수탁자' || RE_TRUST_CORP.test(squash(o.name || ''))); });
+    if (trustOwner) {
+      if (!picked.trustee && trustOwner.name) picked.trustee = trustOwner.name;
+      if (!picked.corpReg && trustOwner.regNo) picked.corpReg = trustOwner.regNo;
+      if (!picked.addr && (trustOwner.registryAddress || trustOwner.address)) picked.addr = trustOwner.registryAddress || trustOwner.address;
+    }
+    return picked;
   }
 
   /* 신축(분양) 판별 (2026-11-27) — 갑구에 「소유권보존」만 있고 「소유권이전」이 없으면 아직 아무도 산 적 없는
@@ -1696,7 +1766,7 @@
     parseRegistry: parseRegistry,
     parseTokens: parseTokens,
     compareSellerAddress: compareSellerAddress,
-    _internal: { parcelsOf: parcelsOf, itemsToLines: itemsToLines, tokensToLines: tokensToLines, sliceSections: sliceSections, parseSection: parseSection, headerBands: headerBands, COLS: COLS, SUB: SUB, splitByBands: splitByBands, parseSummary: parseSummary, ratioText: ratioText, parseRatio: parseRatio, snapStruct: snapStruct, structFrom: structFrom, headerIdent: headerIdent, markCancelled: markCancelled, parseEul: parseEul, parseEulText: parseEulText, eulPartyText: eulPartyText, eulParty: eulParty, looseRatio: looseRatio, respace: respace, judgeSeparateReg: judgeSeparateReg, detectPresale: detectPresale, detectPresaleFromOwners: detectPresaleFromOwners }
+    _internal: { parcelsOf: parcelsOf, parseLandTrust: parseLandTrust, itemsToLines: itemsToLines, tokensToLines: tokensToLines, sliceSections: sliceSections, parseSection: parseSection, headerBands: headerBands, COLS: COLS, SUB: SUB, splitByBands: splitByBands, parseSummary: parseSummary, ratioText: ratioText, parseRatio: parseRatio, snapStruct: snapStruct, structFrom: structFrom, headerIdent: headerIdent, markCancelled: markCancelled, parseEul: parseEul, parseEulText: parseEulText, eulPartyText: eulPartyText, eulParty: eulParty, looseRatio: looseRatio, respace: respace, judgeSeparateReg: judgeSeparateReg, detectPresale: detectPresale, detectPresaleFromOwners: detectPresaleFromOwners }
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = RegParse;

@@ -78,7 +78,10 @@
     var m = text.match(/\d{4}\.\d{2}\.\d{2}/);
     r.paid = m ? m[0] : '';
     var sum = (+r.tax || 0) + (+r.edu || 0) + (+r.rural || 0);
-    r.sumOk = !!(r.tax && r.total && sum === +r.total);
+    /* sumOk: true = 합계 일치 · false = 합계를 읽었는데 세목 합과 다름(잘못 읽은 값 — 호출부는 자동 입력하지 않는다, P1-6c)
+       · null = 합계 칸을 못 읽어 대조하지 못함(입력은 하되 원본 대조 안내) */
+    r.sumOk = (r.tax && r.total) ? sum === +r.total : null;
+    r.sumMismatch = r.sumOk === false;
     if (!r.tax) { r.kind = 'partial'; r.msg = '납부확인서의 세액을 읽지 못했습니다. 아래 칸에 직접 넣어 주세요.'; }
     return r;
   }

@@ -54,6 +54,24 @@ const threeBuyers = T([...page1, ...bj(1000, [], [
 const r8 = R.fromTokens(topAligned21), r9 = R.fromTokens(corpSeller), r10 = R.fromTokens(threeBuyers);
 require(require('path').join(__dirname, '..', 'receiptpdf.js'));
 const rcptScan = window.SRReceipt.parseItems([]);
+// P1-6b(12/20): 마이너스피 분양권 — 분양가격(650,000,000)이 총 실제 거래가격(620,000,000)보다 크다. 가장 큰 금액이 아니라 라벨 옆 금액
+const mapi = T([...head,
+  ...person(60, '예시디앤씨주식회사', '서울특별시 강남구 역삼동 1', '1분의 1'), ...label(88, '① 매도인'),
+  ...person(130, '김철수', '대전광역시 유성구 봉명동 2', '1분의 1'), ...label(175, '② 매수인'),
+  [300, [[30, '분양가격'], [300, '650,000,000원']]], [314, [[30, '추가 지급액 등'], [300, '-30,000,000원']]],
+  [330, [[30, '총 실제 거래가격(전체)'], [300, '620,000,000원']]],
+  [350, [[30, '계약금'], [200, '65,000,000원'], [300, '잔금'], [400, '555,000,000원']]]]);
+// 라벨을 못 읽은 경우는 종전처럼 가장 큰 금액(priceSrc=max)
+const nolabelPrice = T([...head,
+  ...person(60, '홍길동', '서울특별시 강남구 역삼동 1', '1분의 1'), ...label(88, '① 매도인'),
+  ...person(130, '김철수', '대전광역시 유성구 봉명동 2', '1분의 1'), ...label(175, '② 매수인'),
+  [300, [[300, '480,000,000원']]], [320, [[300, '48,000,000원']]]]);
+const rM = R.fromTokens(mapi), rN = R.fromTokens(nolabelPrice);
+// P1-6c(12/20): 납부확인서 합계 대조 — 일치 true · 불일치 false · 합계 칸 못 읽음 null
+const rc = (rows) => window.SRReceipt.parseItems([{ x: 10, y: 10, t: '취득세 납부확인서' }].concat(rows.map(([y, l, v]) => [{ x: 10, y, t: l }, { x: 200, y, t: v }]).flat()));
+const rcOk = rc([[50, '취득세', '3,300,000'], [60, '지방교육세', '330,000'], [70, '농어촌특별세', '-'], [80, '계', '3,630,000']]);
+const rcBad = rc([[50, '취득세', '3,300,000'], [60, '지방교육세', '330,000'], [70, '농어촌특별세', '165,000'], [80, '계', '3,630,000']]);
+const rcNoSum = rc([[50, '취득세', '3,300,000'], [60, '지방교육세', '330,000']]);
 const names = (a) => (a || []).map((p) => p.name).join(',');
 const checks = [
   ['1:1 매도인', r1.seller === '홍길동'], ['1:1 매수인', r1.buyer === '김철수'], ['1:1 매수인 주소', /봉명동/.test(r1.buyerAddr)], ['1:1 공동명의 아님', !r1.multi],
@@ -70,6 +88,12 @@ const checks = [
   ['법인 매도인 인식', r9.seller === '한국자산신탁 주식회사' && r9.buyer === '김철수'],
   ['3인 공동명의 overflow 감지', r10.overflow === true && r10.buyers.length === 2],
   ['납부확인서 스캔 PDF 판별', rcptScan.kind === 'scan' && /스캔/.test(rcptScan.msg)],
+  ['마피 분양권 → 총 실제 거래가격(분양가 아님)', rM.price === '620000000' && rM.priceSrc === 'label'],
+  ['마피 분양권 계약금+잔금 확인', rM.priceOk === true],
+  ['라벨 없음 → 가장 큰 금액 폴백', rN.price === '480000000' && rN.priceSrc === 'max'],
+  ['납부확인서 합계 일치', rcOk.kind === 'receipt' && rcOk.sumOk === true && rcOk.tax === '3300000'],
+  ['납부확인서 합계 불일치 → sumOk false', rcBad.kind === 'receipt' && rcBad.sumOk === false && rcBad.sumMismatch === true],
+  ['납부확인서 합계 칸 없음 → sumOk null', rcNoSum.kind === 'receipt' && rcNoSum.sumOk === null],
 ];
 checks.forEach(([n, ok]) => { if (!ok) console.log('실패:', n); });
 const fail = checks.filter((c) => !c[1]).length;

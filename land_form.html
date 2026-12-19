@@ -100,7 +100,7 @@
 
   <div class="lf-up">
     <label class="btn btn-q btn-s lf-file">등기부 PDF로 채우기<input type="file" id="reg-pdf" accept="application/pdf,.pdf" aria-describedby="pdf-st"></label>
-    <p id="pdf-st" aria-live="polite">집합건물 등기부 PDF를 올리면 주소 · 동호 · 면적이 채워집니다. 없으면 <span class="nw">직접 입력합니다.</span></p>
+    <p id="pdf-st" aria-live="polite">건물 또는 토지 등기부 PDF를 올리면 주소 · 동호 · 토지 신탁정보가 채워집니다. 없으면 <span class="nw">직접 입력합니다.</span></p>
   </div>
 
   <div class="lf-grp"><h2><span class="sr-num">1</span>매도인 <small>분양계약서의 매도인</small></h2>
@@ -466,7 +466,47 @@
       st.textContent = PDF_ERR[r && r.reason] || '등기부를 읽지 못했습니다. 직접 입력합니다.';
       track('land_pdf_parse', { mode: (r && r.reason) || 'error' }); return;
     }
-    var P = r.property || {}, jb = splitJibun(P.jibunAddress), ex = splitExcl(P.exclusiveNo), n = 0;
+    var P = r.property || {}, n = 0;
+    /* [토지] 등기부 PDF — 필지(지번·지목·면적)와 갑구 신탁등기 4칸 · 수탁자를 채우고 기존 건물 정보는 보존한다 */
+    if (r.docType === '토지') {
+      var lj = P.jibunAddress || P.header || '';
+      if (lj && !v('jibun')) n += setv('jibun', lj);
+      if (lj) {
+        var curP = readParcels().filter(function (x) { return x.jibun || x.cat || x.area; });
+        var dup = curP.some(function (x) { return x.jibun.replace(/\s+/g, '') === lj.replace(/\s+/g, ''); });
+        if (!dup && curP.length < MAXP) {
+          curP.push({ jibun: lj, cat: P.landCategory || '', area: P.landArea || '' });
+          drawParcels(curP); n += 1;
+        }
+      }
+      if (P.landArea && !v('total')) n += setv('total', P.landArea);
+      var lt = r.landTrust;
+      if (lt) {
+        setKind('trust', false);
+        n += setv('lt-rank', lt.rank) + setv('lt-date', lt.date) + setv('lt-no', lt.no) + setv('lt-book', lt.book);
+        if (lt.trustee) {
+          var matchedKey = '';
+          for (var tk in TRUSTS) {
+            if (TRUSTS[tk][0].replace(/\s+/g, '') === lt.trustee.replace(/\s+/g, '')) { matchedKey = tk; break; }
+          }
+          if (matchedKey) {
+            $('trust-pick').value = matchedKey;
+            n += setv('s-name', TRUSTS[matchedKey][0]) + setv('s-addr', TRUSTS[matchedKey][1]) + setv('s-reg', TRUSTS[matchedKey][2]);
+          } else {
+            if (!v('s-name')) n += setv('s-name', lt.trustee);
+            if (lt.addr && !v('s-addr')) n += setv('s-addr', lt.addr);
+            if (lt.corpReg && !v('s-reg')) n += setv('s-reg', lt.corpReg);
+          }
+        }
+      }
+      findCourt();
+      st.textContent = n
+        ? '토지 등기부에서 ' + n + '개 칸을 채웠습니다.' + (lt ? ' 토지 신탁등기 정보를 확인해 주세요.' : ' 다필지면 다른 토지 PDF도 이어서 올릴 수 있습니다.')
+        : '토지 등기부는 읽었지만 새로 채울 칸이 없습니다. 직접 확인해 주세요.';
+      track('land_pdf_parse', { mode: 'ok_land', type: String(n) });
+      return;
+    }
+    var jb = splitJibun(P.jibunAddress), ex = splitExcl(P.exclusiveNo);
     n += setv('jibun', jb.addr) + setv('apt', jb.apt) + setv('dong', jb.dong) + setv('floor', ex.floor) + setv('ho', ex.ho);
     n += setv('p-struct', String(P.exclusiveStruct || '').replace(/[\d.,]+\s*(?:㎡|m2|m²).*$/, ''));
     n += setv('p-area', P.exclusiveArea) + setv('p-road', P.roadAddress) + setv('p-uid', r.uid);

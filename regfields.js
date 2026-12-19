@@ -600,6 +600,12 @@
        2분의 1 / 고다영(공유자) / 광주광역시…201호 / 2 / 911029-*** / (쌍촌동, …아파트)
      그래서 이름을 기준점으로 삼아 '다음 이름 전까지'를 한 사람의 구간으로 보고,
      지분은 구간에 없으면 이름 바로 위 두 줄까지 거슬러 본다. */
+  /* 소유자 이름 — 법인은 앞(주식회사○○) · 뒤(○○주식회사 · ○○신탁 · ○○정비사업조합) 어느 쪽에 법인격이 붙어도 통째로,
+     사람은 2~6자. 판독기가 법인격 앞뒤에 빈칸을 끼우는 경우가 있어 빈칸 하나를 허용한다(push 가 빈칸을 지운다). */
+  var CORP_SFX = '(?:주식회사|유한회사|유한책임회사|신탁|정비사업조합|주택조합|조합|공사|피에프브이)';
+  var CORP_NAME = '(?:(?:주식회사|유한회사|\\(주\\)|㈜)\\s?[가-힣A-Za-z][가-힣A-Za-z0-9]{1,19}|[가-힣A-Za-z][가-힣A-Za-z0-9]{0,19}\\s?' + CORP_SFX + '(?:\\s?(?:주식회사|유한회사))?)';
+  var OWNER_MARK = new RegExp('(' + CORP_NAME + '|[가-힣]{2,6})\\s?\\((?:소유자|공유자|수탁자)\\)');
+  var OWNER_BODY = new RegExp('(?:소유자|공유자|수탁자)\\s*(' + CORP_NAME + '|[가-힣]{2,6})');
   function extractOwners(S, K, out) {
     var owners = [], byName = Object.create(null);
     var reSido = new RegExp('^' + SIDO);
@@ -638,7 +644,7 @@
     }
     function push(name, share, addr) {
       name = String(name || '').replace(/\s/g, '');
-      if (!name || name.length < 2 || name.length > 20) return;
+      if (!name || name.length < 2 || name.length > 30) return;   // 법인명(○○재건축정비사업조합 등)이 20자를 넘는 경우가 있다
       if (byName[name]) {
         var o0 = byName[name];
         if (!o0.shareRaw && share) o0.shareRaw = share;
@@ -649,10 +655,12 @@
       byName[name] = o; owners.push(o);
     }
 
-    /* (a) 요약표 — 이름 뒤에 (소유자)/(공유자) 가 붙는다. 가장 깨끗한 출처다. */
+    /* (a) 요약표 — 이름 뒤에 (소유자)/(공유자)/(수탁자) 가 붙는다. 가장 깨끗한 출처다.
+       P1-6a: 신축 신탁 단지는 「○○신탁주식회사(수탁자)」 — 수탁자 역할과 뒤에 붙는 법인격(주식회사 · 유한회사 · 신탁 · 조합)을
+       사람 이름(2~6자)보다 먼저 본다. 그러지 않으면 「코람코자산신탁」이 뒤 6자 「람코자산신탁」으로 잘린다. */
     var marks = [];
     for (var i2 = 0; i2 < stop; i2++) {
-      var mm = L[i2].match(/([가-힣]{2,6}|주식회사[가-힣]{2,14})\((?:소유자|공유자)\)/);
+      var mm = L[i2].match(OWNER_MARK);
       if (mm) marks.push({ line: i2, name: mm[1], rest: L[i2].slice(mm.index + mm[0].length) });
     }
     marks.forEach(function (mk, n) {
@@ -673,7 +681,7 @@
     }
     var from = last >= 0 ? last : 0;
     for (var i4 = from; i4 < stop; i4++) {
-      var mo = L[i4].match(/(?:소유자|공유자)\s*(주식회사[가-힣]{2,14}|[가-힣]{2,6})/);
+      var mo = L[i4].match(OWNER_BODY);
       if (!mo) continue;
       var seg2 = [L[i4].slice(mo.index + mo[0].length)].concat(L.slice(i4 + 1, i4 + 6));
       push(mo[1], shareIn(seg2.join(' ')), addrFrom(seg2));

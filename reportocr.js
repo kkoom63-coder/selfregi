@@ -164,9 +164,19 @@
     }
     /* 판독기가 라벨·숫자 사이에 빈칸을 끼운다(「계약 체 결 일」「38, 733,000」) → 줄마다 빈칸을 지운 글로 찾는다 */
     var tight = lines.map(function(L){ return norm(L.text); }).join('\n');
-    /* 금액: 총 실제거래가격 = 표의 가장 큰 금액. 계약금+중도금+잔금과 맞으면 확인됨 */
-    var amts = (tight.match(/\d{1,3}(?:[,.:]\d{3}){2,3}/g) || []).map(amount).filter(function(v){ return v >= 1e6; });
-    var price = amts.length ? Math.max.apply(null, amts) : 0;
+    /* 금액: 「(총) 실제 거래가격」·「거래금액」 라벨 옆 금액이 1순위(P1-6b — 마이너스피 분양권은 분양가격이 실제 거래가격보다 커서
+       가장 큰 금액을 고르면 틀린다). 라벨을 못 읽었을 때만 표의 가장 큰 금액. 계약금+중도금+잔금과 맞으면 확인됨 */
+    var price = 0, priceSrc = '';
+    ['총실제거래가격', '실제거래가격', '실제거래가액', '거래금액'].some(function(lb){
+      var re = new RegExp(lb + '(?:\\(전체\\))?[^0-9]{0,20}?(\\d{1,3}(?:[,.:]\\d{3}){2,3})', 'g'), m;
+      while ((m = re.exec(tight))) { var v = amount(m[1]); if (v >= 1e6) { price = v; priceSrc = 'label'; return true; } }
+      return false;
+    });
+    if (!price) {
+      var amts = (tight.match(/\d{1,3}(?:[,.:]\d{3}){2,3}/g) || []).map(amount).filter(function(v){ return v >= 1e6; });
+      price = amts.length ? Math.max.apply(null, amts) : 0;
+      if (price) priceSrc = 'max';
+    }
     function part(label){ var m = tight.match(new RegExp(label + '[^0-9\\n]{0,6}(\\d{1,3}(?:[,.:]\\d{3}){1,3})')); return m ? amount(m[1]) : 0; }
     var dep = part('계약금'), mid = part('중도금'), bal = part('잔금');
     var no = (tight.match(/\d{5}-\d{4}-\d{1,2}-\d{5,8}/) || [])[0] || '';
@@ -203,6 +213,7 @@
       buyerAddr: (buyers[0] && buyers[0].addr) || '',
       price: price ? String(price) : '',
       priceOk: !!(price && dep && bal && dep + mid + bal === price),
+      priceSrc: priceSrc, /* label = 실제 거래가격 라벨 옆 금액 · max = 라벨을 못 읽어 가장 큰 금액(확인 필요) */
       no: no,
       cause: dateAfter(tight, '계약체결일'),
       balance: dateAfter(tight, '잔금지급일')
