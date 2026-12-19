@@ -1087,7 +1087,7 @@ function summarize(res){
   var P=res.property||{},jb=splitJibun(P.jibunAddress),ex=splitExcl(P.exclusiveNo),r=P.landRightRatio;
   var g={addr:jb.addr,apt:jb.apt,dong:jb.dong,floor:ex.floor,ho:ex.ho,
     struct:String(P.exclusiveStruct||'').replace(/[\d.,]+\s*(?:㎡|m2|m²).*$/,'').trim(),area:P.exclusiveArea||'',
-    land:r?(r.denom+'분의 '+r.num):'',uid:res.uid||'',
+    land:r?(r.denom+'분의 '+r.num):'',landParcels:Array.isArray(P.landParcels)?P.landParcels:null,uid:res.uid||'',
     owners:(res.owners||[]).map(function(o){var sh=o.share&&!o.share.sole?o.share:{};return {name:o.name||'',share:o.shareRaw||'',sd:sh.denom?String(sh.denom):'',sn:sh.num?String(sh.num):'',regAddr:o.registryAddress||'',regNo:o.regNo||''};}),
     liens:(res.activeLiens||[]).map(function(L){return {purpose:L.purpose||'',amount:L.maxAmount||'',creditor:L.creditor||''};}),
     blockers:(res.blockers||[]).map(function(b){return b.purpose;}),isTrust:!!res.isTrust,presale:res.presale||null,gapguFound:!!res._gapguFound,
@@ -1291,6 +1291,7 @@ function hubForm(){
     presale:ps,balanceIso:S.hub.balance||'',
     buyerJoint:b.length>1,sellerJoint:s.length>1,buyers:b,sellers:s,agentIdx:Math.min(Math.max(+P.agent||0,0),Math.max(b.length-1,0)),
     jibun:p.jibun,dong:p.dong,ho:p.ho,total:p.total,unit:p.unit,aptName:p.apt,propStruct:p.struct,propArea:p.area,floor:p.floor,propertyUid:p.uid,
+    landParcels:(reg()&&Array.isArray(reg().landParcels))?reg().landParcels:(Array.isArray(x.landParcels)?x.landParcels:null),
     dealReportNo:has(E.report)?E.report:(x.dealReportNo||''),dealPrice:has(E.price)?digits(E.price):(x.dealPrice||''),
     transferShare:fr?fr.d+'분의 '+fr.n:'전부',transferMode:fr?'part':'all',coOwnerSale:coOwnerSale(),
     regOwnerCount:reg()?reg().owners.length:0, /* D3: 일부 공유자 매도 판정용 */
@@ -2720,11 +2721,24 @@ var prefillMsg='';
   if(!pf||!pf.ts||Date.now()-Number(pf.ts)>2*3600*1000)return;
   var did=[];
   if(!GIFT){
-    if(pf.presale&&!(S.hub.presale&&S.hub.presale.on)){S.hub.presale=Object.assign({on:true,trust:true},S.hub.presale||{},{on:true});syncSeg();did.push('매매(분양)');}
+    if(pf.presale){
+      var psTrust=pf.sellerType?(pf.sellerType==='trust'):true;
+      if(!(S.hub.presale&&S.hub.presale.on)||pf.sellerType){
+        S.hub.presale=Object.assign({on:true,trust:psTrust},S.hub.presale||{},{on:true,trust:psTrust});
+        syncSeg();did.push(psTrust?'신축 분양(신탁)':'신축 분양(법인)');
+      }
+    }
     if(pf.balance&&/^\d{4}-\d{2}-\d{2}$/.test(pf.balance)&&!S.hub.balance){S.hub.balance=pf.balance;did.push('잔금일');}
     var E=S.hub.edit=S.hub.edit||{};
     if(pf.price>0&&!has(E.price)&&!(S.form&&has(S.form.dealPrice))){E.price=String(Math.round(pf.price));did.push('거래가액');}
     if(pf.area>0&&!reg()&&!has(E.area)&&!(S.form&&has(S.form.propArea))){E.area=String(pf.area);did.push('전용면적');}
+    if(has(pf.aptName)&&!reg()&&!has(E.apt)&&!(S.form&&has(S.form.aptName))){E.apt=String(pf.aptName).trim();did.push('단지명');}
+    if(has(pf.addr)&&!reg()&&!has(E.jibun)&&!(S.form&&has(S.form.jibun))){E.jibun=String(pf.addr).trim();did.push('소재지');}
+    if(has(pf.court)&&!has(S.hub.court)){S.hub.court=String(pf.court).trim();did.push('관할등기소');}
+    if(has(pf.sellerName)&&!S.hub.party&&!sellerName()){
+      S.hub.party={s:[{name:String(pf.sellerName).trim(),addr:'',sd:'',sn:''}],b:[{name:'',addr:'',sd:'',sn:''}],agent:0};
+      did.push('매도인');
+    }
     if((pf.sellerCnt===2||pf.buyerCnt===2)&&!S.hub.party&&!sellerName()&&!buyerName()){
       var sc=pf.sellerCnt===2?2:1,bc=pf.buyerCnt===2?2:1;
       S.hub.party={s:sc===2?[{name:'',addr:'',sd:'2',sn:'1'},{name:'',addr:'',sd:'2',sn:'1'}]:[{name:'',addr:'',sd:'',sn:''}],

@@ -264,17 +264,37 @@ const GYEONGNAM_COURT = {
 
 const SEONGNAM_BUNDANG = {n:'수원지방법원 성남지원 분당등기소',a:'경기 성남시 분당구 불정로406번길 21'};
 const SEONGNAM_ETC     = {n:'수원지방법원 성남지원 등기과',a:'경기 성남시 수정구 산성대로 451'};
-const PYEONGTAEK = {ambiguous:true, opts:[
-  {n:'수원지방법원 송탄등기소',a:'경기 평택시 경기대로 1351'},
-  {n:'수원지방법원 평택지원 등기과',a:'경기 평택시 평남로 1036'},
-]};
+const SONGTAN = {n:'수원지방법원 송탄등기소',a:'경기 평택시 경기대로 1351'};
+const PT_BRANCH = {n:'수원지방법원 평택지원 등기과',a:'경기 평택시 평남로 1036'};
+const PYEONGTAEK = {ambiguous:true, opts:[SONGTAN, PT_BRANCH]};
+/* 평택시는 동 · 읍 · 면으로 갈린다 — 「등기소의 설치와 관할구역에 관한 규칙」 별표(2026.6.25 개정) 원문 그대로(2026-12-18).
+   두 목록에 없는 이름(예: 고덕동 — 별표에는 고덕면만 있음)은 짐작하지 않고 두 곳을 모두 보여 준다. */
+const PT_SONGTAN = ['가재동','도일동','독곡동','모곡동','서정동','신장동','이충동','장당동','장안동','지산동','칠괴동','칠원동','고덕면','서탄면','진위면'];
+const PT_MAIN = ['군문동','동삭동','비전동','세교동','소사동','신대동','용이동','월곡동','유천동','죽백동','지제동','청룡동','통북동','평택동','합정동','팽성읍','안중면','오성면','청북읍','포승면','현덕면'];
+function pyeongtaek(p){
+  /* 「가재지구」처럼 사업지구 이름만 있으면 「가재동」으로도 본다 */
+  const names = p.reduce(function(a,x){ a.push(x); var m=x.match(/^(.+?)(?:\d*)지구$/); if(m) a.push(m[1]+'동'); return a; },[]);
+  const inS = names.some(function(x){ return PT_SONGTAN.indexOf(x)>=0; });
+  const inM = names.some(function(x){ return PT_MAIN.indexOf(x)>=0; });
+  if(inS && !inM) return SONGTAN;
+  if(inM && !inS) return PT_BRANCH;
+  return PYEONGTAEK;
+}
 const METRO_RE = /^(서울|부산|대구|인천|광주|대전|울산)/;
 
-function tokens(addr){ return (addr||'').trim().split(/\s+/); }
+/* 괄호 · 쉼표를 떼고 낱말로 나눈다. 「장안지구」 「도안2-2지구」 같은 사업지구 이름은 자치구(○○구)로 읽지 않는다(2026-12-18) */
+function tokens(addr){ return (addr||'').replace(/[(),]/g,' ').trim().split(/\s+/); }
+function isGu(x){ return x.length>1 && /구$/.test(x) && !/지구$/.test(x) && !/특구$/.test(x); }
+const SIDO_RE = /^(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|충청북도|충청남도|전북|전남|전라북도|전라남도|경북|경남|경상북도|경상남도|제주|전남광주통합특별시)(특별시|광역시|특별자치시|도|특별자치도)?$/;
 /* 2026 전남광주통합특별시 출범 — 등기부 주소가 새 이름으로 나와도 관할표(2025.11.03 PDF, 옛 이름 기준)를 찾도록
    뒤에 「○○구」면 광주광역시, 「○○시·군」이면 전라남도로 읽는다(10/24) */
 function norm(addr){
-  addr=(addr||'').trim();
+  addr=(addr||'').replace(/\s+/g,' ').trim();
+  /* 「광주연구개발특구 첨단3지구 A2블록(전라남도 장성군 진원면)」처럼 첫 낱말이 시 · 도가 아니면 괄호 안 주소를 쓴다 */
+  if(!SIDO_RE.test(addr.split(' ')[0])){
+    const inP = addr.match(/\(([^()]*(?:특별시|광역시|특별자치시|도|특별자치도)\s[^()]*)\)/);
+    if(inP) addr = inP[1].trim();
+  }
   const m=addr.match(/^전남광주통합특별시\s+(\S+)/);
   if(!m) return addr;
   return (/구$/.test(m[1])?'광주광역시':'전라남도')+addr.slice('전남광주통합특별시'.length);
@@ -283,7 +303,7 @@ function norm(addr){
 function findTaxOffice(addr){
   addr=norm(addr);
   const p = tokens(addr);
-  const gu = p.find(x=>x.endsWith('구'));
+  const gu = p.find(isGu);
   const si = p.find(x=>x.endsWith('시'));
   const gun = p.find(x=>x.endsWith('군'));
   if(METRO_RE.test(addr) && gu) return gu+'청';
@@ -297,22 +317,22 @@ function findCourt(addr){
   addr=norm(addr);
   const p = tokens(addr);
   if(addr.startsWith('서울')){
-    const gu = p.find(x=>x.endsWith('구'));
+    const gu = p.find(isGu);
     return SEOUL_COURT[gu] || null;
   }
   if(addr.startsWith('부산')){
-    const gu  = p.find(x=>x.endsWith('구'));
+    const gu  = p.find(isGu);
     const gun = p.find(x=>x.endsWith('군'));
     return BUSAN_COURT[gu || gun] || null;
   }
   if(addr.startsWith('대구')){
     const rest = p.slice(1);
-    const gu  = rest.find(x=>x.endsWith('구'));
+    const gu  = rest.find(isGu);
     const gun = rest.find(x=>x.endsWith('군'));
     return DAEGU_COURT[gu || gun] || null;
   }
   if(addr.startsWith('인천')){
-    const gu  = p.find(x=>x.endsWith('구'));
+    const gu  = p.find(isGu);
     const gun = p.find(x=>x.endsWith('군'));
     return INCHEON_COURT[gu || gun] || null;
   }
@@ -320,7 +340,7 @@ function findCourt(addr){
     return GWANGJU_COURT_ALL;
   }
   if(addr.startsWith('대전')){
-    const gu = p.find(x=>x.endsWith('구'));
+    const gu = p.find(isGu);
     return DAEJEON_COURT[gu] || null;
   }
   if(addr.startsWith('울산')){
@@ -343,7 +363,7 @@ function findCourt(addr){
     const gun = p.find(x=>x.endsWith('군'));
     const key = si || gun;
     if(key==='성남시') return /분당/.test(addr) ? SEONGNAM_BUNDANG : SEONGNAM_ETC;
-    if(key==='평택시') return PYEONGTAEK;
+    if(key==='평택시') return pyeongtaek(p);
     return GG_COURT[key] || null;
   }
   if(addr.startsWith('충남')||addr.startsWith('충청남도')){
@@ -374,7 +394,7 @@ function findCourt(addr){
   if(addr.startsWith('경남')||addr.startsWith('경상남도')){
     const si  = p.find(x=>x.endsWith('시'));
     const gun = p.find(x=>x.endsWith('군'));
-    const gu  = p.find(x=>x.endsWith('구'));
+    const gu  = p.find(isGu);
     if(si==='창원시' && gu) return GYEONGNAM_COURT[gu] || GYEONGNAM_COURT[si];
     return GYEONGNAM_COURT[si || gun] || null;
   }

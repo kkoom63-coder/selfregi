@@ -244,8 +244,7 @@
     var exclNo = '';
     if (_floor) exclNo += '제' + _floor + '층 ';
     if (_ho) exclNo += '제' + _ho + '호';
-    var landDesc = _jibun;
-    if (_total) landDesc += ' 대 ' + _total + '㎡';
+    var landDesc = formatLandParcels(f, false).join(NL);
     var landRatio = (_total && _unit) ? (_total + '분의 ' + _unit) : '';
 
     // ── 공동명의 당사자 조립 (selfregi_form_v1 v3 스키마) ──
@@ -498,7 +497,8 @@
     if (f.ho) t2 += '제' + f.ho + '호';
     if (t2.trim()) lines.push('전유부분의 건물의 표시: ' + t2.trim()
       + (f.propStruct ? ' / ' + f.propStruct : '') + (f.propArea ? ' / ' + f.propArea + '㎡' : ''));
-    if (f.jibun) lines.push('토지의 표시: ' + f.jibun + (f.total ? ' 대 ' + f.total + '㎡' : ''));
+    var _lp = formatLandParcels(f, false);
+    if (_lp.length) lines.push('토지의 표시: ' + _lp.join('\n  '));
     if (f.total && f.unit) lines.push('대지권의 비율: ' + f.total + '분의 ' + f.unit);
     var desc = lines.join('\n');
     var items = [];
@@ -510,6 +510,23 @@
   /* 증여계약서(2026-10-22, form_classic buildGiftContract 이식) — selfregi_form_v1(v3) 값으로 채운다.
      증여인 1명 · 수증인 최대 2명(단순 증여만). 금액·주민번호(증여인)·연락처는 비워 둔다. 템플릿: tpl_gift.js */
   function _m2(v) { v = String(v || '').trim(); return v && /^[\d.,]+$/.test(v) ? v + '㎡' : v; }
+  /* P0-4: 대지권의 목적인 토지의 표시 — 다필지(landParcels)가 있으면 지번·지목·면적 원문 그대로 출력(허위 '대' 합성 차단) */
+  function formatLandParcels(f, numbered) {
+    var ps = Array.isArray(f && f.landParcels) ? f.landParcels.filter(function (p) { return p && p.jibun; }) : [];
+    if (ps.length) {
+      return ps.map(function (p, i) {
+        var n = p.no != null ? p.no : (i + 1);
+        var cat = p.category ? ' ' + p.category : '';
+        var ar = p.area ? ' ' + _m2(p.area) : '';
+        return (numbered || ps.length > 1 ? (n + '. ') : '') + p.jibun + cat + ar;
+      });
+    }
+    if (f && f.jibun) {
+      var fb = f.jibun + (f.total ? (numbered ? '  ' + _m2(f.total) : ' 대 ' + f.total + '㎡') : '');
+      return [numbered ? ('1. ' + fb) : fb];
+    }
+    return [];
+  }
   async function dropSecondDonee(zip) {
     var xml = await zip.file('word/document.xml').async('string');
     var re = /<w:p[ >][\s\S]*?<\/w:p>/g, paras = [], m;
@@ -524,17 +541,19 @@
     var donor = (f.sellers || [])[0] || {};
     var donees = (f.buyers || []).filter(function (p) { return p && p.name; });
     var b1 = donees[0] || {}, b2 = donees[1] || {};
+    var _gShare = function (p) { return (p && p.shareDenom && p.shareNum) ? (' (취득 지분 ' + p.shareDenom + '분의 ' + p.shareNum + ')') : ''; };
+    var _doneeLabel = function (p) { return (p.name || '') + (donees.length >= 2 ? _gShare(p) : ''); };
     var reps = {
       PROP_BLDG_TITLE: [f.jibun, f.aptName, f.dong ? '제' + f.dong + '동' : ''].filter(Boolean).join(' '),
       PROP_EXCL_NO: [f.floor ? '제' + String(f.floor).replace(/층$/, '') + '층' : '', f.ho ? '제' + f.ho + '호' : ''].filter(Boolean).join(' '),
       PROP_STRUCT: f.propStruct || '', PROP_AREA: _m2(f.propArea),
-      PROP_LAND_DESC: f.jibun ? '1. ' + f.jibun + (f.total ? '  ' + _m2(f.total) : '') : '',
+      PROP_LAND_DESC: formatLandParcels(f, true).join(NL),
       LAND_RATIO: (f.total && f.unit) ? f.total + '분의 ' + f.unit : '',
       GIFT_SHARE: f.transferMode === 'part' ? (f.transferShare || '') : '전부',
       DONOR_NAME: donor.name || '', DONOR_RRN: '', DONOR_ADDR: donor.addr || '', DONOR_TEL: '',
-      DONEE_NAMES: donees.map(function (p) { return p.name; }).join(', '),
-      DONEE_NAME: b1.name || '', DONEE_RRN: b1.rrn || '', DONEE_ADDR: b1.addr || '', DONEE_TEL: '',
-      DONEE2_NAME: b2.name || '', DONEE2_RRN: b2.rrn || '', DONEE2_ADDR: b2.addr || '', DONEE2_TEL: '',
+      DONEE_NAMES: donees.map(_doneeLabel).join(', '),
+      DONEE_NAME: _doneeLabel(b1), DONEE_RRN: b1.rrn || '', DONEE_ADDR: b1.addr || '', DONEE_TEL: '',
+      DONEE2_NAME: _doneeLabel(b2), DONEE2_RRN: b2.rrn || '', DONEE2_ADDR: b2.addr || '', DONEE2_TEL: '',
       CONTRACT_Y: String(f.causeYr || '').trim() || '    ', CONTRACT_M: String(f.causeMo || '').trim() || '  ', CONTRACT_D: String(f.causeDy || '').trim() || '  '
     };
     var blob = await fill(GIFT_CONTRACT_B64, reps, donees.length < 2 ? dropSecondDonee : null);
@@ -599,8 +618,10 @@
     var ownerNames = buyers.map(function (p) { return p.name; }).filter(Boolean).join(', ');
     var suffix = (f.dong ? f.dong + '동' : '') + (f.ho || '') + '호';
     var unitLabel = [f.dong ? '제' + f.dong + '동' : '', f.ho ? '제' + f.ho + '호' : ''].filter(Boolean).join(' ');
-    // 대지권 비율의 분모가 토지 면적과 같다는 보장이 없어(필지 여러 개 등) 지목 · 면적은 빈칸으로 둔다.
-    var landDesc = [f.jibun || '소재지번 :                                 ', '지목 · 면적 :                (토지 등기부 표제부대로)'];
+    // P0-4: 다필지(landParcels)가 판독돼 있으면 원문 필지별 지번·지목·면적을 그대로 출력하고, 없을 때만 수기 빈칸
+    var parsedParcels = Array.isArray(f.landParcels) && f.landParcels.some(function (p) { return p && p.jibun; })
+      ? formatLandParcels(f, true) : null;
+    var landDesc = parsedParcels || [f.jibun || '소재지번 :                                 ', '지목 · 면적 :                (토지 등기부 표제부대로)'];
     var bldgRef = [f.aptName, unitLabel].filter(Boolean).join(' ');
     var ratioTxt = (f.total && f.unit) ? (f.total + '분의 ' + f.unit) : '        분의     ';
     var ownerTag = unitLabel ? (unitLabel + (ownerNames ? ' 소유자 ' + ownerNames : '')) : ownerNames;
@@ -650,8 +671,10 @@
     var changeTxt = landRegPhrase + '로 등기된 신탁등기' + (ps.landTrustBook ? '(신탁원부 ' + ps.landTrustBook + ')' : '(신탁원부 제        호)')
       + ' 중 지분 ' + ratioTxt + (unitLabel ? '(' + unitLabel + ')' : '') + ' 일부말소(포기)';
 
-    // 토지 부동산의 표시(④⑤ 공통) — 매매 서류처럼 굴림 칸 안에 줄 단위로. 지목 · 면적은 토지 등기부대로 손으로 채운다.
-    var landLines = ['토지의 표시', '   1. ' + (f.jibun || ''), '      지목 :              면적 :              ㎡'];
+    // 토지 부동산의 표시(④⑤ 공통) — P0-4 다필지 판독값이 있으면 필지별 원문, 없으면 수기 빈칸
+    var landLines = parsedParcels
+      ? ['토지의 표시'].concat(parsedParcels.map(function (l) { return '   ' + l; }))
+      : ['토지의 표시', '   1. ' + (f.jibun || ''), '      지목 :              면적 :              ㎡'];
     var corpWithCeo = corpName + (f.sellerCeo ? ' (대표이사 ' + f.sellerCeo + ')' : '');
 
     // ④ 위임장 — 1 · 2번과 같은 위임장 틀(WIMI_B64)에 토지 칸만 바꿔 넣는다(2026-12-17 사용자 지적: 서류 모양 통일).

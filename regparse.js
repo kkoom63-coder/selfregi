@@ -295,6 +295,34 @@
     return { bands: bands, recs: recs };
   }
 
+  /* 대지권의 목적인 토지의 표시 — 한 표시번호 안에 「1. 지번」 「2. 지번」 줄이 필지마다 있고,
+     지목 · 면적 칸도 같은 순서로 한 줄씩 쌓인다(실물 PDF 대조, 2026-12-18 감사 P0-4).
+     뒤 표시번호가 같은 필지 번호를 다시 적으면 뒤의 것으로 바꾼다. 말소 줄(밑줄)은 글자로 구분되지 않아 경고만 남긴다. */
+  function parcelsOf(parsed) {
+    if (!parsed || !parsed.recs.length) return null;
+    var map = {}, order = [], recsWith = 0;
+    parsed.recs.slice().sort(function (a, b) { return a.no - b.no; }).forEach(function (r) {
+      var jl = cellLines(r.cells[1]), groups = [], cur = null;
+      jl.forEach(function (x) {
+        var m = /^(\d+)\s*\.\s*(.*)$/.exec(x);
+        if (m) { cur = { no: parseInt(m[1], 10), jibun: m[2] }; groups.push(cur); }
+        else if (cur) cur.jibun += ' ' + x;
+      });
+      if (!groups.length) return;
+      recsWith++;
+      var cats = cellLines(r.cells[2]).filter(function (x) { return /[가-힣]/.test(x); });
+      var areas = cellLines(r.cells[3]).filter(function (x) { return /\d/.test(x); });
+      groups.forEach(function (g, i) {
+        var cat = cats[i] ? ((/^([가-힣]{1,4})/.exec(squash(cats[i])) || [])[1] || squash(cats[i])) : null;
+        var item = { no: g.no, jibun: tidy(g.jibun), category: cat ? (snapJimok(cat) || cat) : null, area: areas[i] ? parseArea(areas[i]) : null };
+        if (!(g.no in map)) order.push(g.no);
+        map[g.no] = item;
+      });
+    });
+    if (!order.length) return null;
+    return { parcels: order.sort(function (a, b) { return a - b; }).map(function (n) { return map[n]; }), multiRec: recsWith > 1 };
+  }
+
   function latestOf(parsed) {
     if (!parsed || !parsed.recs.length) return null;
     return parsed.recs.slice().sort(function (a, b) { return b.no - a.no; })[0];
@@ -950,7 +978,13 @@
         P.roadAddress  = ri >= 0 ? addrLines.slice(ri + 1).join(' ') : null;
         P.buildingDetail = cellLines(w.cells[3]);
       }
-      var lo = latestOf(parseSection(sec.LAND_OF_RIGHT, COLS.LAND_OF_RIGHT));
+      var lorP = parseSection(sec.LAND_OF_RIGHT, COLS.LAND_OF_RIGHT);
+      var lp = parcelsOf(lorP);
+      if (lp) {
+        P.landParcels = lp.parcels;
+        if (lp.multiRec) out.warnings.push('대지권의 목적인 토지의 표시에 변경 기록이 있습니다. 필지 목록을 등기부와 대조하세요.');
+      }
+      var lo = latestOf(lorP);
       if (lo) {
         P.landJibun = cellLines(lo.cells[1]).join(' ').replace(/^\d+\s*\.\s*/, '');
         P.landCategory = squash(lo.cells[2]) || null;
@@ -1662,7 +1696,7 @@
     parseRegistry: parseRegistry,
     parseTokens: parseTokens,
     compareSellerAddress: compareSellerAddress,
-    _internal: { itemsToLines: itemsToLines, tokensToLines: tokensToLines, sliceSections: sliceSections, parseSection: parseSection, headerBands: headerBands, COLS: COLS, SUB: SUB, splitByBands: splitByBands, parseSummary: parseSummary, ratioText: ratioText, parseRatio: parseRatio, snapStruct: snapStruct, structFrom: structFrom, headerIdent: headerIdent, markCancelled: markCancelled, parseEul: parseEul, parseEulText: parseEulText, eulPartyText: eulPartyText, eulParty: eulParty, looseRatio: looseRatio, respace: respace, judgeSeparateReg: judgeSeparateReg, detectPresale: detectPresale, detectPresaleFromOwners: detectPresaleFromOwners }
+    _internal: { parcelsOf: parcelsOf, itemsToLines: itemsToLines, tokensToLines: tokensToLines, sliceSections: sliceSections, parseSection: parseSection, headerBands: headerBands, COLS: COLS, SUB: SUB, splitByBands: splitByBands, parseSummary: parseSummary, ratioText: ratioText, parseRatio: parseRatio, snapStruct: snapStruct, structFrom: structFrom, headerIdent: headerIdent, markCancelled: markCancelled, parseEul: parseEul, parseEulText: parseEulText, eulPartyText: eulPartyText, eulParty: eulParty, looseRatio: looseRatio, respace: respace, judgeSeparateReg: judgeSeparateReg, detectPresale: detectPresale, detectPresaleFromOwners: detectPresaleFromOwners }
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = RegParse;

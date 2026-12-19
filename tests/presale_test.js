@@ -96,5 +96,23 @@ var f = {
   ok('P0-6 법인등록번호 보존', sc.sellerCorpReg === '110111-1348237' && sc.sellers[0].corpReg === '110111-1348237', sc);
   ok('P0-6 개인 주민번호 삭제', !sc.buyerRrn && !sc.sellers[0].rrn && !sc.memo, sc);
 
+  // P0-4: 다필지(2필지 이상 · 비-대 지목) landParcels 원문 출력 검증
+  var fMulti = Object.assign({}, f, {
+    landParcels: [
+      { no: 1, jibun: '경기도 예시시 예시동 산 12-3', category: '잡종지', area: '1234.5' },
+      { no: 2, jibun: '경기도 예시시 예시동 100', category: '대', area: '28765.5' }
+    ]
+  });
+  var apMulti = await D.applyFiles(fMulti, {}, { court: '예시지방법원 예시등기소' });
+  var apTxt = text(apMulti.files[0].blob);
+  ok('P0-4 신청서 다필지 1번(잡종지) 원문 출력', apTxt.indexOf('1. 경기도 예시시 예시동 산 12-3 잡종지 1234.5㎡') >= 0);
+  ok('P0-4 신청서 다필지 2번(대) 원문 출력', apTxt.indexOf('2. 경기도 예시시 예시동 100 대 28765.5㎡') >= 0);
+  ok('P0-4 허위 합성(대 30000㎡) 미출력', apTxt.indexOf('대 30000㎡') < 0);
+  var psMulti = await D.presaleTrustFiles(fMulti, { court: '예시지방법원 예시등기소' });
+  ok('P0-4 ③④⑤ 토지 신탁 서류도 다필지 원문 출력', psMulti.every(function (x) {
+    var t = text(x.blob);
+    return t.indexOf('1. 경기도 예시시 예시동 산 12-3 잡종지 1234.5㎡') >= 0 && t.indexOf('2. 경기도 예시시 예시동 100 대 28765.5㎡') >= 0;
+  }));
+
   console.log(fail ? fail + '건 실패' : '모두 통과'); process.exit(fail ? 1 : 0);
 })();
