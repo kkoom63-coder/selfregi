@@ -151,7 +151,8 @@
 
   <div class="lf-grp"><h2><span class="sr-num">2</span>소유자 <small>건물 등기부의 현재 소유자</small></h2>
     <div id="buyers"></div>
-    <button type="button" class="sr-reset lf-add" id="add-buyer">공동명의 소유자 추가</button>
+    <button type="button" class="sr-reset lf-add" id="add-buyer" hidden>공동명의 소유자 추가</button>
+    <p class="lf-hp">공동명의는 아직 서류를 만들지 않습니다. 관할 등기소에 신청 방법을 <span class="nw">먼저 문의합니다.</span></p>
     <div class="lf-f" id="agent-wrap" hidden><label for="agent">등기소에 가는 사람</label><select id="agent"></select><p class="lf-hp">나머지 소유자는 위임장에 위임인으로 들어갑니다.</p></div>
     <p class="lf-hp">주소는 주민등록초본의 현주소를 적습니다. 주민등록번호는 출력한 뒤 직접 적습니다.</p>
   </div>
@@ -285,7 +286,9 @@
   var PUBS = { lh: '한국토지주택공사', sh: '서울주택도시공사', gh: '경기주택도시공사' };
   var DOCS = ['위임장 · 대지지분 소유권일부이전', '신청서 · 대지지분 소유권일부이전', '신청서 · 대지권표시 변경등기'];
   var DOCS_T = ['포기증서 · 신탁재산 처분', '위임장 · 토지 신탁등기변경', '신청서 · 토지 신탁등기변경'];
-  var MAXB = 4, MAXP = 20, ROWS_KEY = 'sr_land_rows';
+  /* 12/20 사용자 결정: 공동명의는 ③ 대지권표시 변경 신청인이 소유자 전원이라 위임장 구성이 확인될 때까지 발급하지 않는다(MAXB 1) */
+  var MAXB = 1, MAXP = 20, ROWS_KEY = 'sr_land_rows', JOINT = false;
+  var JOINT_MSG = '공동명의 등기부입니다. 공동명의는 아직 서류를 만들지 않으니 관할 등기소에 신청 방법을 먼저 문의합니다.';
   var CORP = /주식회사|㈜|\(주\)|공사|신탁|건설|개발|조합|법인/;
   var PDF_ERR = {
     NOT_REGISTRY: '등기사항증명서 PDF가 아닌 것 같습니다. 인터넷등기소에서 받은 PDF를 올리거나 직접 입력합니다.',
@@ -516,8 +519,9 @@
       drawParcels(P.landParcels.slice(0, MAXP).map(function (p) { return { jibun: p.jibun || '', cat: p.category || '', area: p.area || '' }; }));
       n += Math.min(P.landParcels.length, MAXP);
     }
-    var ow = (r.owners || []).filter(function (o) { return o && o.name && !CORP.test(o.name); }).slice(0, MAXB);
-    if (ow.length) {
+    var ow = (r.owners || []).filter(function (o) { return o && o.name && !CORP.test(o.name); });
+    JOINT = ow.length > 1;
+    if (ow.length && !JOINT) {
       var cur = readBuyers();
       drawBuyers(ow.map(function (o, i) {
         var sh = o.share && !o.share.sole ? o.share : {}, c = cur[i] || {};
@@ -528,6 +532,7 @@
     if (r.presale && r.presale.landTrustRank) { setKind('trust'); n += setv('lt-rank', r.presale.landTrustRank); }
     findCourt();
     if (r.docType && r.docType !== '집합건물') st.textContent = '집합건물 등기부가 아닌 것 같습니다. 채운 칸을 등기부와 대조합니다.';
+    else if (JOINT) st.textContent = JOINT_MSG;
     else if (n) st.textContent = '등기부에서 ' + n + '개 칸을 채웠습니다. 소유자 주소와 대지지분은 직접 확인해 적습니다.';
     else st.textContent = '등기부는 읽었지만 채울 칸을 찾지 못했습니다. 직접 입력합니다.';
     track('land_pdf_parse', { mode: 'ok', type: String(n) });
@@ -611,6 +616,7 @@
   async function download() {
     if (busy) return;
     var miss = validate(), err = $('dl-err');
+    if (JOINT) { err.textContent = JOINT_MSG; err.hidden = false; track('land_download', { type: kind, mode: 'joint' }); return; }
     if (miss.length) {
       err.textContent = '빠진 칸 · ' + miss.map(function (m) { return m.label; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ');
       err.hidden = false;
