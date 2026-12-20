@@ -803,7 +803,8 @@
       APPL_BUYER: buyers.map(function (p) { return p.name; }).filter(Boolean).join(', '),
       SIGA: '', BOND_AMT: '', BOND_TOTAL: '', BOND_NO: '',
       TAX: '', EDU_TAX: '', RURAL_TAX: '', TAX_TOTAL: '',
-      FEE_AMT: '18,000', FEE_NO: f.feeNoTransfer || '',
+      /* 수수료는 매 부동산마다(수수료규칙 제5조의2① · 예규 제1861호 2.나) — 대지권 등기 전이라 토지 필지가 각각 1개 부동산 */
+      FEE_AMT: (18000 * Math.max(parcels.length, 1)).toLocaleString('ko-KR'), FEE_NO: f.feeNoTransfer || '',
       PROPERTY_UID: f.propertyUid || '', COURT_NAME: courtLabel,
       PROP_BLDG_TITLE: bldgTitle, PROP_ROAD_ADDR: f.propRoadAddr || '',
       PROP_EXCL_NO: exclNo, PROP_STRUCT: f.propStruct || '', PROP_AREA: f.propArea || '',
@@ -850,7 +851,7 @@
         ['등기신청수수료', ['금 4,000원 (서면방문 기준, 2025.8.1 개정)' + (f.feeNoChange ? ' · 납부번호 ' + f.feeNoChange : ' · 납부번호 :                    ')]],
         ['첨부서면', [
           '1. 등록면허세 영수필확인서   1통 (위택스 납부)',
-          '2. 등기신청수수료 영수필확인서   1통 (인터넷등기소 · 소유권이전 18,000원과 별도 분리 납부)',
+          '2. 등기신청수수료 영수필확인서   1통 (인터넷등기소 · 대지지분 이전 수수료와 별도 분리 납부)',
           '3. 집합건축물대장(전유부)   1통 · 토지대장(대지권등록부 포함)   1통',
           '4. 주민등록초본(또는 등본)   1통 (동시 접수 대지사용권 이전등기 첨부본 원용)'
         ]]

@@ -245,7 +245,7 @@
   function render(){
     var x=sel,t=x.ty[tyi],p=price(),f=mf(p),C=$('card');C.hidden=false;
     var docs=x.st==='trust'
-      ?'<b>서류 5종</b> — 신탁사 날인 3종(위임장 2 · 신탁재산 포기증서) + 본인 날인 2종(신청서 · 위임장). 토지 필지마다 등록면허세 · 지방교육세 7,200원과 <span class="nw">수수료 4,000원이 더 듭니다.</span>'
+      ?'<b>서류 5종</b> — 신탁사 날인 3종(위임장 2 · 신탁재산 포기증서) + 본인 날인 2종(건물 · 토지 신청서). 건물 신탁말소분과 토지 필지마다 등록면허세 · 지방교육세 7,200원과 <span class="nw">수수료 4,000원이 더 듭니다.</span>'
       :'<b>서류 2종</b> — 소유권이전 신청서 · 위임장. 매도인이 '+ST[x.st]+'이라 인터넷등기소 매수자 사전입력 7단계를 거칩니다.<br>관리형토지신탁이 따로 있으면 5종일 수 있고, 등기부를 올리면 <span class="nw">자동으로 구분합니다.</span>';
     C.innerHTML='<div class="ij-hd"><h2>'+esc(x.nm)+'</h2><p>'+esc(x.ad)+' · '+x.hh.toLocaleString('ko-KR')+'세대 · <span class="nw">사업주체 '+esc(x.bz)+'</span></p></div>'+
       '<div class="ij-ty"><div class="sr-chips" role="group" aria-label="평형">'+x.ty.map(function(y,i){return'<button type="button" class="sr-chip" aria-pressed="'+(i===tyi)+'" data-ty="'+i+'">'+esc(y.k)+'</button>'}).join('')+'</div></div>'+
