@@ -60,6 +60,7 @@
 .lf-more[open] summary::after{transform:rotate(180deg)}
 .lf-files{margin:8px 0 0;padding:0;list-style:none}
 .lf-files .link{background:none;border:0;padding:0;color:var(--blue-h);text-align:left;white-space:normal;word-break:break-all}
+.lf-save{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;margin-top:8px;font-size:var(--t-14);color:var(--sub)}
 .lf-cp{display:flex;gap:8px}.lf-cp input{flex:1}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--card);padding:12px 20px;border-radius:var(--r-s);font-size:var(--t-14);font-weight:600;transition:transform .3s var(--ease);z-index:1200;max-width:calc(100vw - 32px);visibility:hidden}
 .toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
@@ -214,6 +215,7 @@
     </details>
   </div>
       </div>
+      <div class="lf-save" id="save-row" hidden><span>이 기기에만 30일 동안 저장됩니다.</span><button type="button" class="sr-util" id="btn-reset">입력 내용 지우기</button></div>
     </div>
 
     <aside class="srf-aside">
@@ -319,6 +321,7 @@
 <script src="docgen.js"></script>
 <script src="court.js"></script>
 <script src="regparse.js"></script>
+<script src="resume.js"></script>
 <script src="pay.js"></script>
 <script>
 /* 대지권 사후등기 서류 3~6종(2026-12-20 유료화) — 입력 → SRDoc.landRightFiles → 결제(SRPay 'land') 확인 뒤 내려받기.
@@ -356,6 +359,17 @@
     PDF_OPEN_FAILED: 'PDF를 열지 못했습니다. 파일을 확인하거나 직접 입력합니다.'
   };
 
+  /* 입력값 저장 — 칸 이름 → 입력칸 id. corpReg 는 resume.js 가 법인등록번호로 알아보는 이름이라 바꾸지 않는다 */
+  var FORM_KEY = 'selfregi_land_form_v1', FORM_TTL = 30 * 86400 * 1000, SNAP_KEY = 'selfregi_form_snapshot';
+  var FIELDS = {
+    sName: 's-name', sAddr: 's-addr', corpReg: 's-reg', sCeo: 's-ceo',
+    ltRank: 'lt-rank', ltBook: 'lt-book', ltDate: 'lt-date', ltNo: 'lt-no',
+    jibun: 'jibun', apt: 'apt', dong: 'dong', floor: 'floor', ho: 'ho', cy: 'cy', cm: 'cm', cd: 'cd',
+    total: 'total', unit: 'unit', struct: 'p-struct', area: 'p-area', road: 'p-road', uid: 'p-uid', feeTr: 'fee-tr', feeCh: 'fee-ch'
+  };
+  var MSG_BOTH = '저장된 입력값과 이용권을 불러왔습니다.';
+  var ready = false, restoring = false, dirty = false, saveT = null, linkTok = '', linkUrl = '', linkSeq = 0, linkStale = true, linkLoaded = false;
+
   var kind = 'trust', busy = false, lastFiles = [], courtRes = null, courtT = null;
   function $(id) { return document.getElementById(id); }
   function v(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
@@ -387,6 +401,7 @@
   /* ── 행 개수 기억(같은 창 결제 이동 뒤 pay.js 복원이 칸을 찾을 수 있게) ── */
   function saveRows() {
     try { sessionStorage.setItem(ROWS_KEY, JSON.stringify({ b: readBuyers().length, p: readParcels().length })); } catch (e) {}
+    queueSave();
   }
   function loadRows() {
     try { var r = JSON.parse(sessionStorage.getItem(ROWS_KEY) || 'null'); if (r) return r; } catch (e) {}
@@ -517,7 +532,7 @@
       pressChip(null);
       track('land_seller_kind', { type: kind });
     }
-    render();
+    render(); queueSave();
   }
   function pressChip(p) {
     [].forEach.call($('pub-chips').querySelectorAll('.sr-chip'), function (c) { c.setAttribute('aria-pressed', String(p !== null && c.getAttribute('data-p') === p)); });
@@ -725,7 +740,7 @@
     }
     $('dl-hp').hidden = !!p;
     $('reissue').hidden = !p;
-    $('reissue-url').value = p ? (SRPay.reissueUrl(p) || '') : '';
+    syncReissue(p);
     syncChecklist();
   }
   function renderFiles() {
@@ -774,8 +789,8 @@
     }
   }
 
-  function copyReissue() {
-    var u = v('reissue-url'); if (!u) return;
+  async function copyReissue() {
+    var u = linkStale ? await buildReissue() : linkUrl; if (!u) return;
     var done = function () { showToast('재발급 링크를 복사했습니다.'); };
     var fallback = function () {
       var e = $('reissue-url'); e.focus(); e.select();
@@ -785,8 +800,146 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, fallback); else fallback();
   }
 
+  /* ── 입력값 저장(이 기기 30일) · 재발급 링크(#r=) ──
+     저장값과 링크 모두 SRResume.scrub 을 거쳐 주민등록번호 모양의 값을 뺀다. 이용권(selfregi_pass_land_v1)은 따로 둔다. */
+  function str(x) { return typeof x === 'string' || typeof x === 'number' ? String(x).slice(0, 300) : ''; }
+  function rrn13(s) { return /^\d{6}[1-8]\d{6}$/.test(s.replace(/[\s-]/g, '')); }
+  function getState() {
+    var chip = $('pub-chips').querySelector('[aria-pressed="true"]'), f = {};
+    Object.keys(FIELDS).forEach(function (k) { f[k] = v(FIELDS[k]); });
+    /* 고유번호 14자리는 붙여 적으면 주민등록번호 모양과 겹쳐 지워지므로 등기부 표기(4-4-6)로 맞춘다 */
+    f.uid = f.uid.replace(/^(\d{4})(\d{4})(\d{6})$/, '$1-$2-$3');
+    /* 법인등록번호는 scrub 예외라 여기서 개인 주민등록번호(1930~2010년생 앞자리)를 거른다. 법인 등기관서 번호는 11~29로 시작한다 */
+    if (rrn13(f.corpReg) && /^(0\d|10|[3-9]\d)/.test(f.corpReg)) f.corpReg = '';
+    return {
+      v: 1, ts: Date.now(), p: 'land', kind: kind, trust: v('trust-pick'),
+      pub: chip ? (chip.getAttribute('data-p') || 'direct') : '',
+      court: courtRes && courtRes.ambiguous ? v('court-pick') : '',
+      joint: JOINT, ta: totalAuto, agent: v('agent'), f: f, b: readBuyers(), lp: readParcels()
+    };
+  }
+  function any(o) { return Object.keys(o).some(function (k) { return !!o[k]; }); }
+  function isBlank(s) { return !(s.joint || any(s.f) || s.b.some(any) || s.lp.some(any)); }
+  function applyState(s, rows) {
+    if (!s || s.p !== 'land' || !s.f || typeof s.f !== 'object') return false;
+    var list = function (a, max) { return Array.isArray(a) && a.length ? a.slice(0, max).map(function (x) { return x || {}; }) : [{}]; };
+    restoring = true; clearTimeout(courtT);
+    try {
+      Object.keys(FIELDS).forEach(function (k) { var e = $(FIELDS[k]); e.value = str(s.f[k]); e.removeAttribute('aria-invalid'); });
+      drawBuyers(list(s.b, MAXB).map(function (b) { return { name: str(b.name), addr: str(b.addr), sd: str(b.sd), sn: str(b.sn) }; }));
+      var lp = list(s.lp, MAXP).map(function (p) { return { jibun: str(p.jibun), cat: str(p.cat), area: str(p.area) }; });
+      if (rows) { lp = lp.slice(0, rows); while (lp.length < rows) lp.push({}); }
+      drawParcels(lp);
+      pick($('agent'), str(s.agent) || '0');
+      pick($('trust-pick'), str(s.trust));
+      pressChip(s.pub ? (s.pub === 'direct' ? '' : str(s.pub)) : null);
+      JOINT = !!s.joint; totalAuto = !!s.ta;
+      if (JOINT) setOcrStatus(JOINT_MSG, false, true);
+      else if ($('dl-err').textContent === JOINT_MSG) $('dl-err').hidden = true;
+      if (s.f.ltRank || s.f.ltBook || s.f.ltDate || s.f.ltNo) $('trust-land-more').open = true;
+      findCourt(); pick($('court-pick'), str(s.court));
+      setKind(s.kind, false);
+    } finally { restoring = false; }
+    touchLink(); syncSaveRow(); buildReissue();
+    return true;
+  }
+  function pick(sel, val) { sel.value = val; if (sel.selectedIndex < 0) sel.value = ''; }
+  function syncSaveRow() { $('save-row').hidden = isBlank(getState()); }
+  /* 입력이 바뀌면 만들던 링크도 버린다 — 복사 버튼은 linkStale 이면 그 자리에서 새로 만든다 */
+  function touchLink() { linkStale = true; linkSeq++; }
+  function queueSave() {
+    if (!ready || restoring) return;
+    dirty = true; touchLink(); clearTimeout(saveT); saveT = setTimeout(flushSave, 400);
+  }
+  function flushSave() {
+    clearTimeout(saveT); if (!dirty) return;
+    dirty = false; storeForm(); syncSaveRow(); buildReissue();
+  }
+  function storeForm() {
+    var raw = getState(), s = window.SRResume ? SRResume.scrub(raw) : null;
+    try {
+      if (!s || (isBlank(raw) && raw.kind === 'trust')) { localStorage.removeItem(FORM_KEY); return; }
+      /* 납부번호는 14자리 이상 숫자라 scrub 이 지울 수 있다 — 주민등록번호 13자리가 아니면 이 기기에는 그대로 둔다 */
+      ['feeTr', 'feeCh'].forEach(function (k) { if (raw.f[k] && /^[\d\s-]+$/.test(raw.f[k]) && !rrn13(raw.f[k])) s.f[k] = raw.f[k]; });
+      localStorage.setItem(FORM_KEY, JSON.stringify(s));
+    } catch (e) {}
+  }
+  function loadForm() {
+    var s = null;
+    try {
+      s = JSON.parse(localStorage.getItem(FORM_KEY) || 'null'); if (!s) return null;
+      var age = Date.now() - Number(s.ts);
+      if (s.v !== 1 || !(age <= FORM_TTL)) { localStorage.removeItem(FORM_KEY); return null; }
+    } catch (e) { try { localStorage.removeItem(FORM_KEY); } catch (x) {} return null; }
+    return s;
+  }
+  /* 같은 창 결제에서 돌아온 직후 — pay.js 가 이 탭의 칸 값을 곧 되돌리므로 필지 수를 이 탭 기준으로 맞춘다 */
+  function hasSnapshot() {
+    try { var s = JSON.parse(sessionStorage.getItem(SNAP_KEY) || 'null'); return !!s && s.path === location.pathname && Date.now() - s.at <= 3600 * 1000; } catch (e) { return false; }
+  }
+
+  function landPass() { try { return window.SRPay ? SRPay.pass('land') : null; } catch (e) { return null; } }
+  function syncReissue(p) {
+    if (!p) { linkTok = linkUrl = ''; linkSeq++; $('reissue-url').value = ''; return; }
+    if (p.token !== linkTok) { linkTok = p.token; linkStale = true; linkUrl = SRPay.reissueUrl(p) || ''; $('reissue-url').value = linkUrl; buildReissue(); }
+    else $('reissue-url').value = linkUrl;
+  }
+  async function buildReissue() {
+    var p = landPass(); if (!p) return '';
+    var seq = ++linkSeq, url = SRPay.reissueUrl(p) || '', s = getState();
+    if (url && window.SRResume && !isBlank(s)) {
+      try { url += '#r=' + await SRResume.toHash(s, p.token); } catch (e) {}
+    }
+    if (seq === linkSeq) { linkUrl = url; linkStale = false; $('reissue-url').value = url; }
+    return url;
+  }
+  /* 결제를 시작할 때 pay.js 가 불러 결제 완료 화면의 재발급 링크(#r=)에 담는다 */
+  window.SRResumeDraft = function () {
+    flushSave();
+    var s = getState(); return window.SRResume && !isBlank(s) ? SRResume.scrub(s) : null;
+  };
+  /* ?pass= 확인이 끝나면 pay.js 가 부른다 */
+  window.SRRedeemMsg = function () {
+    if (linkLoaded) return MSG_BOTH;
+    return isBlank(getState()) ? '이용권을 확인했습니다. 이 기기에는 입력 내용이 없습니다. 칸을 채우면 다시 결제하지 않고 서류를 받을 수 있습니다.' : '';
+  };
+  async function openHash() {
+    var m = location.hash.match(/[#&]r=([^&]*)/); if (!m) return;
+    var viaPass = /[?&]pass=/.test(location.search);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    var got = window.SRResume ? await SRResume.fromHash(m[1]) : 'NOLIB';
+    if (typeof got === 'string' || !applyState(got.d)) {
+      var code = typeof got === 'string' ? got : 'OTHER';
+      showToast(code === 'OLDBROWSER' ? '이 브라우저에서는 링크의 입력값을 열 수 없습니다. 최신 Chrome · Edge · Safari에서 열어 주세요.'
+        : code === 'OTHER' ? '대지권등기 서류 링크가 아닙니다. 받은 링크를 다시 확인해 주세요.'
+        : '링크의 입력값을 읽지 못했습니다. 링크 전체를 복사했는지 확인해 주세요.', '#B45309');
+      track('resume_link', { mode: code.toLowerCase(), from: 'land' }); return;
+    }
+    try { sessionStorage.removeItem(SNAP_KEY); } catch (e) {}
+    linkLoaded = true; storeForm();
+    var had = !!landPass();
+    if (!had && !viaPass && got.k && window.SRPay) await SRPay.redeemToken(got.k);
+    var ok = !!landPass();
+    if (ok) showToast(MSG_BOTH);
+    else if (got.k && !viaPass) showToast('입력값은 불러왔지만 이용권은 확인하지 못했습니다. 기한을 확인하고 링크를 다시 열어 주세요.', '#B45309');
+    else showToast('저장된 입력값을 불러왔습니다.');
+    track('resume_link', { mode: 'ok', from: 'land' });
+  }
+  function resetForm() {
+    if (!window.confirm('이 기기에 저장된 입력 내용(매도인·소유자·부동산·필지)을 모두 지울까요? 결제한 이용권은 그대로 남습니다.')) return;
+    clearTimeout(saveT); dirty = false; linkLoaded = false;
+    applyState({ p: 'land', kind: 'trust', f: {} });
+    try { localStorage.removeItem(FORM_KEY); localStorage.removeItem('sr_resume_draft'); } catch (e) {}
+    try { sessionStorage.removeItem(ROWS_KEY); sessionStorage.removeItem(SNAP_KEY); } catch (e) {}
+    lastFiles = []; renderFiles(); setOcrStatus('', false, false);
+    $('dl-err').hidden = true; $('trust-land-more').open = false;
+    track('land_reset', {});
+    var h = $('sec-seller'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' });
+    showToast('입력 내용을 모두 지웠습니다.');
+  }
+
   /* ── 연결 ── */
-  var rc = loadRows();
+  var rc = loadRows(), saved = loadForm();
   drawBuyers(blanks(rc.b, MAXB));
   drawParcels(blanks(rc.p, MAXP));
 
@@ -802,6 +955,7 @@
     var p = c.getAttribute('data-p'); pressChip(p);
     $('s-name').value = PUBS[p] || ''; $('s-addr').value = ''; $('s-reg').value = ''; $('s-ceo').value = '';
     $(p ? 's-addr' : 's-name').focus();
+    queueSave();
   });
   $('add-buyer').addEventListener('click', function () {
     var bs = readBuyers(); if (bs.length >= MAXB) return;
@@ -837,13 +991,13 @@
   $('jibun').addEventListener('input', function () { clearTimeout(courtT); courtT = setTimeout(findCourt, 300); });
   ['reg-pdf', 'reg-pdf-more'].forEach(function (id) {
     var el = $(id); if (!el) return;
-    el.addEventListener('change', function () { var file = this.files && this.files[0]; this.value = ''; if (file) readPdf(file); });
+    el.addEventListener('change', function () { var file = this.files && this.files[0]; this.value = ''; if (file) readPdf(file).then(queueSave); });
   });
   var dropEl = $('ocr-drop');
   if (dropEl) {
     ['dragenter', 'dragover'].forEach(function (ev) { dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.add('over'); }); });
     ['dragleave', 'drop'].forEach(function (ev) { dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.remove('over'); }); });
-    dropEl.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readPdf(f); });
+    dropEl.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readPdf(f).then(queueSave); });
   }
   if ($('btn-manual')) $('btn-manual').addEventListener('click', function () {
     var sec = $('sec-seller'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -864,10 +1018,18 @@
   });
   $('btn-dl').addEventListener('click', download);
   $('btn-copy').addEventListener('click', copyReissue);
+  $('btn-reset').addEventListener('click', resetForm);
+  ['input', 'change'].forEach(function (ev) { document.querySelector('.lf').addEventListener(ev, queueSave); });
+  window.addEventListener('pagehide', flushSave);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushSave(); });
+  window.addEventListener('hashchange', openHash);
 
   window.addEventListener('srpay:change', render);
   if (window.SRPay) SRPay.setProduct('land');
   setKind(v('seller-kind') || 'trust', false);
+  if (saved) applyState(saved, hasSnapshot() ? Math.min(Math.max(+rc.p || 1, 1), MAXP) : 0);
+  ready = true;
+  openHash();
 })();
 </script>
 <script src="assets/sr-v2.js?v=1212"></script>
