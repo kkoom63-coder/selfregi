@@ -152,7 +152,7 @@
   <div class="lf-grp"><h2><span class="sr-num">2</span>소유자 <small>건물 등기부의 현재 소유자</small></h2>
     <div id="buyers"></div>
     <button type="button" class="sr-reset lf-add" id="add-buyer" hidden>공동명의 소유자 추가</button>
-    <p class="lf-hp">공동명의는 아직 서류를 만들지 않습니다. 관할 등기소에 신청 방법을 <span class="nw">먼저 문의합니다.</span></p>
+    <p class="lf-hp">공동명의는 아직 서류를 만들지 않습니다. 관할 등기소에 신청 방법을 <span class="nw">먼저 문의해 주세요.</span></p>
     <div class="lf-f" id="agent-wrap" hidden><label for="agent">등기소에 가는 사람</label><select id="agent"></select><p class="lf-hp">나머지 소유자는 위임장에 위임인으로 들어갑니다.</p></div>
     <p class="lf-hp">주소는 주민등록초본의 현주소를 적습니다. 주민등록번호는 출력한 뒤 직접 적습니다.</p>
   </div>
@@ -287,8 +287,8 @@
   var DOCS = ['위임장 · 대지지분 소유권일부이전', '신청서 · 대지지분 소유권일부이전', '신청서 · 대지권표시 변경등기'];
   var DOCS_T = ['포기증서 · 신탁재산 처분', '위임장 · 토지 신탁등기변경', '신청서 · 토지 신탁등기변경'];
   /* 12/20 사용자 결정: 공동명의는 ③ 대지권표시 변경 신청인이 소유자 전원이라 위임장 구성이 확인될 때까지 발급하지 않는다(MAXB 1) */
-  var MAXB = 1, MAXP = 20, ROWS_KEY = 'sr_land_rows', JOINT = false;
-  var JOINT_MSG = '공동명의 등기부입니다. 공동명의는 아직 서류를 만들지 않으니 관할 등기소에 신청 방법을 먼저 문의합니다.';
+  var MAXB = 1, MAXP = 20, ROWS_KEY = 'sr_land_rows', JOINT = false, totalAuto = false;
+  var JOINT_MSG = '공동명의 등기부입니다. 공동명의는 아직 서류를 만들지 않으니 관할 등기소에 신청 방법을 먼저 문의해 주세요.';
   var CORP = /주식회사|㈜|\(주\)|공사|신탁|건설|개발|조합|법인/;
   var PDF_ERR = {
     NOT_REGISTRY: '등기사항증명서 PDF가 아닌 것 같습니다. 인터넷등기소에서 받은 PDF를 올리거나 직접 입력합니다.',
@@ -392,6 +392,45 @@
     $('add-parcel').hidden = list.length >= MAXP;
     saveRows();
   }
+  function parcelKey(s) { return String(s || '').replace(/\s+/g, ''); }
+  function mergeParcels(incoming, preferIncoming) {
+    var cur = readParcels().filter(function (x) { return x.jibun || x.cat || x.area; });
+    var changed = 0;
+    incoming.forEach(function (inc) {
+      if (!inc || !(inc.jibun || inc.cat || inc.area)) return;
+      var k = parcelKey(inc.jibun), found = null;
+      if (k) {
+        for (var i = 0; i < cur.length; i++) {
+          if (parcelKey(cur[i].jibun) === k) { found = cur[i]; break; }
+        }
+      }
+      if (found) {
+        if (inc.cat && (preferIncoming || !found.cat) && found.cat !== inc.cat) { found.cat = inc.cat; changed++; }
+        if (inc.area && (preferIncoming || !found.area) && found.area !== inc.area) { found.area = inc.area; changed++; }
+      } else if (cur.length < MAXP) {
+        cur.push({ jibun: inc.jibun || '', cat: inc.cat || '', area: inc.area || '' });
+        changed++;
+      }
+    });
+    if (changed) drawParcels(cur);
+    return { list: cur, changed: changed };
+  }
+  function sumParcelAreas(list) {
+    var sum = 0, cnt = 0;
+    list.forEach(function (p) {
+      var s = num(p.area);
+      if (s && /^\d+(\.\d+)?$/.test(s)) { sum += Math.round(parseFloat(s) * 10000); cnt++; }
+    });
+    return cnt ? String(sum / 10000) : '';
+  }
+  function syncTotalFromParcels(list) {
+    if (v('total') && !totalAuto) return 0;
+    var s = sumParcelAreas(list);
+    if (!s) return 0;
+    var changed = v('total') !== s ? setv('total', s) : 0;
+    totalAuto = true;
+    return changed;
+  }
 
   /* ── 매도인 유형 ── */
   function presetName(s) {
@@ -474,15 +513,9 @@
     if (r.docType === '토지') {
       var lj = P.jibunAddress || P.header || '';
       if (lj && !v('jibun')) n += setv('jibun', lj);
-      if (lj) {
-        var curP = readParcels().filter(function (x) { return x.jibun || x.cat || x.area; });
-        var dup = curP.some(function (x) { return x.jibun.replace(/\s+/g, '') === lj.replace(/\s+/g, ''); });
-        if (!dup && curP.length < MAXP) {
-          curP.push({ jibun: lj, cat: P.landCategory || '', area: P.landArea || '' });
-          drawParcels(curP); n += 1;
-        }
-      }
-      if (P.landArea && !v('total')) n += setv('total', P.landArea);
+      var merged = lj ? mergeParcels([{ jibun: lj, cat: P.landCategory || '', area: P.landArea || '' }], true) : { list: readParcels(), changed: 0 };
+      n += merged.changed;
+      n += syncTotalFromParcels(merged.list);
       var lt = r.landTrust;
       if (lt) {
         setKind('trust', false);
@@ -496,6 +529,8 @@
             $('trust-pick').value = matchedKey;
             n += setv('s-name', TRUSTS[matchedKey][0]) + setv('s-addr', TRUSTS[matchedKey][1]) + setv('s-reg', TRUSTS[matchedKey][2]);
           } else {
+            var wasPreset = presetName(v('s-name'));
+            if (wasPreset) { $('s-name').value = ''; $('s-addr').value = ''; $('s-reg').value = ''; $('trust-pick').value = ''; pressChip(null); }
             if (!v('s-name')) n += setv('s-name', lt.trustee);
             if (lt.addr && !v('s-addr')) n += setv('s-addr', lt.addr);
             if (lt.corpReg && !v('s-reg')) n += setv('s-reg', lt.corpReg);
@@ -504,8 +539,8 @@
       }
       findCourt();
       st.textContent = n
-        ? '토지 등기부에서 ' + n + '개 칸을 채웠습니다.' + (lt ? ' 토지 신탁등기 정보를 확인해 주세요.' : ' 다필지면 다른 토지 PDF도 이어서 올릴 수 있습니다.')
-        : '토지 등기부는 읽었지만 새로 채울 칸이 없습니다. 직접 확인해 주세요.';
+        ? '토지 등기부에서 ' + n + '개 칸을 채웠습니다.' + (lt ? ' 토지 신탁등기 정보를 확인합니다.' : ' 다필지면 다른 토지 PDF도 이어서 올릴 수 있습니다.')
+        : '토지 등기부는 읽었지만 새로 채울 칸이 없습니다. 직접 확인합니다.';
       track('land_pdf_parse', { mode: 'ok_land', type: String(n) });
       return;
     }
@@ -514,10 +549,11 @@
     n += setv('p-struct', String(P.exclusiveStruct || '').replace(/[\d.,]+\s*(?:㎡|m2|m²).*$/, ''));
     n += setv('p-area', P.exclusiveArea) + setv('p-road', P.roadAddress) + setv('p-uid', r.uid);
     var lr = P.landRightRatio;
-    if (lr && lr.denom && lr.num && !lr.sole) n += setv('total', lr.denom) + setv('unit', lr.num);
+    if (lr && lr.denom && lr.num && !lr.sole) { n += setv('total', lr.denom) + setv('unit', lr.num); totalAuto = false; }
     if (Array.isArray(P.landParcels) && P.landParcels.length) {
-      drawParcels(P.landParcels.slice(0, MAXP).map(function (p) { return { jibun: p.jibun || '', cat: p.category || '', area: p.area || '' }; }));
-      n += Math.min(P.landParcels.length, MAXP);
+      var bm = mergeParcels(P.landParcels.slice(0, MAXP).map(function (p) { return { jibun: p.jibun || '', cat: p.category || '', area: p.area || '' }; }), false);
+      n += bm.changed;
+      if (!(lr && lr.denom && lr.num && !lr.sole)) n += syncTotalFromParcels(bm.list);
     }
     var ow = (r.owners || []).filter(function (o) { return o && o.name && !CORP.test(o.name); });
     JOINT = ow.length > 1;
@@ -529,9 +565,10 @@
       }));
       n += ow.length;
     }
+    if (!JOINT && $('dl-err').textContent === JOINT_MSG) $('dl-err').hidden = true;
     if (r.presale && r.presale.landTrustRank) { setKind('trust'); n += setv('lt-rank', r.presale.landTrustRank); }
     findCourt();
-    if (r.docType && r.docType !== '집합건물') st.textContent = '집합건물 등기부가 아닌 것 같습니다. 채운 칸을 등기부와 대조합니다.';
+    if (r.docType && r.docType !== '집합건물') st.textContent = JOINT ? ('집합건물 등기부가 아닌 것 같습니다. ' + JOINT_MSG) : '집합건물 등기부가 아닌 것 같습니다. 채운 칸을 등기부와 대조합니다.';
     else if (JOINT) st.textContent = JOINT_MSG;
     else if (n) st.textContent = '등기부에서 ' + n + '개 칸을 채웠습니다. 소유자 주소와 대지지분은 직접 확인해 적습니다.';
     else st.textContent = '등기부는 읽었지만 채울 칸을 찾지 못했습니다. 직접 입력합니다.';
@@ -615,8 +652,9 @@
   /* ── 내려받기: 검증 → 결제 확인 → 부동산 확인(1건 1결제) → 생성 → 순차 저장 ── */
   async function download() {
     if (busy) return;
-    var miss = validate(), err = $('dl-err');
+    var err = $('dl-err');
     if (JOINT) { err.textContent = JOINT_MSG; err.hidden = false; track('land_download', { type: kind, mode: 'joint' }); return; }
+    var miss = validate();
     if (miss.length) {
       err.textContent = '빠진 칸 · ' + miss.map(function (m) { return m.label; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ');
       err.hidden = false;
@@ -688,7 +726,16 @@
     var b = e.target.closest('[data-del-b]'); if (!b) return;
     var bs = readBuyers(); bs.splice(+b.getAttribute('data-del-b'), 1); drawBuyers(bs);
   });
-  $('buyers').addEventListener('input', function (e) { if (/^b-name-/.test(e.target.id)) syncAgent(); });
+  $('buyers').addEventListener('input', function (e) {
+    if (/^b-name-/.test(e.target.id)) {
+      if (JOINT) {
+        JOINT = false;
+        if ($('dl-err').textContent === JOINT_MSG) $('dl-err').hidden = true;
+      }
+      syncAgent();
+    }
+  });
+  $('total').addEventListener('input', function () { totalAuto = false; });
   $('add-parcel').addEventListener('click', function () {
     var ps = readParcels(); if (ps.length >= MAXP) return;
     ps.push({}); drawParcels(ps); $('p-jibun-' + (ps.length - 1)).focus();
@@ -696,6 +743,11 @@
   $('parcels').addEventListener('click', function (e) {
     var b = e.target.closest('[data-del-p]'); if (!b) return;
     var ps = readParcels(); ps.splice(+b.getAttribute('data-del-p'), 1); drawParcels(ps);
+    if (totalAuto) {
+      var s = sumParcelAreas(ps);
+      $('total').value = s;
+      if (!s) totalAuto = false;
+    }
   });
   $('jibun').addEventListener('input', function () { clearTimeout(courtT); courtT = setTimeout(findCourt, 300); });
   $('reg-pdf').addEventListener('change', function () { var file = this.files && this.files[0]; this.value = ''; if (file) readPdf(file); });

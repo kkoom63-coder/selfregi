@@ -200,7 +200,7 @@
       <div><dt>전화</dt><dd><span class="sf-tel">070-8019-0609</span></dd></div>
     </dl></div>
   </details>
-  <p class="sf-disc">개인정보를 별도로 저장하지 않으며, 법률 자문이나 등기 신청 대행을 제공하지 않습니다. 최종 확인은 관할 등기소 안내를 따라 주세요.</p>
+  <p class="sf-disc">개인정보를 별도로 저장하지 않으며, 법률 자문이나 등기 신청 대행을 제공하지 않습니다. 최종 확인은 관할 등기소 <span class="nw">안내를 따라 주세요.</span></p>
   <p class="sf-copy">© 2026 셀프등기24</p>
 </div></footer>
 <script src="assets/sr-v2.js?v=1212"></script>
@@ -219,6 +219,7 @@
   function mf(p){var m;if(p<=4e8)m=360000;else if(p<=7e8)m=440000;else if(p<=10e8)m=500000;else if(p<=15e8)m=580000;else if(p<=20e8)m=660000;else m=Math.min(1100000,660000+Math.round((p-20e8)/1e8)*15000);return Math.round(m/1e4)*1e4}
   function ymS(s){return s.slice(0,4)+'년 '+(+s.slice(4))+'월'}
   function norm(s){return String(s).replace(/\s/g,'').toLowerCase()}
+  function ira(w){var c=w.charCodeAt(w.length-1);if(c>=0xAC00&&c<=0xD7A3)return w+((c-0xAC00)%28?'이라':'라');return w+(/[LMNRlmnr]$/.test(w)?'이라':'라')}
   function list(){
     var q=norm($('q').value),rg=$('rg').value,ym=$('ym').value,L=$('list'),N=$('none');
     if(!q&&!rg&&!ym){L.hidden=true;N.hidden=true;return}
@@ -245,8 +246,8 @@
   function render(){
     var x=sel,t=x.ty[tyi],p=price(),f=mf(p),C=$('card');C.hidden=false;
     var docs=x.st==='trust'
-      ?'<b>서류 5종</b> — 신탁사 날인 3종(위임장 2 · 신탁재산 포기증서) + 본인 날인 2종(건물 · 토지 신청서). 건물 신탁말소분과 토지 필지마다 등록면허세 · 지방교육세 7,200원과 <span class="nw">수수료 4,000원이 더 듭니다.</span>'
-      :'<b>서류 2종</b> — 소유권이전 신청서 · 위임장. 매도인이 '+ST[x.st]+'이라 인터넷등기소 매수자 사전입력 7단계를 거칩니다.<br>관리형토지신탁이 따로 있으면 5종일 수 있고, 등기부를 올리면 <span class="nw">자동으로 구분합니다.</span>';
+      ?'<b>서류 5종</b> — 신탁사 날인 3종(위임장 2 · 신탁재산 포기증서) + 본인 날인 2종(건물 · 토지 신청서). 건물 신탁등기 말소와 토지 필지마다 등록면허세 · 지방교육세 7,200원, <span class="nw">수수료 4,000원이 더 듭니다.</span>'
+      :'<b>서류 2종</b> — 소유권이전 신청서 · 위임장. 매도인이 '+ira(ST[x.st])+' 인터넷등기소 매수자 사전입력 7단계를 거칩니다.<br>관리형토지신탁이 따로 있으면 5종일 수 있고, 등기부를 올리면 <span class="nw">자동으로 구분합니다.</span>';
     C.innerHTML='<div class="ij-hd"><h2>'+esc(x.nm)+'</h2><p>'+esc(x.ad)+' · '+x.hh.toLocaleString('ko-KR')+'세대 · <span class="nw">사업주체 '+esc(x.bz)+'</span></p></div>'+
       '<div class="ij-ty"><div class="sr-chips" role="group" aria-label="평형">'+x.ty.map(function(y,i){return'<button type="button" class="sr-chip" aria-pressed="'+(i===tyi)+'" data-ty="'+i+'">'+esc(y.k)+'</button>'}).join('')+'</div></div>'+
       '<div class="ij-blk"><span class="sr-num">1</span><div><h3>예상 등기비용 · '+esc(t.k)+' 최고 분양가 '+won(p)+'</h3><dl class="ij-cmp"><dt>예상 취득세(1주택'+(t.o85?' · 농특세 포함':'')+')</dt><dd>'+man(tax(p,t.o85))+'</dd><dt>집단등기 보수 참고 평균</dt><dd>약 '+man(f)+'</dd><dt>셀프등기24 서류 자동완성</dt><dd>9,900원</dd></dl><div class="ij-save"><span>보수 차이</span><b>약 '+man(f-9900)+'</b></div><p class="sm">취득세 · 채권 · 수수료 실비는 양쪽이 같습니다. 단지 협약가는 단지마다 다릅니다. 발코니 · 옵션 제외 분양가 기준.</p></div></div>'+
@@ -261,7 +262,7 @@
   function shareText(){
     var x=sel,t=x.ty[tyi],p=price();
     var u='https://www.selfregi24.com/ipju.html?pick='+x.id+'&utm_source=share&utm_medium=copy&utm_campaign=ipju_hub';
-    return '['+x.nm+' '+t.k+' 셀프등기 · 관할 '+(x.cb?'동에 따라 확인':x.ct.split(' ').pop())+']\n'+
+    return '['+x.nm+' '+t.k+' 셀프등기 · 관할 '+(x.cb?'동에 따라 확인':x.ct)+']\n'+
       '① 예상 취득세(1주택) 약 '+man(tax(p,t.o85))+' · 집단등기 보수 참고 평균 약 '+man(mf(p))+'(단지 협약가는 단지마다 다릅니다)\n'+
       '② 직접 신청: 서류 자동완성 9,900원 · 취득세 · 채권 · 수수료 실비는 양쪽이 같습니다\n'+
       '③ 관할 등기소 · 기한 · 서류: '+u+' (최종 확인은 관할 등기소)';

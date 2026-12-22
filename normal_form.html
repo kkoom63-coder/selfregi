@@ -1873,7 +1873,7 @@ function panel(k,d){
       +(p?'':shotBtn(k,true))
       +(k==='wetax'&&!GIFT&&(ed('price')||(S.form&&S.form.dealPrice))?'<p class="sm">예상 취득세는 <a href="calculator.html" target="_blank" rel="noopener">취득세 계산기</a>에서 거래가액·주택 수로 계산해 볼 수 있습니다. 실제 납부액은 위택스 신고 결과를 따르세요.</p>':'')
       +(k==='wetax'&&GIFT?'<p class="sm">증여세는 홈택스(세무서)에 따로 신고합니다. 등기 서류에는 들어가지 않습니다.</p>':'')
-      +(k==='wetax'?(S.hub.rcpt&&f('tax')?'<p class="rc-ok'+(S.hub.rcpt===2?' bad':'')+'">'+((S.hub.rcptN>1?'납부확인서 '+S.hub.rcptN+'장을 합산한 값입니다':'납부확인서에서 읽은 값입니다')+(S.hub.rcpt===2?' · 합계 칸을 대조하지 못했으니':' ·')+' 원본과 대조해 주세요')+'</p>'
+      +(k==='wetax'?(S.hub.rcpt&&f('tax')?'<p class="rc-ok'+(S.hub.rcpt===2?' bad':'')+'">'+((S.hub.rcptN>1?'납부확인서 '+S.hub.rcptN+'장을 합산한 값입니다':'납부확인서에서 읽은 값입니다')+(S.hub.rcpt===2?' · 합계 칸을 확인하지 못했으니':' ·')+' 원본과 대조해 주세요')+'</p>'
         :'<p class="sm">위택스·이택스 <b>납부확인서 PDF</b>를 맨 위 「서류 올리기」에 올리면 세액이 자동으로 채워집니다. <button type="button" class="link" data-toreg="1">서류 올리기로 이동 ↑</button></p>'):'')
       +(k==='efee'&&isTrustPs()?'<p class="sm">매도인이 신탁사면 건물 소유권이전(18,000원)과 <b>신탁등기 말소(4,000원)</b>를 합산해 <b>총 22,000원</b>을 납부하며, 말소 등록면허세·지방교육세 <b>7,200원</b>은 위택스에서 별도 납부합니다.</p>':'')
       +'<div style="margin-top:12px">'+fieldsHtml(k)+'</div><button type="button" class="btn'+(p?'':' line')+'" data-save="'+k+'">저장</button>'
@@ -2185,7 +2185,11 @@ function readReg(files,skipRcpt,extraDocs){
     if(!GIFT&&has(rptSel)&&has(regSel)&&!sameSeller(regSel,rptSel)){
       sellerMismatchDlg('등기부 소유자',regSel,'신고필증 매도인',rptSel,function(){var P2=party();P2.s[0].name=rptSel;S.hub.party=P2;OPEN.pdraft=OPEN.prrn=OPEN.pjs=OPEN.pjb=null;saveHub();render();toast('신고필증 매도인으로 변경했습니다.');});
     }
-    var nxd=document.getElementById('nx-dlg');if(rcOk&&!(nxd&&nxd.open))applyReceipt2(extraDocs.rcpt2); /* 매도인 대조 창이 떠 있으면 두 번째 확인서는 다시 올릴 때 묻는다 */
+    var nxd=document.getElementById('nx-dlg');
+    if(rcOk&&extraDocs.rcpt2){
+      if(nxd&&nxd.open){var r2=extraDocs.rcpt2;nxd.addEventListener('close',function(){applyReceipt2(r2);},{once:true});}
+      else applyReceipt2(extraDocs.rcpt2);
+    }
   }).catch(function(e){
     if(extraDocs&&(extraDocs.rpt||extraDocs.rcpt)){
       if(extraDocs.rpt)applyReport(extraDocs.rpt,'pdf',!!extraDocs.rcpt);
@@ -2201,11 +2205,11 @@ function readReg(files,skipRcpt,extraDocs){
    P1-6c: 합계 칸을 읽었는데 세목 합과 다르면(sumOk === false) 잘못 읽은 값이라 넣지 않는다.
    P1-7: 공동명의(매수인 2명)인데 이미 세액이 있으면 다른 확인서인지 묻고 「합산 / 바꾸기」를 고르게 한다(분리 고지서 2장 → 세액 반토막 방지).
    반환값: 값을 넣었으면 true */
-var RCPT_BAD='금액 합계가 맞지 않아 자동 입력하지 않았습니다. 영수필확인서를 보고 직접 입력해 주세요.';
-/* 두 번째 납부확인서는 공동명의(매수인 2명)일 때만 — 단독명의는 종전처럼 첫 장만 쓴다 */
-function applyReceipt2(r){if(r&&!GIFT&&party().b.length>=2)applyReceipt(r);}
+var RCPT_BAD='금액 합계가 맞지 않아 자동 입력하지 않았습니다. 납부확인서를 보고 직접 입력해 주세요.';
+/* 두 장의 납부확인서를 한 번에 올리면 매수인 2명 입력 전이라도 합산·교체를 묻는다(공동명의 선업로드 누락 방지) */
+function applyReceipt2(r){if(r&&!GIFT)applyReceipt(r,false,null,true);}
 function rcptKey(r){return has(r.epay)?digits(r.epay):[r.tax,r.edu,r.rural,r.paid].join('|');}
-function applyReceipt(r,silent,customMsg){
+function applyReceipt(r,silent,customMsg,askMerge){
   if(!silent)setOcr({busy:false,pct:1,say:'',err:''});
   track('receipt_ocr',{key:r.kind==='receipt'&&r.sumOk===false?'sum_bad':r.kind,from:'hub_top'});
   if(!silent)OPEN.ph=stepOf('wetax');
@@ -2216,8 +2220,8 @@ function applyReceipt(r,silent,customMsg){
   function put(vals,ks,msg){
     saveRelay(vals);S.hub.rcptKeys=ks;S.hub.rcptN=ks.length;S.hub.rcpt=(r.sumOk&&(ks.length<2||S.hub.rcpt!==2))?1:2;saveHub();FILLED=Date.now();
     if(msg===null)return;render();toast(msg,0,!r.sumOk||ks.length>1);scrollToEl(document.getElementById('p-wetax'));}
-  /* 같은 확인서를 다시 올렸거나 단독명의 · 처음 올린 확인서면 종전처럼 그 값으로 */
-  var joint=!GIFT&&party().b.length>=2,other=has(S.relay.tax)&&keys.indexOf(key)<0&&!(!keys.length&&digits(S.relay.tax)===digits(r.tax));
+  /* 같은 확인서를 다시 올렸거나 단독명의 1장 · 처음 올린 확인서면 종전처럼 그 값으로 */
+  var joint=!GIFT&&(party().b.length>=2||!!askMerge),other=has(S.relay.tax)&&keys.indexOf(key)<0&&!(!keys.length&&digits(S.relay.tax)===digits(r.tax));
   if(!joint||!other){
     put(v,[key],silent?null:(customMsg||(r.sumOk?'납부확인서에서 취득세 '+Number(r.tax).toLocaleString('ko-KR')+'원을 채웠습니다':'납부확인서를 읽었습니다. 합계 칸을 읽지 못해 원본과 대조해 주세요.')));
     return true;}
