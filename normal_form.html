@@ -2802,6 +2802,8 @@ var prefillMsg='';
     if(did.length)saveHub();
   }else{
     if(pf.siga>0&&!has(S.relay.siga)){saveRelay({siga:String(Math.round(pf.siga))});did.push('시가표준액');}
+    var Eg=S.hub.edit=S.hub.edit||{};
+    if(has(pf.share)&&!has(Eg.share)&&!(S.form&&has(S.form.transferShare))){Eg.share=String(pf.share).trim();saveHub();did.push('이전 지분('+Eg.share+')');}
   }
   if(did.length){prefillMsg='이전 화면에서 선택한 '+did.join(' · ')+' 조건을 미리 채워 두었습니다.';track('hub_prefill',{from:pf.from||'prev'});}
 })();
