@@ -66,7 +66,9 @@
     var prop = [f.jibun, f.aptName, f.dong ? '제' + f.dong + '동' : '', f.ho ? '제' + f.ho + '호' : ''].filter(Boolean).join(' ');
     var court = (window.SRCourtNameFn && window.SRCourtNameFn()) || ($('ui-deunggi') && $('ui-deunggi').textContent.trim()) || ''; /* 허브(normal_form)는 고른 관할 등기소를 넘긴다 */
     if (/관할 등기소|미확인/.test(court)) court = '';
-    return { f: f, buyers: buyers.slice(0, bN), sellers: sellers.slice(0, sN), bN: bN, sN: sN, filings: filings, prop: prop, court: court, has: !!(f.buyerName || f.sellerName || f.jibun) }; /* 매수인 이름을 비운 이용자도 내 케이스로 */
+    var ps = (window.SRPresaleFn && window.SRPresaleFn()) || (f.presale && f.presale.on ? { on: true, trust: f.presale.trust !== false, land: !!(f.total && f.unit) } : null);
+    if (ps && ps.on) filings = 1;
+    return { f: f, buyers: buyers.slice(0, bN), sellers: sellers.slice(0, sN), bN: bN, sN: sN, filings: filings, prop: prop, court: court, ps: ps, has: !!(f.buyerName || f.sellerName || f.jibun) }; /* 매수인 이름을 비운 이용자도 내 케이스로 */
   }
 
   /* 한 건의 신청서에 묶을 서류. 순서 = 신청서 양식 「첨부서면」 기재 순서(신청서를 맨 위에).
@@ -80,6 +82,7 @@
     function add(name, cnt, note, alwaysOwn) { R.push({ name: name, cnt: (alwaysOwn || first) ? cnt : cite, note: (alwaysOwn || first) ? note : '1건차에 첨부 · 이 신청서 첨부서면란에 「전건첨부원용」 기재' }); }
     R.push({ name: '소유권이전등기신청서', cnt: '1통', note: '신청인(또는 대리인)란에 날인 · 2장 이상이면 신청인 도장으로 간인', head: true });
     if (P.f && P.f.dealType === 'gift') return giftRows(P, R, add);
+    if (P.ps && P.ps.on) return presaleRows(P);
     add('매매계약서 (전자수입인지 첨부)', '1통', '원본 제출 · 등기를 마친 뒤 돌려받으며, 3개월 안에 찾아가지 않으면 폐기될 수 있습니다(부동산등기규칙 제66조)');
     add('취득세(등록면허세) 영수필확인서', '1통', '공동명의여도 신고 1건 · 영수필확인서 1장입니다');
     add('등기신청수수료 영수필확인서', '1통', joint2 ? '신청서마다 따로 납부 · 이 신청서 명의인의 납부번호' : '서면 방문신청 18,000원', true);
@@ -112,12 +115,40 @@
     return R;
   }
 
+  /* 신축 분양(2026-12-22) — 매도 법인(신탁사/시행사·시공사·조합) 기준 제출 목록.
+     신탁사 매도 + 대지권 비율이 있으면 토지 신탁등기변경 묶음을 같은 날 동시 접수한다. */
+  function presaleRows(P) {
+    var tr = !!(P.ps && P.ps.trust), land = !!(tr && P.ps && P.ps.land);
+    var R = [];
+    R.push({ name: tr ? '소유권이전 및 신탁등기 말소 신청서' : '소유권이전등기신청서', cnt: '1통', note: '수분양자(매수인) 본인 도장 날인 · 2장 이상이면 간인', head: true });
+    R.push({ name: '분양 공급계약서 원본 (수입인지 포함)', cnt: '1통', note: '분양계약 때 낸 수입인지 포함 · 발코니 확장·유상옵션 계약서 함께 지참 · 등기 완료 후 돌려받음' });
+    R.push({ name: '잔금완납 확인서', cnt: '1통', note: '분양 잔금·유상옵션 완납 확인서 · 분양사무실(입주지원센터) 수령' });
+    R.push({ name: '취득세(등록면허세) 납부확인서', cnt: '1통', note: tr ? '취득세 납부확인서 + 건물 신탁등기 말소 등록면허세·지방교육세 7,200원 납부확인서' : '위택스·이택스 납부확인서' });
+    R.push({ name: '등기신청수수료 영수필확인서', cnt: '1통', note: tr ? '건물 총 22,000원(소유권이전 18,000원 + 신탁말소 4,000원)' : '서면 방문신청 18,000원' });
+    R.push({ name: '등기필정보', cnt: '1통', note: '매도 법인(분양사무실)에서 수령한 원본 · 일련번호·비밀번호를 신청서에 기재' });
+    R.push({ name: tr ? '소유권이전 및 신탁등기 말소 위임장' : '위임장', cnt: '1통', note: '매도 법인 인감도장 날인 · 2장 이상이면 법인인감으로 간인' });
+    R.push({ name: '부동산매도용 법인 인감증명서 · 법인 등기사항증명서', cnt: '각 1통', note: '수분양자 성명·주민번호·등본상 현재 주소 일치 확인 · 발행일부터 3개월 이내' });
+    R.push({ name: '주민등록표등본', cnt: P.bN + '통', note: '수분양자' + (P.bN > 1 ? ' ' + P.bN + '명 전원' : '') + ' · 주민번호 뒷자리 포함 · 발행일부터 3개월 이내' });
+    R.push({ name: '토지대장등본 · 집합건축물대장등본(전유부)', cnt: '각 1통', note: '대지권등록부 포함(대지 미등기 단지는 집합건축물대장 우선) · 발행일부터 3개월 이내' });
+    R.push({ name: '부동산거래계약신고필증', cnt: '1통', note: '분양사무실 거래신고분(해당 시) · 거래신고관리번호·거래가액 일치 확인' });
+    if (land) {
+      R.push({ name: '[동시접수] 토지 신탁등기변경 신청서', cnt: '1통', note: '수분양자(대리인) 본인 도장 날인 · 건물 신청서와 같은 날 동시 접수' });
+      R.push({ name: '[동시접수] 신탁재산 포기증서 · 토지 신탁등기변경 위임장', cnt: '각 1통', note: '신탁사 법인인감 날인 · 포기증서 작성일은 신탁사 날인일 기준' });
+      R.push({ name: '[동시접수] 토지 신탁등기변경 공과금 영수필확인서', cnt: '필지별', note: '토지 필지마다 등록면허세·지방교육세 7,200원 + 수수료 4,000원' });
+    }
+    return R;
+  }
+
   function sheetHtml(P) {
+    var ps = P.ps && P.ps.on;
     var h = '<div class="bd-sheet">' +
-      '<div class="bd-top"><div class="bd-t">최종 서류 체크리스트</div>' +
+      '<div class="bd-top"><div class="bd-t">최종 서류 체크리스트' + (ps ? ' (신축 분양)' : '') + '</div>' +
       '<div class="bd-m">' + (P.prop ? esc(P.prop) + '<br>' : '') +
-      (P.f.dealType === 'gift' ? '증여인 ' : '매도인 ') + P.sN + '명 · ' + (P.f.dealType === 'gift' ? '수증인 ' : '매수인 ') + P.bN + '명 · <b>신청서 ' + P.filings + '건</b>' + (P.court ? ' · 제출: ' + esc(P.court) : '') + '</div></div>';
-    if (!P.has) h += '<p class="bd-warn">이 기기에 당사자 정보가 없어 1:1 매매 기준으로 만들었습니다. 서류 작성 화면을 거치거나 위임장 파일을 올리면 내 케이스에 맞춰집니다.</p>';
+      (ps
+        ? (P.ps.trust ? '매도 법인(신탁사)' : '매도 법인(시행사·시공사·조합)') + ' · 수분양자 ' + P.bN + '명 · <b>' + (P.ps.trust && P.ps.land ? '건물·토지 동시 접수' : '신청서 1건') + '</b>'
+        : (P.f.dealType === 'gift' ? '증여인 ' : '매도인 ') + P.sN + '명 · ' + (P.f.dealType === 'gift' ? '수증인 ' : '매수인 ') + P.bN + '명 · <b>신청서 ' + P.filings + '건</b>')
+      + (P.court ? ' · 제출: ' + esc(P.court) : '') + '</div></div>';
+    if (!P.has && !ps) h += '<p class="bd-warn">이 기기에 당사자 정보가 없어 1:1 매매 기준으로 만들었습니다. 서류 작성 화면을 거치거나 위임장 파일을 올리면 내 케이스에 맞춰집니다.</p>';
     for (var k = 0; k < P.filings; k++) {
       var b = P.buyers[k] || {};
       h += '<div class="bd-f"><div class="bd-fh">' + (P.filings > 1 ? '신청서 ' + (k + 1) + ' / ' + P.filings + ' — 등기권리자 ' + esc(b.name || ('매수인 ' + (k + 1))) : '위에서부터 이 순서로 겹쳐 제출') + '</div>' +

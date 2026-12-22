@@ -32,10 +32,12 @@
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
 <link rel="stylesheet" href="assets/sr-v2.css?v=1212">
 <link rel="stylesheet" href="assets/sr-page.css?v=1212">
+<link rel="stylesheet" href="assets/sr-form.css?v=1222">
 <style>
-/* land_form 고유 부품만 — 내비 · 바닥글 · 히어로 · 체크리스트는 sr-v2 / sr-page 상속 (2026-12-20 유료화 개편) */
+/* land_form 고유 입력 부품만 — 4탭 · 올리기 · 결제 카드 · 체크리스트는 assets/sr-form.css 단일 원본 상속 (2026-12-22 B안 통일) */
 .lf [hidden]{display:none!important}
-.lf-grp{padding:24px 0;border-top:1px solid var(--line)}.lf-up+.lf-grp{border-top:0;padding-top:0}
+.lf-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:24px}
+.lf-grp{padding:24px 0;border-top:1px solid var(--line)}.lf-grp:first-child{border-top:0;padding-top:0}.lf-grp:last-child{padding-bottom:0}
 .lf-grp h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--t-18);margin:0 0 4px}
 .lf-grp h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:var(--t-16);margin:24px 0 0}
 .lf-grp small{font-size:var(--t-14);font-weight:500;color:var(--sub)}
@@ -48,27 +50,21 @@
 .lf-hp{font-size:var(--t-14);color:var(--sub);margin-top:6px;line-height:1.5}
 .lf-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.lf-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
 .lf-sw{margin-top:16px}
-.lf-up{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:24px;padding:16px 20px;border:1px dashed var(--line-strong);border-radius:var(--r-m)}
-.lf-file{position:relative}.lf-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.lf-file:focus-within{outline:3px solid var(--blue)}
-.lf-up .btn{margin:0;cursor:pointer}
-.lf-up p{flex:1 1 240px;margin:0;font-size:var(--t-14);color:var(--body);line-height:1.5}
 .lf-row{margin-top:12px;padding:4px 16px 16px;border:1px solid var(--line);border-radius:var(--r-m)}
 .lf-rh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;font-size:var(--t-14);font-weight:700;color:var(--ink)}
 .lf-add{margin-top:12px}
 .lf-more{margin-top:20px;border-top:1px solid var(--line)}
-.lf-more summary{display:flex;align-items:center;min-height:44px;font-size:var(--t-16);font-weight:700;color:var(--ink);cursor:pointer}
-.lf-docs{margin:12px 0 0;padding-left:22px;font-size:var(--t-16);line-height:1.8;color:var(--body)}
-.lf-dl .btn{width:100%;margin-top:16px;white-space:normal}.lf-dl .btn[disabled]{opacity:.6}
-.lf-dl .note{font-size:var(--t-14);color:var(--sub);margin-top:12px;line-height:1.6}
+.lf-more summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:var(--t-16);font-weight:700;color:var(--ink);cursor:pointer;list-style:none}
+.lf-more summary::-webkit-details-marker{display:none}
+.lf-more summary::after{content:"▾";color:var(--sub);transition:transform var(--d-fast)}
+.lf-more[open] summary::after{transform:rotate(180deg)}
 .lf-files{margin:8px 0 0;padding:0;list-style:none}
 .lf-files .link{background:none;border:0;padding:0;color:var(--blue-h);text-align:left;white-space:normal;word-break:break-all}
 .lf-cp{display:flex;gap:8px}.lf-cp input{flex:1}
-.lf-acts{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.lf-dl .lf-acts .btn{flex:1 1 280px;width:auto;margin-top:0}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--card);padding:12px 20px;border-radius:var(--r-s);font-size:var(--t-14);font-weight:600;transition:transform .3s var(--ease);z-index:1200;max-width:calc(100vw - 32px);visibility:hidden}
 .toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
-@media(max-width:520px){.lf-3{grid-template-columns:1fr 1fr}.lf-3>.lf-f:first-child{grid-column:1/-1}.lf-dl .lf-acts .btn{flex-basis:100%}}
+@media(max-width:640px){.lf-card{padding:20px 16px}}
+@media(max-width:520px){.lf-3{grid-template-columns:1fr 1fr}.lf-3>.lf-f:first-child{grid-column:1/-1}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
@@ -89,28 +85,66 @@
 </nav>
 
 <main id="main">
-<section class="sr-hero"><div class="wrap">
-  <div class="sr-hero-head">
-    <div class="sr-kicker">신축 아파트 대지지분 별도등기 · 대지권 사후등기</div>
-    <h1>대지지분 이전 서류,<br><em>3~6종을 한 번에</em> 자동완성합니다</h1>
-    <p class="sub">건물만 먼저 넘겨받은 신축 단지에서 대지권이 정리되면, 대지지분 이전과 대지권표시 변경을 <span class="nw">함께 신청합니다.</span></p>
-    <p class="sub">주민등록번호는 입력받지 않습니다. 서류를 출력한 뒤 <span class="nw">직접 적습니다.</span></p>
+<section class="srf-wrap srf-head">
+  <div class="srf-top">
+    <a class="srf-back" href="index.html#start"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>다른 등기 고르기</a>
+    <a class="srf-guide" href="sinchuk.html">신축 가이드 →</a>
   </div>
-  <div class="sr-stage lf">
+  <div class="srf-row">
+    <div class="srf-title-box">
+      <h1>대지권등기 관련 서류를 한 번에 <em>자동완성</em>합니다</h1>
+      <p>건물만 먼저 이전한 신축 단지에서 대지권이 정리되면 신청합니다.</p>
+    </div>
+    <div class="srf-seg" role="navigation" aria-label="거래 종류">
+      <a href="normal_form.html">매매</a>
+      <a href="normal_form.html?case=presale">신축 분양</a>
+      <a href="land_form.html" aria-current="page">대지권등기</a>
+      <a href="normal_form.html?type=gift">증여</a>
+    </div>
+  </div>
+  <div class="srf-bar">
+    <a href="#checklist" class="srf-ck-pill">준비서류 체크리스트 <b id="ck-top-cnt">0 / 12</b></a>
+  </div>
+</section>
 
-  <div class="lf-up">
-    <label class="btn btn-q btn-s lf-file">등기부 PDF로 채우기<input type="file" id="reg-pdf" accept="application/pdf,.pdf" aria-describedby="pdf-st"></label>
-    <p id="pdf-st" aria-live="polite">건물 또는 토지 등기부 PDF를 올리면 주소 · 동호 · 토지 신탁정보가 채워집니다. 없으면 <span class="nw">직접 입력합니다.</span></p>
+<section class="srf-wrap">
+  <div class="srf-ocr" id="ocr-box">
+    <div class="srf-ocr-full">
+      <div class="srf-ocr-h"><h2>등기부로 자동 채우기</h2></div>
+      <div class="srf-drop" id="ocr-drop">
+        <svg class="srf-drop-ic" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#2A62F0" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#2A62F0" stroke-width="2"/><path d="M9 22h20M9 28h20M9 34h13" stroke="#2A62F0" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div class="srf-drop-t">등기부 PDF 올리기</div>
+        <div class="srf-drop-s">건물 등기부는 주소와 소유자, 토지 등기부는 필지와 <span class="nw">신탁정보를 채웁니다.</span></div>
+        <label class="srf-drop-btn">등기부 올리기<input type="file" id="reg-pdf" accept="application/pdf,.pdf" aria-describedby="pdf-st"></label>
+        <p class="srf-drop-st" id="pdf-st" aria-live="polite"></p>
+      </div>
+      <div class="srf-ocr-foot">
+        <span>올린 서류는 서버로 보내지 않습니다.</span>
+        <div class="srf-ocr-links">
+          <a href="https://www.iros.go.kr" target="_blank" rel="noopener">등기부 열람하기 ↗</a>
+          <button type="button" id="btn-manual">직접 입력하기 →</button>
+        </div>
+      </div>
+    </div>
+    <div class="srf-ocr-mini">
+      <p id="pdf-st-mini" aria-live="polite"></p>
+      <div class="srf-mini-acts">
+        <label class="srf-mini-up">등기부 PDF 추가 올리기<input type="file" id="reg-pdf-more" accept="application/pdf,.pdf"></label>
+      </div>
+    </div>
   </div>
 
-  <div class="lf-grp"><h2><span class="sr-num">1</span>매도인 <small>분양계약서의 매도인</small></h2>
+  <div class="srf-grid lf">
+    <div class="srf-main">
+      <div class="lf-card">
+  <div class="lf-grp" id="sec-seller"><h2><span class="sr-num">1</span>매도인 <small>분양계약서의 매도인</small></h2>
     <input type="hidden" id="seller-kind" value="trust">
     <div class="sr-sw lf-sw" id="kind-sw" role="group" aria-label="매도인 유형" style="--cols:2;--si:0">
-      <button type="button" data-k="trust" aria-pressed="true">부동산신탁사</button>
-      <button type="button" data-k="public" aria-pressed="false">LH · SH · 시행사</button>
+      <button type="button" data-k="trust" aria-pressed="true">신탁사</button>
+      <button type="button" data-k="public" aria-pressed="false">그 외</button>
     </div>
     <p class="lf-hp" id="kind-hp-trust">토지 신탁등기변경 서류 3종을 더해 모두 <span class="nw">6종을 만듭니다.</span></p>
-    <p class="lf-hp" id="kind-hp-public" hidden>LH · SH · GH 같은 공공기관이나 시행사 · 건설사가 매도인이면 <span class="nw">3종을 만듭니다.</span></p>
+    <p class="lf-hp" id="kind-hp-public" hidden>LH · SH 같은 공공기관이나 시행사, 건설사가 매도인이면 <span class="nw">3종을 만듭니다.</span></p>
     <div class="lf-f" id="pick-trust"><label for="trust-pick">신탁사 선택</label>
       <select id="trust-pick">
         <option value="">신탁사를 고릅니다</option>
@@ -142,10 +176,11 @@
     <div class="lf-2"><div class="lf-f"><label for="s-reg">법인등록번호 <small>선택</small></label><input type="text" id="s-reg" inputmode="numeric" autocomplete="off" placeholder="110111-0000000"></div><div class="lf-f"><label for="s-ceo">대표이사 <small>선택</small></label><input type="text" id="s-ceo" autocomplete="off" placeholder="비워 두면 빈칸"></div></div>
     <p class="lf-hp">대표이사는 자주 바뀌어 미리 채우지 않습니다. 법인 등기사항증명서로 확인해 적거나 비워 둡니다.</p>
     <div id="trust-land">
-      <h3>토지 신탁등기 <small>토지 등기부 갑구에서 확인 · 모르면 비워 둡니다</small></h3>
-      <div class="lf-2"><div class="lf-f"><label for="lt-rank">갑구 순위번호</label><input type="text" id="lt-rank" inputmode="numeric" autocomplete="off" placeholder="예: 5"></div><div class="lf-f"><label for="lt-book">신탁원부 번호</label><input type="text" id="lt-book" autocomplete="off" placeholder="예: 제2021-1234호"></div></div>
-      <div class="lf-2"><div class="lf-f"><label for="lt-date">접수일자</label><input type="text" id="lt-date" autocomplete="off" placeholder="예: 2021년 3월 15일"></div><div class="lf-f"><label for="lt-no">접수번호</label><input type="text" id="lt-no" autocomplete="off" placeholder="예: 제45678호"></div></div>
-      <p class="lf-hp">비워 둔 칸은 서류에 빈칸으로 남고, 신탁사가 날인할 때 확인해 적습니다.</p>
+      <details class="lf-more" id="trust-land-more"><summary>토지 신탁등기 정보 입력 <small>선택 · 토지 등기부 갑구</small></summary>
+        <div class="lf-2"><div class="lf-f"><label for="lt-rank">갑구 순위번호</label><input type="text" id="lt-rank" inputmode="numeric" autocomplete="off" placeholder="예: 5"></div><div class="lf-f"><label for="lt-book">신탁원부 번호</label><input type="text" id="lt-book" autocomplete="off" placeholder="예: 제2021-1234호"></div></div>
+        <div class="lf-2"><div class="lf-f"><label for="lt-date">접수일자</label><input type="text" id="lt-date" autocomplete="off" placeholder="예: 2021년 3월 15일"></div><div class="lf-f"><label for="lt-no">접수번호</label><input type="text" id="lt-no" autocomplete="off" placeholder="예: 제45678호"></div></div>
+        <p class="lf-hp">비워 둔 칸은 서류에 빈칸으로 남고, 신탁사가 날인할 때 확인해 적습니다.</p>
+      </details>
     </div>
   </div>
 
@@ -178,47 +213,72 @@
       <p class="lf-hp">납부번호는 인터넷등기소에서 수수료를 낸 뒤 받습니다. 비워 두면 서류에 빈칸으로 남습니다.</p>
     </details>
   </div>
+      </div>
+    </div>
 
-  <div class="lf-grp lf-dl" id="dl"><h2><span class="sr-num">4</span>서류 받기 <small>부동산 1건 9,900원</small></h2>
-    <ol class="lf-docs" id="doc-list" aria-live="polite"></ol>
-    <div class="sr-callout" id="pass-box" hidden></div>
-    <p class="lf-hp" id="dl-err" role="alert" hidden></p>
-    <button type="button" class="btn" id="btn-dl">서류 6종 자동완성 · 9,900원</button>
-    <p class="lf-hp" id="dl-hp">결제일부터 30일 동안 같은 부동산 · 같은 소유자 서류를 다시 받을 수 있습니다.</p>
-    <div id="files" hidden><h3>내려받은 서류 <small>받지 못한 파일은 눌러서 다시 받습니다</small></h3><ul class="lf-files" id="file-list"></ul></div>
-    <div class="lf-f" id="reissue" hidden><label for="reissue-url">재발급 링크 <small>다른 기기에서 다시 받을 때</small></label><div class="lf-cp"><input type="text" id="reissue-url" readonly><button type="button" class="sr-reset" id="btn-copy">복사</button></div></div>
-    <div class="lf-acts"><button type="button" id="btn-roadmap" class="btn btn-q">준비서류 · 동선 로드맵 보기</button><a href="sinchuk.html" class="link">신축 셀프등기 안내 →</a></div>
-    <p class="note">본 서비스는 법률 자문을 제공하지 않습니다. 최종 확인은 관할 등기소 안내를 따라 주세요.</p>
+    <aside class="srf-aside">
+      <div class="srf-pay" id="dl">
+        <div class="srf-pay-head">
+          <div class="srf-pay-p"><b>9,900원</b><span>부동산 1건 · 부가세 포함</span></div>
+        </div>
+        <p class="srf-pay-cap">만드는 서류 <span id="doc-cnt">6종</span></p>
+        <ol class="srf-pay-docs" id="doc-list" aria-live="polite"></ol>
+        <div class="sr-callout" id="pass-box" style="margin-top:14px" hidden></div>
+        <p class="srf-pay-re" id="dl-hp">결제일부터 30일 동안 같은 부동산 · 같은 소유자 서류를 다시 받을 수 있습니다.</p>
+        <p class="srf-pay-err" id="dl-err" role="alert" hidden></p>
+        <button type="button" class="srf-pay-btn" id="btn-dl">9,900원 결제하고 서류 받기</button>
+        <p class="srf-pay-methods">신용·체크카드 · 토스페이 · 네이버페이</p>
+        <details class="srf-svc">
+          <summary>서비스 제공 방식과 시점</summary>
+          <dl>
+            <dt>제공 방식</dt><dd>브라우저에서 Word(.docx) 파일로 내려받습니다. 별도 배송이나 승인 대기가 없습니다.</dd>
+            <dt>제공 시점</dt><dd>결제 승인 직후 대지권등기 서류(3~6종)를 한 번에 내려받습니다.</dd>
+            <dt>재발급</dt><dd>결제일부터 30일 이내, 동일 부동산·동일 소유자에 한해 횟수 제한 없이 무상입니다.</dd>
+            <dt>환불</dt><dd>회사 귀책(문서 오류·미제공 등) 사유를 안 날부터 7일 이내 요청하시면 3영업일 이내 전액 환불합니다. 디지털 콘텐츠 특성상 단순 변심에 따른 환불은 제한됩니다.</dd>
+          </dl>
+          <p>자세한 내용은 <a href="terms.html">이용약관 제5·6조</a>를 확인해 주세요.</p>
+        </details>
+        <div id="files" style="margin-top:16px" hidden><p class="srf-pay-cap" style="margin-top:0">내려받은 서류 <small style="font-weight:500;color:var(--sub)">누르면 다시 받습니다</small></p><ul class="lf-files" id="file-list"></ul></div>
+        <div class="lf-f" id="reissue" hidden><label for="reissue-url">재발급 링크 <small>다른 기기에서 다시 받을 때</small></label><div class="lf-cp"><input type="text" id="reissue-url" readonly><button type="button" class="sr-reset" id="btn-copy">복사</button></div></div>
+        <p class="srf-pay-disc">본 서비스는 법률 자문을 제공하지 않습니다. 최종 확인은 관할 등기소 안내를 따라 주세요.</p>
+      </div>
+    </aside>
   </div>
+</section>
 
-  </div>
-</div></section>
-
-<section class="sr-sec gray" id="checklist"><div class="wrap">
-  <div class="sr-sec-head"><h2>등기소 방문 전 체크리스트</h2><p>대지지분 이전과 대지권표시 변경을 함께 접수할 때 챙길 항목입니다.</p></div>
-  <div class="sr-ck-grid">
-    <div class="sr-ck-col"><h3>서류 출력 · 날인</h3>
-      <label for="ck1"><input type="checkbox" id="ck1"><span><b>자동완성 서류 출력</b><small>Word 파일을 PC에서 열어 출력하고 주민등록번호를 직접 적습니다</small></span></label>
-      <label for="ck2"><input type="checkbox" id="ck2"><span><b>매도인 법인인감 날인</b><small>위임장과 포기증서에 매도인 법인인감을 받습니다</small></span></label>
-      <label for="ck3"><input type="checkbox" id="ck3"><span><b>법인인감증명서 · 등기필정보 수령</b><small>매도인에게서 함께 받습니다</small></span></label>
+<section class="srf-ck-sec" id="checklist"><div class="srf-wrap">
+  <div class="srf-ck-head">
+    <div>
+      <h2>준비서류 체크리스트</h2>
+      <p>챙긴 항목에 체크하면 이 기기에 자동 저장됩니다. 매도인 유형에 맞춰 항목이 바뀝니다.</p>
     </div>
-    <div class="sr-ck-col"><h3>본인 준비 서류</h3>
-      <label for="ck4"><input type="checkbox" id="ck4"><span><b>신분증</b></span></label>
-      <label for="ck5"><input type="checkbox" id="ck5"><span><b>주민등록초본 1통</b><small>주소 이력이 나오게 발급합니다</small></span></label>
-      <label for="ck6"><input type="checkbox" id="ck6"><span><b>집합건축물대장 전유부 1통</b></span></label>
-      <label for="ck7"><input type="checkbox" id="ck7"><span><b>토지대장 1통</b><small>대지권등록부를 포함합니다</small></span></label>
-    </div>
-    <div class="sr-ck-col"><h3>세금 · 수수료 납부</h3>
-      <label for="ck8"><input type="checkbox" id="ck8"><span><b>대지지분 이전 수수료 필지마다 18,000원</b><small>인터넷등기소에서 냅니다. 건물을 넘겨받을 때 토지분 취득세 · 채권까지 냈다면 따로 내지 않고 그때의 납부확인서를 챙깁니다. 토지대금을 추가로 냈다면 따로 확인합니다</small></span></label>
-      <label for="ck9"><input type="checkbox" id="ck9"><span><b>대지권표시 변경 등록면허세 · 지방교육세 7,200원</b><small>위택스에서 냅니다</small></span></label>
-      <label for="ck10"><input type="checkbox" id="ck10"><span><b>대지권표시 변경 수수료 4,000원</b><small>대지지분 이전 수수료와 따로 냅니다</small></span></label>
-      <label for="ck11"><input type="checkbox" id="ck11"><span><b>신탁사 단지라면 토지 신탁등기변경 비용</b><small>등록면허세 · 지방교육세 7,200원과 수수료 4,000원을 필지마다 냅니다</small></span></label>
-    </div>
-    <div class="sr-ck-col"><h3>등기소 접수</h3>
-      <label for="ck12"><input type="checkbox" id="ck12"><span><b>관할 등기소에 한 묶음으로 동시 접수</b><small>대지지분 이전과 대지권표시 변경을 함께 신청합니다 · 부동산등기법 제60조</small></span></label>
-      <label for="ck13"><input type="checkbox" id="ck13"><span><b>보정 요구가 오면 서류 다시 받기</b><small>결제일부터 30일 동안 재발급 링크로 고친 서류를 받습니다</small></span></label>
+    <div class="srf-ck-acts">
+      <span class="srf-ck-cnt" id="ck-cnt">0 / 12</span>
+      <button type="button" class="srf-ck-act" id="ck-print">한 장 인쇄</button>
+      <button type="button" class="srf-ck-act" id="ck-reset">초기화</button>
     </div>
   </div>
+  <div class="srf-ck-grid" id="ck-grid">
+    <div class="srf-ck-col"><h3>매도인에게 받을 서류</h3>
+      <label for="ck-s1"><input type="checkbox" id="ck-s1" data-ck="s1"><span><b>법인인감이 찍힌 위임장</b><small>자동완성 위임장을 출력해 매도인 법인인감을 받습니다</small></span></label>
+      <label for="ck-s2"><input type="checkbox" id="ck-s2" data-ck="s2"><span><b>법인인감증명서</b><small>매도인에게서 받습니다 · 발행일부터 3개월 이내</small></span></label>
+      <label for="ck-s3"><input type="checkbox" id="ck-s3" data-ck="s3"><span><b>등기필정보 원본</b><small>매도인에게서 받습니다</small></span></label>
+      <label for="ck-s4" data-trust-only="1"><input type="checkbox" id="ck-s4" data-ck="s4"><span><b>신탁재산 포기증서 · 토지 신탁등기변경 위임장</b><small>신탁사 법인인감을 받습니다</small></span></label>
+    </div>
+    <div class="srf-ck-col"><h3>내가 준비할 서류</h3>
+      <label for="ck-b1"><input type="checkbox" id="ck-b1" data-ck="b1"><span><b>신분증 · 도장</b><small>출력한 신청서에 주민등록번호를 적고 날인합니다</small></span></label>
+      <label for="ck-b2"><input type="checkbox" id="ck-b2" data-ck="b2"><span><b>주민등록초본 1통</b><small>주소 이력이 나오게 발급합니다</small></span></label>
+      <label for="ck-b3"><input type="checkbox" id="ck-b3" data-ck="b3"><span><b>집합건축물대장 전유부 1통</b></span></label>
+      <label for="ck-b4"><input type="checkbox" id="ck-b4" data-ck="b4"><span><b>토지대장 1통</b><small>대지권등록부를 포함합니다</small></span></label>
+    </div>
+    <div class="srf-ck-col"><h3>세금 · 수수료 납부</h3>
+      <label for="ck-t1"><input type="checkbox" id="ck-t1" data-ck="t1"><span><b>대지지분 이전 수수료 필지마다 18,000원</b><small>인터넷등기소에서 냅니다. 건물을 넘겨받을 때 토지분 취득세 · 채권까지 냈다면 따로 내지 않고 그때의 납부확인서를 챙깁니다. 토지대금을 추가로 냈다면 따로 확인합니다</small></span></label>
+      <label for="ck-t2"><input type="checkbox" id="ck-t2" data-ck="t2"><span><b>대지권표시 변경 등록면허세 · 지방교육세 7,200원</b><small>위택스에서 냅니다</small></span></label>
+      <label for="ck-t3"><input type="checkbox" id="ck-t3" data-ck="t3"><span><b>대지권표시 변경 수수료 4,000원</b><small>대지지분 이전 수수료와 따로 냅니다</small></span></label>
+      <label for="ck-t4" data-trust-only="1"><input type="checkbox" id="ck-t4" data-ck="t4"><span><b>토지 신탁등기변경 비용</b><small>등록면허세 · 지방교육세 7,200원과 수수료 4,000원을 필지마다 냅니다</small></span></label>
+    </div>
+  </div>
+  <p class="srf-ck-note">대지지분 별도등기(대지권 사후등기)는 대지지분 이전과 대지권표시 변경을 관할 등기소에 한 묶음으로 동시 접수합니다(부동산등기법 제60조). 보정 요구가 오면 결제일부터 30일 동안 다시 내려받을 수 있습니다.</p>
   <div class="sr-endbar">
     <div class="sr-endbar-txt"><h3>건물 소유권이전부터 하실 차례라면</h3><p>신탁 단지 서류 5종과 매수자 사전입력 순서를 신축 안내에서 확인합니다.</p></div>
     <div class="sr-endbar-acts"><a href="guide.html" class="link">셀프등기 가이드 →</a><a href="sinchuk.html" class="btn">신축 셀프등기 안내</a></div>
@@ -494,18 +554,23 @@
     return o;
   }
   function splitExcl(e) { var m = String(e || '').match(/제\s*(\d+)\s*층\s*제\s*([0-9가-힣]+)\s*호/); return m ? { floor: m[1], ho: m[2] } : { floor: '', ho: '' }; }
+  function setOcrStatus(msg, collapse, isWarn) {
+    var st = $('pdf-st'), mini = $('pdf-st-mini'), box = $('ocr-box');
+    if (st) { st.textContent = msg; st.classList.toggle('is-warn', !!isWarn); }
+    if (mini) { mini.textContent = msg; mini.classList.toggle('is-warn', !!isWarn); }
+    if (box) box.classList.toggle('is-done', !!collapse);
+  }
   async function readPdf(file) {
-    var st = $('pdf-st');
-    st.textContent = '등기부를 읽는 중입니다…';
+    setOcrStatus('등기부를 읽는 중입니다…', false, false);
     if (!window.pdfjsLib || !window.RegParse) {
-      st.textContent = 'PDF 도구를 불러오지 못했습니다. 새로고침하거나 직접 입력합니다.';
+      setOcrStatus('PDF 도구를 불러오지 못했습니다. 새로고침하거나 직접 입력합니다.', false, true);
       track('land_pdf_parse', { mode: 'nolib' }); return;
     }
     var r;
     try { r = await RegParse.parseRegistry(pdfjsLib, new Uint8Array(await file.arrayBuffer())); }
     catch (e) { r = { ok: false, reason: 'ERROR' }; }
     if (!r || !r.ok) {
-      st.textContent = PDF_ERR[r && r.reason] || '등기부를 읽지 못했습니다. 직접 입력합니다.';
+      setOcrStatus(PDF_ERR[r && r.reason] || '등기부를 읽지 못했습니다. 직접 입력합니다.', false, true);
       track('land_pdf_parse', { mode: (r && r.reason) || 'error' }); return;
     }
     var P = r.property || {}, n = 0;
@@ -519,7 +584,9 @@
       var lt = r.landTrust;
       if (lt) {
         setKind('trust', false);
-        n += setv('lt-rank', lt.rank) + setv('lt-date', lt.date) + setv('lt-no', lt.no) + setv('lt-book', lt.book);
+        var ltN = setv('lt-rank', lt.rank) + setv('lt-date', lt.date) + setv('lt-no', lt.no) + setv('lt-book', lt.book);
+        n += ltN;
+        if (ltN && $('trust-land-more')) $('trust-land-more').open = true;
         if (lt.trustee) {
           var matchedKey = '';
           for (var tk in TRUSTS) {
@@ -538,9 +605,9 @@
         }
       }
       findCourt();
-      st.textContent = n
+      setOcrStatus(n
         ? '토지 등기부에서 ' + n + '개 칸을 채웠습니다.' + (lt ? ' 토지 신탁등기 정보를 확인합니다.' : ' 다필지면 다른 토지 PDF도 이어서 올릴 수 있습니다.')
-        : '토지 등기부는 읽었지만 새로 채울 칸이 없습니다. 직접 확인합니다.';
+        : '토지 등기부는 읽었지만 새로 채울 칸이 없습니다. 직접 확인합니다.', n > 0, false);
       track('land_pdf_parse', { mode: 'ok_land', type: String(n) });
       return;
     }
@@ -566,12 +633,12 @@
       n += ow.length;
     }
     if (!JOINT && $('dl-err').textContent === JOINT_MSG) $('dl-err').hidden = true;
-    if (r.presale && r.presale.landTrustRank) { setKind('trust'); n += setv('lt-rank', r.presale.landTrustRank); }
+    if (r.presale && r.presale.landTrustRank) { setKind('trust'); n += setv('lt-rank', r.presale.landTrustRank); if ($('trust-land-more')) $('trust-land-more').open = true; }
     findCourt();
-    if (r.docType && r.docType !== '집합건물') st.textContent = JOINT ? ('집합건물 등기부가 아닌 것 같습니다. ' + JOINT_MSG) : '집합건물 등기부가 아닌 것 같습니다. 채운 칸을 등기부와 대조합니다.';
-    else if (JOINT) st.textContent = JOINT_MSG;
-    else if (n) st.textContent = '등기부에서 ' + n + '개 칸을 채웠습니다. 소유자 주소와 대지지분은 직접 확인해 적습니다.';
-    else st.textContent = '등기부는 읽었지만 채울 칸을 찾지 못했습니다. 직접 입력합니다.';
+    if (r.docType && r.docType !== '집합건물') setOcrStatus(JOINT ? ('집합건물 등기부가 아닌 것 같습니다. ' + JOINT_MSG) : '집합건물 등기부가 아닌 것 같습니다. 채운 칸을 등기부와 대조합니다.', false, true);
+    else if (JOINT) setOcrStatus(JOINT_MSG, false, true);
+    else if (n) setOcrStatus('등기부에서 ' + n + '개 칸을 채웠습니다. 소유자 주소와 대지지분은 직접 확인해 적습니다.', true, false);
+    else setOcrStatus('등기부는 읽었지만 채울 칸을 찾지 못했습니다. 직접 입력합니다.', false, true);
     track('land_pdf_parse', { mode: 'ok', type: String(n) });
   }
 
@@ -621,14 +688,36 @@
     return miss;
   }
 
+  /* ── 준비서류 체크리스트 저장 (selfregi_land_ck_v1) ── */
+  var CK_KEY = 'selfregi_land_ck_v1', ckState = {};
+  try { ckState = JSON.parse(localStorage.getItem(CK_KEY) || '{}') || {}; } catch (e) { ckState = {}; }
+  function saveCk() { try { localStorage.setItem(CK_KEY, JSON.stringify(ckState)); } catch (e) {} }
+  function syncChecklist() {
+    var grid = $('ck-grid'); if (!grid) return;
+    var isTrust = kind === 'trust', total = 0, done = 0;
+    [].forEach.call(grid.querySelectorAll('label'), function (lb) {
+      var trustOnly = lb.getAttribute('data-trust-only') === '1';
+      lb.hidden = trustOnly && !isTrust;
+      var inp = lb.querySelector('input[data-ck]'); if (!inp) return;
+      var k = inp.getAttribute('data-ck');
+      inp.checked = !!ckState[k];
+      lb.classList.toggle('is-checked', inp.checked);
+      if (!lb.hidden) { total++; if (inp.checked) done++; }
+    });
+    var txt = done + ' / ' + total;
+    if ($('ck-cnt')) $('ck-cnt').textContent = txt;
+    if ($('ck-top-cnt')) $('ck-top-cnt').textContent = txt;
+  }
+
   /* ── 결제 상태 반영 ── */
   function fmtDate(ms) { var d = new Date(ms); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; }
   function render() {
     var docs = DOCS.concat(kind === 'trust' ? DOCS_T : []), ol = $('doc-list');
     ol.textContent = '';
     docs.forEach(function (d) { var li = document.createElement('li'); li.textContent = d; ol.appendChild(li); });
+    if ($('doc-cnt')) $('doc-cnt').textContent = docs.length + '종';
     var p = null; try { p = window.SRPay && SRPay.pass(); } catch (e) {}
-    if (!busy) $('btn-dl').textContent = p ? ('서류 ' + docs.length + '종 모두 내려받기') : ('서류 ' + docs.length + '종 자동완성 · ' + price());
+    if (!busy) $('btn-dl').textContent = p ? ('서류 ' + docs.length + '종 모두 내려받기') : (price() + ' 결제하고 서류 받기');
     var box = $('pass-box'); box.hidden = !p; box.textContent = '';
     if (p) {
       var b = document.createElement('b'); b.textContent = '이용권 확인';
@@ -637,6 +726,7 @@
     $('dl-hp').hidden = !!p;
     $('reissue').hidden = !p;
     $('reissue-url').value = p ? (SRPay.reissueUrl(p) || '') : '';
+    syncChecklist();
   }
   function renderFiles() {
     var ul = $('file-list'); ul.textContent = '';
@@ -684,11 +774,6 @@
     }
   }
 
-  function goRoadmap() {
-    var addr = v('jibun'), d = unitNo(v('dong'), '동'), h = unitNo(v('ho'), '호');
-    if (addr && d && h) addr += ' ' + d + '동 ' + h + '호';
-    location.href = 'roadmap.html' + (addr ? '?' + new URLSearchParams({ addr: addr }) : '');
-  }
   function copyReissue() {
     var u = v('reissue-url'); if (!u) return;
     var done = function () { showToast('재발급 링크를 복사했습니다.'); };
@@ -750,12 +835,34 @@
     }
   });
   $('jibun').addEventListener('input', function () { clearTimeout(courtT); courtT = setTimeout(findCourt, 300); });
-  $('reg-pdf').addEventListener('change', function () { var file = this.files && this.files[0]; this.value = ''; if (file) readPdf(file); });
-  document.querySelector('.sr-stage.lf').addEventListener('input', function (e) {
+  ['reg-pdf', 'reg-pdf-more'].forEach(function (id) {
+    var el = $(id); if (!el) return;
+    el.addEventListener('change', function () { var file = this.files && this.files[0]; this.value = ''; if (file) readPdf(file); });
+  });
+  var dropEl = $('ocr-drop');
+  if (dropEl) {
+    ['dragenter', 'dragover'].forEach(function (ev) { dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.remove('over'); }); });
+    dropEl.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readPdf(f); });
+  }
+  if ($('btn-manual')) $('btn-manual').addEventListener('click', function () {
+    var sec = $('sec-seller'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { if ($('s-name')) $('s-name').focus({ preventScroll: true }); }, 300);
+  });
+  if ($('ck-grid')) $('ck-grid').addEventListener('change', function (e) {
+    var inp = e.target; if (!inp || !inp.matches || !inp.matches('input[data-ck]')) return;
+    var k = inp.getAttribute('data-ck');
+    if (inp.checked) ckState[k] = 1; else delete ckState[k];
+    saveCk(); syncChecklist();
+  });
+  if ($('ck-print')) $('ck-print').addEventListener('click', function () { track('land_ck_print', {}); window.print(); });
+  if ($('ck-reset')) $('ck-reset').addEventListener('click', function () {
+    ckState = {}; saveCk(); syncChecklist(); showToast('체크리스트를 초기화했습니다.');
+  });
+  document.querySelector('.lf').addEventListener('input', function (e) {
     if (e.target.getAttribute('aria-invalid') === 'true' && String(e.target.value || '').trim()) e.target.removeAttribute('aria-invalid');
   });
   $('btn-dl').addEventListener('click', download);
-  $('btn-roadmap').addEventListener('click', goRoadmap);
   $('btn-copy').addEventListener('click', copyReissue);
 
   window.addEventListener('srpay:change', render);
