@@ -585,7 +585,7 @@ small,.fgrp-s,.fgrp-s b,.dl-warn,.gm-sub,.gm-note,.tl-save label{font-size:14px!
  radial-gradient(circle,#A2410B 5px,transparent 5.5px) 32px 50%/12px 12px no-repeat,
  radial-gradient(circle,#2A62F0 5px,transparent 5.5px) 50px 50%/12px 12px no-repeat,#F4F5F8;border-bottom:1px solid #E9ECF1}
 .tt-img::after{content:attr(data-url);position:absolute;top:7px;left:76px;right:16px;height:20px;border-radius:8px;background:#fff;border:1px solid #E9ECF1;font:500 12px/18px 'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;color:#667085;padding:0 10px;overflow:hidden;white-space:nowrap}
-@media(max-width:760px){.tt-steps{gap:44px}.tt{grid-template-columns:1fr;gap:16px}.tt-img{order:-1}.tt-t{font-size:24px;margin-top:12px}}
+@media(max-width:760px){.tt-steps{gap:44px}.tt{grid-template-columns:minmax(0,1fr);gap:16px}.tt-img{order:-1}.tt-t{font-size:24px;margin-top:12px}}
 
 /* 히어로 순서 지도 — 번호 원을 선으로 잇고, 위에 시점 괄호(잔금 전·온라인 / 잔금일 / 등기소 한 번). 마지막이 도착점 */
 .hero .route{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px;max-width:760px;margin:8px auto 0}
@@ -637,6 +637,7 @@ details.all{background:#F4F5F8;border:0;border-radius:16px}
 .tt-pack ol{margin:0;padding-left:20px;font-size:16px;line-height:1.5;color:var(--text)}
 .tt-pack li{padding:7px 0;border-top:1px solid #E9ECF1;display:flex;align-items:center;gap:10px}.tt-pack ol{list-style:none;padding-left:0;counter-reset:pk}.tt-pack li::before{counter-increment:pk;content:counter(pk);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--navy);color:#fff;font-size:14px;font-weight:700}.tt-pack em{margin-left:auto!important}.tt-pack li:first-child{border-top:0}
 .tt-pack em{font-style:normal;margin-left:8px;font-size:14px;font-weight:700;color:#1F4FCC;background:#EAF0FF;border-radius:999px;padding:2px 8px;white-space:nowrap}
+@media(max-width:760px){.tt-pack{padding:20px 16px}.tt-pack li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 10px}.tt-pack em{grid-column:2;justify-self:start;margin-left:0}}
 .tt .tl-save{margin:0;max-width:30em}
 .all-h{margin:22px 0 10px;font-size:18px;font-weight:700;color:var(--navy)}
 .free-band{display:flex;gap:14px;align-items:flex-start;padding:22px 24px;border-radius:16px;background:#EAF0FF;margin-bottom:18px}
