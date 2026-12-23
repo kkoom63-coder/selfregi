@@ -4,11 +4,11 @@
    단일 원본으로 묶어 UI 드리프트를 막는다. 토큰은 assets/sr-v2.css 를 그대로 상속.
    ══════════════════════════════════════════════════════════════ */
 
-.srf-wrap{max-width:1040px;margin:0 auto;padding:0 var(--gutter)}
+.srf-wrap{max-width:1080px;margin:0 auto;padding:0 var(--gutter)}
 @media(max-width:640px){.srf-wrap{padding:0 16px}}
 
 /* ── 상단 머리 · 4탭 ── */
-.srf-head{padding:16px 0 20px}
+.srf-head{padding-top:16px;padding-bottom:20px}
 .srf-top{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:8px}
 .srf-back{display:inline-flex;align-items:center;gap:2px;min-height:44px;margin-left:-4px;font-size:var(--t-14);font-weight:600;color:var(--body);text-decoration:none}
 .srf-back svg{width:16px;height:16px;flex:none}
