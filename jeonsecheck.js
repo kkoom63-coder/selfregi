@@ -45,6 +45,12 @@
     else if (r.lienStatus === 'none') items.push({ key: 'lien', level: 'ok', title: '근저당 · 전세권 기재 없음', detail: '「주요 등기사항 요약」 3번 기준입니다.' });
     else items.push({ key: 'lien', level: 'unknown', title: '근저당을 자동으로 확인하지 못했습니다', detail: '등기부 을구와 「주요 등기사항 요약」 3번을 직접 확인하세요.' });
 
+    /* 5. 임차권 · 지상권 등 — 을구 본문 판독(activeLiens)은 (근)저당 · 전세권만 남기므로 요약표에서 빠진 것을 찾는다 */
+    var seen = liens.map(function (L) { return L.purpose; });
+    var etc = (r.summaryLiens || []).map(function (L) { return L.purpose || ''; }).filter(function (p) { return p && !/저당권|전세권/.test(p) && seen.indexOf(p) < 0; });
+    if (etc.length) items.push({ key: 'lease', level: 'check', title: etc.join(' · ') + ' 기재',
+      detail: (etc.some(function (p) { return /임차권/.test(p); }) ? '앞선 세입자가 보증금을 돌려받지 못해 남긴 등기일 수 있습니다. 보증금 반환과 말소 여부를 임대인에게 확인하세요. ' : '') + '위 채권최고액 합계에는 들어 있지 않습니다. 을구 원본에서 내용을 확인하세요.' });
+
     return { ok: true, items: items, lienSum: sum, lienCount: liens.length, owners: owners.length, trust: trust,
              address: (r.property && (r.property.roadAddress || r.property.jibunAddress)) || '' };
   }
