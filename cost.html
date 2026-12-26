@@ -62,7 +62,7 @@
 .calc-in input:focus,.quote-field input:focus{outline:0}
 .calc-in span,.quote-field span{font-size:var(--t-16);font-weight:700;color:var(--body)}
 .quote-in{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-.quote-in[hidden],.ps-tip[hidden],.ps-share[hidden]{display:none}
+.quote-in[hidden],.quote-cmp[hidden],.ctrl-g[hidden],.ps-tip[hidden],.ps-share[hidden]{display:none}
 .ps-share{margin-top:12px;background:none;border:0;padding:0;color:var(--blue-h)}
 .quote-row{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
 .quote-row label{font-size:var(--t-16);font-weight:700;color:var(--ink)}
@@ -231,7 +231,7 @@
 
       <div class="quote-in" id="customBox" hidden>
         <div class="quote-row">
-          <label for="customFee">받은 법무사 보수 견적</label>
+          <label for="customFee" id="customLbl">받은 법무사 보수 견적</label>
           <div class="quote-field">
             <input id="customFee" type="text" inputmode="numeric" autocomplete="off" value="600,000">
             <span>원</span>
@@ -342,7 +342,7 @@
     </table>
   </div>
 
-  <p class="note sec-note">※ 고정 공과금은 1주택 · 전용 85㎡ 이하 · 서면 수수료(18,000원) 합산 기준이며 국민주택채권 즉시매도 할인비용은 매입일 시세에 따라 별도입니다. 신축 단지 집단등기 보수(보통 35~65만원대)는 <a href="#c1-h">위 계산기 ↑</a>에서 「신축 · 집단등기」나 「받은 견적 직접 입력」을 눌러 비교해 보세요.</p>
+  <p class="note sec-note">※ 고정 공과금은 1주택 · 전용 85㎡ 이하 · 서면 수수료(18,000원) 합산 기준이며 국민주택채권 즉시매도 할인비용은 매입일 시세에 따라 별도입니다. 신축 단지 집단등기 보수는 단지 견적에 따라 다릅니다. <a href="#c1-h">위 계산기 ↑</a>에서 「신축 · 집단등기」를 누르고 받은 견적을 넣어 비교해 보세요.</p>
 </div></section>
 
 <!-- 장면 3: 신청 방법별 실제 지출 비교 (달라지는 수수료·이용료만 1개 표로 정리) -->
@@ -397,7 +397,7 @@
       <ul class="src-list">
         <li>
           <b>법무사 보수 평균가 근거</b>
-          등기 견적 앱(법무통 등)과 부동산 중개앱·집단등기 현장에서 형성되는 가격대별 기본보수 평균 구간(협회 보수기준 상한의 약 55~75% 수준)을 토대로 산정한 참고치입니다. 교통비·일당·채권할인 대행료·부가가치세 포함 여부에 따라 실제 견적은 달라질 수 있습니다.
+          등기 견적 앱(법무통 등)과 부동산 중개앱에서 형성되는 가격대별 기본보수 평균 구간(협회 보수기준 상한의 약 55~75% 수준)을 토대로 산정한 참고치입니다. 교통비·일당·채권할인 대행료·부가가치세 포함 여부에 따라 실제 견적은 달라질 수 있습니다. 신축 집단등기 보수는 단지마다 견적이 달라 평균가를 표시하지 않습니다.
         </li>
         <li>
           <b>대한법무사협회 보수기준 상한</b>
@@ -476,25 +476,16 @@
   }
   var capFee = function(p){ return Math.floor(lawyerBaseFee(p) / 10000) * 10000; };
 
-  /* 견적앱·중개앱 기반 평균가 참고치(보수표 상한의 약 55~75%대 완만 곡선) */
-  function marketFee(p, isPresale){
+  /* 일반 매매 전용 · 신축 집단등기는 단지마다 견적이 달라 평균을 쓰지 않는다. 견적앱·중개앱 기반 평균가 참고치(보수표 상한의 약 55~75%대 완만 곡선) */
+  function marketFee(p){
     var m;
-    if (isPresale) {
-      if (p <= 4e8) m = 360000;
-      else if (p <= 7e8) m = 440000;
-      else if (p <= 10e8) m = 500000;
-      else if (p <= 15e8) m = 580000;
-      else if (p <= 20e8) m = 660000;
-      else m = Math.min(1100000, 660000 + Math.round((p - 20e8) / 1e8) * 15000);
-    } else {
-      if (p <= 3e8) m = 400000;
-      else if (p <= 5e8) m = 480000;
-      else if (p <= 7e8) m = 540000;
-      else if (p <= 10e8) m = 620000;
-      else if (p <= 15e8) m = 740000;
-      else if (p <= 20e8) m = 860000;
-      else m = Math.min(1500000, 860000 + Math.round((p - 20e8) / 1e8) * 20000);
-    }
+    if (p <= 3e8) m = 400000;
+    else if (p <= 5e8) m = 480000;
+    else if (p <= 7e8) m = 540000;
+    else if (p <= 10e8) m = 620000;
+    else if (p <= 15e8) m = 740000;
+    else if (p <= 20e8) m = 860000;
+    else m = Math.min(1500000, 860000 + Math.round((p - 20e8) / 1e8) * 20000);
     return Math.round(m / 10000) * 10000;
   }
 
@@ -519,11 +510,11 @@
   var won = function(n){ return n.toLocaleString('ko-KR') + '원'; };
   var $ = function(id){ return document.getElementById(id); };
 
-  var dm = 'resale', fb = 'market';
+  var dm = 'resale', fb = 'market', quotes = { resale: '600,000', presale: '' };
   var input = $('price'), priceLbl = $('priceLbl'), priceKor = $('priceKor');
   var cIn = $('customFee'), cBox = $('customBox'), qCmp = $('quoteCmp'), qcMain = $('qcMain'), qcSub = $('qcSub');
   var out = $('r-fee'), outs = document.querySelectorAll('.js-fee'), diff = $('r-diff');
-  var dtFee = $('dt-fee'), smFee = $('sm-fee'), smUs = $('sm-us'), psTip = $('psTip'), psShare = $('psShare');
+  var dtFee = $('dt-fee'), smFee = $('sm-fee'), smUs = $('sm-us'), cLbl = $('customLbl'), basisG = $('feeBasis').parentNode, psTip = $('psTip'), psShare = $('psShare');
   var btns = document.querySelectorAll('.presets button');
   var totRows = document.querySelectorAll('#totals tbody tr[data-p]');
   var heroCta = $('heroCta'), sameCta = $('sameCta'), endCta = $('endCta'), dockCta = $('dockCta'), pcShareBtn = $('pcShareBtn');
@@ -573,8 +564,12 @@
     var validP = p >= 10000000;
     var isPs = dm === 'presale';
     psTip.hidden = !isPs;
-    psShare.hidden = !isPs || fb === 'custom' || !validP;
-    cBox.hidden = fb !== 'custom';
+    psShare.hidden = !isPs || !validP;
+    cBox.hidden = !isPs && fb !== 'custom';
+    basisG.hidden = isPs;
+    qCmp.hidden = isPs;
+    cLbl.textContent = isPs ? '받은 집단등기 보수 견적' : '받은 법무사 보수 견적';
+    cIn.placeholder = isPs ? '보수 금액' : '';
     priceLbl.textContent = isPs ? '분양가 + 유상옵션 합계 (원 단위)' : '매매가 입력 (원 단위)';
     priceKor.textContent = formatKorWon(p);
     priceKor.classList.toggle('is-warn', p > 0 && !validP);
@@ -600,11 +595,15 @@
       endSubLink.textContent = '소유권이전등기 가이드 먼저 보기 →';
     }
 
-    var avgVal = validP ? marketFee(p, isPs) : 0;
+    var avgVal = validP ? marketFee(p) : 0;
     var capVal = validP ? capFee(p) : 0;
     var fVal = 0, prefix = '';
 
-    if (fb === 'custom') {
+    if (isPs) {
+      fVal = parseInt((cIn.value || '').replace(/[^0-9]/g, ''), 10) || 0;
+      dtFee.textContent = fVal ? '입력한 집단등기 보수 견적' : '단지 집단등기 보수';
+      smFee.textContent = fVal && fVal <= 9900 ? '직접 신청 이용료보다 낮은 견적입니다' : '취득세·채권·수수료를 뺀 보수만 비교합니다';
+    } else if (fb === 'custom') {
       fVal = parseInt((cIn.value || '').replace(/[^0-9]/g, ''), 10) || 0;
       updateQuoteCmp(fVal, avgVal, validP);
       dtFee.textContent = '입력한 법무사 보수 견적';
@@ -619,12 +618,12 @@
     } else {
       fVal = avgVal;
       prefix = '약 ';
-      dtFee.textContent = isPs ? '집단등기 보수 평균가' : '법무사 보수 평균가';
-      smFee.textContent = (isPs ? '단지 협약·신탁말소 포함 평균가 · ' : '견적앱·중개앱 근거 평균가 · ') + (validP ? '협회 상한 ' + Math.round(capVal / 10000) + '만원' : '금액을 확인해 주세요');
+      dtFee.textContent = '법무사 보수 평균가';
+      smFee.textContent = '견적앱·중개앱 근거 평균가 · ' + (validP ? '협회 상한 ' + Math.round(capVal / 10000) + '만원' : '금액을 확인해 주세요');
     }
 
-    var txt = fVal > 0 ? (prefix + won(fVal)) : '금액 확인';
-    var diffTxt = fVal > 0 ? ((prefix ? '약 ' : '') + won(Math.max(fVal - 9900, 0))) : '-';
+    var txt = fVal > 0 ? (prefix + won(fVal)) : (isPs ? '견적에 따라 다름' : '금액 확인');
+    var diffTxt = fVal > 0 ? ((prefix ? '약 ' : '') + won(Math.max(fVal - 9900, 0))) : (isPs ? '견적 입력 후 표시' : '-');
     if (txt !== out.textContent || diffTxt !== diff.textContent) {
       outs.forEach(function(o){ o.textContent = txt; });
       diff.textContent = diffTxt;
@@ -639,7 +638,7 @@
   var dmBox = $('dealMode');
   dmBox.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('button[data-dm]'); if (!b) return;
-    dm = b.getAttribute('data-dm');
+    quotes[dm] = cIn.value; dm = b.getAttribute('data-dm'); cIn.value = quotes[dm];
     dmBox.style.setProperty('--si', b.getAttribute('data-i'));
     [].forEach.call(dmBox.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', String(x === b)); });
     render(true);
@@ -691,17 +690,17 @@
 
   /* ?mode=presale 로 진입하면 신축 분양 비교 탭을 바로 켠다 */
   if(/[?&]mode=presale(&|$)/.test(location.search)){
-    dm='presale';
+    dm='presale'; cIn.value=quotes.presale;
     dmBox.style.setProperty('--si', '1');
     [].forEach.call(dmBox.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-dm')==='presale'));});
   }
   render(false);
 
-  /* 신축: 입주자 단톡방용 3줄 비교 복사(참고 평균만 · 받은 견적 입력 모드에서는 숨김) */
+  /* 신축: 입주자 단톡방용 3줄 비교 복사(받은 견적 금액은 넣지 않는다) */
   psShare.addEventListener('click', function(){
     var p = parseInt(input.value.replace(/[^0-9]/g, ''), 10) || 0; if (p < 10000000) return;
     var t = '[신축 등기비용 비교 · 분양가 ' + formatKorWon(p) + ' 기준]\n'
-      + '① 집단등기 보수 참고 평균: 약 ' + fmtMan(marketFee(p, true)) + '(단지 협약가는 단지마다 다릅니다)\n'
+      + '① 집단등기 보수: 단지 견적에 따라 다름\n'
       + '② 직접 신청: 서류 자동완성 9,900원 · 취득세 · 채권 · 수수료 실비는 양쪽이 같습니다\n'
       + '③ 서류 5종 · 순서: https://www.selfregi24.com/sinchuk.html?utm_source=share&utm_medium=copy&utm_campaign=presale_cost (최종 확인은 관할 등기소)';
     if (window.gtag) gtag('event', 'cost_share_copy', { v: p });

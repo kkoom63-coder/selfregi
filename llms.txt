@@ -18,7 +18,7 @@
 - [서류 작성(매매·증여)](https://www.selfregi24.com/normal_form.html): 등기부를 올리면 위임장·신청서 칸이 채워집니다
 - [셀프등기 가이드](https://www.selfregi24.com/guide.html): 정부24·위택스·채권·수입인지·등기신청수수료 실제 화면 순서
 - [신축 분양 아파트 셀프등기](https://www.selfregi24.com/sinchuk.html): 매도인이 신탁사인 경우(5종 서류)와 시행사·시공사·조합인 경우(2종 서류) 안내, 인터넷등기소 매수자 사전입력 7단계, 분양사무실 서류 요청 문안
-- [입주 예정 아파트 셀프등기 조회](https://www.selfregi24.com/ipju.html): 2026.10~2027.12 입주 예정 320개 단지를 단지 이름으로 찾아 관할 등기소 · 평형별 예상 취득세와 집단등기 보수 참고 평균 · 신청 기한(잔금일과 보존등기일 중 늦은 날부터 60일) · 매도인 유형별 서류를 확인합니다. 데이터: [data/ipju.json](https://www.selfregi24.com/data/ipju.json)
+- [입주 예정 아파트 셀프등기 조회](https://www.selfregi24.com/ipju.html): 2026.10~2027.12 입주 예정 320개 단지를 단지 이름으로 찾아 관할 등기소 · 평형별 예상 취득세 · 신청 기한(잔금일과 보존등기일 중 늦은 날부터 60일) · 매도인 유형별 서류를 확인합니다. 데이터: [data/ipju.json](https://www.selfregi24.com/data/ipju.json)
 - [대지권 사후등기 서류 자동완성](https://www.selfregi24.com/land_form.html): 건물만 먼저 이전한 신축 단지에서 나중에 대지지분 소유권일부이전과 대지권표시 변경등기를 동시 신청할 때 필요한 서류 3종(LH·SH·시행사) 또는 6종(부동산신탁사) 자동완성(Word 파일, 9,900원)
 - [아파트 취득세 계산기](https://www.selfregi24.com/calculator.html): 생애최초·신생아 감면, 다주택 중과 반영
 - [등기비용 비교](https://www.selfregi24.com/cost.html): 법무사 보수(대한법무사협회 보수기준 별표, 2026. 8. 20. 개정) 대비 셀프 비용
