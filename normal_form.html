@@ -1142,7 +1142,7 @@ function summarize(res){
 /* ---------- 준비 서류 ---------- */
 var DOCS=[
   {g:'계약 때 받은 서류',items:[
-    {id:'d1',t:'매매계약서 원본',s:'취득세 신고와 등기 신청에 모두 필요'},
+    {id:'d1',t:'매매계약서 원본',s:'취득세 신고와 등기 신청에 모두 필요 · 토지거래허가를 받은 매매면 허가증도 함께'},
     {id:'d2',t:'부동산거래계약 신고필증',s:'통상 중개사가 신고 후 교부'},
     {id:'d3',t:'등기사항전부증명서(등기부등본)',s:'잔금일 기준 최신본'}]},
   {g:'매수인 준비서류',items:[
@@ -1164,7 +1164,7 @@ var PS_REQ=[
 ];
 function reqItems(){return isPresale()?PS_REQ:REQ;}
 var SELLER=[
-  {id:'s1',t:'등기필정보(구 등기필증·등기권리증) 원본',s:'사본·사진은 안 됩니다'},
+  {id:'s1',t:'등기필정보(구 등기필증·등기권리증) 원본',s:'사본·사진은 안 됩니다 · 잃어버렸다면 매도인이 등기소에 직접 나와 확인받는 등 다른 절차가 필요'},
   {id:'s2',t:'부동산 매도용 인감증명서 원본',s:'미리 전달한 매수인 인적사항과 같은지 확인'},
   {id:'s3',t:'위임장에 매도인 인감 날인',s:'인감증명서와 같은 도장 · 2장 이상이면 간인'},
   {id:'s4',t:'신청서 빈칸 적기',s:'등기필정보 일련번호·비밀번호, 매도인 주민등록번호 · 받은 서류를 보고 직접'}
@@ -1188,7 +1188,7 @@ if(GIFT){
 }
 function cnt(list){var c=S.hub.checks||{};return list.filter(function(x){return c[x.id];}).length;}
 
-/* ---------- 반려 최종 점검(reject.html 26개 중 단독 매매에 자주 걸리는 것) — 맨 아래 한 곳에만 ---------- */
+/* ---------- 반려 최종 점검(reject.html 27개 중 단독 매매에 자주 걸리는 것) — 맨 아래 한 곳에만 ---------- */
 var RJ=[
   {t:'등기원인일자는 매매계약 체결일',s:'잔금일과 혼동하기 쉽습니다'},
   {t:'초본·등본에 주민번호 뒷자리가 보이게 발급',s:'별표로 가린 서류는 보정 요구가 많습니다'},
@@ -1355,7 +1355,7 @@ var T={
   docs:{t:'준비서류부터 확인하세요',shot:'gov24',done:function(){return cnt(DOC_ITEMS)===DOC_ITEMS.length;},note:function(d){return d?'모두 준비함':cnt(DOC_ITEMS)+' / '+DOC_ITEMS.length+' 준비 · 눌러서 하나씩 체크';}},
   req:{get t(){return isPresale()?'매수자 사전입력 · 분양사무실 연락':'매도인에게 미리 받을 것';},done:function(){var R=reqItems();return cnt(R)===R.length;},note:function(d){var R=reqItems();return d?(isPresale()?'모두 마침':'모두 받음'):'위임장을 받기 전에 · '+cnt(R)+' / '+R.length;}},
   bond:{t:'국민주택채권 매입',shot:'bondonline',pay:1,done:function(){return f('bond');},
-    note:function(d){return d?'발행번호 '+S.relay.bond:(pre('bond')?'납부완료 · 영수증 번호만 적기':'공시가격으로 금액이 정해집니다');}},
+    note:function(d){return d?'발행번호 '+S.relay.bond:(pre('bond')?'납부완료 · 영수증 번호만 적기':(isPresale()?'공시가격이 없으면 취득세 과세표준 기준':'공시가격으로 금액이 정해집니다'));}},
   stamp:{t:'전자수입인지 구매',shot:'stamp',pay:1,done:function(){return !!S.fin.stamp;},
     note:function(d){return d?'출력함':(pre('stamp')?'납부완료 · 출력 확인':'신청서에 붙일 인지');}},
   efee:{t:'등기신청수수료 납부',shot:'efee',pay:1,done:function(){return f('fee');},
@@ -1849,6 +1849,8 @@ var PAYTX={
   efee:'잔금 1~2주 전에 미리 내 두면 당일이 가벼워집니다.',
   wetax:'대부분 잔금일 이후 위택스로 신고·납부합니다. 잔금 전에 내려면 관할 구청 세무과에 문의하세요. 등기에는 <b>납부확인서</b>를 씁니다.'
 };
+/* 신축 — 주택도시기금법 시행령 별표 부표 15.가.1): 시가표준액이 공시되지 않은 신규 분양 공동주택은 취득당시가액(취득세 과세표준) 기준 */
+var PS_BOND='공시가격이 아직 없는 새 아파트는 <b>취득세 과세표준(실제 취득가격)</b>으로 금액이 정해집니다. 이미 공시된 집은 공시가격이 기준입니다.';
 /* 결제 확인 후기 중 「공개 동의」한 것만 원문 그대로 적는다(Firestore reviews, status:test 제외). 가짜·각색 금지 — copy.md */
 if(GIFT)PAYTX={
   bond:'공시가격(시가표준액)으로 금액이 정해집니다. 증여는 매입 요율이 매매와 달라 은행 화면에서 취득 원인을 <b>증여</b>로 고릅니다.',
@@ -1911,7 +1913,7 @@ function panel(k,d){
   case 'bond': case 'efee': case 'wetax':
     var why=blocked(k),p=pre(k)||d;
     return (why?'<div class="warn">'+(k==='wetax'&&!GIFT?'취득세는 일반적으로 잔금일(취득일) 이후 신고합니다':esc(why)+'에 할 수 있습니다. 순서만 미리 봐 두세요.')+'</div>':'')
-      +'<p>'+PAYTX[k]+'</p>'
+      +'<p>'+(k==='bond'&&isPresale()?PS_BOND:PAYTX[k])+'</p>'
       +(k==='bond'&&reg()?'<button type="button" class="btn line" data-siga="1">공시가격 자동조회 및 채권 금액 계산하기</button>'+sigaHtml():'')
       +(p?'':shotBtn(k,true))
       +(k==='wetax'&&!GIFT&&(ed('price')||(S.form&&S.form.dealPrice))?'<p class="sm">예상 취득세는 <a href="calculator.html" target="_blank" rel="noopener">취득세 계산기</a>에서 거래가액·주택 수로 계산해 볼 수 있습니다. 실제 납부액은 위택스 신고 결과를 따르세요.</p>':'')
@@ -2007,7 +2009,7 @@ function sigaHtml(){var o=OCR.sigaRes;
     +(party().b.length<2?'<button type="button" class="btn line sg-fill" data-bondfill="'+o.amt+'">이 금액을 채권매입금액 칸에 넣기</button><small>매입 후에는 영수증 「매입금액」과 같은지 확인하세요.</small>':'<small>공동명의는 지분대로 나눈 금액을 매수인별 칸에 적습니다.</small>')+'</div>';}
 function sigaGo(){OCR.sigaRes=null;
   var g=reg();if(!g)return;var msg=document.getElementById('sigaMsg');if(msg)msg.textContent='공시가격 조회 중…';
-  var done=function(o){if(!o||!o.v){OCR.siga='공시가격을 찾지 못했습니다. 은행 화면에서 조회해 주세요.';render();return;}
+  var done=function(o){if(!o||!o.v){OCR.siga=isPresale()?'공시가격을 찾지 못했습니다. 아직 공시 전이면 주택도시기금 조회 화면의 시가표준액 칸에 취득세 과세표준을 넣어 계산하세요.':'공시가격을 찾지 못했습니다. 은행 화면에서 조회해 주세요.';render();return;}
     var b=bondOf(Number(o.v),o.parcel||g.addr);
     OCR.siga='';OCR.sigaRes={y:o.y,v:o.v,amt:b.amt,r:b.r};
     render();track('hub_siga',{});}; /* 계산값은 「넣기」를 눌러야 저장(D7) — 예전엔 화면 값만 바뀌고 입력칸은 비어 있었다 */

@@ -155,7 +155,7 @@
 <section class="sr-hero" id="checks"><div class="wrap">
   <div class="sr-hero-head">
     <div class="sr-kicker">부동산등기법 제29조 · 2026-09-25 기준</div>
-    <h1>소유권이전등기 반려·각하,<br><em>접수 전 26개</em> 자가 점검</h1>
+    <h1>소유권이전등기 반려·각하,<br><em>접수 전 27개</em> 자가 점검</h1>
     <p class="sub">등기관이 신청을 각하하는 사유는 법에 11가지로 정해져 있습니다. 내 거래에 해당하는 항목을 골라 체크하고, 항목을 눌러 <b>왜 문제인지와 확인 방법</b>을 바로 대조하세요.</p>
   </div>
 
@@ -177,9 +177,9 @@
 
     <div class="rj-bar">
       <div class="sr-chips" role="group" aria-label="점검 항목 분류" id="rjFilters">
-        <button type="button" class="sr-chip" data-f="all" aria-pressed="true">전체 <b>26</b></button>
-        <button type="button" class="sr-chip" data-f="high" aria-pressed="false">각하 위험 <b>18</b></button>
-        <button type="button" class="sr-chip" data-f="docs" aria-pressed="false">매도인·서류 <b>11</b></button>
+        <button type="button" class="sr-chip" data-f="all" aria-pressed="true">전체 <b>27</b></button>
+        <button type="button" class="sr-chip" data-f="high" aria-pressed="false">각하 위험 <b>19</b></button>
+        <button type="button" class="sr-chip" data-f="docs" aria-pressed="false">매도인·서류 <b>12</b></button>
         <button type="button" class="sr-chip" data-f="joint" aria-pressed="false">공동명의 <b>11</b></button>
         <button type="button" class="sr-chip" data-f="tax" aria-pressed="false">세금·채권 <b>5</b></button>
         <button type="button" class="sr-chip" data-f="prop" aria-pressed="false">분양·대장 <b>6</b></button>
@@ -187,7 +187,7 @@
     </div>
 
     <div class="sr-prog rj-prog">
-      <span class="sr-prog-lbl"><b id="rjShown">26개</b> · <b id="rjPct">0%</b></span>
+      <span class="sr-prog-lbl"><b id="rjShown">27개</b> · <b id="rjPct">0%</b></span>
       <div class="sr-prog-bar" aria-hidden="true"><i id="rjBar" style="--p:0"></i></div>
       <div class="rj-tools">
         <button type="button" class="sr-util" id="rjToggleAll">모두 펼치기</button>
@@ -610,6 +610,29 @@
           </dl>
         </details>
       </div>
+      <div class="rj-item" data-id="CHK-ATT-09" data-tags="L29-9 high docs">
+        <label class="rj-ck" aria-label="토지거래허가구역이면 토지거래허가증을 준비했는가 확인 완료">
+          <input type="checkbox" data-rjck="CHK-ATT-09">
+        </label>
+        <details class="rj-det">
+          <summary>
+            <div class="rj-sum">
+              <div class="rj-meta">
+                <span class="rj-badge warn">각하 위험</span>
+                <span class="rj-gno">제9호</span>
+              </div>
+              <span class="rj-t">토지거래허가구역이면 토지거래허가증을 준비했는가</span>
+              <span class="rj-sym">허가를 받고 계약했는데 등기소에는 계약서와 신고필증만 가져간다.</span>
+            </div>
+            <i aria-hidden="true"></i>
+          </summary>
+          <dl class="rj-dl">
+            <div><dt>왜 문제인가</dt><dd>등기원인에 대하여 제3자의 허가가 필요한 경우 그 허가를 증명하는 정보를 함께 내야 합니다. 허가구역에서 허가를 받지 않고 체결한 계약은 효력이 발생하지 않습니다.</dd></div>
+            <div><dt>확인할 점</dt><dd>집이 허가구역인지 관할 구청이나 토지이음에서 확인하고, 허가구역이면 구청에서 받은 토지거래허가증을 신청서에 함께 붙이십시오. 2026년 12월 기준 서울 전역과 경기 일부 지역의 아파트가 해당합니다. 사업주체에게 직접 분양받은 주택은 일반적으로 허가 대상이 아닙니다.</dd></div>
+            <div><dt>근거</dt><dd class="rj-law">부동산등기규칙 제46조제1항제2호 · 부동산 거래신고 등에 관한 법률 제11조 · 같은 법 시행령 제11조제3항제6호</dd></div>
+          </dl>
+        </details>
+      </div>
       <div class="rj-item" data-id="CHK-ATT-06" data-tags="L29-9 high docs">
         <label class="rj-ck" aria-label="매도인의 등기필정보(등기권리증)를 잔금일에 원본으로 받았는가 확인 완료">
           <input type="checkbox" data-rjck="CHK-ATT-06">
@@ -628,8 +651,8 @@
           </summary>
           <dl class="rj-dl">
             <div><dt>왜 문제인가</dt><dd>공동신청으로 권리에 관한 등기를 신청할 때 등기필정보는 신청정보의 내용이며, 첨부정보로 제공되지 않으면 진행되지 않습니다.</dd></div>
-            <div><dt>확인할 점</dt><dd>잔금일에 일련번호와 비밀번호가 기재된 서류를 원본으로 받으십시오.</dd></div>
-            <div><dt>근거</dt><dd class="rj-law">부동산등기규칙 제43조제1항제7호</dd></div>
+            <div><dt>확인할 점</dt><dd>잔금일에 일련번호와 비밀번호가 기재된 서류를 원본으로 받으십시오. 등기필정보는 다시 발급되지 않습니다. 매도인이 잃어버렸다면 매도인이 등기소에 직접 나와 등기관의 확인을 받거나, 신청서·위임장의 매도인 작성 부분을 공증받거나, 등기를 위임받은 변호사·법무사의 확인을 거쳐야 합니다. 계약할 때 미리 물어보십시오.</dd></div>
+            <div><dt>근거</dt><dd class="rj-law">부동산등기규칙 제43조제1항제7호 · 부동산등기법 제51조</dd></div>
           </dl>
         </details>
       </div>
@@ -797,7 +820,7 @@
     </div>
 
     <div class="rj-more" id="rjMoreWrap">
-      <button type="button" class="rj-more-btn" id="rjMoreBtn" aria-expanded="false">나머지 18개 항목 더 보기 ▾</button>
+      <button type="button" class="rj-more-btn" id="rjMoreBtn" aria-expanded="false">나머지 19개 항목 더 보기 ▾</button>
     </div>
 
     <div class="sr-stage-foot">
