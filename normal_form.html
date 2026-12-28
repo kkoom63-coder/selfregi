@@ -804,6 +804,110 @@ details.svc[open]>summary::after{transform:rotate(180deg)}
   .s7-now{display:block;margin:14px 0 0;font-size:14px;font-weight:700;color:#17171C}
   .s7-now b{color:#2A62F0}
 }
+/* 2026-12-29 잔금일로 나뉘는 첫 카드(매매) — 등기부를 읽기 전 · 결제 전에만. 부품: .bl(카드) · .bl-box(묶음) · .bl-r(줄) · .bl-dt(잔금일) */
+.bl{margin-top:16px;border:1px solid #E9ECF1;border-radius:24px;padding:20px;background:#fff;color:#17171C;box-shadow:0 20px 48px -20px rgba(23,23,28,.22)}
+.bl h2{margin:0;font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.03em;text-wrap:balance}
+.bl h2:focus{outline:none}
+.bl h3{margin:0;font-size:18px;font-weight:700;line-height:1.4}
+.bl p{margin:8px 0 0;font-size:14px;line-height:1.55;color:#667085}
+.bl-g,.bl-st{display:grid;gap:12px}
+.bl h2+.bl-g{margin-top:16px}
+.bl-box{padding:16px;border-radius:16px;background:#F4F5F8;min-width:0}
+.bl-box.b{background:#EAF0FF}
+.bl-box.o{background:#fff;border:1px solid #E9ECF1}
+.bl-dp{display:none}
+.bl-r{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #E9ECF1;font-size:14px;line-height:1.5}
+.bl-r:first-child{border-top:0;padding-top:0}
+.bl-box.b .bl-r{border-color:#D3DFFF}
+.bl-r span{flex:none;color:#667085}
+.bl-box.b .bl-r span,.bl-box.b p{color:#3D4350}
+.bl-r:last-child{padding-bottom:0}
+.bl-r b{font-weight:700;text-align:right}
+.bl-go,.bl-b{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:12px;padding:0 12px;border:0;border-radius:16px;font:inherit;font-size:16px;font-weight:700;text-align:center;cursor:pointer}
+.bl-go{background:#2A62F0;color:#fff}
+.bl-go:hover{background:#1F4FCC}
+.bl-b{background:#fff;color:#17171C}
+.bl-b:hover{background:#F4F5F8}
+.bl .bl-safe{text-align:center}
+.bl-safe button{margin:-12px 0;padding:12px 0;border:0;background:none;font:inherit;font-weight:600;color:#1F4FCC;cursor:pointer}
+.bl .why-g{margin-top:12px}
+.bl .why-b{background:#fff}
+.bl .why-b:hover{background:#E9ECF1}
+.bl .bl-w{grid-column:1/-1}
+.bl-dt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 12px 12px 16px;border:1px solid #E9ECF1;border-radius:16px}
+.bl-dt.top{margin:0 0 20px;background:#EAF0FF;border-color:#EAF0FF}
+.bl-dt label{font-size:14px;font-weight:700;line-height:1.5}
+.bl-dt.top label{font-size:16px;color:#1F4FCC}
+.bl-dt small{display:block;font-size:14px;font-weight:400;color:#667085}
+.bl-dt input{flex:none;width:152px;min-height:44px;padding:0 8px;border:1px solid #D5DAE2;border-radius:12px;background:#fff;color:#17171C;font:inherit;font-size:16px;color-scheme:light}
+.rg+.home .home-ck{margin-top:12px}
+.stage>.bl-keep{margin-top:16px}
+.da-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
+.da-g .fld{min-width:0}
+.ld-pc{display:none}
+.da-g .fld:first-child{grid-column:1/-1}
+.fld input.on{background:#EAF0FF;border-color:#D3DFFF}
+/* 빈 칸 목록(.ms) — 작성 중 옆 목록 · 결제 카드 위 · 내려받기 전 최종 검토가 같은 부품을 쓴다 */
+.ms{margin:0 0 12px;padding:16px;border-radius:16px;background:#F4F5F8;color:#17171C}
+.ms>b{display:block;font-size:16px;font-weight:700;line-height:1.5}
+.ms p{margin:4px 0 0;font-size:14px;line-height:1.55;color:#3D4350}
+.ms-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ms-l button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#fff;color:#1F4FCC;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ms-l button:hover{background:#EAF0FF}
+.ms-l .ms-m{background:none;color:#3D4350}
+.ms-r{list-style:none;margin:12px 0 0;padding:0}
+.ms-r li{padding:10px 0;border-top:1px solid #E9ECF1;font-size:14px;line-height:1.5}
+.ms-r li:last-child{padding-bottom:0}
+.ms-r small{display:block;font-size:14px;color:#667085}
+.gm .ms+.ms{margin-top:0}
+@media (max-width:960px){.da-reg{display:none}}
+/* PC(매매) — 왼쪽 입력칸 · 오른쪽 끌어다 놓기 + 미리보기. 휴대폰과 같은 내용을 자리만 바꾼다 */
+@media (min-width:961px){
+  .ld-pc{display:block}
+  .home-date.ld-pc{display:flex}
+  .nf-w{display:grid;grid-template-columns:minmax(0,1fr) 392px;grid-template-rows:auto auto 1fr;column-gap:20px;align-items:start}
+  .nf-w>.hgrid{display:contents}
+  .nf-w .stage{grid-column:1;grid-row:2/4;margin-top:16px;min-width:0}
+  .nf-w>.rg{grid-column:2;grid-row:2;margin-top:16px;min-width:0}
+  .nf-w .pvp{grid-column:2;grid-row:3;margin-top:16px;min-width:0}
+  .nf-w .rg>.ocr{margin-top:0}
+  .nf-w>.home{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding:12px 20px}
+  .nf-w .home-eb,.nf-w .home-addr,.nf-w .home-sub{margin:0}
+  .nf-w .home-addr{font-size:18px}
+  .nf-w .home-ck,.nf-w .rg+.home .home-ck{margin:0 auto 0 0;min-height:44px}
+  .nf-w .home-date{order:2;margin:0;padding:0;border:0}
+  .nf-w .dday{order:1;margin:0 0 0 auto;text-align:right}
+  .nf-w .home .stp7{order:3;flex:1 0 100%;margin-top:12px;padding-top:8px}
+  .nf-w .stp-note,.nf-w .wz-h{display:none}
+  .nf-w .bl{margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+  .nf-w .bl>.bl-g{grid-template-columns:1fr;margin-top:0}
+  .nf-w .bl-dt,.nf-w .bl h2,.nf-w .bl-st,.nf-w .bl-one>:first-child,.nf-w .bl-box:not(.bl-keep)>h3,.nf-w .bl [data-manual]{display:none}
+  .nf-w .bl-box:not(.bl-keep){padding:0;background:none}
+  .nf-w .bl .bl-w{grid-column:1/-1;background:#F4F5F8}
+  .nf-w .wz{display:flex;flex-direction:column;margin-top:0}
+  .nf-w .wz>.wz-card:first-of-type,.nf-w .wz>.ms:first-of-type{margin-top:0}
+  .nf-w .wz>.ps-bar{order:2;margin:16px 0 0}
+  .nf-w .wz>.wz-nav{order:1}
+  .nf-w .da-g{grid-template-columns:2fr 1fr 1fr 1fr}
+  .nf-w .da-g .fld:first-child{grid-column:auto}
+  .nf-w #p-deal{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+  .nf-w #p-deal>.wz-ct{grid-column:1/-1}
+  .nf-w .pe-p{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 12px}
+  .nf-w .pe-t,.nf-w .pe-sg{grid-column:1/-1}
+  .nf-w .pe-sg{margin-left:0}
+}
+/* PC는 끌어다 놓는 점선 상자를 그대로 둔다(종전 .drop 과 같은 모양). 놓는 자리는 카드 전체 */
+@media (min-width:769px){
+  .bl-dz{display:flex;flex-direction:column;align-items:center;padding:24px 20px;border:1.5px dashed #2A62F0;border-radius:12px;background:#EAF0FF;text-align:center}
+  .bl h3+.bl-dz{margin-top:12px}
+  .bl.over .bl-dz{background:#D3DFFF}
+  .bl-dp{display:block}
+  .bl-dp .dz-ic{display:block;margin:0 auto 12px}
+  .bl-dp b{display:block;font-size:16px;font-weight:700;line-height:1.5}
+  .bl-dp span{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:#3D4350}
+  .bl-dz .bl-go{max-width:320px;margin-top:16px}
+}
+@media (min-width:769px){.bl [data-pcbridge="why"]{display:none}.bl .bl-w{grid-column:auto}} /* PC에서는 「PC로 이어서 하기」를 숨긴다(종전과 같음) */
 @media (max-width:960px){html.kb-open .pvp:not(.open){display:none}}
 </style>
 </head>
@@ -824,9 +928,9 @@ details.svc[open]>summary::after{transform:rotate(180deg)}
 <div class="wrap pg-h"><div class="pg-top"><a class="pg-back" href="index.html#start"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>다른 등기 고르기</a><a class="pg-guide" id="pg-guide" href="guide.html">절차가 처음이면 가이드 보기 →</a></div><div class="pg-row"><div><h1 id="pg-h1">소유권이전등기 신청서·위임장 자동완성</h1><p id="pg-p">등기부 한 장을 올리면 위임장·신청서에 들어갈 부동산 정보와 매도인이 채워지고, 셀프등기 순서를 한 단계씩 안내합니다.</p></div><div class="pg-seg" role="navigation" aria-label="거래 종류"><a id="pg-sale" href="normal_form.html" aria-current="page">매매</a><a id="pg-presale" href="normal_form.html?case=presale">신축 분양</a><a id="pg-land" href="land_form.html">대지권등기</a><a id="pg-gift" href="normal_form.html?type=gift">증여</a></div></div></div>
 <!-- 첫 화면 미리 적기(2026-10-23) — 처음 온 사람(저장값 없음)에게 render()가 그리는 것과 같은 HTML. 스크립트를 실행하지 않는 검색 로봇도 화면 글을 읽는다.
      render()가 곧바로 덮어쓰므로 동작에는 영향 없음. 첫 화면 문구·구조를 바꾸면 다시 뽑아 교체: chrome --headless=new --dump-dom http://localhost:4600/normal_form.html 의 #app 안쪽(새 프로필 = 저장값 없음) -->
-<main class="wrap" id="app" aria-live="polite"><!--PRE:START--><section class="home" aria-label="내 집"><div class="home-eb">내 셀프등기</div><div class="home-addr empty">아직 집 정보가 없어요</div><div class="home-sub">등기부를 올리면 주소와 매도인이 여기에 나옵니다</div><button type="button" class="home-ck" data-prep="1">준비서류 체크리스트 <b>0 / 13</b></button><div class="home-date"><label for="bal">잔금일</label><input type="date" id="bal" value=""></div><ol class="stp7" aria-label="진행 단계"><li><button type="button" class="s7 cur sel" data-ph="1" aria-current="step"><span class="s7-n">1</span><span class="s7-t">매매정보</span></button></li><li><button type="button" class="s7" data-ph="2"><span class="s7-n">2</span><span class="s7-t">채권·인지</span></button></li><li><button type="button" class="s7" data-ph="3"><span class="s7-n">3</span><span class="s7-t">수수료·취득세</span></button></li><li><button type="button" class="s7" data-ph="4"><span class="s7-n">4</span><span class="s7-t">위임장</span></button></li><li><button type="button" class="s7" data-ph="5"><span class="s7-n">5</span><span class="s7-t">신청서</span></button></li><li><button type="button" class="s7" data-ph="6"><span class="s7-n">6</span><span class="s7-t">잔금일</span></button></li><li><button type="button" class="s7" data-ph="7"><span class="s7-n">7</span><span class="s7-t">접수</span></button></li></ol><p class="stp-note">단계마다 입력·체크를 모두 마치면 번호가 ✓로 바뀝니다. 둘러볼 때는 단계 번호를 누르세요</p></section><div class="hgrid"><div class="stage"><section class="ocr has-mk" id="reg" aria-labelledby="ocr-t"><div class="mk"><h2>서류를 올리면 칸이 채워집니다</h2><p class="mk-lead">둘 중 있는 것부터 올리면 됩니다.<br>올린 서류는 서버로 보내지 않습니다.</p><div class="mk-get"><div><b>등기부</b><span>주소 · 매도인</span></div><div><b>신고필증</b><span>이름 · 거래가액 · 계약일</span></div></div><label class="mk-go" for="fi">서류 올리기</label><div class="say"></div><p class="mk-safe">사진 여러 장도 됩니다 · <button type="button" data-dm="1">올릴 수 있는 서류 →</button></p><p class="mk-alt">둘 다 없거나 PC에서 하려면<span>열람 1,100원</span></p><div class="why-g"><a class="why-b" href="https://www.iros.go.kr" target="_blank" rel="noopener" data-why="noreg">등기부 열람하기 ↗</a><button type="button" class="why-b" data-pcbridge="why">PC로 이어서 하기</button></div><button type="button" class="why-b mk-wide" data-manual="1">등기부 없이 직접 입력하기</button></div><div class="ch"><div class="ci">0</div><div class="ct" id="ocr-t">서류로 자동 채우기</div><span></span></div><p class="hero-note"><b>등기부나 신고필증 중 있는 것부터 올리면 됩니다.</b> 올린 서류는 <span class="reg-nw">서버로 보내지 않습니다.</span></p><div class="drop" id="dz"><svg class="dz-ic" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#0369A1" stroke-width="2"></path><path d="M26 2v10h10" fill="none" stroke="#0369A1" stroke-width="2"></path><path d="M9 22h20M9 28h20M9 34h13" stroke="#93C5FD" stroke-width="2.4" stroke-linecap="round"></path></svg><div class="slot-t">등기부 · 신고필증 올리기</div><div class="sub">등기부는 주소·매도인, 신고필증은 이름·거래가액·계약일을 채웁니다.<br><b>사진이면 여러 장을 한꺼번에</b> 올려 주세요.</div><label class="fb big" for="fi">서류 올리기</label><input type="file" id="fi" accept="application/pdf,image/*,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple="" hidden=""><div class="say"></div></div><p class="ocr-docs"><b>취득세 납부확인서</b>를 올리면 세액도 채워집니다.</p><div class="why"><p class="why-q"><span class="why-m">등기부가 없거나 PC에서 하려면</span><span class="why-d">등기부가 없다면</span></p><div class="why-g"><a class="why-b" href="https://www.iros.go.kr" target="_blank" rel="noopener" data-why="noreg">등기부 열람하기 ↗</a><button type="button" class="why-b why-pc" data-pcbridge="why">PC로 이어서 하기</button></div><p class="why-s" role="status">열람 1,100원<span class="why-m"> · 입력한 내용은 PC로 이어집니다</span><span class="why-d"> · PDF로 저장해 올리면 됩니다</span></p></div><p class="manual-row"><button type="button" class="dm-open" data-manual="1">등기부 없이 직접 입력하기</button></p><p class="reg-how">받아 둔 위임장 파일(.docx)을 올리면 다른 기기에서 입력한 내용을 이어서 씁니다.</p></section><p class="dm-row"><button type="button" class="dm-open" data-dm="1">올릴 수 있는 서류 보기</button></p><section class="wz" aria-labelledby="wz-t"><div class="wz-h"><span class="ph-n">1</span><div><h2 class="ph-t" id="wz-t">매매정보</h2><span class="ph-w">계약·당사자 정보</span></div></div><div class="wz-card" id="p-deal"><div class="wz-ct"><b>계약 정보</b><span class="pill">매매계약서 · 신고필증</span></div><div class="fld"><label for="dl-cause">계약일 <small>등기원인 · 잔금일이 아니라 계약서 작성일</small></label><input type="date" id="dl-cause" data-deal="cause" value=""></div><div class="fld"><label for="dl-price">거래가액 <small>매매계약서·신고필증 금액</small></label><input id="dl-price" data-deal="price" data-num="1" inputmode="numeric" placeholder="숫자만" value=""></div><div class="fld"><label for="dl-report">거래신고관리번호 <small>부동산거래계약 신고필증</small></label><input id="dl-report" data-deal="report" autocomplete="off" placeholder="예: 12345-2026-10-1234567" value=""></div><div class="fld"><label for="dl-share">이전할 지분 <small>매도인 지분을 모두 사면 「전부」</small></label><select id="dl-share" data-deal="share"><option selected="">전부</option><option>2분의 1</option></select></div></div><div class="wz-card"><div class="pv pe" id="pe"><div class="pv-h">매도인 · 매수인</div><div class="pe-p"><div class="pe-t">매도인</div><span class="pe-f"><label for="pe-s0-name">성명</label><input id="pe-s0-name" class="pv-in" value="" autocomplete="off"></span><span class="pe-f"><label for="pe-s0-addr">주소</label><input id="pe-s0-addr" class="pv-in" value="" placeholder="초본상 현재 주소" autocomplete="off"></span></div><label class="ck pe-ck"><input type="checkbox" id="pe-sj"><span>매도인이 2명(공동명의)</span></label><div class="pe-p"><div class="pe-t">매수인</div><span class="pe-f"><label for="pe-b0-name">성명</label><input id="pe-b0-name" class="pv-in" value="" autocomplete="off"></span><span class="pe-f"><label for="pe-b0-addr">주소</label><input id="pe-b0-addr" class="pv-in" value="" placeholder="등본상 주소" autocomplete="off"></span><span class="pe-f"><label for="pe-b0-rrn">주민번호</label><input id="pe-b0-rrn" class="pv-in" value="" placeholder="비워 두면 출력 후 직접" autocomplete="off" inputmode="numeric"></span></div><label class="ck pe-ck"><input type="checkbox" id="pe-bj"><span>매수인이 2명(공동명의)</span></label><p class="sm" id="pe-sum">신청서·위임장은 1부입니다.</p><button type="button" class="btn" data-pe="ok">완료</button></div></div><p class="hero-note">입력과 단계 안내는 무료입니다. <b>위임장·신청서 Word 파일은 4단계에서 9,900원 결제 후</b> 받습니다.</p><div class="wz-nav"><span></span><button type="button" class="btn" data-ph="2" data-next="1">다음: 채권·인지 →</button></div></section><p class="disc">세액·채권 금액은 각 기관 영수증 기준이며, 최종 확인은 관할 등기소에서 하세요.</p></div><aside class="pvp pvp-empty" aria-label="문서 반영 미리보기"><div class="pvp-bar"><b>문서 반영 미리보기</b><span>채운 칸 1 · 남은 칸 17</span><button type="button" data-pvp="1">보기</button></div><div class="pvp-c"><div class="pvp-h"><h2>문서 반영 미리보기</h2><span class="pvp-cn">채운 칸 <b>1</b> · 남은 칸 <b>17</b></span><button type="button" class="pvp-x" data-pvp="0">닫기</button></div><div class="pv"><div class="pv-h">위임장 · 신청서 공통</div><div class="pv-r"><span class="pv-k">부동산의 표시</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="addr">입력</button></span></div><div class="pv-r"><span class="pv-k">구조</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="struct">입력</button></span></div><div class="pv-r"><span class="pv-k">전유면적</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="area">입력</button></span></div><div class="pv-r"><span class="pv-k">대지권 비율</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="land">입력</button></span></div><div class="pv-r"><span class="pv-k">이전할 지분</span><span class="pv-v">전부 <button type="button" class="pv-x" data-edit="share">고치기</button></span></div><div class="pv-r"><label class="pv-k" for="cause">등기원인</label><span class="pv-v"><input type="date" id="cause" class="pv-in" aria-label="매매계약 체결일" value=""></span></div><div class="pv-r"><span class="pv-k">매도인</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">매도인 주소</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">매수인</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">매수인 주소</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">대리인 (위임장)</span><span class="pv-v miss">아직 입력 전</span></div></div><div class="pv"><div class="pv-h">신청서에만</div><div class="pv-r"><span class="pv-k">매수인 주민번호</span><span class="pv-v"><span class="pv-s">비워 두면 직접 기재</span></span></div><div class="pv-r"><span class="pv-k">거래가액</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="price">입력</button></span></div><div class="pv-r"><span class="pv-k">거래신고관리번호</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="report">입력</button></span></div><div class="pv-r"><span class="pv-k">부동산 고유번호</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="uid">입력</button></span></div><div class="pv-r"><span class="pv-k">시가표준액</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">취득세</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">국민주택채권</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">수수료 납부번호</span><span class="pv-v miss">아직 입력 전</span></div></div><a class="sample" href="sample_wimi.png" target="_blank" rel="noopener"><svg class="sample-ic" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#2A62F0" stroke-width="2"></path><path d="M26 2v10h10" fill="none" stroke="#2A62F0" stroke-width="2"></path><path d="M9 22h20M9 28h20M9 34h13" stroke="#2A62F0" stroke-width="2.4" stroke-linecap="round"></path></svg><span><b>결제 후 받는 위임장 견본</b><small>가상 인물로 채운 견본 · 눌러서 크게 보기</small></span></a></div></aside></div><!--PRE:END--></main>
+<main class="wrap" id="app" aria-live="polite"><!--PRE:START--><div class="rg"><section class="bl" id="reg" aria-label="서류 올리기"><div class="bl-g solo"><div class="bl-box bl-one"><div><div class="bl-r"><span>올리는 것</span><b>등기부 또는 신고필증</b></div><div class="bl-r"><span>채워지는 칸</span><b>주소 · 면적 · 매도인</b></div></div><div><div class="bl-dz" id="dz"><div class="bl-dp"><svg class="dz-ic" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#0369A1" stroke-width="2"></path><path d="M26 2v10h10" fill="none" stroke="#0369A1" stroke-width="2"></path><path d="M9 22h20M9 28h20M9 34h13" stroke="#93C5FD" stroke-width="2.4" stroke-linecap="round"></path></svg><b>등기부 · 신고필증을<br>여기에 끌어다 놓으세요</b><span>화면 어디에 놓아도 됩니다</span></div><label class="bl-go" for="fi">등기부 올리기</label><input type="file" id="fi" accept="application/pdf,image/*,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple="" hidden=""><div class="say"></div></div><p class="bl-safe">서버로 보내지 않습니다 · <button type="button" data-dm="1">올릴 수 있는 서류 →</button></p><div class="why-g"><button type="button" class="why-b" data-manual="1">직접 입력하기</button><button type="button" class="why-b" data-pcbridge="why">PC로 이어서 하기</button><a class="why-b bl-w" href="https://www.iros.go.kr" target="_blank" rel="noopener" data-why="noreg">등기부가 없으면 열람하기(1,100원) ↗</a></div></div></div></div><div class="bl-dt"><label for="bal">잔금일<small>고르면 할 일 순서를 맞춥니다</small></label><input type="date" data-bal="1" id="bal" value=""></div></section></div><section class="home" aria-label="내 집"><div class="home-eb">내 셀프등기</div><button type="button" class="home-ck" data-prep="1">준비서류 체크리스트 <b>0 / 13</b></button><div class="home-date ld-pc"><label for="bal-h">잔금일</label><input type="date" data-bal="1" id="bal-h" value=""></div><p class="s7-now"><b>1 / 7</b> · 매매정보</p><ol class="stp7" aria-label="진행 단계"><li><button type="button" class="s7 cur sel" data-ph="1" aria-current="step"><span class="s7-n">1</span><span class="s7-t">매매정보</span></button></li><li><button type="button" class="s7" data-ph="2"><span class="s7-n">2</span><span class="s7-t">채권·인지</span></button></li><li><button type="button" class="s7" data-ph="3"><span class="s7-n">3</span><span class="s7-t">수수료·취득세</span></button></li><li><button type="button" class="s7" data-ph="4"><span class="s7-n">4</span><span class="s7-t">위임장</span></button></li><li><button type="button" class="s7" data-ph="5"><span class="s7-n">5</span><span class="s7-t">신청서</span></button></li><li><button type="button" class="s7" data-ph="6"><span class="s7-n">6</span><span class="s7-t">잔금일</span></button></li><li><button type="button" class="s7" data-ph="7"><span class="s7-n">7</span><span class="s7-t">접수</span></button></li></ol><p class="stp-note">단계마다 입력·체크를 모두 마치면 번호가 ✓로 바뀝니다. 둘러볼 때는 단계 번호를 누르세요</p></section><div class="hgrid"><div class="stage"><section class="wz" aria-labelledby="wz-t"><div class="wz-h"><span class="ph-n">1</span><div><h2 class="ph-t" id="wz-t">매매정보</h2><span class="ph-w">계약·당사자 정보</span></div></div><div class="ps-bar"><span>신축 분양 아파트 첫 입주인가요?</span><button type="button" class="home-ck" data-ps-on="1">매매(분양)으로 전환</button></div><div class="wz-card" id="p-addr"><div class="wz-ct"><b>집 주소</b><span class="pill">등기부 · 매매계약서</span></div><div class="fld"><label for="da-jibun">소재지번</label><input id="da-jibun" data-da="jibun" autocomplete="off" placeholder="예: 서울특별시 마포구 아현동 777" value=""></div><div class="da-g"><div class="fld"><label for="da-apt">건물명</label><input id="da-apt" data-da="apt" autocomplete="off" placeholder="없으면 비워 두세요" value=""></div><div class="fld"><label for="da-dong">동</label><input id="da-dong" data-da="dong" autocomplete="off" placeholder="" value=""></div><div class="fld"><label for="da-floor">층</label><input id="da-floor" data-da="floor" autocomplete="off" placeholder="" value=""></div><div class="fld"><label for="da-ho">호</label><input id="da-ho" data-da="ho" autocomplete="off" placeholder="" value=""></div></div><p class="sm">구조 · 면적 · 대지권 비율은 「문서 반영 미리보기」에서 적습니다. 등기부를 올리면 모두 채워집니다.</p></div><div class="wz-card" id="p-deal"><div class="wz-ct"><b>계약 정보</b><span class="pill">매매계약서 · 신고필증</span></div><div class="fld"><label for="dl-cause">계약일 <small>등기원인 · 잔금일이 아니라 계약서 작성일</small></label><input type="date" id="dl-cause" data-deal="cause" value=""></div><div class="fld"><label for="dl-price">거래가액 <small>매매계약서·신고필증 금액</small></label><input id="dl-price" data-deal="price" data-num="1" inputmode="numeric" placeholder="숫자만" value=""></div><div class="fld"><label for="dl-report">거래신고관리번호 <small>부동산거래계약 신고필증</small></label><input id="dl-report" data-deal="report" autocomplete="off" placeholder="예: 12345-2026-10-1234567" value=""></div><div class="fld"><label for="dl-share">이전할 지분 <small>매도인 지분을 모두 사면 「전부」</small></label><select id="dl-share" data-deal="share"><option selected="">전부</option><option>2분의 1</option></select></div></div><div class="wz-card"><div class="pv pe" id="pe"><div class="pv-h">매도인 · 매수인</div><div class="pe-p"><div class="pe-t">매도인</div><span class="pe-f"><label for="pe-s0-name">성명</label><input id="pe-s0-name" class="pv-in" value="" autocomplete="off"></span><span class="pe-f"><label for="pe-s0-addr">주소</label><input id="pe-s0-addr" class="pv-in" value="" placeholder="초본상 현재 주소" autocomplete="off"></span></div><label class="ck pe-ck"><input type="checkbox" id="pe-sj"><span>매도인이 2명(공동명의)</span></label><div class="pe-p"><div class="pe-t">매수인</div><span class="pe-f"><label for="pe-b0-name">성명</label><input id="pe-b0-name" class="pv-in" value="" autocomplete="off"></span><span class="pe-f"><label for="pe-b0-addr">주소</label><input id="pe-b0-addr" class="pv-in" value="" placeholder="등본상 주소" autocomplete="off"></span><span class="pe-f"><label for="pe-b0-rrn">주민번호</label><input id="pe-b0-rrn" class="pv-in" value="" placeholder="비워 두면 출력 후 직접" autocomplete="off" inputmode="numeric"></span></div><label class="ck pe-ck"><input type="checkbox" id="pe-bj"><span>매수인이 2명(공동명의)</span></label><p class="sm" id="pe-sum">신청서·위임장은 1부입니다.</p><button type="button" class="btn" data-pe="ok">완료</button></div></div><p class="hero-note">입력과 단계 안내는 무료입니다. <b>위임장·신청서 Word 파일은 4단계에서 9,900원 결제 후</b> 받습니다.</p><p class="sm" style="margin:8px 0 0">잔금일 전이라 <b>위임장만 먼저</b> 뽑으시나요? 세금·채권 번호 없이 바로 받을 수 있습니다. <button type="button" class="link" data-ph="4">4단계 위임장 먼저 받기 →</button></p><div class="wz-nav"><span></span><button type="button" class="btn" data-ph="2" data-next="1">다음: 채권·인지 →</button></div></section><p class="disc">세액·채권 금액은 각 기관 영수증 기준이며, 최종 확인은 관할 등기소에서 하세요.</p></div><aside class="pvp pvp-empty" aria-label="문서 반영 미리보기"><div class="pvp-bar"><b>문서 반영 미리보기</b><span>채운 칸 1 · 남은 칸 17</span><button type="button" data-pvp="1">보기</button></div><div class="pvp-c"><div class="pvp-h"><h2>문서 반영 미리보기</h2><span class="pvp-cn">채운 칸 <b>1</b> · 남은 칸 <b>17</b></span><button type="button" class="pvp-x" data-pvp="0">닫기</button></div><div class="pv"><div class="pv-h">위임장 · 신청서 공통</div><div class="pv-r"><span class="pv-k">부동산의 표시</span><span class="pv-v miss"><span class="miss" data-pva="1">아직 입력 전</span> <button type="button" class="pv-x" data-edit="addr">입력</button></span></div><div class="pv-r"><span class="pv-k">구조</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="struct">입력</button></span></div><div class="pv-r"><span class="pv-k">전유면적</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="area">입력</button></span></div><div class="pv-r"><span class="pv-k">대지권 비율</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="land">입력</button></span></div><div class="pv-r"><span class="pv-k">이전할 지분</span><span class="pv-v">전부 <button type="button" class="pv-x" data-edit="share">고치기</button></span></div><div class="pv-r"><label class="pv-k" for="cause">등기원인</label><span class="pv-v"><input type="date" id="cause" class="pv-in" aria-label="매매계약 체결일" value=""></span></div><div class="pv-r" data-pvk="매도인"><span class="pv-k">매도인</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r" data-pvk="매도인 주소"><span class="pv-k">매도인 주소</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r" data-pvk="매수인"><span class="pv-k">매수인</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r" data-pvk="매수인 주소"><span class="pv-k">매수인 주소</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">대리인 (위임장)</span><span class="pv-v miss">아직 입력 전</span></div></div><div class="pv"><div class="pv-h">신청서에만</div><div class="pv-r" data-pvk="매수인 주민번호"><span class="pv-k">매수인 주민번호</span><span class="pv-v"><span class="pv-s">비워 두면 직접 기재</span></span></div><div class="pv-r"><span class="pv-k">거래가액</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="price">입력</button></span></div><div class="pv-r"><span class="pv-k">거래신고관리번호</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="report">입력</button></span></div><div class="pv-r"><span class="pv-k">부동산 고유번호</span><span class="pv-v miss">아직 입력 전 <button type="button" class="pv-x" data-edit="uid">입력</button></span></div><div class="pv-r"><span class="pv-k">시가표준액</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">취득세</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">국민주택채권</span><span class="pv-v miss">아직 입력 전</span></div><div class="pv-r"><span class="pv-k">수수료 납부번호</span><span class="pv-v miss">아직 입력 전</span></div></div><a class="sample" href="sample_wimi.png" target="_blank" rel="noopener"><svg class="sample-ic" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#0369A1" stroke-width="2"></path><path d="M26 2v10h10" fill="none" stroke="#0369A1" stroke-width="2"></path><path d="M9 22h20M9 28h20M9 34h13" stroke="#93C5FD" stroke-width="2.4" stroke-linecap="round"></path></svg><span><b>결제 후 받는 위임장 견본</b><small>가상 인물로 채운 견본 · 눌러서 크게 보기</small></span></a></div></aside></div><!--PRE:END--></main>
 <script>/* 저장값·이용권·이어서 하기·증여·예시 모드로 들어온 사람에게는 위 첫 화면이 맞지 않으므로 render() 전까지 가린다(깜빡임 방지). render()가 pre-hide를 지운다 */
-(function(){try{var q=location.search+location.hash,a=document.getElementById('app');if(/type=gift|case=presale|pass=|[#&]r=|demo=/.test(q)||sessionStorage.getItem('sr_prefill_v1')){a.classList.add('pre-hide');return;}
+(function(){try{var q=location.search+location.hash,a=document.getElementById('app');if(/type=gift|case=presale|pass=|[#&]r=|[?&]bal=|demo=/.test(q)||sessionStorage.getItem('sr_prefill_v1')){a.classList.add('pre-hide');return;}
 ['selfregi_hub_v1','selfregi_form_v1','selfregi_pass_v1','selfregi_relay_v1'].some(function(k){var v=localStorage.getItem(k);return v&&v!=='{}'&&v!=='null'&&v!=='[]';})&&a.classList.add('pre-hide');}catch(e){}})();</script>
 <section class="wrap seo" id="about" aria-labelledby="seo-h">
 <h2 id="seo-h">자주 묻는 질문</h2>
@@ -1432,6 +1536,16 @@ if(GIFT)STEPS=[
 ];
 /* 다른 페이지에서 단계로 바로 열기 — normal_form.html#s=4 또는 #s=app(단계 이름, 매매·증여 공통) */
 (function(){var m=location.hash.match(/[#&]s=([1-7]|[a-z]+)(?![\w])/);if(!m)return;if(/^\d$/.test(m[1])){OPEN.ph=+m[1];return;}for(var i=0;i<STEPS.length;i++)if(STEPS[i].k===m[1])OPEN.ph=i+1;})();
+/* 2026-12-29 잔금일로 화면을 나눈다(매매만 · 신축 분양과 증여는 종전대로).
+   none 잔금일을 모름 · soon 오늘부터 7일 이내(위임장부터) · later 8일 이상(채워 두고 나중에 결제) · '' 해당 없음(잔금일이 지남 포함) */
+var BAL_SOON=7,STEPS_STD=STEPS,ORDER_STD=ORDER,
+  STEPS_SOON=GIFT?STEPS:[0,3,1,2,4,5,6].map(function(i){return STEPS[i];}),
+  ORDER_SOON=GIFT?ORDER:['docs','pass','req','bond','stamp','efee','wetax','apply','rj','seller','visit'];
+function isSale(){return !GIFT&&!isPresale();}
+function balMode(){if(!isSale())return '';var n=daysTo(S.hub.balance);if(n==null)return 'none';return n<0?'':(n<=BAL_SOON?'soon':'later');}
+/* 순서가 바뀌면 보던 단계를 번호가 아니라 이름으로 따라간다 */
+function stepOrder(){var so=balMode()==='soon',nx=so?STEPS_SOON:STEPS_STD;ORDER=so?ORDER_SOON:ORDER_STD;if(nx===STEPS)return;
+  var cur=OPEN.ph?STEPS[OPEN.ph-1]:null;STEPS=nx;if(cur)OPEN.ph=STEPS.indexOf(cur)+1;PREVDONE=null;LASTVIEW=0;}
 function dealDone(){return has(causeIso())&&has(buyerName())&&has(sellerName());}
 function stepOf(k){if(!k||k==='reg')return 1;for(var i=0;i<STEPS.length;i++)if(STEPS[i].tasks.indexOf(k)>=0)return i+1;return STEPS.length;}
 function curStep(nk){if(!addr()||!dealDone())return 1;
@@ -1455,7 +1569,7 @@ function missingOf(k){
   case 'kum':return '검인 후 「검인 받았어요」 누르기';}
   return '';}
 function stepMissing(i){
-  if(i===1){var m=[];if(!has(causeIso()))m.push(GIFT?'증여계약일':'계약일');if(!has(sellerName()))m.push('매도인 성명');if(!has(buyerName()))m.push('매수인 성명');
+  if(i===1){var m=[];if(isSale()&&!addr())m.push('집 주소');if(!has(causeIso()))m.push(GIFT?'증여계약일':'계약일');if(!has(sellerName()))m.push('매도인 성명');if(!has(buyerName()))m.push('매수인 성명');
     return m.length?[{t:STEPS[0].t,m:m.join(' · ')+' 입력'}]:[];}
   /* 아직 할 수 없는 것(잔금일 전 날인 등)은 붙잡지 않는다 */
   return STEPS[i-1].tasks.filter(function(k){return !settled(k)&&!blocked(k);}).map(function(k){return {t:T[k].t,m:missingOf(k)};});}
@@ -1505,18 +1619,71 @@ function presaleBox(){
     +'<p class="sm" style="margin:6px 0 0"><a class="ps-link" href="sinchuk.html#check" target="_blank" rel="noopener">신축 셀프등기 준비서류 · 매수자 사전입력 안내 보기 ↗</a></p></div>';
 }
 /* ① 매매정보 — 계약일·거래가액·관리번호·이전할 지분은 바꾸는 즉시 저장, 매도인·매수인은 편집기 */
+/* 등기부 없이 직접 적는 사람의 주소 칸(매매) — 종전에는 미리보기 안에만 있어 휴대폰에서 찾기 어려웠다. 적는 도중 화면을 다시 그리지 않는다 */
+function addrCard(){if(!isSale())return '';var p=prop(),g=reg();
+  function one(a){return '<div class="fld"><label for="da-'+a[0]+'">'+a[1]+'</label><input id="da-'+a[0]+'" data-da="'+a[0]+'" autocomplete="off" placeholder="'+(a[0]==='jibun'?a[2]:(a[0]==='apt'?a[2]:''))+'"'+(g&&has(p[a[0]])&&!ed(a[0])?' class="on"':'')+' value="'+esc(p[a[0]])+'"></div>';}
+  return '<div class="wz-card'+(g?' da-reg':'')+'" id="p-addr"><div class="wz-ct"><b>집 주소</b><span class="pill">등기부 · 매매계약서</span></div>'+one(ADDR_F[0])+'<div class="da-g">'+one(ADDR_F[1])+one(ADDR_F[2])+one(ADDR_F[3])+one(ADDR_F[4])+'</div>'
+    +'<p class="sm">'+(g?'파란 칸은 등기부에서 채운 값입니다. 고치면 바로 반영됩니다.':'구조 · 면적 · 대지권 비율은 「문서 반영 미리보기」에서 적습니다. 등기부를 올리면 모두 채워집니다.')+'</p></div>';}
+function dealMoney(){var x=S.form||{},pr=ed('price')||digits(x.dealPrice),rp=ed('report')||x.dealReportNo||'';
+  return '<div class="fld"><label for="dl-price">거래가액 <small>'+(isPresale()?'분양계약서·신고필증 금액':'매매계약서·신고필증 금액')+'</small></label><input id="dl-price" data-deal="price" data-num="1" inputmode="numeric" placeholder="숫자만" value="'+esc(pr?Number(pr).toLocaleString('ko-KR'):'')+'"></div>'
+    +'<div class="fld"><label for="dl-report">거래신고관리번호 <small>부동산거래계약 신고필증</small></label><input id="dl-report" data-deal="report" autocomplete="off" placeholder="예: 12345-2026-10-1234567" value="'+esc(rp)+'"></div>';}
+/* 빈 칸 모아 보기(매매) — PC에서 「아직 완료되지 않았습니다」 창을 띄우지 않는 대신 ① 작성 중 미리보기 위 ② 결제 카드 위 ③ 내려받기 전 최종 검토에서 보여 준다.
+   항목은 내려받기 전 확인(blanks)과 같은 목록을 써서 서로 어긋나지 않게 한다. at: 누르면 갈 자리, 없으면 출력한 뒤 손으로 적는 칸 */
+var MISS=[[/소재지번/,'소재지번',{s:'#da-jibun',ph:1,ed:'addr'}],[/표시 · 호$/,'호',{s:'#da-ho',ph:1,ed:'addr'}],[/전유면적/,'전유면적',{ed:'area'}],[/대지권/,'대지권 비율',{ed:'land'}],
+  [/^등기원인과/,'계약일',{s:'#dl-cause',ph:1}],[/^작성일의 연/,'잔금일',{s:'[data-bal]'}],[/^거래가액/,'거래가액',{s:'#dl-price',t:'price'}],[/^거래신고관리번호/,'거래신고관리번호',{s:'#dl-report',t:'price'}],
+  [/^시가표준액/,'시가표준액',{s:'[data-f="siga"]',t:'wetax'}],[/채권 매입금액/,'채권 매입금액',{s:'[data-f="bondamt"]',t:'bond'}],[/채권 발행번호/,'채권 발행번호',{s:'[data-f="bond"]',t:'bond'}],
+  [/^취득세/,'취득세',{s:'[data-f="tax"]',t:'wetax'}],[/^등기신청수수료/,'수수료 납부번호',{s:'[data-f="fee"]',t:'efee'}]];
+function missAt(t){
+  var m=t.match(/^등기(의무자|권리자)\(매[도수]인\)(?: (\d))? (성명|주소)$/);
+  if(m){var w=m[1]==='의무자'?'s':'b',n=m[2]?+m[2]-1:0;return {l:(w==='s'?'매도인':'매수인')+(m[2]?' '+m[2]:'')+' '+m[3],s:'#pe-'+w+n+'-'+(m[3]==='성명'?'name':'addr'),ph:1};}
+  for(var i=0;i<MISS.length;i++)if(MISS[i][0].test(t))return Object.assign({l:MISS[i][1]},MISS[i][2]);
+  return null;}
+function missItems(kind,list){var fill=[],hand=[],sv=S.hub.party;
+  try{if(!list){if(OPEN.pdraft)S.hub.party=pvParty();list=blanks(kind,hubForm());}
+    list.forEach(function(x){var a=missAt(x[0]);if(a)fill.push(Object.assign(a,{h:x[1],src:x[2]}));else hand.push(x);});}catch(e){}
+  S.hub.party=sv;return {fill:fill,hand:hand};}
+function missBtns(a,from,max){var more=max&&a.length>max&&!OPEN.ms;return '<div class="ms-l">'+(more?a.slice(0,max):a).map(function(x){return '<button type="button" data-miss="'+esc(JSON.stringify({s:x.s,ph:x.ph,ed:x.ed,t:x.t}))+'" data-from="'+from+'">'+esc(x.l)+'</button>';}).join('')
+  +(more?'<button type="button" class="ms-m" data-ms="1">외 '+(a.length-max)+'개 모두 보기</button>':'')+'</div>';}
+/* ① 작성 중 — 아무것도 안 한 사람에게는 보이지 않는다(U5) */
+function missSide(ok){if(!isSale()||demoOn()||(ok<=1&&VIEW===1)||(STEPS[VIEW-1].k==='poa'&&!S.pass))return '';var k=S.pass?'apply':'wimi',a=missItems(k).fill;
+  return '<div class="ms" id="ms">'+(a.length?'<b>'+(k==='wimi'?'위임장':'신청서')+'에 아직 빈 칸 '+a.length+'개</b><p>누르면 그 칸으로 갑니다</p>'+missBtns(a,'side',5):'<b>'+(k==='wimi'?'위임장':'신청서')+' 칸을 모두 채웠습니다</b>')+'</div>';}
+/* ② 결제 전 */
+function poaNeed(){if(!isSale()||S.pass||demoOn())return '';var a=missItems('wimi').fill;if(!a.length)return '';
+  return '<div class="ms"><b>위임장에 아직 빈 칸 '+a.length+'개</b><p>지금 채워도 되고, 결제한 뒤 채워서 받아도 됩니다</p>'+missBtns(a,'pay')+'</div>';}
+/* ③ 내려받기 전 최종 검토 */
+var OFTEN={wimi:[['매도인 주소는 초본의 현재 주소와 같게','다르면 보정 요구를 받을 수 있습니다'],['매도용 인감증명서에 매수인 전원의 인적사항','한 명이라도 빠지거나 다르면 각하될 수 있습니다'],['위임장에 매도인 인감 날인','인감증명서와 같은 도장 · 2장 이상이면 간인']]};
+function reviewHtml(kind,items){var m=missItems(kind,items),of=kind==='wimi'?OFTEN.wimi:RJ.map(function(x){return [x.t,x.s];});
+  return (m.fill.length?'<div class="ms"><b>빠진 칸 '+m.fill.length+'개</b><p>누르면 그 칸으로 갑니다. 비워 두면 공란으로 인쇄됩니다.</p>'+missBtns(m.fill,'gate')
+      +m.fill.filter(function(x){return x.src;}).map(function(x){return '<span class="dg-fill"><small>읽어 둔 '+esc(x.src.src)+' 주소 <code>'+esc(x.src.v)+'</code> · 초본과 같으면</small><button type="button" data-dgfill="'+x.src.i+'" data-v="'+esc(x.src.v)+'">넣기</button></span>';}).join('')+'</div>'
+      :'<div class="ms"><b>화면에서 채울 칸은 모두 채웠습니다</b></div>')
+    +(m.hand.length?'<div class="ms"><b>출력한 뒤 손으로 적는 칸 '+m.hand.length+'개</b><ul class="ms-r">'+m.hand.map(function(x){return '<li>'+esc(x[0])+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</li>';}).join('')+'</ul></div>':'')
+    +'<div class="ms"><b>자주 빠뜨리는 것</b><ul class="ms-r">'+of.map(function(x){return '<li>'+esc(x[0])+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</li>';}).join('')+'</ul></div>';}
+var WIDE=window.matchMedia('(min-width:961px)');
+function goFill(a,from){track('hub_miss',{key:from,step:VIEW});
+  if(document.getElementById('pe'))peRead();
+  var ph=a.ph||(a.t==='price'?(balMode()==='soon'?stepOf('bond'):1):(a.t?stepOf(a.t):VIEW));
+  if(VIEW===1&&ph!==1&&document.getElementById('pe')&&!peSave())return;
+  OPEN.ph=ph;OPEN.manual=1;OPEN.pvp=false;
+  function vis(e){return e&&e.offsetHeight>0;}
+  function find(){return a.s?[].filter.call(A.querySelectorAll(a.s),vis)[0]:null;}
+  render();var el=find();
+  if(!el&&a.ed){OPEN['ed_'+a.ed]=true;if(!WIDE.matches)OPEN.pvp=true;render();el=A.querySelector('[data-ed="'+a.ed+'"]');}
+  if(!el)return;if(el.closest('.pvp'))el.scrollIntoView({block:'center'});else{var y=el.getBoundingClientRect().top+window.pageYOffset-160;window.scrollTo({top:y,behavior:'smooth'});}
+  el.focus({preventScroll:true});}
+function bindMiss(root){root.querySelectorAll('[data-miss]').forEach(function(x){x.onclick=function(){var a=JSON.parse(x.getAttribute('data-miss')),f=x.getAttribute('data-from');if(f==='gate')gateEnd(false);goFill(a,f);};});
+  root.querySelectorAll('[data-ms]').forEach(function(x){x.onclick=function(){OPEN.ms=1;missRefresh();};});}
+function missRefresh(){var o=document.getElementById('ms');if(!o)return;var t=document.createElement('div');t.innerHTML=missSide(9);if(!t.firstChild)return;o.replaceWith(t.firstChild);bindMiss(document.getElementById('ms'));}
 function dealScreen(){
   if(GIFT)return giftScreen();
-  var x=S.form||{},pr=ed('price')||digits(x.dealPrice),rp=ed('report')||x.dealReportNo||'',sh=shareTxt();
-  return presaleBox()+'<div class="wz-card" id="p-deal"><div class="wz-ct"><b>'+(isPresale()?'분양계약 정보':'계약 정보')+'</b><span class="pill">'+(isPresale()?'분양계약서 · 신고필증':'매매계약서 · 신고필증')+'</span></div>'
+  var sh=shareTxt(),so=balMode()==='soon',pn=stepOf('pass');
+  return presaleBox()+addrCard()+'<div class="wz-card" id="p-deal"><div class="wz-ct"><b>'+(isPresale()?'분양계약 정보':'계약 정보')+'</b><span class="pill">'+(isPresale()?'분양계약서 · 신고필증':'매매계약서 · 신고필증')+'</span></div>'
     +'<div class="fld"><label for="dl-cause">계약일 <small>등기원인 · 잔금일이 아니라 '+(isPresale()?'분양계약서':'계약서')+' 작성일</small></label><input type="date" id="dl-cause" data-deal="cause" value="'+esc(causeIso())+'"></div>'
-    +'<div class="fld"><label for="dl-price">거래가액 <small>'+(isPresale()?'분양계약서·신고필증 금액':'매매계약서·신고필증 금액')+'</small></label><input id="dl-price" data-deal="price" data-num="1" inputmode="numeric" placeholder="숫자만" value="'+esc(pr?Number(pr).toLocaleString('ko-KR'):'')+'"></div>'
-    +'<div class="fld"><label for="dl-report">거래신고관리번호 <small>부동산거래계약 신고필증</small></label><input id="dl-report" data-deal="report" autocomplete="off" placeholder="예: 12345-2026-10-1234567" value="'+esc(rp)+'"></div>'
+    +(so?'':dealMoney()) /* 7일 이내는 위임장에 없는 칸이라 채권·인지 단계로 보낸다 */
     +'<div class="fld"><label for="dl-share">이전할 지분 <small>매도인 지분을 모두 사면 「전부」</small></label><select id="dl-share" data-deal="share">'+(SHARE.indexOf(sh)<0?[sh].concat(SHARE):SHARE).map(function(o){return '<option'+(o===sh?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select></div>'
     +'</div>'
     +'<div class="wz-card">'+partyEd()+'</div>'
-    +'<p class="hero-note">입력과 단계 안내는 무료입니다. <b>위임장·신청서 Word 파일은 4단계에서 9,900원 결제 후</b> 받습니다.</p>'
-    +(!S.pass?'<p class="sm" style="margin:8px 0 0">잔금일 전이라 <b>위임장만 먼저</b> 뽑으시나요? 세금·채권 번호 없이 바로 받을 수 있습니다. <button type="button" class="link" data-ph="4">4단계 위임장 먼저 받기 →</button></p>':'');
+    +'<p class="hero-note">입력과 단계 안내는 무료입니다. <b>위임장·신청서 Word 파일은 '+pn+'단계에서 9,900원 결제 후</b> 받습니다.</p>'
+    +(!S.pass&&!so?'<p class="sm" style="margin:8px 0 0">잔금일 전이라 <b>위임장만 먼저</b> 뽑으시나요? 세금·채권 번호 없이 바로 받을 수 있습니다. <button type="button" class="link" data-ph="'+pn+'">'+pn+'단계 위임장 먼저 받기 →</button></p>':'');
 }
 /* ① 증여정보 — 증여계약일(등기원인)·이전할 지분 · 증여인 1명 · 수증인 최대 2명 */
 function giftScreen(){
@@ -1530,24 +1697,32 @@ function giftScreen(){
     +'<p class="hero-note">입력과 단계 안내는 무료입니다. <b>증여계약서·위임장·신청서 Word 파일은 2단계에서 9,900원 결제 후</b> 받습니다.</p>';
 }
 function stageHtml(view){
-  var s=STEPS[view-1],h=(addr()?regCard():'')+'<section class="wz" aria-labelledby="wz-t"><div class="wz-h"><span class="ph-n">'+view+'</span><div><h2 class="ph-t" id="wz-t">'+s.t+'</h2><span class="ph-w">'+s.w+'</span></div></div>';
-  h+=view===1?dealScreen():s.tasks.map(wzCard).join('');
+  var s=STEPS[view-1],h=(addr()&&!isSale()?regCard():'')+'<section class="wz" aria-labelledby="wz-t"><div class="wz-h"><span class="ph-n">'+view+'</span><div><h2 class="ph-t" id="wz-t">'+s.t+'</h2><span class="ph-w">'+s.w+'</span></div></div>';
+  h+=view===1?dealScreen():(s.k==='poa'?poaNeed():'')
+    +(s.k==='pay1'&&balMode()==='soon'?'<div class="wz-card" id="p-money"><div class="wz-ct"><b>신청서에 들어갈 계약 정보</b><span class="pill">매매계약서 · 신고필증</span></div>'+dealMoney()+'</div>':'')
+    +s.tasks.map(wzCard).join('');
   h+='<div class="wz-nav">'+(view>1?'<button type="button" class="btn line" data-ph="'+(view-1)+'">← 이전</button>':'<span></span>')
-    +(view<STEPS.length?'<button type="button" class="btn'+(s.k==='poa'&&!S.pass?' line':'')+'" data-ph="'+(view+1)+'" data-next="1">다음: '+STEPS[view].t+' →</button>':'')+'</div></section>'; /* 결제 전에는 결제 버튼만 주인공(폰 레스토프) */
+    +(view<STEPS.length?'<button type="button" class="btn'+(s.k==='poa'&&!S.pass?' line':'')+'" data-ph="'+(view+1)+'" data-next="1">다음: '+STEPS[view].t+' →</button>':'')+'</div></section>'+(balMode()==='later'&&!S.pass&&addr()?blKeep():''); /* 결제 전에는 결제 버튼만 주인공(폰 레스토프) */
   return h;
 }
-var CUR=1,VIEW=1,PAYV=false,FILLED=0,PREVDONE=null,LASTVIEW=0; /* FILLED: 방금 판독해 채운 시각 · PREVDONE: 직전 그리기의 완료 단계 · LASTVIEW: 직전 단계 */ /* PAYV: 이 방문에서 결제 버튼 노출(nf_pay_view)을 이미 보냈는지 */
+var LEADM='',CUR=1,VIEW=1,PAYV=false,FILLED=0,PREVDONE=null,LASTVIEW=0; /* FILLED: 방금 판독해 채운 시각 · PREVDONE: 직전 그리기의 완료 단계 · LASTVIEW: 직전 단계 */ /* PAYV: 이 방문에서 결제 버튼 노출(nf_pay_view)을 이미 보냈는지 */
 function render(){
+  stepOrder();
   var nk=nowKey(),pv=pvBody(reg());CUR=curStep(nk);VIEW=OPEN.ph||CUR;
   /* 2026-11-14 A1: 집 정보가 없을 때는 업로드 상자를 맨 위로(서류 화면 진입 138명 중 올리기 시도 10명 — 휴대폰에서 업로드 버튼이 첫 화면 밖이었다) */
-  var html=(addr()?'':regCard())+homeCard()+'<div class="hgrid"><div class="stage">'+stageHtml(VIEW)
+  var rg=isSale()?'<div class="rg">'+regCard()+'</div>':'';
+  var html=(addr()?'':(rg||regCard()))+homeCard()+(addr()?rg:'')+'<div class="hgrid"><div class="stage">'+stageHtml(VIEW)
     +'<p class="disc">세액·채권 금액은 각 기관 영수증 기준이며, 최종 확인은 관할 등기소에서 하세요.</p>'+(RV_STEP[STEPS[VIEW-1].k]?reviewLine('rvl-main'):'')+'</div>' /* 후기는 결제와 관련된 위임장·신청서 단계에서 — 좁은 화면은 본문 아래 */
     +'<aside class="pvp'+(OPEN.pvp?' open':'')+(pv.ok<=1?' pvp-empty':'')+'" aria-label="문서 반영 미리보기">'
     +'<div class="pvp-bar"><b>문서 반영 미리보기</b><span>채운 칸 '+pv.ok+' · 남은 칸 '+pv.left+'</span><button type="button" data-pvp="1">보기</button></div>'
-    +'<div class="pvp-c"><div class="pvp-h"><h2>문서 반영 미리보기</h2><span class="pvp-cn">채운 칸 <b>'+pv.ok+'</b> · 남은 칸 <b>'+pv.left+'</b></span><button type="button" class="pvp-x" data-pvp="0">닫기</button></div>'+pv.html
+    +'<div class="pvp-c"><div class="pvp-h"><h2>문서 반영 미리보기</h2><span class="pvp-cn">채운 칸 <b>'+pv.ok+'</b> · 남은 칸 <b>'+pv.left+'</b></span><button type="button" class="pvp-x" data-pvp="0">닫기</button></div>'+missSide(pv.ok)+pv.html
     +(GIFT?'':'<a class="sample" href="sample_wimi.png" target="_blank" rel="noopener">'+DZ_IC.replace('dz-ic','sample-ic')+'<span><b>결제 후 받는 위임장 견본</b><small>가상 인물로 채운 견본 · 눌러서 크게 보기</small></span></a>') /* 10/24 사용자: 링크로 줄이니 안 보인다 → 버튼 형태로 복귀 */
     +'</div>'+(RV_STEP[STEPS[VIEW-1].k]?reviewLine('rvl-side'):'')+'</aside></div>'; /* 넓은 화면(961px~, 휴대폰 「데스크톱 보기」 포함)은 미리보기 아래 */
-  syncSeg();A.innerHTML=W(html);A.classList.remove('pre-hide');A.classList.toggle('nf-bare',!addr()&&pv.ok<=1&&!OPEN.manual&&!OPEN.ph);bind();motion(); /* 12/8 휴대폰: 아무것도 안 했으면 빈 폼 접기(≤768 CSS) */
+  /* 첫 카드가 사라지거나 바뀔 때 적던 자리가 밀리지 않게 */
+  var w0=A.querySelector('.wz'),t0=w0&&w0.offsetHeight&&A.querySelector('.bl#reg')&&!leadOn()&&window.pageYOffset>0?w0.getBoundingClientRect().top:null;
+  syncSeg();A.innerHTML=W(html);A.classList.remove('pre-hide');A.classList.toggle('nf-w',isSale());bindMiss(A);A.classList.toggle('nf-bare',!addr()&&pv.ok<=1&&!OPEN.manual&&!OPEN.ph);bind();motion();
+  if(t0!=null&&t0<window.innerHeight*.6)window.scrollBy(0,A.querySelector('.wz').getBoundingClientRect().top-t0);
+  var bm=balMode();if(bm&&!S.pass&&!demoOn()&&bm!==LEADM){LEADM=bm;track('hub_lead',{key:bm,from:leadOn()?'empty':'filled'});} /* 12/8 휴대폰: 아무것도 안 했으면 빈 폼 접기(≤768 CSS) */
 }
 /* 그린 뒤 움직임만 덧붙인다 — 단계를 바꿨을 때 화면 들어오기, 새로 끝난 단계 ✓, 방금 판독한 칸 차례로 밝히기 */
 function motion(){
@@ -1562,18 +1737,18 @@ function motion(){
 
 function homeCard(){
   var a=addr(),w=when(),n=daysTo(S.hub.balance),dd='';
-  if(w==='before')dd='잔금 D-'+n+'<small>'+(n===1?'내일 매도인을 만납니다 · 위임장을 오늘 출력하세요':'채권·인지·수수료는 지금 미리 낼 수 있습니다')+'</small>';
+  if(w==='before')dd='잔금 D-'+n+'<small>'+(n===1&&(!S.pass||!isSale())?'내일 매도인을 만납니다 · 위임장을 오늘 출력하세요':(!S.pass&&balMode()==='soon'?'잔금일에 도장받을 위임장부터 준비합니다':(!S.pass&&balMode()==='later'?'결제는 잔금 전날까지 하면 됩니다':'채권·인지·수수료는 지금 미리 낼 수 있습니다')))+'</small>';
   else if(w==='day')dd='오늘 잔금일<small>매도인 날인·서류를 받고 취득세를 납부하세요</small>';
   else if(w==='after'){var left=60+n;dd='잔금 후 '+(-n)+'일째<small>등기 신청 기한 '+(left>=0?'D-'+left:(-left)+'일 지남')+' · 잔금일부터 60일, 넘기면 과태료</small>';}
   if(GIFT)dd=giftDue();
-  var sub=sellerName()?'매도인 '+sellerName():'';
+  var sub=sellerName()?'매도인 '+sellerName():'',ld=leadOn(); /* 첫 카드가 있으면 휴대폰은 그 카드가, PC는 이 줄이 잔금일을 맡는다(.ld-pc) */
   return '<section class="home" aria-label="내 집">'
     +'<div class="home-eb">내 셀프등기'+(GIFT?' · 증여':(isPresale()?(isTrustPs()?' · 분양 · 신탁사 매도':' · 분양 · 법인 매도'):''))+'</div>'
     +(a?'<div class="home-addr">'+esc(a)+'</div>'+(sub?'<div class="home-sub">'+esc(sub)+'</div>':'')
-       :'<div class="home-addr empty">아직 집 정보가 없어요</div><div class="home-sub">등기부를 올리면 주소와 매도인이 여기에 나옵니다</div>')
+       :ld?'':'<div class="home-addr empty">아직 집 정보가 없어요</div><div class="home-sub">등기부를 올리면 주소와 매도인이 여기에 나옵니다</div>')
     +'<button type="button" class="home-ck" data-prep="1">준비서류 체크리스트 <b>'+prepCnt()+' / '+prepItems().length+'</b></button>'
-    +(GIFT?'':'<div class="home-date"><label for="bal">잔금일</label><input type="date" id="bal" value="'+esc(S.hub.balance||'')+'"></div>')
-    +(dd?'<div class="dday">'+dd+'</div>':'')
+    +(GIFT?'':'<div class="home-date'+(ld?' ld-pc':'')+'"><label for="bal'+(ld?'-h':'')+'">잔금일</label><input type="date" data-bal="1" id="bal'+(ld?'-h':'')+'" value="'+esc(S.hub.balance||'')+'"></div>')
+    +(dd?'<div class="dday'+(ld?' ld-pc':'')+'">'+dd+'</div>':'')
     +stepperHtml(CUR,VIEW)
     +'<p class="stp-note">단계마다 입력·체크를 모두 마치면 번호가 ✓로 바뀝니다. 둘러볼 때는 단계 번호를 누르세요</p>'
     +'</section>';
@@ -1621,7 +1796,31 @@ function mkHtml(){
     +'<button type="button" class="why-b mk-wide" data-manual="1">등기부 없이 직접 입력하기</button>'
     +regRow(1)+'</div>';
 }
+/* 등기부를 읽기 전 첫 카드(매매) — 파일 칸(#fi) · 끌어 놓기(#dz) · 진행 표시는 regCard와 같은 id를 써서 읽기 코드를 그대로 쓴다 */
+function leadOn(){return !!balMode()&&!S.pass&&!addr()&&!reg();}
+function blDate(top){var n=daysTo(S.hub.balance);
+  return '<div class="bl-dt'+(top?' top':'')+'"><label for="bal">'+(top?(n?'잔금까지 '+n+'일':'오늘이 잔금일'):'잔금일<small>고르면 할 일 순서를 맞춥니다</small>')+'</label><input type="date" data-bal="1" id="bal" value="'+esc(S.hub.balance||'')+'"></div>';}
+function blUp(){
+  return '<div class="bl-dz" id="dz"><div class="bl-dp">'+DZ_IC+'<b>등기부 · 신고필증을<br>여기에 끌어다 놓으세요</b><span>화면 어디에 놓아도 됩니다</span></div>'
+    +'<label class="bl-go" for="fi">등기부 올리기</label><input type="file" id="fi" accept="'+FI_ACCEPT+'" multiple hidden>'
+    +(OCR.busy?'<div class="pr"><i style="width:'+Math.round(OCR.pct*100)+'%"></i></div>':'')+'<div class="say">'+esc(OCR.say)+'</div></div>'
+    +(OCR.err?'<div class="ocr-err">'+OCR.err+'</div>':'')
+    +'<p class="bl-safe">서버로 보내지 않습니다 · <button type="button" data-dm="1">올릴 수 있는 서류 →</button></p>'
+    +'<div class="why-g"><button type="button" class="why-b" data-manual="1">직접 입력하기</button><button type="button" class="why-b" data-pcbridge="why">PC로 이어서 하기</button>'
+    +'<a class="why-b bl-w" href="https://www.iros.go.kr" target="_blank" rel="noopener" data-why="noreg">등기부가 없으면 열람하기(1,100원) ↗</a></div>'
+    +(PCB?'<p class="why-s" role="status">'+pcbMsg()+'</p>':'');}
+function blRow(k,v){return '<div class="bl-r"><span>'+k+'</span><b>'+v+'</b></div>';}
+function blKeep(){return '<div class="bl-box b bl-keep"><h3>잔금 전에 이어서 하기</h3><p>적은 내용이 담긴 링크를 카카오톡에 보내 둡니다.<br>주민등록번호는 담기지 않습니다.</p><button type="button" class="bl-b" data-pcbridge="keep">링크 보내 두기</button></div>';}
+function leadCard(){
+  var m=balMode(),n=daysTo(S.hub.balance),h='<section class="bl" id="reg" aria-label="서류 올리기">';
+  if(m==='none')return h+'<div class="bl-g solo"><div class="bl-box bl-one"><div>'+blRow('올리는 것','등기부 또는 신고필증')+blRow('채워지는 칸','주소 · 면적 · 매도인')+'</div><div>'+blUp()+'</div></div></div>'+blDate(0)+regRow(1)+'</section>';
+  if(m==='soon')return h+blDate(1)+'<h2 tabindex="-1">'+(n?'잔금일에':'오늘')+' 도장받을 <br>위임장부터 준비합니다</h2><div class="bl-g"><div class="bl-box"><h3>등기부를 올리면 칸이 채워집니다</h3>'+blUp()+'</div>'
+    +'<div class="bl-st"><div class="bl-box o">'+blRow('먼저 채울 칸','집 주소 · 계약일<br>매도인 · 매수인')+blRow('나중에 채울 칸','거래가액 · 납부번호')+'</div>'
+    +'<div class="bl-box b">'+blRow('오늘 받는 것','위임장')+blRow('납부 뒤 받는 것','신청서 · 추가 결제 없음')+'<button type="button" class="bl-b" data-leadpay="1">9,900원 결제하고 위임장 받기</button></div></div></div>'+regRow(1)+'</section>';
+  return h+blDate(1)+'<h2 tabindex="-1">결제는 잔금 전날까지 <br>하면 됩니다</h2><div class="bl-g"><div class="bl-box"><h3>지금은 칸만 무료로 채워 두세요</h3>'+blUp()+'</div>'+blKeep()+'</div>'+regRow(1)+'</section>';
+}
 function regCard(){
+  if(leadOn())return leadCard();
   var g=reg();
   /* 집 정보가 들어온 뒤에는 한 줄로 줄여 둔다 — 단계 화면이 한눈에 들어오게(사용자 10/21) */
   if(addr()&&!OCR.busy&&!OCR.err)return '<section class="ocr mini" id="reg" aria-label="서류 올리기"><div class="drop" id="dz">'+DZ_IC
@@ -1666,7 +1865,7 @@ function pvRow(k,v,inp,key){
       :'<input id="ed-'+key+'" class="pv-in pv-wide" data-ed="'+key+'" value="'+esc(key==='price'?digits(v):(key==='area'?String(v).replace(/㎡$/,''):v))+'"'+(key==='price'?' inputmode="numeric" placeholder="숫자만"':key==='report'?' placeholder="신고필증의 관리번호" autocomplete="off"':'')+'>')
     +' <button type="button" class="pv-x" data-edok="'+key+'">완료</button></span></div>';
   var low=key&&reg()&&reg().low&&reg().low[key]&&!ed(key);
-  if(key)return '<div class="pv-r'+(low?' low':'')+'"><span class="pv-k">'+k+'</span><span class="pv-v'+(has(v)?'':' miss')+'">'+(has(v)?esc(v):'아직 입력 전')
+  if(key)return '<div class="pv-r'+(low?' low':'')+'"><span class="pv-k">'+k+'</span><span class="pv-v'+(has(v)?'':' miss')+'">'+(key==='addr'?'<span'+(has(v)?'':' class="miss"')+' data-pva="1">':'')+(has(v)?esc(v):'아직 입력 전')+(key==='addr'?'</span>':'')
     +(low?' <i class="pv-low">확인 필요</i>':'')+' <button type="button" class="pv-x" data-edit="'+key+'">'+(has(v)?'고치기':'입력')+'</button></span></div>';
   if(inp==='cause'&&(!has(v)||OPEN.cause))return '<div class="pv-r"><label class="pv-k" for="cause">등기원인</label><span class="pv-v"><input type="date" id="cause" class="pv-in" aria-label="매매계약 체결일" value="'+esc(causeIso())+'"></span></div>';
   return '<div class="pv-r"><span class="pv-k">'+k+'</span><span class="pv-v'+(has(v)?'':' miss')+'">'+(has(v)?esc(v):'아직 입력 전')+(inp==='cause'&&has(v)?' <button type="button" class="pv-x" data-cause="x">고치기</button>':'')+'</span></div>';}
@@ -1747,7 +1946,7 @@ function pvLive(){var pv=pvBody(reg()),t=document.createElement('div');t.innerHT
   t.querySelectorAll('[data-pvk]').forEach(function(n){var o=A.querySelector('.pvp-c [data-pvk="'+n.getAttribute('data-pvk')+'"]');if(o)o.outerHTML=n.outerHTML;});
   var b=A.querySelector('.pvp-bar span');if(b)b.textContent='채운 칸 '+pv.ok+' · 남은 칸 '+pv.left;
   var ap=A.querySelector('aside.pvp');if(ap)ap.classList.toggle('pvp-empty',pv.ok<=1);
-  var c=A.querySelector('.pvp-cn');if(c)c.innerHTML='채운 칸 <b>'+pv.ok+'</b> · 남은 칸 <b>'+pv.left+'</b>';}
+  missRefresh();var c=A.querySelector('.pvp-cn');if(c)c.innerHTML='채운 칸 <b>'+pv.ok+'</b> · 남은 칸 <b>'+pv.left+'</b>';}
 /* 미리보기 「매도인 주소」 확인 필요: 주소가 비어 있는데 읽어 둔 주소가 있는 매도인이 있으면 */
 function sAddrPending(){var P=pvParty();return P.s.some(function(q,i){return !has(q.addr)&&!!sAddrSrc(i,q.name);});}
 function sAddrIn(i,q){
@@ -2432,19 +2631,21 @@ function gate(kind,items){
   return new Promise(function(res){
     dgDone=res;var doc=kind==='wimi'?(GIFT?'증여계약서·위임장':'위임장'):'신청서';
     document.getElementById('dgT').textContent=doc+' 내려받기 전 확인';
-    document.getElementById('dgB').innerHTML=W(
+    var rv=isSale()?reviewHtml(kind,items):'';
+    document.getElementById('dgB').innerHTML=W(rv+
       '<label class="ck dg-ck" for="dgC"><input type="checkbox" id="dgC"><span><b>가지고 계신 원본 서류와 미리보기 내용을 대조해, 다른 곳이 없음을 확인했습니다.</b>'
       +'<small>'+(kind==='wimi'?'주소·면적·성명을 등기부·초본과 한 번 더 대조해 주세요.':'부동산 표시·성명·주소는 등기부·초본과, 세액·채권·납부번호는 영수증과 대조해 주세요.')+'</small></span></label>'
-      +(items.length?'<p class="ask-q">손으로 적어야 할 칸 '+items.length+'개</p><p class="ask-d">빈칸은 공란으로 인쇄됩니다. 출력한 뒤 직접 적어 제출하세요.</p><ul class="rs">'
+      +(!rv&&items.length?'<p class="ask-q">손으로 적어야 할 칸 '+items.length+'개</p><p class="ask-d">빈칸은 공란으로 인쇄됩니다. 출력한 뒤 직접 적어 제출하세요.</p><ul class="rs">'
         +items.map(function(x){var f=x[2];return '<li><i class="no">공란</i><span>'+esc(x[0])+(x[1]?'<small>'+esc(x[1])+'</small>':'')
           +(f?'<span class="dg-fill"><small>읽어 둔 '+esc(f.src)+' 주소 <code>'+esc(f.v)+'</code> · 초본과 같으면</small><button type="button" data-dgfill="'+f.i+'" data-v="'+esc(f.v)+'">넣기</button></span>':'')+'</span></li>';}).join('')+'</ul>':'')
       +'<p class="sm">제출 전 등기기록·관련 서류와 일치하는지 확인할 책임은 이용자에게 있습니다(<a href="terms.html#a7" target="_blank" rel="noopener">이용약관 제7조</a>).</p>');
+    bindMiss(document.getElementById('dgB'));if(isSale())document.getElementById('dgT').textContent=doc+' 최종 검토';
     var ok=document.getElementById('dgOk'),c=document.getElementById('dgC');ok.disabled=true;ok.textContent=doc+' 내려받기';
     /* 읽어 둔 매도인 주소 넣기 → 당사자 값 저장 후 같은 서류를 처음부터 다시(빈칸 목록·문서 값 갱신) */
     document.querySelectorAll('#dgB [data-dgfill]').forEach(function(b){b.onclick=function(){var P=party(),i=+b.getAttribute('data-dgfill');
       if(P.s[i]){P.s[i].addr=b.getAttribute('data-v');S.hub.party=P;saveHub();track('seller_addr',{from:'gate'});gateEnd(false);setTimeout(function(){render();dlDoc(kind);},0);}};});
     c.onchange=function(){ok.disabled=!c.checked;c.closest('.ck').classList.toggle('on',c.checked);};
-    DG.hidden=false;document.body.style.overflow='hidden';document.getElementById('dgB').scrollTop=0;c.focus();
+    if(rv)document.getElementById('toast').classList.remove('on');DG.hidden=false;document.body.style.overflow='hidden';if(rv)document.getElementById('dgX').focus();else c.focus();document.getElementById('dgB').scrollTop=0;
     track('hub_gate',{doc:kind,key:String(items.length)});
   });
 }
@@ -2566,11 +2767,11 @@ async function sharePcBridge(from){
   }catch(e){}
   var src=typeof from==='string'?from:'hub';
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){
-    try{await navigator.share({title:'셀프등기24 서류 작성 이어하기',text:pcHas()?'휴대폰에서 입력한 내용을 PC에서 이어서 작성합니다.':'PC에서 서류 작성을 시작합니다.',url:u});track('pc_bridge',{from:src,key:key,how:'share'});pcDone('share',src);return;}
+    try{await navigator.share({title:'셀프등기24 서류 작성 이어하기',text:src==='keep'?'셀프등기 서류를 잔금 전에 이 링크로 이어서 작성합니다.':pcHas()?'휴대폰에서 입력한 내용을 PC에서 이어서 작성합니다.':'PC에서 서류 작성을 시작합니다.',url:u});track('pc_bridge',{from:src,key:key,how:'share'});if(src==='keep')toast('링크를 보냈습니다. 잔금 전에 그 링크로 다시 들어오세요.',0,1);pcDone('share',src);return;}
     catch(e){if(e&&e.name==='AbortError')return;}
   }
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(u);track('pc_bridge',{from:src,key:key,how:'copy'});
-    if(src!=='why')toast('링크를 복사했습니다. 카카오톡 나와의 채팅이나 메일에 붙여 넣어 PC에서 엽니다.',0,1);pcDone('copy',src);return;}}catch(e){}
+    if(src!=='why')toast(src==='keep'?'링크를 복사했습니다. 카카오톡 나와의 채팅에 붙여 넣어 두고 잔금 전에 다시 여세요.':'링크를 복사했습니다. 카카오톡 나와의 채팅이나 메일에 붙여 넣어 PC에서 엽니다.',0,1);pcDone('copy',src);return;}}catch(e){}
   track('pc_bridge',{from:src,key:key,how:'prompt'});
   window.prompt('아래 링크를 복사해 PC 브라우저에서 여세요:',u);
 }
@@ -2634,7 +2835,7 @@ function toast(m,err,long){var t=document.getElementById('toast');t.textContent=
   t.classList.toggle('tap',!!long);t._t=setTimeout(function(){t.classList.remove('on','tap');},long?Math.max(5000,String(m).length*70+2000):2200);} /* 12/16 긴 알림 +2초 · 눌러서 닫기(사용자) */
 document.addEventListener('click',function(e){var t=document.getElementById('toast');if(t&&t.classList.contains('tap')&&t.contains(e.target)){clearTimeout(t._t);t.classList.remove('on','tap');}});
 function scrollToEl(el){if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-70,behavior:'smooth'});}
-function goStep(to){OPEN.ph=to;track('hub_step',{key:String(to)});render();var w=A.querySelector('.wz');if(w)scrollToEl(w);}
+function goStep(to){OPEN.ph=to;track('hub_step',{key:String(to)});render();var w=A.querySelector(isSale()&&WIDE.matches?'.home':'.wz');if(w)scrollToEl(w);}
 function nextDlg(ms,to){
   var d=document.getElementById('nx-dlg');if(!d){d=document.createElement('dialog');d.id='nx-dlg';d.className='nx-dlg';d.setAttribute('aria-labelledby','nx-t');document.body.appendChild(d);}
   function cl(){if(d.close)d.close();else d.removeAttribute('open');}
@@ -2685,18 +2886,31 @@ function sellerMismatchDlg(aLabel,aVal,bLabel,bVal,onPickB){
 function pin(){OPEN.ph=OPEN.ph||VIEW;}
 function goTask(k){OPEN.ph=stepOf(k);if(k==='reg'){render();scrollToEl(document.getElementById('reg'));return;}OPEN[k]=true;render();scrollToEl(document.getElementById('t-'+k));}
 function bind(){
-  var b=document.getElementById('bal');
-  if(b)b.addEventListener('change',function(){S.hub.balance=b.value||'';saveHub();track('hub_balance',{});render();});
+  /* 달력에서 고르면 바로, 숫자로 치는 중이면 저장만 하고 잠시 멈췄을 때 다시 그린다(치는 도중 칸이 바뀌면 뒷자리가 사라진다). 연도를 치는 중(0002년)은 저장하지 않는다 */
+  A.querySelectorAll('[data-bal]').forEach(function(b){var bw=balMode(),bl0=leadOn(),bk=0,bt;b.addEventListener('keydown',function(){bk=1;});
+    b.addEventListener('change',function(){if(b.value&&+b.value.slice(0,4)<2000)return;S.hub.balance=b.value||'';saveHub();clearTimeout(bt);
+      function go(){if(!A.contains(b))return;track('hub_balance',{});render();
+        if(bl0&&!WIDE.matches&&balMode()!==bw){var bl=document.getElementById('reg'),h=bl&&bl.querySelector('h2');scrollToEl(bl);if(h)h.focus({preventScroll:true});}}
+      if(bk)bt=setTimeout(go,900);else go();});});
+  A.querySelectorAll('[data-leadpay]').forEach(function(x){x.onclick=function(){track('hub_lead_pay',{key:balMode()});
+    var any=[].some.call(A.querySelectorAll('#pe input[id$="-name"],#pe input[id$="-addr"]'),function(i){return has(i.value);});
+    if(any&&!peSave())return;goStep(stepOf('pass'));};});
+  A.querySelectorAll('[data-da]').forEach(function(i){i.onchange=function(){var E=S.hub.edit=S.hub.edit||{},f=i.getAttribute('data-da'),v=i.value.trim();
+    if(f==='dong')v=v.replace(/^제\s*|\s*동$/g,'');if(f==='floor')v=v.replace(/^제\s*|\s*층$/g,'');if(f==='ho')v=v.replace(/^제\s*|\s*호$/g,'');
+    if(v)E[f]=v;else delete E[f];delete E.addr;saveHub();track('hub_edit',{key:'addr'});
+    var o=A.querySelector('[data-pva]');if(o){o.textContent=addr()||'아직 입력 전';o.classList.toggle('miss',!addr());}i.classList.remove('on');missRefresh();};});
   var fi=document.getElementById('fi');
   if(fi)fi.onchange=function(){readReg(fi.files);};
-  [document.getElementById('dz'),A.querySelector('.mk')].forEach(function(dz){if(!dz)return;['dragenter','dragover'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.add('over');});});
+  [A.querySelector('.bl')||document.getElementById('dz'),A.querySelector('.mk')].forEach(function(dz){if(!dz)return;['dragenter','dragover'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.add('over');});});
     ['dragleave','drop'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.remove('over');});});
     dz.addEventListener('drop',function(e){var fl=e.dataTransfer&&e.dataTransfer.files;if(fl&&fl.length)readReg(fl);});});
   A.querySelectorAll('[data-ph]').forEach(function(x){x.onclick=function(){var to=+x.getAttribute('data-ph'),from=VIEW;OPEN.ph=OPEN.ph||from;
     /* ① 매매정보에서 넘어갈 때 적던 당사자 정보를 저장한다(검증에 걸리면 머문다) */
     if(from===1&&to!==1&&document.getElementById('pe')&&!peSave())return;
     /* 「다음」은 이 단계가 덜 끝났으면 팝업으로 남은 것을 보여 주고 머문다(10/24 사용자). 위 단계 번호는 둘러보기용이라 막지 않는다 */
-    if(x.hasAttribute('data-next')&&!demoOn()){var ms=stepMissing(from);if(ms.length)return nextDlg(ms,to);}
+    if(x.hasAttribute('data-next')&&!demoOn()){var ms=stepMissing(from);
+      if(ms.length&&!(isSale()&&WIDE.matches))return nextDlg(ms,to); /* 12/29 PC 매매는 막지 않는다 — 빈 칸은 옆 목록 · 결제 전 · 최종 검토에서 */
+      if(from===1&&ms.length&&STEPS[to-1].k!=='poa'){goStep(to);var mn=missItems('wimi').fill.length;return mn?toast('빈 칸 '+mn+'개는 화면에 모아 두었습니다. 언제든 채울 수 있습니다.',0,1):0;}}
     goStep(to);};});
   A.querySelectorAll('[data-deal]').forEach(function(i){i.onchange=function(){var k=i.getAttribute('data-deal'),v=i.value.trim(),E=S.hub.edit=S.hub.edit||{};
     if(k==='cause'){if(v)S.hub.cause=v;}else{if(k==='price')v=digits(v);if(v)E[k]=v;else delete E[k];}
@@ -2809,6 +3023,9 @@ DS.innerHTML=DEMOS.map(function(d){return '<button type="button" data-demo="'+d.
 DS.querySelectorAll('[data-demo]').forEach(function(btn){btn.onclick=function(){setMode(btn.getAttribute('data-demo'));render();window.scrollTo(0,0);};});
 
 window.addEventListener('storage',function(){if(!demoOn()){S=realState();render();}});
+/* 매매: 화면 어디에 놓아도 읽는다(놓은 파일이 새 화면으로 열려 적던 것이 사라지는 일도 막는다) */
+['dragover','drop'].forEach(function(t){document.addEventListener(t,function(e){var d=e.dataTransfer;if(!isSale()||!d||[].indexOf.call(d.types||[],'Files')<0)return;
+  var was=e.defaultPrevented;e.preventDefault();if(t==='drop'&&!was&&d.files.length&&!OCR.busy&&!document.querySelector('.gm:not([hidden])'))readReg(d.files);});});
 /* 2026-11-14 A2: 첫 화면 결과 카드에서 넣은 잔금일(?bal=YYYY-MM-DD)을 이어받는다 — 비어 있을 때만, 매매만. 집값은 거래가액과 달라 넘기지 않는다 */
 (function(){var m=/[?&]bal=(\d{4}-\d{2}-\d{2})(&|$)/.exec(location.search);if(!m)return;var v=m[1],d=new Date(v+'T00:00:00');
   if(!GIFT&&!isNaN(d)&&!S.hub.balance&&!demoOn()){S.hub.balance=v;saveHub();track('hub_balance',{from:'index'});}
