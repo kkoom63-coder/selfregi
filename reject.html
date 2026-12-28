@@ -123,9 +123,7 @@
 .rj-statute{border:0}
 .rj-statute>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:16px 24px;font-size:var(--t-18);font-weight:700;color:var(--ink)}
 .rj-statute>summary::-webkit-details-marker{display:none}
-.rj-statute>summary i{font-style:normal;color:var(--sub);transition:transform var(--d-fast)}
 .rj-statute[open]>summary{border-bottom:1px solid var(--line)}
-.rj-statute[open]>summary i{transform:rotate(180deg)}
 @media(max-width:768px){
   .rj-statute>summary{padding:14px 18px;font-size:var(--t-16)}
   .rj-bar{margin-top:14px;padding-top:14px}
@@ -135,15 +133,11 @@
   .rj-dl div{grid-template-columns:1fr;gap:2px}
 }
 /* 점검 종류 전환 · 등기부 점검(2026-12-29) */
-.hub-sw{display:grid;grid-template-columns:1fr 1fr;max-width:460px;margin:0 0 16px;padding:5px;border-radius:var(--r-pill);background:var(--soft)}
-.hub-sw button{min-height:48px;padding:0 8px;border:0;border-radius:var(--r-pill);background:none;color:var(--body);font:inherit;font-size:var(--t-16);font-weight:700;white-space:nowrap;cursor:pointer}
-.hub-sw button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(23,23,28,.12)}
+.hub-sw{max-width:460px;margin:0 0 16px}
 #regStage [hidden],#rjStage[hidden],#regStage[hidden]{display:none}
 #regStage h2{font-size:var(--t-24);line-height:1.35}
 .rg-s{margin-top:8px;color:var(--sub);font-size:var(--t-16);line-height:1.5}
-.rg-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.rg-k button{min-height:52px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:none;color:var(--ink);font:inherit;font-size:var(--t-16);font-weight:700;cursor:pointer}
-.rg-k button[aria-pressed=true]{border:2px solid var(--blue);background:var(--blue-soft);color:var(--blue-h)}
+.rg-k{margin-top:16px}
 .rg-rows{margin-top:20px;border-top:1px solid var(--line)}
 .rg-rows div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:var(--t-16)}
 .rg-rows dt{font-weight:700;color:var(--ink);white-space:nowrap}.rg-rows dd{text-align:right}
@@ -156,13 +150,15 @@
 .rg-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .rg-hd .sr-util{flex:none;min-height:44px;margin-top:-6px}
 .rg-h{margin:24px 0 8px;font-size:var(--t-16);font-weight:700;color:var(--ink)}
-.rg-it{padding:14px 0;border-top:1px solid var(--line)}
-.rg-it b{display:block;margin-top:6px;color:var(--ink);font-size:var(--t-16);line-height:1.5}
-.rg-it p{margin-top:2px;font-size:var(--t-14);color:var(--sub);line-height:1.6}
+.rg-it{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:start}
+#rgNone{margin-top:16px}
+.rg-it b{color:var(--ink);font-size:var(--t-16);line-height:1.5}
+.rg-it b:first-child,.rg-it p{grid-column:1/-1}
+.rg-it p{font-size:var(--t-14);color:var(--sub);line-height:1.6}
 .rg-n{margin-top:12px;font-size:var(--t-14);color:var(--sub);line-height:1.6}
 .rg-acts{margin-top:16px;text-align:center}
 .rg-acts .btn{width:100%}
-@media(max-width:768px){.hub-sw{max-width:none}.hub-sw button{font-size:var(--t-14)}}
+@media(max-width:768px){.hub-sw{max-width:none}}
 @media(min-width:769px){
   #rgA{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:stretch}
   .rg-up{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:24px;border:1.5px dashed var(--blue);border-radius:var(--r-m);background:var(--blue-soft)}
@@ -196,7 +192,7 @@
     <p class="sub">등기관이 신청을 각하하는 사유는 법에 11가지로 정해져 있습니다. 내 거래에 해당하는 항목을 골라 체크하고, 항목을 눌러 <b>왜 문제인지와 확인 방법</b>을 바로 대조하세요.</p>
   </div>
 
-  <div class="hub-sw" role="tablist" aria-label="점검 종류">
+  <div class="sr-sw hub-sw" role="tablist" aria-label="점검 종류">
     <button type="button" role="tab" id="tabRej" data-t="rej" aria-controls="rjStage" aria-selected="true">소유권이전등기 점검</button>
     <button type="button" role="tab" id="tabReg" data-t="reg" aria-controls="regStage" aria-selected="false" tabindex="-1">등기부 점검</button>
   </div>
@@ -205,7 +201,7 @@
     <div id="rgA">
       <div>
         <h2>어떤 계약인가요?</h2>
-        <div class="rg-k" role="group" aria-label="계약 종류">
+        <div class="sr-sw rg-k" role="group" aria-label="계약 종류">
           <button type="button" data-k="buy" aria-pressed="true">매매</button>
           <button type="button" data-k="rent" aria-pressed="false">전세 · 월세</button>
         </div>
@@ -926,7 +922,7 @@
   </div>
 
   <details class="sr-panel flush rj-statute" data-rv>
-    <summary><span>부동산등기법 제29조 각하 사유 11가지 원문 보기</span><i aria-hidden="true">▾</i></summary>
+    <summary><span>부동산등기법 제29조 각하 사유 11가지 원문 보기</span><i aria-hidden="true"></i></summary>
     <ol class="sr-numlist">
       <li>
         <span class="sr-num">1</span>
@@ -1166,9 +1162,9 @@
   function add(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
   function load(){if(!lib)lib=Promise.all([add(PJ+'pdf.min.js'),add('regparse.js'),add('regcheck.js')]).then(function(){pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';});lib.catch(function(){lib=null;});return lib;}
   function tab(t,from){
-    var reg=t==='reg';if(t!==last){hd.style.minHeight=reg?hd.offsetHeight+'px':'';hd.innerHTML=reg?H1:H0; /* 제목이 짧아져도 누른 탭이 움직이지 않게 */last=t;trk('rg_tab',{key:t,from:from||'tab'});}
+    var reg=t==='reg';if(t!==last){hd.style.minHeight=reg&&from!=='link'?hd.offsetHeight+'px':'';hd.innerHTML=reg?H1:H0; /* 제목이 짧아져도 누른 탭이 움직이지 않게 */last=t;trk('rg_tab',{key:t,from:from||'tab'});}
     tabs.forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
-    $('regStage').hidden=!reg;$('rjStage').hidden=reg;if(reg)load().catch(function(){});
+    tabs[0].parentNode.style.setProperty('--si',reg?1:0);$('regStage').hidden=!reg;$('rjStage').hidden=reg;if(reg)load().catch(function(){});
     try{history.replaceState(null,'',location.pathname+location.search+(reg?'#reg':''));}catch(e){}
   }
   tabs.forEach(function(b,i){
@@ -1178,7 +1174,7 @@
   window.addEventListener('resize',function(){hd.style.minHeight='';});
   function top(el){window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-88,behavior:'smooth'});}
   [].forEach.call(document.querySelectorAll('.rg-k button'),function(b){b.addEventListener('click',function(){
-    kind=b.dataset.k;[].forEach.call(document.querySelectorAll('.rg-k button'),function(x){x.setAttribute('aria-pressed',x===b);});});});
+    kind=b.dataset.k;b.parentNode.style.setProperty('--si',kind==='rent'?1:0);[].forEach.call(document.querySelectorAll('.rg-k button'),function(x){x.setAttribute('aria-pressed',x===b);});});});
   /* 표시는 등기부에 남은 것 · 못 읽은 것에만 붙인다. 누구나 할 일까지 붙이면 문제가 있는 것처럼 읽힌다 */
   var LV={check:'확인 필요',unknown:'직접 확인'};
   function it(i){return '<div class="rg-it">'+(LV[i.level]?'<span class="rj-badge warn">'+LV[i.level]+'</span>':'')+'<b>'+esc(i.t)+'</b><p>'+esc(i.s)+'</p></div>';}

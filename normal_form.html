@@ -843,6 +843,31 @@ details.svc[open]>summary::after{transform:rotate(180deg)}
 .bl-dt input{flex:none;width:152px;min-height:44px;padding:0 8px;border:1px solid #D5DAE2;border-radius:12px;background:#fff;color:#17171C;font:inherit;font-size:16px;color-scheme:light}
 .rg+.home .home-ck{margin-top:12px}
 .stage>.bl-keep{margin-top:16px}
+.bl-keep h3{margin:0;font-size:18px;font-weight:700;line-height:1.4}
+.bl-keep p{margin:8px 0 0;font-size:14px;line-height:1.55}
+/* 올린 뒤의 「서류 더 올리기」는 보조 — 파란 채움은 그 단계의 할 일 하나만 */
+.fb{min-height:44px;height:auto}
+.fb.more{background:#fff;color:#17171C;border:1px solid #D5DAE2}
+.fb.more:hover{background:#F4F5F8}
+.hgrid:has(#p-pass [data-pay],#p-pass .btn:not(.line)) .pvp-bar button{background:#EAF0FF;color:#1F4FCC}
+/* 단계 원 — 보고 있는 단계가 파란 채움, 권장 단계는 테두리만 */
+.s7.sel .s7-n{background:#2A62F0;border-color:#2A62F0;color:#fff}
+.s7.cur:not(.sel) .s7-n{background:#fff;color:#1F4FCC;animation:none}
+.wb{display:block;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--warn-bd);background:none;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.wb:first-of-type{margin-top:8px}
+.wz-nav>span:empty{display:none}
+.wz-nav>span:empty+.btn{grid-column:1/-1}
+.pvp-x{min-height:44px;color:#3D4350}
+/* 최종 검토 창 */
+.gm-k{padding:12px 16px 0;border-top:1px solid #E9ECF1}
+.gm-k:empty{display:none}
+.gm-k .dg-ck{margin:0}
+.gm-k+.gm-f{border-top:0}
+#dg .gm-x,#dg .gm-f .btn,.dg-fill button{min-height:44px}
+.dg-fill small{font-size:14px;line-height:1.5}
+.ms .dg-fill{margin-top:12px;padding-top:12px;border-top:1px solid #E9ECF1}
+.ms .dg-fill button{border:0;border-radius:12px;padding:0 14px;color:#1F4FCC;font-weight:700}
+@media (max-width:960px){body:has(#app:not(.nf-bare) .pvp:not(.open)) .toast{bottom:calc(var(--dock) + 84px + env(safe-area-inset-bottom,0px))}}
 .da-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
 .da-g .fld{min-width:0}
 .ld-pc{display:none}
@@ -876,10 +901,14 @@ details.svc[open]>summary::after{transform:rotate(180deg)}
   .nf-w .home-eb,.nf-w .home-addr,.nf-w .home-sub{margin:0}
   .nf-w .home-addr{font-size:18px}
   .nf-w .home-ck,.nf-w .rg+.home .home-ck{margin:0 auto 0 0;min-height:44px}
-  .nf-w .home-date{order:2;margin:0;padding:0;border:0}
-  .nf-w .dday{order:1;margin:0 0 0 auto;text-align:right}
-  .nf-w .home .stp7{order:3;flex:1 0 100%;margin-top:12px;padding-top:8px}
-  .nf-w .stp-note,.nf-w .wz-h{display:none}
+  .nf-w>.home:first-child::before{content:'';order:1;flex:0 0 100%;height:8px}
+  .nf-w .home-ck{order:2}
+  .nf-w .dday{order:3;margin:0 0 0 auto;text-align:right}
+  .nf-w .home-date{order:4;margin:0;padding:0;border:0}
+  .nf-w .home .stp7{order:5;flex:1 0 100%;margin-top:12px;padding-top:8px}
+  .nf-w .stp-note{display:none}
+  .nf-w .wz{position:relative}
+  .nf-w .wz-h{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}
   .nf-w .bl{margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
   .nf-w .bl>.bl-g{grid-template-columns:1fr;margin-top:0}
   .nf-w .bl-dt,.nf-w .bl h2,.nf-w .bl-sub,.nf-w .bl-st,.nf-w .bl-one>:first-child,.nf-w .bl-box:not(.bl-keep)>h3,.nf-w .bl [data-manual]{display:none}
@@ -1662,7 +1691,7 @@ function poaNeed(){if(!isSale()||S.pass||demoOn())return '';var a=missItems('wim
 var OFTEN={wimi:[['매도인 주소는 초본의 현재 주소와 같게','다르면 보정 요구를 받을 수 있습니다'],['매도용 인감증명서에 매수인 전원의 인적사항','한 명이라도 빠지거나 다르면 각하될 수 있습니다'],['위임장에 매도인 인감 날인','인감증명서와 같은 도장 · 2장 이상이면 간인']]};
 function reviewHtml(kind,items){var m=missItems(kind,items),of=kind==='wimi'?OFTEN.wimi:RJ.map(function(x){return [x.t,x.s];});
   return (m.fill.length?'<div class="ms"><b>빠진 칸 '+m.fill.length+'개</b><p>누르면 그 칸으로 갑니다. 비워 두면 공란으로 인쇄됩니다.</p>'+missBtns(m.fill,'gate')
-      +m.fill.filter(function(x){return x.src;}).map(function(x){return '<span class="dg-fill"><small><b>'+esc(x.l)+'</b> '+esc(x.src.src)+'에는 '+esc(x.src.v)+'</small><button type="button" data-dgfill="'+x.src.i+'" data-v="'+esc(x.src.v)+'">초본과 같으면 넣기</button></span>';}).join('')+'</div>'
+      +m.fill.filter(function(x){return x.src;}).map(function(x){return '<span class="dg-fill"><small><b>'+esc(x.l)+'</b> · '+esc(x.src.src)+'에는 '+esc(x.src.v)+'</small><button type="button" data-dgfill="'+x.src.i+'" data-v="'+esc(x.src.v)+'">초본과 같으면 넣기</button></span>';}).join('')+'</div>'
       :'<div class="ms"><b>화면에서 채울 칸은 모두 채웠습니다</b></div>')
     +(m.hand.length?'<div class="ms"><b>출력한 뒤 손으로 적는 칸 '+m.hand.length+'개</b><ul class="ms-r">'+m.hand.map(function(x){return '<li>'+esc(x[0].replace(/등기의무자\(매도인\)|등기의무자의/,'매도인').replace('등기권리자(매수인)','매수인'))+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</li>';}).join('')+'</ul></div>':'')
     +'<div class="ms"><b>자주 빠뜨리는 것</b><ul class="ms-r">'+of.map(function(x){return '<li>'+esc(x[0])+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</li>';}).join('')+'</ul></div>';}
@@ -1832,7 +1861,7 @@ function regCard(){
   var g=reg();
   /* 집 정보가 들어온 뒤에는 한 줄로 줄여 둔다 — 단계 화면이 한눈에 들어오게(사용자 10/21) */
   if(addr()&&!OCR.busy&&!OCR.err)return '<section class="ocr mini" id="reg" aria-label="서류 올리기"><div class="drop" id="dz">'+DZ_IC
-    +'<div class="slot-t">'+(g?'등기부에서 '+g.got+'칸을 채웠습니다':'서류 올리기')+'</div><div class="sub">'+(g?'':'등기부 · ')+(GIFT?'':'신고필증 · ')+'취득세 납부확인서 · 받아 둔 위임장(.docx)'+(g?'도 올릴 수 있습니다':'')+'</div>'
+    +'<div class="slot-t">'+(g?'등기부에서 '+g.got+'칸을 채웠습니다':'서류 올리기')+'</div><div class="sub">'+(g?'':'등기부 · ')+(GIFT?'':'신고필증 · ')+'취득세 납부확인서 · 받아 둔 위임장(.docx)'+(g?'도 <span class="reg-nw">올릴 수 있습니다</span>':'')+'</div>'
     +'<label class="fb'+(g?' more':'')+'" for="fi" role="button" tabindex="0">'+(g?'서류 더 올리기':'파일 선택')+'</label><input type="file" id="fi" accept="'+FI_ACCEPT+'" multiple hidden></div>'+regRow()+'</section>'+'<p class="dm-row"><button type="button" class="dm-open" data-dm="1">올릴 수 있는 서류 보기</button></p>';
   /* 올린 뒤에도 업로드 상자는 그대로 둔다(다른 서류·다시 올리기). 채운 결과는 오른쪽 미리보기에 */
   return '<section class="ocr'+(g?'':' has-mk')+'" id="reg" aria-labelledby="ocr-t">'+(g?'':mkHtml())+'<div class="ch"><div class="ci'+(g?' ok':'')+'">'+(g?'✓':'0')+'</div><div class="ct" id="ocr-t">'+(GIFT||g||isPresale()?'등기부로 자동 채우기':'서류로 자동 채우기')+'</div><span></span></div>'
@@ -2165,7 +2194,7 @@ function panel(k,d){
     return '<p>'+(trustLand()?'건물 소유권이전 및 신탁등기말소 신청서와 토지 신탁등기변경 신청서 2종을 Word 파일로 받습니다. 둘 다 내가 대리인으로 서명해 같은 날 함께 접수합니다.':isTrustPs()?'건물 소유권이전 및 신탁등기말소 신청서를 Word 파일로 받습니다. 대지권 비율이 없어 토지 신청서는 만들지 않습니다.':'위임장에 쓴 정보와 납부 번호가 들어간 신청서를 Word 파일로 받습니다.')+(mk?' 매도인·매수인이 모두 2인이라 신청서 2건과 매매목록을 함께 받습니다.':'')+'</p>'
       +(trustLand()?'<p class="sm">토지 신청서의 세금 · 수수료 칸은 토지 필지 수만큼 곱해 적습니다. 필지당 등록면허세 6,000원 · 지방교육세 1,200원 · 수수료 4,000원</p>':'')+(co?'<div class="warn">공유자 '+esc(co.name)+' 님 지분만 이전 · 「등기의 목적」은 공란, 등기부 갑구를 보고 직접 적습니다</div>':'')
       +(!w2&&!GIFT&&!f('tax')?'<p class="sm">취득세를 아직 내지 않았다면 취득세 칸은 비워 둡니다. 납부 후 다시 받거나 직접 적으세요.</p>':'')
-      +(w2?'<div class="warn">'+(!S.pass?'위임장 결제 후 받을 수 있습니다.':'아래를 마치면 받을 수 있습니다'+payDue().map(function(q){return '<button type="button" class="wb" data-ph="'+stepOf(q)+'">'+stepOf(q)+'단계 '+T[q].t+': '+esc(missingOf(q))+' →</button>';}).join(''))+'</div>':'<button type="button" class="btn" data-dl="apply">'+(trustLand()?'신청서 2종 받기':'신청서 Word 파일 다운로드')+'</button><div class="rv-slot" hidden></div>')
+      +(w2?'<div class="warn">'+(!S.pass?'위임장 결제 후 받을 수 있습니다.':'아래를 마치면 받을 수 있습니다'+payDue().map(function(q){return '<button type="button" class="wb" data-ph="'+stepOf(q)+'">'+stepOf(q)+'단계 '+T[q].t+': '+esc(missingOf(q))+'&nbsp;→</button>';}).join(''))+'</div>':'<button type="button" class="btn" data-dl="apply">'+(trustLand()?'신청서 2종 받기':'신청서 Word 파일 다운로드')+'</button><div class="rv-slot" hidden></div>')
       +shotBtn('apply');
   case 'rj':
     return regScan()

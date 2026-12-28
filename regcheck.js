@@ -24,9 +24,10 @@
     var mort = real.filter(function (L) { return /저당권/.test(L.purpose || ''); });
     var etc = uniq((r.summaryLiens || []).concat(all).map(function (L) { return L.purpose || ''; }).filter(function (p) { return !/저당권|전세권/.test(p); }));
     if (mort.length) {
-      var amt = mort.map(function (L) { return num(L.maxAmount); }), sum = amt.reduce(function (a, b) { return a + b; }, 0);
+      var amt = mort.map(function (L) { return num(L.maxAmount); }), sum = amt.reduce(function (a, b) { return a + b; }, 0),
+        who = uniq(mort.map(function (L) { return L.creditor; })).join(', ');
       add(first, 'check', '근저당권 ' + mort.length + '건' + (sum && amt.every(Boolean) ? ' · 채권최고액 ' + (mort.length > 1 ? '합계 ' : '') + krw(sum) : ''),
-        (uniq(mort.map(function (L) { return L.creditor; })).map(function (c) { return '근저당권자 ' + c + '. '; }).join('') || '근저당권자는 을구 원본에서 확인하세요. ') +
+        (who ? '근저당권자는 ' + who + '입니다. ' : '근저당권자는 을구 원본에서 확인하세요. ') +
         (buy ? '누가 언제 갚고 말소하는지 매도인과 정하세요.' : '새로 계약하면 일반적으로 내 보증금보다 순위가 앞섭니다. 채권최고액과 보증금을 더해 집값과 비교하세요.'));
     }
     if (jeon.length) add(first, 'check', '전세권 ' + jeon.length + '건',
