@@ -209,7 +209,6 @@
           <button type="button" data-k="buy" aria-pressed="true">매매</button>
           <button type="button" data-k="rent" aria-pressed="false">전세 · 월세</button>
         </div>
-        <p class="rg-s">무료입니다. 올린 파일은 서버로 보내지 않습니다.</p>
         <dl class="rg-rows">
           <div><dt>남아 있는 권리</dt><dd>근저당 · 압류 · 임차권</dd></div>
           <div><dt>소유자</dt><dd>인원 · 이름 · 등기부 주소</dd></div>
@@ -220,18 +219,19 @@
         <button type="button" class="btn" id="rgUp">등기부 올리기</button>
         <input type="file" id="rgFile" accept="application/pdf,.pdf" hidden>
         <p class="rg-say" id="rgSay" role="status"></p>
-        <a class="rg-l" href="https://www.iros.go.kr" target="_blank" rel="noopener" data-cta="rg_iros">등기부가 없으면 열람하기 (1,100원) ↗</a>
+        <p class="rg-s">무료입니다. 올린 파일은 서버로 보내지 않습니다.</p>
+        <a class="rg-l" href="https://www.iros.go.kr" target="_blank" rel="noopener" data-cta="rg_iros">등기부가 없으면 열람하기(1,100원) ↗</a>
       </div>
     </div>
     <div id="rgB" hidden>
       <div class="rg-hd"><h2 id="rgT" tabindex="-1"></h2><button type="button" class="sr-util" id="rgAgain">다시 올리기</button></div>
       <p class="rg-s" id="rgAddr"></p>
-      <div id="rgList"></div>
       <div class="rg-it" id="rgNone"></div>
+      <div id="rgList"></div>
       <p class="rg-n">등기부에 적힌 내용만 정리했습니다. 임차인 · 체납 세금처럼 등기부에 나오지 않는 것은 따로 확인하세요.</p>
       <div class="rg-acts" data-r="buy">
         <a class="btn" id="rgForm" href="normal_form.html" data-cta="rg_form">이 등기부로 서류 작성하기</a><br>
-        <button type="button" class="rg-l" id="rgTo">나머지 접수 전 항목 점검하기 →</button>
+        <button type="button" class="rg-l" id="rgTo">접수 전 27개 항목 점검하기 →</button>
       </div>
       <div class="rg-acts" data-r="rent" hidden>
         <a class="btn" href="jeonse_check.html#jcCalc" data-cta="rg_ratio">보증금 비율 계산하기</a>
@@ -386,7 +386,7 @@
           </summary>
           <dl class="rj-dl">
             <div><dt>왜 문제인가</dt><dd>수인이 수인에게 지분을 이전하는 경우를 한 장의 신청서에 함께 기재하면 등기관은 이를 수리하지 않습니다. 등기권리자별 또는 등기의무자별 중 한 축으로 나누어야 합니다.</dd></div>
-            <div><dt>확인할 점</dt><dd>매수인별로 신청서를 나누어 작성하십시오. 본 서비스는 매수인별 분해를 채택하고 있습니다. 한쪽이 1인이면 조합이 자명하므로 신청서는 1부입니다.</dd></div>
+            <div><dt>확인할 점</dt><dd>매수인별로 신청서를 나누어 작성하십시오. 셀프등기24도 매수인별로 나눠 만듭니다. 한쪽이 1인이면 신청서는 1부입니다.</dd></div>
             <div><dt>근거</dt><dd class="rj-law">등기예규 제1363호 2.: "한 장의 신청서에 함께 기재한 경우 등기관은 이를 수리해서는 아니된다"</dd></div>
           </dl>
         </details>
@@ -478,7 +478,7 @@
           </summary>
           <dl class="rj-dl">
             <div><dt>왜 문제인가</dt><dd>신청정보의 등기의무자 표시가 등기기록과 일치하지 않으면 각하 사유입니다. 다만 주민등록번호가 등기기록과 같고, 주소를 증명하는 정보(초본)로 등기부상 주소가 현재 주소로 바뀐 사실이 확인되면 각하하지 않으며(규칙 제52조의2), 이때 등기관이 직권으로 등기명의인표시변경등기를 합니다(규칙 제122조). 결국 초본의 주소 이력이 등기부상 주소까지 거슬러 올라가느냐가 갈림길입니다.</dd></div>
-            <div><dt>확인할 점</dt><dd>매도인 주민등록초본을 최근 5년이 아니라 주소 변동 사항 전체가 포함되도록 발급받으십시오. 초본에 등기부상 주소가 나타나면 별도의 표시변경 신청 없이 진행되는 것이 일반적입니다. 초본으로도 이어지지 않거나 등기부 표시 자체가 잘못 기록된 경우(경정 사유)에는 등기명의인표시변경·경정등기가 먼저 필요할 수 있으니 관할 등기소에 확인하십시오(CHK-SELLER-03).</dd></div>
+            <div><dt>확인할 점</dt><dd>매도인 주민등록초본을 최근 5년이 아니라 주소 변동 사항 전체가 포함되도록 발급받으십시오. 초본에 등기부상 주소가 나타나면 별도의 표시변경 신청 없이 진행되는 것이 일반적입니다. 초본으로도 이어지지 않거나 등기부 표시 자체가 잘못 기록된 경우(경정 사유)에는 등기명의인표시변경·경정등기가 먼저 필요할 수 있으니 관할 등기소에 확인하십시오.</dd></div>
             <div><dt>근거</dt><dd class="rj-law">부동산등기법 제29조제7호 나목 · 부동산등기규칙 제52조의2 · 부동산등기규칙 제122조</dd></div>
           </dl>
         </details>
@@ -730,9 +730,9 @@
             <i aria-hidden="true"></i>
           </summary>
           <dl class="rj-dl">
-            <div><dt>왜 문제인가</dt><dd>공동신청으로 권리에 관한 등기를 신청할 때 등기필정보는 신청정보의 내용이며, 첨부정보로 제공되지 않으면 진행되지 않습니다.</dd></div>
+            <div><dt>왜 문제인가</dt><dd>매매로 소유권이전등기를 신청할 때는 매도인의 등기필정보를 신청서에 적어 함께 내야 합니다. 등기필정보가 없으면 매도인 본인임을 확인받는 절차를 따로 거쳐야 합니다.</dd></div>
             <div><dt>확인할 점</dt><dd>잔금일에 일련번호와 비밀번호가 기재된 서류를 원본으로 받으십시오. 등기필정보는 다시 발급되지 않습니다. 매도인이 잃어버렸다면 매도인이 등기소에 직접 나와 등기관의 확인을 받거나, 신청서·위임장의 매도인 작성 부분을 공증받거나, 등기를 위임받은 변호사·법무사의 확인을 거쳐야 합니다. 계약할 때 미리 물어보십시오.</dd></div>
-            <div><dt>근거</dt><dd class="rj-law">부동산등기규칙 제43조제1항제7호 · 부동산등기법 제51조</dd></div>
+            <div><dt>근거</dt><dd class="rj-law">부동산등기법 제50조제2항·제51조 · 부동산등기규칙 제43조제1항제7호</dd></div>
           </dl>
         </details>
       </div>
@@ -1162,27 +1162,30 @@
   function trk(n,d){try{if(typeof gtag==='function')gtag('event',n,d||{});}catch(e){}}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   var tabs=[$('tabRej'),$('tabReg')],hd=document.querySelector('.sr-hero-head'),H0=hd.innerHTML,kind='buy',R=null,file=null,lib=null,busy=false,last='rej';
-  var H1='<div class="sr-kicker">매매 · 전세 · 월세</div><h1>계약 전 확인하는<br><em>등기부 점검</em></h1><p class="sub">근저당과 압류가 남아 있는지, 소유자가 누구인지 찾아 <span class="nw">확인할 일로 정리합니다.</span></p>';
+  var H1='<div class="sr-kicker">매매 · 전세 · 월세</div><h1>돈 보내기 전에 하는<br><em>등기부 점검</em></h1><p class="sub">근저당과 압류가 남아 있는지, 소유자가 누구인지 찾아 <span class="nw">확인할 일로 정리합니다.</span></p>';
   function add(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
   function load(){if(!lib)lib=Promise.all([add(PJ+'pdf.min.js'),add('regparse.js'),add('regcheck.js')]).then(function(){pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';});lib.catch(function(){lib=null;});return lib;}
   function tab(t,from){
-    var reg=t==='reg';if(t!==last){hd.innerHTML=reg?H1:H0;last=t;trk('rg_tab',{key:t,from:from||'tab'});}
+    var reg=t==='reg';if(t!==last){hd.style.minHeight=reg?hd.offsetHeight+'px':'';hd.innerHTML=reg?H1:H0; /* 제목이 짧아져도 누른 탭이 움직이지 않게 */last=t;trk('rg_tab',{key:t,from:from||'tab'});}
     tabs.forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
     $('regStage').hidden=!reg;$('rjStage').hidden=reg;if(reg)load().catch(function(){});
     try{history.replaceState(null,'',location.pathname+location.search+(reg?'#reg':''));}catch(e){}
   }
   tabs.forEach(function(b,i){
     b.addEventListener('click',function(){tab(b.dataset.t);});
-    b.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();tabs[1-i].focus();tab(tabs[1-i].dataset.t);}});
+    b.addEventListener('keydown',function(e){var n={ArrowLeft:1-i,ArrowRight:1-i,Home:0,End:1}[e.key];if(n!=null){e.preventDefault();tabs[n].focus();tab(tabs[n].dataset.t);}});
   });
+  window.addEventListener('resize',function(){hd.style.minHeight='';});
   function top(el){window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-88,behavior:'smooth'});}
   [].forEach.call(document.querySelectorAll('.rg-k button'),function(b){b.addEventListener('click',function(){
     kind=b.dataset.k;[].forEach.call(document.querySelectorAll('.rg-k button'),function(x){x.setAttribute('aria-pressed',x===b);});});});
-  var LV={check:['warn','확인 필요'],unknown:['warn','직접 확인'],todo:['info','할 일']};
-  function it(i){return '<div class="rg-it"><span class="rj-badge '+LV[i.level][0]+'">'+LV[i.level][1]+'</span><b>'+esc(i.t)+'</b><p>'+esc(i.s)+'</p></div>';}
+  /* 표시는 등기부에 남은 것 · 못 읽은 것에만 붙인다. 누구나 할 일까지 붙이면 문제가 있는 것처럼 읽힌다 */
+  var LV={check:'확인 필요',unknown:'직접 확인'};
+  function it(i){return '<div class="rg-it">'+(LV[i.level]?'<span class="rj-badge warn">'+LV[i.level]+'</span>':'')+'<b>'+esc(i.t)+'</b><p>'+esc(i.s)+'</p></div>';}
   function show(){
     var a=RegCheck.analyze(R,kind);
-    $('rgT').textContent='확인할 것 '+a.n+'가지';$('rgAddr').textContent=a.address;$('rgAddr').hidden=!a.address;
+    var c=0;a.groups.forEach(function(g){g.items.forEach(function(i){if(LV[i.level])c++;});});
+    $('rgT').textContent=c?'먼저 확인할 것 '+c+'가지':'근저당 · 압류 기재가 없습니다';$('rgAddr').textContent=a.address;$('rgAddr').hidden=!a.address;
     $('rgList').innerHTML=a.groups.map(function(g){return '<div><p class="rg-h">'+g.g+'</p>'+g.items.map(it).join('')+'</div>';}).join('');
     $('rgNone').innerHTML='<span class="rj-badge info">기재 없음</span><b>'+a.none.join('\u00a0· ')+'</b>';$('rgNone').hidden=!a.none.length;
     [].forEach.call(document.querySelectorAll('.rg-acts'),function(x){x.hidden=x.dataset.r!==kind;});

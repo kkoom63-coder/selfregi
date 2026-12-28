@@ -26,7 +26,7 @@ var u = K.analyze(B, 'buy');
 eq('못 읽으면 「없음」이라 하지 않음', [u.none, u.groups[0].items.filter(function (i) { return i.level === 'unknown'; }).length], [[], 2]);
 eq('소유자 2명 → 신청서 2부 안내', /신청서는 2부/.test(u.groups[1].items[0].s), true);
 B.blockers = [{ rank: '4', purpose: '가압류' }]; B.blockerStatus = 'found'; B.isTrust = true;
-eq('가압류 · 신탁', T(K.analyze(B, 'buy'), 0).slice(1, 3), ['가압류 (갑구 4번)', '신탁등기']);
+eq('가압류 · 신탁', T(K.analyze(B, 'buy'), 0).slice(1, 3), ['가압류 · 갑구 4번', '신탁등기']);
 eq('외화 근저당은 금액을 합치지 않음', T(K.analyze({ ok: true, activeLiens: [{ purpose: '근저당권설정', maxAmount: '미화 100,000' }], owners: [] }, 'buy'), 0)[0], '근저당권 1건');
 eq('판독 실패', K.analyze({ ok: false }, 'buy').ok, false);
 console.log(fail ? '\n실패 ' + fail + '건' : '\n전부 통과'); process.exit(fail ? 1 : 0);

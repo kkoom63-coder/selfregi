@@ -26,8 +26,8 @@
     if (mort.length) {
       var amt = mort.map(function (L) { return num(L.maxAmount); }), sum = amt.reduce(function (a, b) { return a + b; }, 0);
       add(first, 'check', '근저당권 ' + mort.length + '건' + (sum && amt.every(Boolean) ? ' · 채권최고액 ' + (mort.length > 1 ? '합계 ' : '') + krw(sum) : ''),
-        (uniq(mort.map(function (L) { return L.creditor; })).join(', ') || '근저당권자는 원본에서 확인') + '. ' +
-        (buy ? '누가 언제 갚고 말소하는지 매도인과 정하세요.' : '내 보증금보다 앞서는 권리입니다. 보증금과 더해 집값과 비교하세요.'));
+        (uniq(mort.map(function (L) { return L.creditor; })).map(function (c) { return '근저당권자 ' + c + '. '; }).join('') || '근저당권자는 을구 원본에서 확인하세요. ') +
+        (buy ? '누가 언제 갚고 말소하는지 매도인과 정하세요.' : '새로 계약하면 일반적으로 내 보증금보다 순위가 앞섭니다. 채권최고액과 보증금을 더해 집값과 비교하세요.'));
     }
     if (jeon.length) add(first, 'check', '전세권 ' + jeon.length + '건',
       buy ? '전세금을 언제 돌려주고 말소하는지 매도인에게 확인하세요.' : '먼저 등기된 전세권입니다. 말소하는 조건인지 임대인에게 확인하세요.');
@@ -46,8 +46,8 @@
     var trust = !!r.isTrust || (r.blockers || []).some(function (b) { return /신탁/.test(b.purpose || ''); }) || owners.some(function (o) { return o.role === '수탁자'; });
     var bl = (r.blockers || []).filter(function (b) { return !/신탁/.test(b.purpose || ''); });
     bl.forEach(function (b) {
-      add(first, 'check', (b.purpose || '소유권 제한 등기') + (b.rank ? ' (갑구 ' + b.rank + '번)' : ''),
-        buy ? '남아 있으면 이전이 막히거나 이전 뒤에도 효력이 남을 수 있습니다. 말소 여부를 먼저 확인하세요.' : '소유권에 제한이 걸려 있습니다. 계약 전에 말소 여부와 경위를 확인하세요.');
+      add(first, 'check', (b.purpose || '소유권 제한 등기') + (b.rank ? ' · 갑구 ' + b.rank + '번' : ''),
+        buy ? '남은 채로 이전하면 그 부담이 매수인에게 넘어올 수 있습니다. 잔금을 보내기 전에 말소됐는지 확인하세요.' : '소유권에 제한이 걸려 있습니다. 계약 전에 말소 여부와 경위를 확인하세요.');
     });
     if (!bl.length) {
       if (r.blockerStatus === 'none' || (r.blockerStatus === 'found' && trust)) none.push('압류', '가압류', '가처분', '경매', '가등기');
@@ -66,7 +66,7 @@
       buy ? '모두 매도인으로 적혔는지 계약서와 대조하세요.' + (owners.length === 2 ? ' 매수인도 2명이면 신청서는 2부입니다.' : '') : '계약하러 나온 사람이 소유자인지, 나머지 소유자도 동의했는지 확인하세요.');
     if (buy) {
       var ad = uniq(owners.map(function (o) { return o.registryAddress; }));
-      if (ad.length) add(last, 'todo', '매도인 등기부 주소', ad.join(' / ') + '. 매도인 초본에 이 주소가 나오는지 대조하세요.');
+      if (ad.length) add(last, 'todo', '매도인 등기부 주소', '매도인 초본에 ' + ad.map(function (x) { return '「' + x + '」'; }).join(', ') + ' 주소가 나오는지 대조하세요.');
     }
     var again = ['todo', '등기부 다시 열람', buy ? '잔금을 보내기 직전, 새로 생긴 등기가 없는지 확인하세요.' : '계약 뒤 새로 생긴 근저당권이나 압류가 없는지 확인하세요.'];
     if (buy) add(first, again[0], again[1], again[2]); else add(last, again[0], again[1], again[2]);
