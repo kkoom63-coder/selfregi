@@ -50,8 +50,8 @@
       + '<div class="rv-rate"><div class="rv-stars" role="radiogroup" aria-labelledby="rv-q1">'
       + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="rv-star" role="radio" aria-checked="false" aria-label="' + n + '점 ' + LABELS[n] + '" data-n="' + n + '">' + STAR + '</button>'; }).join('')
       + '</div><span class="rv-rl" aria-hidden="true"></span></div>'
-      + '<label class="rv-q" for="rv-t">한 줄 후기</label>'
-      + '<textarea id="rv-t" class="rv-t" maxlength="300" rows="2" placeholder="예: 칸이 거의 다 채워져서 편했습니다"></textarea>'
+      + '<label class="rv-q" for="rv-t">좋았던 점이나 아쉬웠던 점</label>'
+      + '<textarea id="rv-t" class="rv-t" maxlength="300" rows="2" placeholder="결제를 결정한 이유나, 중간에 헷갈렸던 점을 적어 주세요"></textarea>'
       + '<label class="rv-pub"><input type="checkbox" class="rv-p"> <span>홈페이지에 공개해도 됩니다 <small>이름 없이 「이용자 · 작성 월」로 표시됩니다.</small></span></label>'
       + '<div class="rv-msg" role="status" aria-live="polite"></div>'
       + '<div class="rv-a"><button type="submit" class="rv-send">후기 보내기</button><button type="button" class="rv-later">나중에</button></div>'
@@ -71,7 +71,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var p = pass(), msg = f.querySelector('.rv-msg'), text = f.querySelector('.rv-t').value.trim();
-      var miss = !rating ? '별을 눌러 만족도를 골라 주세요.' : (text.length < 5 ? '한 줄 후기를 5자 이상 적어 주세요.' : '');
+      var miss = !rating ? '별을 눌러 만족도를 골라 주세요.' : (text.length < 5 ? '후기를 5자 이상 적어 주세요.' : '');
       if (miss) { msg.textContent = miss; msg.className = 'rv-msg err'; return; }
       if (!p) { msg.textContent = '결제 확인이 되지 않았습니다. 재발급 링크로 다시 들어와 주세요.'; msg.className = 'rv-msg err'; return; }
       var btn = f.querySelector('.rv-send'); btn.disabled = true; btn.textContent = '보내는 중…'; msg.textContent = '';
