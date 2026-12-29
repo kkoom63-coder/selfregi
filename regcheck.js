@@ -11,6 +11,18 @@
   }
   function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
 
+  /* 법인은 신분증 · 초본이 없다. 등록번호는 주민등록번호와 자릿수가 같아 이름으로만 가른다 */
+  function isCorp(o) { return /주식회사|유한회사|합자회사|합명회사|유한책임회사|재단법인|사단법인|의료법인|학교법인|농업회사법인|영농조합법인|협동조합|㈜|\(주\)|\(유\)|공사$|공단$/.test(String(o.name || '').replace(/\s+/g, '')); }
+
+  /* 갑구 제한 등기 하나 → [이름, 할 일]. 요약표는 아래 세 가지를 모두 「약정/금지사항/환매특약」으로 찍어서 문장(rest)까지 본다(서류 작성 화면 blkInfo 와 같은 구분) */
+  function limit(b, buy) {
+    var p = b.purpose || '', t = (p + (b.rest || '')).replace(/\s+/g, '');
+    if (/민간임대주택/.test(t)) return ['민간임대주택 등기', buy ? '임대의무기간이 지나지 않았으면 양도가 제한됩니다(민간임대주택법 제43조). 기간이 끝났는지 매도인과 관할 지자체에 확인하세요.' : '임대사업자가 등록한 임대주택에 하는 등기입니다. 임대보증금 보증에 가입했는지 임대인에게 확인하세요(민간임대주택법 제49조).'];
+    if (/입주예정자/.test(t)) return ['분양 주택의 금지사항 등기', '입주예정자 동의 없이 ' + (buy ? '양도할' : '전세권 등을 설정할') + ' 수 없다는 등기입니다(주택법 제61조). ' + (buy ? '잔금을 보내기' : '계약') + ' 전에 말소됐는지 확인하세요.'];
+    if (/^환매/.test(p) || /환매/.test(b.rest || '')) return ['환매특약', '예전에 판 사람이 정해진 기간 안에 되살 수 있는 권리입니다. ' + (buy ? '잔금을 보내기' : '계약') + ' 전에 환매 기간과 말소 여부를 확인하세요.'];
+    return [p || '소유권 제한 등기', buy ? '남은 채로 이전하면 그 부담이 매수인에게 넘어올 수 있습니다. 잔금을 보내기 전에 말소됐는지 확인하세요.' : '소유권에 제한이 걸려 있습니다. 계약 전에 말소 여부와 경위를 확인하세요.'];
+  }
+
   /* kind: buy(매매) · rent(전세 · 월세). level: check(등기부에 남은 것) · unknown(못 읽음) · todo(누구나 할 일) */
   function analyze(r, kind) {
     if (!r || !r.ok) return { ok: false, n: 0, groups: [], none: [] };
@@ -47,8 +59,8 @@
     var trust = !!r.isTrust || (r.blockers || []).some(function (b) { return /신탁/.test(b.purpose || ''); }) || owners.some(function (o) { return o.role === '수탁자'; });
     var bl = (r.blockers || []).filter(function (b) { return !/신탁/.test(b.purpose || ''); });
     bl.forEach(function (b) {
-      add(first, 'check', (b.purpose || '소유권 제한 등기') + (b.rank ? ' · 갑구 ' + b.rank + '번' : ''),
-        buy ? '남은 채로 이전하면 그 부담이 매수인에게 넘어올 수 있습니다. 잔금을 보내기 전에 말소됐는지 확인하세요.' : '소유권에 제한이 걸려 있습니다. 계약 전에 말소 여부와 경위를 확인하세요.');
+      var L = limit(b, buy);
+      add(first, 'check', L[0] + (b.rank ? ' · 갑구 ' + b.rank + '번' : ''), L[1]);
     });
     if (!bl.length) {
       if (r.blockerStatus === 'none' || (r.blockerStatus === 'found' && trust)) none.push('압류', '가압류', '가처분', '경매', '가등기');
@@ -62,12 +74,14 @@
     /* 소유자 */
     var own = buy ? last : first, names = owners.map(function (o) { return o.name; });
     if (!owners.length) add(own, 'unknown', '소유자를 읽지 못했습니다', '「주요 등기사항 요약」 1번에서 직접 확인하세요.');
-    else if (owners.length === 1) add(own, 'todo', '소유자 ' + names[0], buy ? '계약서의 매도인과 같은 사람인지 대조하세요.' : '계약하는 임대인이 이 사람인지 신분증으로 확인하세요.');
+    else if (owners.length === 1) add(own, 'todo', '소유자 ' + names[0], isCorp(owners[0])
+      ? (buy ? '계약서의 매도인과 같은 법인인지 대조하세요.' : '법인등기부에서 대표자를 확인하세요. 대표자가 아닌 사람이 계약하러 오면 위임장과 법인인감증명서도 확인하세요.')
+      : (buy ? '계약서의 매도인과 같은 사람인지 대조하세요.' : '계약하는 임대인이 이 사람인지 신분증으로 확인하세요.'));
     else add(own, 'check', '소유자 ' + owners.length + '명 · ' + names.join(', '),
       buy ? '모두 매도인으로 적혔는지 계약서와 대조하세요.' + (owners.length === 2 ? ' 매수인도 2명이면 신청서는 2부입니다.' : '') : '계약하러 나온 사람이 소유자인지, 나머지 소유자도 동의했는지 확인하세요.');
     if (buy) {
       var ad = uniq(owners.map(function (o) { return o.registryAddress; }));
-      if (ad.length) add(last, 'todo', '매도인 등기부 주소', '매도인 초본에 ' + ad.map(function (x) { return '「' + x + '」'; }).join(', ') + ' 주소가 나오는지 대조하세요.');
+      if (ad.length) add(last, 'todo', '매도인 등기부 주소', (owners.every(isCorp) ? '매도인 법인등기부에 ' : owners.some(isCorp) ? '매도인 초본(법인은 법인등기부)에 ' : '매도인 초본에 ') + ad.map(function (x) { return '「' + x + '」'; }).join(', ') + ' 주소가 나오는지 대조하세요.');
     }
     var again = ['todo', '등기부 다시 열람', buy ? '잔금을 보내기 직전, 새로 생긴 등기가 없는지 확인하세요.' : '계약 뒤 새로 생긴 근저당권이나 압류가 없는지 확인하세요.'];
     if (buy) add(first, again[0], again[1], again[2]); else add(last, again[0], again[1], again[2]);

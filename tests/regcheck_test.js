@@ -27,6 +27,17 @@ eq('못 읽으면 「없음」이라 하지 않음', [u.none, u.groups[0].items.
 eq('소유자 2명 → 신청서 2부 안내', /신청서는 2부/.test(u.groups[1].items[0].s), true);
 B.blockers = [{ rank: '4', purpose: '가압류' }]; B.blockerStatus = 'found'; B.isTrust = true;
 eq('가압류 · 신탁', T(K.analyze(B, 'buy'), 0).slice(1, 3), ['가압류 · 갑구 4번', '신탁등기']);
+var LM = function (rest, k, p) { return K.analyze({ ok: true, owners: [], blockerStatus: 'found', blockers: [{ rank: '1-1', purpose: p || '약정/금지사항/환매특약', rest: rest }] }, k).groups[0].items.filter(function (i) { return /갑구/.test(i.t); })[0]; };
+var RT = '이 주택은 「민간임대 주택에 관한 특별법」에 따른 민간임대주택으로서';
+eq('민간임대주택(요약표 분류 이름) · 매매', [LM(RT, 'buy').t, /제43조/.test(LM(RT, 'buy').s)], ['민간임대주택 등기 · 갑구 1-1번', true]);
+eq('민간임대주택 · 전월세는 보증 가입 확인', /제49조/.test(LM(RT, 'rent').s) && !/매도인/.test(LM(RT, 'rent').s), true);
+eq('분양 주택 금지사항', LM('이 주택은 입주예정자의 동의 없이는 양도하거나', 'buy').t, '분양 주택의 금지사항 등기 · 갑구 1-1번');
+eq('환매특약', LM('환매기간 2027년 1월 1일까지', 'buy').t, '환매특약 · 갑구 1-1번');
+eq('문장을 못 읽으면 분류 이름 그대로(환매로 단정하지 않음)', LM('', 'buy').t, '약정/금지사항/환매특약 · 갑구 1-1번');
+var OW = function (n, k) { return JSON.stringify(K.analyze({ ok: true, blockers: [], blockerStatus: 'none', owners: [{ name: n, registryAddress: '가상시 가상로 1' }] }, k)); };
+eq('법인 임대인은 신분증 대신 법인등기부 · 위임장', [/신분증/.test(OW('주식회사가상', 'rent')), /법인등기부에서 대표자/.test(OW('주식회사가상', 'rent'))], [false, true]);
+eq('법인 매도인은 초본을 말하지 않음', [/초본/.test(OW('가상건설 주식회사', 'buy')), /법인등기부에 「가상시/.test(OW('가상건설 주식회사', 'buy'))], [false, true]);
+eq('개인은 그대로', [/신분증/.test(OW('김예시', 'rent')), /매도인 초본에/.test(OW('김예시', 'buy'))], [true, true]);
 eq('외화 근저당은 금액을 합치지 않음', T(K.analyze({ ok: true, activeLiens: [{ purpose: '근저당권설정', maxAmount: '미화 100,000' }], owners: [] }, 'buy'), 0)[0], '근저당권 1건');
 eq('판독 실패', K.analyze({ ok: false }, 'buy').ok, false);
 console.log(fail ? '\n실패 ' + fail + '건' : '\n전부 통과'); process.exit(fail ? 1 : 0);
